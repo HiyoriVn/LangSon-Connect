@@ -1,19 +1,21 @@
 # Lịch sử thay đổi
 
-## v0.3.5-cms-cloudflare-preview — 06/12/2026 (nhánh `feat/cloudflare-deployment`, CMS đã merge vào `main` tại `74372c1`)
+## v0.4.0-ai-translation — 06/12/2026 (nhánh `feat/ai-translation`)
 
-- Thêm `src/contentStore.tsx` (`ContentProvider`) kết nối toàn bộ trang công khai (Trang chủ, Tìm kiếm, Kỹ năng số, Khám phá, Thư viện số, Flashcard & Quiz) với nguồn dữ liệu chính từ D1 `/api/content`; chỉ fallback JSON tĩnh kèm thông báo khi không kết nối được backend, không fallback khi danh sách D1 rỗng hợp lệ.
-- Hoàn thiện chức năng sửa trực tiếp (Add/Edit/Delete) trong `#/admin` cho Khám phá, Bài học và Từ điển, tự động làm mới dữ liệu công khai và giữ nguyên ID ổn định để bảo toàn liên kết đánh giá.
-- Merge `feat/community-admin` vào `main` (`74372c1`) sau khi đạt 27/27 kiểm thử tích hợp cục bộ.
-- Tạo D1 database riêng cho preview (`langson-connect-preview`, APAC), tạo Cloudflare Pages project `langson-connect`, áp dụng migrations `0001–0003` từ xa và triển khai thành công Preview URL tại `https://feat-cloudflare-deployment.langson-connect.pages.dev`.
-- Xác minh trực tuyến 8/8 kịch bản API (PBKDF2 100.000 vòng, cookie `HttpOnly + Secure + SameSite=Lax`, CMS CRUD, kiểm duyệt) và kiểm thử trình duyệt desktop/mobile trên Preview URL.
-- Thêm tài liệu triển khai `docs/DEPLOYMENT.md` và cập nhật `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md`.
+- Merge `feat/cloudflare-deployment` (`517a2fc`) vào `main`.
+- Xây dựng **Trợ lý Xứ Lạng** (`functions/_lib/assistant.ts`, `functions/api/assistant/chat.ts`, `src/assistant.tsx`): truy xuất dữ liệu đã công bố từ D1 (địa danh, ẩm thực, văn hóa, bài học kỹ năng số, từ điển Tày/Nùng/Dao, cẩm nang an toàn, gợi ý lịch trình) kèm nguồn nội bộ, giới hạn 500 ký tự, rate limit theo IP/tài khoản và quota ngày toàn hệ thống. Không sử dụng Gemini Developer API do điều khoản độ tuổi <18 và không bịa thông tin.
+- Xây dựng kiến trúc **Dịch đa ngôn ngữ** (`functions/_lib/translation.ts`, `functions/api/translation/config.ts`, `functions/api/translation/text.ts`): hỗ trợ provider chính thức (`google-cloud-v2`, `libretranslate`), timeout, quota ngày, xử lý 429/503 và hiển thị trạng thái chưa cấu hình trung thực (503) khi chưa có credential.
+- Nâng cấp giao diện dịch (`src/translation.tsx`): chọn ngôn ngữ nguồn/đích, tự động nhận diện (khi provider hỗ trợ), đảo chiều, sao chép, TTS/STT, **OCR ảnh phía trình duyệt** (`tesseract.js`), **trích xuất PDF/DOCX/TXT phía trình duyệt** (`pdfjs-dist`, `mammoth`) không gửi tệp riêng tư lên server, cùng liên kết Từ điển Tày/Nùng/Dao đã kiểm chứng.
+- Thêm GitHub Actions workflow `.github/workflows/deploy.yml` (CI build/typecheck, Preview deploy qua Wrangler và Production deploy có phê duyệt thủ công với D1 riêng).
+- Cập nhật `wrangler.toml`, `.dev.vars.example`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md` và `DEPLOYMENT.md`.
+
+## v0.3.5-cms-cloudflare-preview — 06/12/2026 (đã merge vào `main`)
+
+- Kết nối toàn bộ trang công khai với D1 `/api/content` (`src/contentStore.tsx`), bổ sung Sửa CRUD trong `#/admin`, tạo D1 `langson-connect-preview`, triển khai Cloudflare Pages Preview và thêm `docs/DEPLOYMENT.md`.
 
 ## v0.3.0-community-admin — 06/12/2026 (đã merge vào `main`)
 
-- Thêm migration D1 `0002_community_admin.sql` và seed lặp lại an toàn `0003_seed_initial_content.sql` (`scripts/generate-seed.mjs`).
-- Triển khai API & giao diện Cộng đồng (`#/community`), Đánh giá 1–5 sao trên D1 thay thế `localStorage`, Báo cáo vi phạm, Thông báo, Kiểm duyệt và Trang quản trị `#/admin` bảo vệ bằng RBAC.
-- Nâng cấp rate limiting trên D1 sang truy vấn nguyên tử.
+- Migration `0002_community_admin.sql`, seed lặp lại an toàn `0003_seed_initial_content.sql`, diễn đàn Cộng đồng, đánh giá 1–5 sao D1, báo cáo, thông báo, kiểm duyệt và trang quản trị `#/admin` bảo vệ bằng RBAC.
 
 ## v0.2.0-backend-foundation — 06/12/2026 (đã merge vào `main`)
 
@@ -21,4 +23,4 @@
 
 ## v0.1.0-preview — 06/12/2026
 
-- Đóng mốc preview React, Vite và TypeScript với tìm kiếm toàn trang, kỹ năng số, khám phá Lạng Sơn, từ điển/flashcard Tày–Nùng–Dao, hội thoại Việt–Anh và quiz ảnh.
+- Đóng mốc preview React, Vite và TypeScript.

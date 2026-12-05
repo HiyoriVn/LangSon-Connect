@@ -4,6 +4,12 @@ pages_build_output_dir = "dist"
 
 [vars]
 APP_ENV = "preview"
+ASSISTANT_ENABLED = "true"
+AI_PROVIDER = "d1-retrieval"
+ASSISTANT_DAILY_QUOTA = "2000"
+TRANSLATION_ENABLED = "false"
+TRANSLATION_PROVIDER = "unconfigured"
+TRANSLATION_DAILY_QUOTA = "1000"
 
 [[d1_databases]]
 binding = "DB"
@@ -14,6 +20,12 @@ migrations_dir = "migrations"
 
 [env.preview.vars]
 APP_ENV = "preview"
+ASSISTANT_ENABLED = "true"
+AI_PROVIDER = "d1-retrieval"
+ASSISTANT_DAILY_QUOTA = "2000"
+TRANSLATION_ENABLED = "false"
+TRANSLATION_PROVIDER = "unconfigured"
+TRANSLATION_DAILY_QUOTA = "1000"
 
 [[env.preview.d1_databases]]
 binding = "DB"

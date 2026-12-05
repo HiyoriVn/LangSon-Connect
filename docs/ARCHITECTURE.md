@@ -7,17 +7,18 @@
 | `src/main.tsx` | Khởi tạo React, khung trang, điều hướng, trang chủ và tìm kiếm (kết nối `ContentProvider`). |
 | `src/contentStore.tsx` | `ContentProvider` tải dữ liệu thống nhất từ `/api/content` (D1 là nguồn chính, không fallback khi danh sách rỗng hợp lệ; chỉ fallback JSON tĩnh kèm thông báo khi mất kết nối backend). |
 | `src/auth.tsx` | Ngữ cảnh xác thực (`AuthProvider`), giao diện đăng nhập, đăng ký, hồ sơ cá nhân và ảnh đại diện. |
-| `src/community.tsx` | Diễn đàn cộng đồng (`#/community`): đăng/sửa/xóa bài viết, bình luận, lượt thích, báo cáo vi phạm, thông báo và trạng thái kiểm duyệt. |
+| `src/community.tsx` | Diễn đàn cộng đồng (`#/community`): đăng/sửa/xóa bài viết, bình luận, lượt thích, báo cáo vi phạm, thông báo, trạng thái kiểm duyệt và tích hợp Trợ lý Xứ Lạng. |
+| `src/assistant.tsx` | Giao diện **Trợ lý Xứ Lạng** kết nối `/api/assistant/chat`, gợi ý câu hỏi, lưu lịch sử cục bộ, retry và xóa hội thoại. |
 | `src/reviews.tsx` | Đánh giá công khai 1–5 sao theo địa điểm/món ăn đọc và ghi trực tiếp qua D1 (`/api/reviews`). |
 | `src/admin.tsx` | Bảng điều khiển quản trị (`#/admin`) phân quyền theo `admin`, `moderator`, `editor`: thống kê, kiểm duyệt, báo cáo, tài khoản, CMS và audit log. |
 | `src/content.ts` | Loại dữ liệu, truy xuất JSON, định tuyến theo hash, chuẩn hóa truy vấn không dấu và lập chỉ mục tìm kiếm. |
 | `src/pages.tsx` | Bài học, khám phá (kết nối đánh giá D1), từ điển, hội thoại, flashcard và quiz ảnh. |
-| `src/translation.tsx` | Dịch Việt–Anh qua API thiết bị, nhập giọng nói và đọc văn bản theo hỗ trợ của trình duyệt. |
+| `src/translation.tsx` | Giao diện dịch đa ngôn ngữ (kết nối `/api/translation/config` & `/api/translation/text`), OCR ảnh (`tesseract.js`), trích xuất PDF/DOCX/TXT phía trình duyệt, TTS & STT. |
 | `src/style.css` | Giao diện, bố cục đáp ứng và trạng thái tương tác. |
 | `src/data/` | Dữ liệu tĩnh ban đầu (cũng là nguồn tạo migration seed lặp lại an toàn `0003_seed_initial_content.sql`). |
 | `public/assets/` | Ảnh được giao diện sử dụng. Bộ ảnh tham chiếu gốc nằm ngoài Git. |
-| `functions/api/` | Cloudflare Pages Functions: `/api/health`, `/api/auth/*`, `/api/profile/*`, `/api/community/*`, `/api/reviews/*`, `/api/reports`, `/api/notifications`, `/api/content`, `/api/admin/*`. |
-| `functions/_lib/` | Tiện ích máy chủ: crypto (PBKDF2-SHA256 100.000 vòng), CSRF/Origin, validation, rate limiting nguyên tử trên D1, thông báo và kiểm tra phiên/vai trò. |
+| `functions/api/` | Cloudflare Pages Functions: `/api/health`, `/api/auth/*`, `/api/profile/*`, `/api/community/*`, `/api/reviews/*`, `/api/reports`, `/api/notifications`, `/api/content`, `/api/assistant/chat`, `/api/translation/*`, `/api/admin/*`. |
+| `functions/_lib/` | Tiện ích máy chủ: crypto (PBKDF2-SHA256 100.000 vòng), CSRF/Origin, validation, rate limiting nguyên tử trên D1, `assistant.ts` (tra cứu D1), `translation.ts` (provider độc lập), thông báo và kiểm tra phiên/vai trò. |
 | `migrations/` | Migration SQL có đánh phiên bản cho Cloudflare D1 (`0001_backend_foundation.sql`, `0002_community_admin.sql`, `0003_seed_initial_content.sql`). |
 
 Điều hướng hash phục vụ được từ một `index.html`. Đánh giá 1–5 sao đã chuyển hoàn toàn từ `localStorage` sang D1 (`/api/reviews`), mỗi tài khoản chỉ giữ 1 đánh giá/mục (có thể cập nhật). Nội dung cộng đồng của thành viên mới mặc định ở trạng thái `pending` để kiểm duyệt viên phê duyệt trước khi hiển thị công khai nhằm bảo vệ người dùng nhỏ tuổi. Xác thực sử dụng cookie `ls_session` (`HttpOnly`, `SameSite=Lax`, tự bật `Secure` trên HTTPS) kết hợp bảng `sessions` lưu hash SHA-256 của token.

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import { LangSonAssistant } from './assistant';
 import { ROLE_LABELS, UserAvatar, useAuth } from './auth';
 import type { UserRole } from './auth';
 import { route } from './content';
@@ -681,13 +682,7 @@ export function CommunityForumPage() {
         </div>
       )}
 
-      <section className="placeholder reading" style={{ marginTop: '1.5rem' }}>
-        <h2>Trợ lý AI (đang chuẩn bị tích hợp)</h2>
-        <p>
-          Trợ lý AI hỏi đáp về học tập, văn hóa và du lịch Lạng Sơn sẽ kết nối qua API máy chủ ở
-          giai đoạn tiếp theo để bảo vệ khóa API và giới hạn lượt hỏi.
-        </p>
-      </section>
+      <LangSonAssistant />
     </>
   );
 }

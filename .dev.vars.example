@@ -1,8 +1,20 @@
 # Copy this file to .dev.vars for local Cloudflare Pages Functions development.
-# Never commit .dev.vars or real secrets to Git.
+# Never commit .dev.vars or real API keys to Git.
+
+APP_ENV=development
+
+# Assistant feature flags (D1 retrieval mode; do NOT enable Gemini Developer API for under-18 apps)
+ASSISTANT_ENABLED=true
+AI_PROVIDER=d1-retrieval
+ASSISTANT_DAILY_QUOTA=2000
+
+# Translation provider configuration (set via Cloudflare Secrets in Preview/Production)
+# Supported providers: unconfigured | google-cloud-v2 | libretranslate
+TRANSLATION_ENABLED=false
+TRANSLATION_PROVIDER=unconfigured
+TRANSLATION_DAILY_QUOTA=1000
+# TRANSLATION_API_KEY=replace-with-secret-in-cloudflare
+# TRANSLATION_API_URL=https://your-libretranslate-instance.example
 
 # Optional: explicit allowed origin for CSRF checks in non-standard proxy setups
 # APP_ORIGIN=http://localhost:8788
-
-# Environment label (development | preview | production)
-APP_ENV=development

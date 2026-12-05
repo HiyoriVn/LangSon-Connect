@@ -235,3 +235,10 @@ button:disabled { opacity: .67; }
 .admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .admin-table th, .admin-table td { text-align: left; padding: .55rem .65rem; border-bottom: 1px solid var(--border); }
 .admin-table select { min-height: 36px; padding: .25rem .45rem; border: 1px solid #a9c7b7; border-radius: 8px; background: white; }
+.assistant-box { margin-top: 1.5rem; }
+.chat-log { display: grid; gap: .65rem; margin: .75rem 0; max-height: 440px; overflow-y: auto; padding-right: .25rem; }
+.chat-bubble { padding: .75rem .9rem; border-radius: 12px; border: 1px solid var(--border); background: #fafdfb; }
+.chat-user { background: #e7f4eb; border-color: #b6dfc8; }
+.chat-error { background: #fdecee; border-color: #f4c2c7; }
+.chat-bubble p { margin: .35rem 0 0; }
+.chat-sources { margin-top: .5rem; padding-top: .45rem; border-top: 1px solid var(--border); }

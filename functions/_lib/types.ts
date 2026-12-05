@@ -6,6 +6,14 @@ export interface Env {
   DB?: D1Database;
   APP_ENV?: string;
   APP_ORIGIN?: string;
+  ASSISTANT_ENABLED?: string;
+  AI_PROVIDER?: string;
+  ASSISTANT_DAILY_QUOTA?: string;
+  TRANSLATION_ENABLED?: string;
+  TRANSLATION_PROVIDER?: string;
+  TRANSLATION_API_KEY?: string;
+  TRANSLATION_API_URL?: string;
+  TRANSLATION_DAILY_QUOTA?: string;
 }
 
 export interface DbUser {

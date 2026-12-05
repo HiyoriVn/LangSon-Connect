@@ -17,20 +17,27 @@ Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON
 > [!IMPORTANT]
 > Không sử dụng `langson-connect-preview` cho dữ liệu người dùng Production thật. Khi phát hành Production, hãy tạo database riêng `langson-connect-prod` (`npx wrangler d1 create langson-connect-prod`), áp dụng migrations `0001–0003` và gắn binding `DB` cho môi trường Production trên Cloudflare Pages.
 
-## 2. Cấu hình build & kết nối GitHub trên Cloudflare Pages
+## 2. Tự động hóa CI/CD qua GitHub Actions
 
-Để bật tự động build mỗi khi push nhánh hoặc merge `main`:
+Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload (Wrangler CLI), việc tự động hóa CI/CD được thực hiện bằng workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml):
 
-1. Mở Cloudflare Dashboard → **Workers & Pages** → chọn dự án `langson-connect` → **Settings** → **Git**.
-2. Kết nối repository GitHub `HiyoriVn/LangSon-Connect`.
-3. Thiết lập cấu hình build:
-   - **Production branch**: `main`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-   - **Node.js version**: `22` (mặc định của Cloudflare Pages v2)
-4. Tại mục **Bindings**, đảm bảo binding `DB` (D1 Database) được gắn đúng:
-   - **Preview**: `langson-connect-preview`
-   - **Production**: tạo và gắn `langson-connect-prod` khi sẵn sàng mở công khai.
+- **CI (mọi PR và push)**: chạy `npm ci`, `npm run typecheck`, `npm run build`.
+- **Preview Deploy (push lên nhánh `feat/**`)**: tự động chạy migrations trên `langson-connect-preview` và deploy Preview nếu đã cấu hình GitHub Secrets:
+  - `CLOUDFLARE_API_TOKEN` (quyền Pages Write + D1 Write)
+  - `CLOUDFLARE_ACCOUNT_ID`
+- **Production Deploy (chỉ chạy thủ công qua `workflow_dispatch` trên `main`)**:
+  - Bắt buộc qua GitHub Environment `production` (có bước duyệt thủ công).
+  - Yêu cầu biến `vars.D1_PROD_DATABASE_NAME` khác `langson-connect-preview` (chặn tuyệt đối việc dùng chung DB preview cho production).
+
+## 2b. Feature Flags & Secrets cho Trợ lý / Dịch thuật
+
+- Các cờ bật/tắt nằm trong `wrangler.toml`:
+  - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_DAILY_QUOTA = "2000"`
+  - `TRANSLATION_ENABLED = "false"`, `TRANSLATION_PROVIDER = "unconfigured"`, `TRANSLATION_DAILY_QUOTA = "1000"`
+- Khi nhóm có tài khoản dịch vụ dịch thuật hợp lệ (ví dụ Google Cloud Translation v2 hoặc LibreTranslate tự vận hành):
+  1. Đặt secret `TRANSLATION_API_KEY` (và `TRANSLATION_API_URL` nếu dùng LibreTranslate) trong Cloudflare Pages Settings → Environment variables (Secret).
+  2. Đổi `TRANSLATION_ENABLED = "true"` và `TRANSLATION_PROVIDER = "google-cloud-v2"` (hoặc `"libretranslate"`).
+- **Không kích hoạt Gemini Developer API** cho website có người dùng dưới 18 tuổi.
 
 ## 3. Triển khai thủ công qua Wrangler CLI
 
