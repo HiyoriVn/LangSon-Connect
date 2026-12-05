@@ -1,26 +1,24 @@
 # Lịch sử thay đổi
 
-## v0.3.0-community-admin — 06/12/2026 (nhánh `feat/community-admin`)
+## v0.3.5-cms-cloudflare-preview — 06/12/2026 (nhánh `feat/cloudflare-deployment`, CMS đã merge vào `main` tại `74372c1`)
 
-- Merge `feat/backend-foundation` (`d985820`) vào `main` và nâng cấp bộ đếm rate limiting trên D1 sang truy vấn nguyên tử (`ON CONFLICT ... DO UPDATE ... RETURNING`) để an toàn khi có request đồng thời.
-- Thêm migration D1 mới `migrations/0002_community_admin.sql` (giữ nguyên `0001_backend_foundation.sql`) với các bảng `community_posts`, `community_comments`, `community_post_likes`, `item_reviews`, `content_reports`, `notifications`, `cms_explore_items`, `cms_lessons`, `cms_dictionary`.
-- Thêm script `scripts/generate-seed.mjs` và migration seed lặp lại an toàn `migrations/0003_seed_initial_content.sql` (`INSERT OR IGNORE`) từ dữ liệu JSON hiện có.
-- Triển khai API Cộng đồng, Đánh giá, Báo cáo, Thông báo và CMS công khai (`functions/api/community/*`, `functions/api/reviews*`, `functions/api/reports.ts`, `functions/api/notifications.ts`, `functions/api/content.ts`).
-- Triển khai API Quản trị & Kiểm duyệt bảo vệ bằng RBAC (`functions/api/admin/dashboard.ts`, `moderation.ts`, `reports.ts`, `audit-logs.ts`, `users/[id]/status.ts`, `content/explore.ts`, `content/lessons.ts`, `content/dictionary.ts`).
-- Thay cơ chế đánh giá `localStorage` trong `src/pages.tsx` bằng đánh giá công khai từ D1 (`src/reviews.tsx`), mỗi người dùng 1 đánh giá/mục (có thể cập nhật), tính điểm trung bình thực tế từ D1.
-- Xây dựng giao diện Diễn đàn Cộng đồng (`src/community.tsx`) và Trang Quản trị `#/admin` (`src/admin.tsx`).
+- Thêm `src/contentStore.tsx` (`ContentProvider`) kết nối toàn bộ trang công khai (Trang chủ, Tìm kiếm, Kỹ năng số, Khám phá, Thư viện số, Flashcard & Quiz) với nguồn dữ liệu chính từ D1 `/api/content`; chỉ fallback JSON tĩnh kèm thông báo khi không kết nối được backend, không fallback khi danh sách D1 rỗng hợp lệ.
+- Hoàn thiện chức năng sửa trực tiếp (Add/Edit/Delete) trong `#/admin` cho Khám phá, Bài học và Từ điển, tự động làm mới dữ liệu công khai và giữ nguyên ID ổn định để bảo toàn liên kết đánh giá.
+- Merge `feat/community-admin` vào `main` (`74372c1`) sau khi đạt 27/27 kiểm thử tích hợp cục bộ.
+- Tạo D1 database riêng cho preview (`langson-connect-preview`, APAC), tạo Cloudflare Pages project `langson-connect`, áp dụng migrations `0001–0003` từ xa và triển khai thành công Preview URL tại `https://feat-cloudflare-deployment.langson-connect.pages.dev`.
+- Xác minh trực tuyến 8/8 kịch bản API (PBKDF2 100.000 vòng, cookie `HttpOnly + Secure + SameSite=Lax`, CMS CRUD, kiểm duyệt) và kiểm thử trình duyệt desktop/mobile trên Preview URL.
+- Thêm tài liệu triển khai `docs/DEPLOYMENT.md` và cập nhật `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md`.
+
+## v0.3.0-community-admin — 06/12/2026 (đã merge vào `main`)
+
+- Thêm migration D1 `0002_community_admin.sql` và seed lặp lại an toàn `0003_seed_initial_content.sql` (`scripts/generate-seed.mjs`).
+- Triển khai API & giao diện Cộng đồng (`#/community`), Đánh giá 1–5 sao trên D1 thay thế `localStorage`, Báo cáo vi phạm, Thông báo, Kiểm duyệt và Trang quản trị `#/admin` bảo vệ bằng RBAC.
+- Nâng cấp rate limiting trên D1 sang truy vấn nguyên tử.
 
 ## v0.2.0-backend-foundation — 06/12/2026 (đã merge vào `main`)
 
-- Cấu hình Wrangler (`wrangler.toml`), mẫu biến môi trường cục bộ (`.dev.vars.example`), kiểm tra kiểu cho Pages Functions (`tsconfig.functions.json`) và script npm (`typecheck`, `db:migrate:local`, `pages:dev`).
-- Tạo migration D1 đầu tiên (`migrations/0001_backend_foundation.sql`) với các bảng `users`, `sessions`, `auth_rate_limits` và `audit_logs`.
-- Triển khai Cloudflare Pages Functions cho health check, xác thực (SĐT + username + PBKDF2-SHA256), cookie phiên `HttpOnly`, CSRF/Origin, rate limiting, hồ sơ cá nhân, đổi mật khẩu và phân quyền vai trò.
-- Kết nối giao diện React (`src/auth.tsx`, `src/main.tsx`, `src/style.css`) và sửa lỗi TypeScript sẵn có tại `src/main.tsx`.
+- Cấu hình Wrangler, Pages Functions, D1 migration `0001_backend_foundation.sql`, xác thực SĐT + username + PBKDF2-SHA256, cookie phiên `HttpOnly`, CSRF/Origin, rate limiting, hồ sơ cá nhân và phân quyền vai trò.
 
 ## v0.1.0-preview — 06/12/2026
 
-- Đóng mốc preview React, Vite và TypeScript.
-- Có tìm kiếm toàn trang, bài hướng dẫn kỹ năng số và YouTube, khám phá theo chuyên mục, liên kết bản đồ và chấm sao trên thiết bị.
-- Có từ điển, flashcard Tày, Nùng, Dao, hội thoại Việt–Anh và quiz đoán địa danh, trang phục.
-- Có giao diện thử nghiệm dịch Việt–Anh dùng API trình duyệt, với trạng thái báo khi môi trường chưa hỗ trợ.
-- Thêm tài liệu bàn giao, quy tắc cho coding agent và quy tắc loại file sinh ra hoặc nhạy cảm khỏi Git.
+- Đóng mốc preview React, Vite và TypeScript với tìm kiếm toàn trang, kỹ năng số, khám phá Lạng Sơn, từ điển/flashcard Tày–Nùng–Dao, hội thoại Việt–Anh và quiz ảnh.

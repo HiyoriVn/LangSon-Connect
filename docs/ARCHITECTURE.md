@@ -4,7 +4,8 @@
 
 | Khu vực | Trách nhiệm |
 | --- | --- |
-| `src/main.tsx` | Khởi tạo React, khung trang, điều hướng, trang chủ và tìm kiếm. |
+| `src/main.tsx` | Khởi tạo React, khung trang, điều hướng, trang chủ và tìm kiếm (kết nối `ContentProvider`). |
+| `src/contentStore.tsx` | `ContentProvider` tải dữ liệu thống nhất từ `/api/content` (D1 là nguồn chính, không fallback khi danh sách rỗng hợp lệ; chỉ fallback JSON tĩnh kèm thông báo khi mất kết nối backend). |
 | `src/auth.tsx` | Ngữ cảnh xác thực (`AuthProvider`), giao diện đăng nhập, đăng ký, hồ sơ cá nhân và ảnh đại diện. |
 | `src/community.tsx` | Diễn đàn cộng đồng (`#/community`): đăng/sửa/xóa bài viết, bình luận, lượt thích, báo cáo vi phạm, thông báo và trạng thái kiểm duyệt. |
 | `src/reviews.tsx` | Đánh giá công khai 1–5 sao theo địa điểm/món ăn đọc và ghi trực tiếp qua D1 (`/api/reviews`). |
