@@ -1,19 +1,20 @@
 # Lịch sử thay đổi
 
-## v0.6.0-product-polish — 06/12/2026 (nhánh `feat/product-polish`)
+## v0.7.0-rc1 — 06/12/2026 (nhánh `feat/release-candidate`)
 
-- Merge `feat/media-social` (`6da7542`) vào `main`.
-- Tạo [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) đối chiếu trung thực toàn bộ 26 mã yêu cầu (`H01–H04`, `K01–K06`, `N01–N05`, `C01–C06`, `G01`, `T01–T05`) và [docs/CONTENT_AUDIT.md](docs/CONTENT_AUDIT.md) kiểm kê toàn bộ ảnh, bài học và 2 mục từ trùng trong từ điển.
-- Bổ sung **Quiz văn hóa Lạng Sơn** (có điểm số, giải thích từ dữ liệu đã kiểm chứng và chơi lại) trong `src/pages.tsx` (`#/games`).
-- Cải thiện hiển thị **Trợ lý Xứ Lạng** (`src/assistant.tsx`): định dạng chữ in đậm/in nghiêng an toàn (không hiện ký tự `**` thô).
-- Bổ sung khối **Cẩm nang an toàn du lịch & trực tuyến** trên `#/community` (`src/community.tsx`).
-- Bổ sung xác nhận trước khi xóa nội dung và tab **Báo cáo tin nhắn** (kèm chính sách riêng tư + audit log) trong `#/admin` (`src/admin.tsx`).
-- Cải thiện Accessibility: thêm liên kết bỏ qua cho bàn phím (`.skip-link`) trong `src/main.tsx` và tinh chỉnh chiều rộng ô tìm kiếm.
-- Đưa toàn bộ 5 bộ kiểm thử tích hợp (45 kịch bản) vào thư mục `tests/` cùng lệnh `npm run test:integration`.
+- Merge `feat/product-polish` (`e3930c6`) vào `main`.
+- Tích hợp API thời tiết thực tế TP. Lạng Sơn qua **Open-Meteo** (`functions/api/weather.ts`, `src/weather.tsx`), hiển thị trên `#/explore` và trong Cẩm nang an toàn `#/community` kèm nguồn, giờ cập nhật và trạng thái lỗi.
+- Thực hiện rà soát bảo mật độc lập ([docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md)) và khắc phục toàn bộ 6 phát hiện (`SEC-01`..`SEC-06`): rollback R2 khi D1 insert lỗi, xóa D1 trước R2 khi xóa media, thu hồi phiên cũ khi đăng nhập lại, thêm `public/_headers` (CSP, `X-Frame-Options`, `nosniff`, `Permissions-Policy`), bổ sung `media` vào `GET /api/community/posts/[id]` và dọn R2 khi xóa bài viết, ẩn bớt SĐT trong `GET /api/admin/users`, thêm liên kết Quy tắc cộng đồng & Quyền riêng tư ở footer.
+- Hiệu chỉnh [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) đủ chính xác **27/27 mã yêu cầu**, tách biệt rõ 5 mức trạng thái (lập trình, test local, online Preview, đáp ứng yêu cầu, nghiệm thu nhóm).
+- Bổ sung bộ kiểm thử `tests/phase07-security-weather.test.mjs` nâng tổng `npm run test:integration` lên **50/50 kịch bản đạt** và `npm audit` toàn bộ phụ thuộc **0 lỗ hổng**.
+
+## v0.6.0-product-polish — 06/12/2026 (đã merge vào `main`)
+
+- Tạo `REQUIREMENTS_MATRIX.md` & `CONTENT_AUDIT.md`, bổ sung Quiz văn hóa Lạng Sơn, định dạng đậm/nghiêng Trợ lý Xứ Lạng, Cẩm nang an toàn, xác nhận xóa & tab Báo cáo tin nhắn trong `#/admin`, skip-link bàn phím và đưa 5 bộ kiểm thử vào `tests/`.
 
 ## v0.5.0-media-social — 06/12/2026 (đã merge vào `main`)
 
-- Migration `0004_media_social_quota.sql`, lưu trữ R2 (magic bytes, kiểm duyệt, quota), Bạn bè & Chặn (`#/friends`), Nhắn tin riêng D1/REST (`#/messages`, khóa mặc định bằng `MESSAGING_ENABLED=false`) và bảo vệ chi phí dịch thuật nguyên tử (450.000 ký tự/tháng).
+- Migration `0004_media_social_quota.sql`, lưu trữ R2, Bạn bè & Chặn (`#/friends`), Nhắn tin riêng D1/REST (`#/messages`, tắt mặc định bằng `MESSAGING_ENABLED=false`) và bảo vệ chi phí dịch thuật nguyên tử (450.000 ký tự/tháng).
 
 ## v0.4.0-ai-translation — 06/12/2026 (đã merge vào `main`)
 

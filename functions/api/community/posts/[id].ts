@@ -7,6 +7,7 @@ import {
 } from '../../../_lib/community';
 import type { PostCategory } from '../../../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../../../_lib/http';
+import { getMediaByTargets } from '../../../_lib/media';
 import type { Env, UserRole } from '../../../_lib/types';
 
 interface PostDetailRow {
@@ -67,6 +68,8 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     return errorResponse(404, 'POST_NOT_FOUND', 'Bài viết không tồn tại hoặc chưa được công bố.');
   }
 
+  const media = (await getMediaByTargets(db, 'post', [row.id], viewerId, isMod)).get(row.id) ?? [];
+
   return json({
     ok: true,
     post: {
@@ -88,6 +91,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       likeCount: Number(row.like_count ?? 0),
       commentCount: Number(row.comment_count ?? 0),
       likedByMe: Boolean(row.liked_by_me),
+      media,
     },
   });
 };
@@ -198,7 +202,18 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
     return errorResponse(403, 'FORBIDDEN', 'Bạn không có quyền xóa bài viết này.');
   }
 
+  const attached = await db
+    .prepare("SELECT id, r2_key FROM media_objects WHERE target_type = 'post' AND target_id = ?")
+    .bind(postId)
+    .all<{ id: string; r2_key: string }>();
+
   await db.prepare('DELETE FROM community_posts WHERE id = ?').bind(postId).run();
+  await db.prepare("DELETE FROM media_objects WHERE target_type = 'post' AND target_id = ?").bind(postId).run();
+  if (context.env.MEDIA) {
+    for (const item of attached.results ?? []) {
+      await context.env.MEDIA.delete(item.r2_key).catch(() => {});
+    }
+  }
   await logAudit(db, auth.user.id, 'community.post_delete', 'post', postId);
 
   return json({ ok: true });

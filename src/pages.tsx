@@ -6,6 +6,7 @@ import type { ExploreRecord } from './contentStore';
 import { ItemReviews, ReviewSummaryBadge, useReviewSummaries } from './reviews';
 import type { ReviewSummary } from './reviews';
 import { Translation } from './translation';
+import { WeatherWidget } from './weather';
 
 function Filter({ label, value, setValue }: { label: string; value: string; setValue: (value: string) => void }) {
   return <label className="field"><span>{label}</span>
@@ -116,6 +117,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
     && matches(query, item.title, item.subtitle, item.summary, item.area || areas[item.id] || ''));
   return <>
     <h1>Khám phá Lạng Sơn</h1>
+    {!selected && <WeatherWidget />}
     <nav className="tabs" aria-label="Chủ đề khám phá">
       {Object.entries(categories).map(([id, label]) => <a className="button" aria-current={category === id ? 'page' : undefined} key={id} href={route('explore', { category: id })}>{label}</a>)}
     </nav>

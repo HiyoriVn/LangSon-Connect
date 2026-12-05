@@ -6,7 +6,7 @@ Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON
 
 - **Cloudflare Pages Project**: `langson-connect`
 - **Production domain mặc định**: `https://langson-connect.pages.dev`
-- **Preview URL đang hoạt động**: `https://feat-cloudflare-deployment.langson-connect.pages.dev`
+- **Preview URL mới nhất (Release Candidate)**: `https://feat-release-candidate.langson-connect.pages.dev`
 - **D1 Database (Preview/Test)**: `langson-connect-preview` (Region: `APAC`, ID: `08307b18-5113-4f07-b422-b86a0107df46`)
 - **D1 Binding**: `DB` (cấu hình trong `wrangler.toml`)
 - **Migrations đã áp dụng**:

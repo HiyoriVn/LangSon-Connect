@@ -4,9 +4,9 @@ Báo cáo kiểm kê thực tế ngày 06/12/2026 trên repository `LangSon-Conn
 
 ## 1. Tệp tài liệu gốc ngoài Git
 
-Các tệp sau không nằm trong repository Git (theo `.gitignore` và cấu trúc bàn giao Phase 01):
+Đã kiểm tra thư mục `reference/original/` (kết quả: chưa tồn tại trong workspace; thư mục `reference/` hiện chỉ chứa `asset-manifest.json`). Các tệp sau chưa có trong workspace Git (loại trừ theo `.gitignore`):
 - `Yêu cầu phần mềm.docx` (đã được tóm tắt vào `docs/REQUIREMENTS.md`).
-- `file chốt.html` (bản mẫu HTML gốc — cần cung cấp nếu muốn so sánh từng pixel trên trình duyệt).
+- `file chốt.html` (bản mẫu HTML gốc — cần đặt vào `reference/original/` nếu muốn đối chiếu trực tiếp).
 - ZIP tài nguyên gốc & thư mục `reference/images/` (127 tệp tham chiếu được lập chỉ mục trong `reference/asset-manifest.json`).
 
 ## 2. Kiểm kê hình ảnh
@@ -45,6 +45,6 @@ Các tệp sau không nằm trong repository Git (theo `.gitignore` và cấu tr
 
 - **Hội thoại Việt–Anh (`src/data/phrases.json`)**: 4 nhóm, 11 cặp hỏi–đáp, hoạt động đầy đủ.
 - **Tìm kiếm toàn trang**: Đọc trực tiếp từ dữ liệu D1 thống nhất, hỗ trợ không dấu.
-- **Thời tiết**: Chưa có nguồn API thời tiết được nhóm phê duyệt — không hiển thị số liệu giả.
+- **Thời tiết**: Đã tích hợp API thực tế **Open-Meteo** (`/api/weather`) cho TP. Lạng Sơn, hiển thị rõ nguồn (`Open-Meteo`) và thời điểm cập nhật, không hiển thị số liệu giả khi nguồn lỗi.
 - **Cẩm nang an toàn**: Đã có hướng dẫn an toàn số, lưu ý đi lại đồi núi và tổng đài quốc gia 113/114/115; chờ nhóm xác nhận danh bạ hỗ trợ địa phương cụ thể.
 - **Trò chơi dân gian**: Chưa có bộ nội dung trò chơi dân gian được nhóm duyệt (đã bổ sung Quiz văn hóa Lạng Sơn dựa trên dữ liệu Khám phá hiện có).

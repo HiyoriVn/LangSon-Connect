@@ -182,7 +182,10 @@ function App() {
       {page === 'account' && <AccountPage />}
       {page === 'admin' && <AdminDashboardPage />}
     </main>
-    <footer>LANGSON CONNECT · Lạng Sơn Học tập suốt đời</footer>
+    <footer>
+      LANGSON CONNECT · Lạng Sơn Học tập suốt đời ·{' '}
+      <a href={route('community')}>Quy tắc cộng đồng & Quyền riêng tư</a>
+    </footer>
   </>;
 }
 

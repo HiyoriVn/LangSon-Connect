@@ -21,6 +21,12 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   return json({
     ok: true,
-    users: (rows.results ?? []).map(toPublicUser),
+    users: (rows.results ?? []).map(row => {
+      const pub = toPublicUser(row);
+      return {
+        ...pub,
+        phone: pub.phone.length >= 7 ? `${pub.phone.slice(0, 3)}****${pub.phone.slice(-3)}` : '***',
+      };
+    }),
   });
 };

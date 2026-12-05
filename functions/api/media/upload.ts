@@ -122,14 +122,20 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     },
   });
 
-  await db
-    .prepare(
-      `INSERT INTO media_objects
-       (id, owner_id, r2_key, mime_type, media_kind, size_bytes, target_type, target_id, moderation_status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 'unattached', NULL, ?, ?, ?)`,
-    )
-    .bind(id, auth.user.id, r2Key, detected.mime, detected.kind, bytes.byteLength, status, nowIso, nowIso)
-    .run();
+  try {
+    await db
+      .prepare(
+        `INSERT INTO media_objects
+         (id, owner_id, r2_key, mime_type, media_kind, size_bytes, target_type, target_id, moderation_status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, 'unattached', NULL, ?, ?, ?)`,
+      )
+      .bind(id, auth.user.id, r2Key, detected.mime, detected.kind, bytes.byteLength, status, nowIso, nowIso)
+      .run();
+  } catch (err) {
+    // Roll back R2 object if D1 metadata insert fails to maintain consistency
+    await context.env.MEDIA.delete(r2Key).catch(() => {});
+    throw err;
+  }
 
   await logAudit(db, auth.user.id, 'media.upload', 'media', id, {
     mime: detected.mime,

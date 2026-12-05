@@ -1,0 +1,30 @@
+# Báo cáo rà soát bảo mật độc lập (SECURITY_AUDIT)
+
+Ngày rà soát: 06/12/2026 · Nhánh: `feat/release-candidate`
+
+## 1. Tổng hợp phát hiện và trạng thái xử lý
+
+| Mã | Mức độ | Khu vực & Tệp | Nguyên nhân | Cách khắc phục | Trạng thái |
+| --- | --- | --- | --- | --- | --- |
+| **SEC-01** | **Medium** | `functions/api/media/upload.ts`, `functions/api/media/[id].ts` | Khi `MEDIA.put` thành công nhưng `INSERT INTO media_objects` thất bại, tệp R2 có thể bị mồ côi; khi xóa media, xóa R2 trước D1 có thể để lại bản ghi D1 trỏ tới object không tồn tại. | Bọc `INSERT` trong `try/catch` để rollback `MEDIA.delete(r2Key)` khi D1 lỗi; khi xóa media, xóa D1 trước rồi xóa R2. | **Đã sửa** |
+| **SEC-02** | **Medium** | `functions/api/auth/login.ts` | Đăng nhập lại khi trình duyệt vẫn gửi cookie `ls_session` cũ tạo phiên mới nhưng chưa thu hồi ngay phiên cũ trên D1. | Gọi `deleteSessionByRequest(db, context.request)` trước khi tạo phiên mới để thu hồi sạch phiên cũ. | **Đã sửa** |
+| **SEC-03** | **Medium** | `public/_headers` (Cloudflare Pages static assets) | Các phản hồi HTML/JS/CSS tĩnh không đi qua `functions/api/_middleware.ts`, nên thiếu `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`. | Thêm `public/_headers` cấu hình đầy đủ CSP (chặn `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, hỗ trợ WASM/blob worker cho OCR), `nosniff`, `DENY` và `Permissions-Policy`. | **Đã sửa** |
+| **SEC-04** | **Medium** | `functions/api/community/posts/[id].ts` | `GET /api/community/posts/[id]` chưa trả danh sách `media` đã lọc quyền, và `DELETE` bài viết chưa dọn tệp R2 đính kèm. | Bổ sung `getMediaByTargets` có kiểm tra quyền vào `GET` và dọn sạch `media_objects` + R2 object khi xóa bài viết. | **Đã sửa** |
+| **SEC-05** | **Low** | `functions/api/admin/users.ts` | Danh sách tài khoản quản trị trả số điện thoại đầy đủ vào phiên trình duyệt của Admin. | Ẩn bớt số điện thoại (`091****678`) trong danh sách `/api/admin/users` để giảm thiểu lộ PII. | **Đã sửa** |
+| **SEC-06** | **Low** | `src/main.tsx`, `src/community.tsx` | Thiếu liên kết rõ ràng từ footer tới quy tắc cộng đồng, an toàn cho học sinh và quyền riêng tư. | Thêm liên kết footer tới Cẩm nang an toàn / Quy tắc cộng đồng & Quyền riêng tư trên `#/community`. | **Đã sửa** |
+
+**Số phát hiện Critical / High chưa xử lý**: `0`.
+
+## 2. Các hạng mục đã xác minh an toàn
+
+- **Password hashing & Brute-force**: PBKDF2-SHA256 100.000 vòng + 16-byte salt ngẫu nhiên + so sánh hằng thời gian (`functions/_lib/crypto.ts`), đã kiểm chứng chạy thực tế trên Cloudflare Workers edge. Giới hạn đăng nhập sai theo IP (15/15p) và theo định danh (5/15p) bằng truy vấn D1 nguyên tử (`functions/_lib/rateLimit.ts`).
+- **Session & Cookie**: Token 32 byte ngẫu nhiên, chỉ lưu SHA-256 hash trong D1 (`sessions`), cookie `ls_session` có `HttpOnly; SameSite=Lax; Path=/` và tự bật `Secure` trên HTTPS.
+- **CSRF & Origin**: `functions/api/_middleware.ts` kiểm tra `Sec-Fetch-Site`, `Origin`/`Referer` và `Content-Type: application/json` trên mọi endpoint ghi.
+- **SQL Injection & XSS**: 100% truy vấn dùng prepared statements (`.bind(...)`); React tự escape JSX, không sử dụng `dangerouslySetInnerHTML`.
+- **RBAC & IDOR**: Mọi endpoint `/api/admin/*` kiểm tra vai trò bằng `requireRole(...)`; người dùng thường không thể tự nâng quyền qua `/api/profile`; bảo vệ quản trị viên cuối cùng không bị hạ quyền hoặc khóa; chặn sửa/xóa bài viết/bình luận/đánh giá/media của người khác (`403`); media chưa duyệt trả `404` kể cả khi biết URL trực tiếp.
+- **Bảo vệ người dùng nhỏ tuổi & Quyền riêng tư**:
+  - Không kích hoạt Gemini Developer API (<18 tuổi).
+  - Nhắn tin riêng khóa mặc định bằng `MESSAGING_ENABLED = "false"`; khi bật chỉ cho bạn bè hai chiều, chỉ văn bản, moderator chỉ xem được đúng tin nhắn bị báo cáo kèm `audit_logs`.
+  - Không cho tìm kiếm bạn bè bằng SĐT; không công khai SĐT ở bài viết/bình luận/đánh giá; không dùng SĐT chưa xác minh để khôi phục mật khẩu.
+- **Bảo vệ chi phí**: Quota ký tự dịch thuật kiểm tra và trừ nguyên tử trong `usage_quotas` (`450.000` ký tự/tháng) trước khi gọi provider.
+- **Phụ thuộc (`npm audit`)**: `found 0 vulnerabilities` cho toàn bộ cả runtime lẫn dev/build dependencies.

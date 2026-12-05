@@ -76,10 +76,11 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
     return errorResponse(403, 'FORBIDDEN', 'Bạn không có quyền xóa tệp media này.');
   }
 
-  if (context.env.MEDIA) {
-    await context.env.MEDIA.delete(row.r2_key);
-  }
+  // Delete D1 metadata first so the media URL immediately stops resolving, then delete from R2
   await db.prepare('DELETE FROM media_objects WHERE id = ?').bind(id).run();
+  if (context.env.MEDIA) {
+    await context.env.MEDIA.delete(row.r2_key).catch(() => {});
+  }
   await logAudit(db, auth.user.id, 'media.delete', 'media', id);
 
   return json({ ok: true });

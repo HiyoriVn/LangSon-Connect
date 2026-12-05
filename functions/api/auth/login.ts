@@ -1,4 +1,10 @@
-import { buildSessionCookie, createSession, logAudit, toPublicUser } from '../../_lib/auth';
+import {
+  buildSessionCookie,
+  createSession,
+  deleteSessionByRequest,
+  logAudit,
+  toPublicUser,
+} from '../../_lib/auth';
 import { sha256Hex, verifyPassword } from '../../_lib/crypto';
 import { errorResponse, getClientIp, json, parseJsonBody, requireDb } from '../../_lib/http';
 import { consumeRateLimit, resetRateLimit } from '../../_lib/rateLimit';
@@ -72,6 +78,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   }
 
   await resetRateLimit(db, idRateKey);
+  await deleteSessionByRequest(db, context.request);
   const session = await createSession(db, user.id, context.request);
   await logAudit(db, user.id, 'auth.login', 'user', user.id);
 

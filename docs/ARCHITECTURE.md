@@ -16,6 +16,8 @@
 | `src/content.ts` | Loại dữ liệu, truy xuất JSON, định tuyến theo hash, chuẩn hóa truy vấn không dấu và lập chỉ mục tìm kiếm. |
 | `src/pages.tsx` | Bài học, khám phá (kết nối đánh giá D1), từ điển, hội thoại, flashcard và quiz ảnh. |
 | `src/translation.tsx` | Giao diện dịch đa ngôn ngữ (kết nối `/api/translation/config` & `/api/translation/text`), OCR ảnh (`tesseract.js`), trích xuất PDF/DOCX/TXT phía trình duyệt, TTS & STT. |
+| `src/weather.tsx` | Thẻ thời tiết thực tế TP. Lạng Sơn gọi `/api/weather` (Open-Meteo) kèm nguồn, giờ cập nhật và trạng thái lỗi. |
+| `public/_headers` | Tiêu đề bảo mật Cloudflare Pages (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`) cho tài nguyên tĩnh. |
 | `src/style.css` | Giao diện, bố cục đáp ứng và trạng thái tương tác. |
 | `src/data/` | Dữ liệu tĩnh ban đầu (cũng là nguồn tạo migration seed lặp lại an toàn `0003_seed_initial_content.sql`). |
 | `public/assets/` | Ảnh được giao diện sử dụng. Bộ ảnh tham chiếu gốc nằm ngoài Git. |

@@ -6,6 +6,7 @@ import type { UserRole } from './auth';
 import { route } from './content';
 import { MediaGallery, MediaUploader } from './media';
 import type { MediaItem } from './media';
+import { WeatherWidget } from './weather';
 
 type PostCategory = 'hoi-dap' | 'trai-nghiem' | 'chia-se' | 'gop-y';
 
@@ -698,13 +699,14 @@ export function CommunityForumPage() {
 
       <section className="body reading" style={{ marginTop: '1.5rem' }} aria-labelledby="safety-handbook-title">
         <h2 id="safety-handbook-title">Cẩm nang an toàn du lịch & trực tuyến</h2>
+        <WeatherWidget />
         <ul>
           <li><strong>Khẩn cấp tại Việt Nam</strong>: Công an <strong>113</strong> · Cứu hỏa / Cứu nạn <strong>114</strong> · Cấp cứu <strong>115</strong>.</li>
-          <li><strong>Di chuyển vùng núi</strong>: Khi lên Mẫu Sơn, Bắc Sơn hoặc đường đèo, hãy theo dõi nguồn dự báo thời tiết chính thức, mang áo ấm và thông báo lịch trình cho người thân.</li>
+          <li><strong>Di chuyển vùng núi</strong>: Khi lên Mẫu Sơn, Bắc Sơn hoặc đường đèo, hãy theo dõi thời tiết thực tế phía trên, mang áo ấm và thông báo lịch trình cho người thân.</li>
           <li><strong>An toàn cho học sinh & người dùng nhỏ tuổi</strong>: Không chia sẻ số điện thoại, địa chỉ nhà hoặc mật khẩu công khai; sử dụng nút <em>Báo cáo</em> nếu gặp nội dung không phù hợp.</li>
         </ul>
         <p className="muted" style={{ fontSize: '.86rem' }}>
-          Ghi chú: Dữ liệu thời tiết thời gian thực và danh bạ hỗ trợ cấp xã/huyện đang chờ nguồn xác minh chính thức từ nhóm.{' '}
+          Ghi chú: Danh bạ hỗ trợ cấp xã/huyện đang chờ nguồn xác minh chính thức từ nhóm.{' '}
           <a href={route('digital', { section: 'safety' })}>Xem thêm 4 bài An toàn số →</a>
         </p>
       </section>
