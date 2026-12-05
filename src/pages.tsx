@@ -251,15 +251,70 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
   </section>;
 }
 
+function CultureQuiz() {
+  const { explore, source } = useContent();
+  const pool = [
+    ...explore.places.map(item => ({ item, categoryLabel: 'Địa điểm du lịch' })),
+    ...explore.food.map(item => ({ item, categoryLabel: 'Ẩm thực đặc sản' })),
+    ...explore.festival.map(item => ({ item, categoryLabel: 'Lễ hội & Di sản' })),
+    ...explore.history.map(item => ({ item, categoryLabel: 'Lịch sử & Văn hóa' })),
+  ].filter(entry => entry.item.summary && entry.item.title);
+
+  const questions = pool.slice(0, 8);
+  const [index, setIndex] = useState(0);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const [score, setScore] = useState(0);
+
+  if (source === 'loading') return <LoadingData />;
+  if (questions.length < 3) return <Empty />;
+
+  const current = questions[index];
+  if (!current) {
+    return <section className="body reading">
+      <h2>Kết quả Quiz văn hóa Lạng Sơn</h2>
+      <p>Bạn trả lời đúng <strong>{score}/{questions.length}</strong> câu.</p>
+      <button onClick={() => { setIndex(0); setAnswer(null); setScore(0); }}>Chơi lại</button>
+    </section>;
+  }
+
+  const distractors = pool
+    .filter(p => p.item.id !== current.item.id)
+    .slice((index * 2) % Math.max(1, pool.length - 3), (index * 2) % Math.max(1, pool.length - 3) + 3)
+    .map(p => p.item.title);
+  const options = [...new Set([current.item.title, ...distractors])].sort((a, b) => a.localeCompare(b, 'vi'));
+
+  return <section className="body reading quiz">
+    <p>Câu {index + 1} / {questions.length} · <span className="role-badge">{current.categoryLabel}</span></p>
+    <h2>Mô tả sau nói về địa danh, món ăn hoặc nét văn hóa nào của Lạng Sơn?</h2>
+    <p className="step-hints">{current.item.summary}</p>
+    <div className="tabs" role="group" aria-label="Đáp án quiz văn hóa">
+      {options.map(option => <button key={option} disabled={answer !== null} aria-pressed={answer === option} onClick={() => {
+        setAnswer(option);
+        if (option === current.item.title) setScore(score + 1);
+      }}>{option}</button>)}
+    </div>
+    {answer !== null && <>
+      <p role="status">
+        {answer === current.item.title ? 'Chính xác! ' : `Đáp án đúng là ${current.item.title}. `}
+        {current.item.meaning || current.item.subtitle}
+      </p>
+      <button onClick={() => { setIndex(index + 1); setAnswer(null); }}>
+        {index + 1 === questions.length ? 'Xem kết quả' : 'Câu tiếp theo'}
+      </button>
+    </>}
+  </section>;
+}
+
 export function Games() {
-  const [mode, setMode] = useState<'vocab' | 'places' | 'costume'>('vocab');
+  const [mode, setMode] = useState<'vocab' | 'places' | 'costume' | 'culture'>('vocab');
   return <>
-    <h1>Tiện ích</h1>
+    <h1>Tiện ích & Trò chơi học tập</h1>
     <div className="tabs" role="group" aria-label="Chọn trò chơi">
       <button aria-pressed={mode === 'vocab'} onClick={() => setMode('vocab')}>Flashcard dân tộc</button>
       <button aria-pressed={mode === 'places'} onClick={() => setMode('places')}>Đoán địa danh</button>
       <button aria-pressed={mode === 'costume'} onClick={() => setMode('costume')}>Đoán trang phục</button>
+      <button aria-pressed={mode === 'culture'} onClick={() => setMode('culture')}>Quiz văn hóa</button>
     </div>
-    {mode === 'vocab' ? <Flashcards /> : <PhotoQuiz key={mode} mode={mode} />}
+    {mode === 'vocab' ? <Flashcards /> : mode === 'culture' ? <CultureQuiz /> : <PhotoQuiz key={mode} mode={mode} />}
   </>;
 }

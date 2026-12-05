@@ -9,6 +9,7 @@ type AdminTab =
   | 'overview'
   | 'moderation'
   | 'reports'
+  | 'msgReports'
   | 'users'
   | 'explore'
   | 'lessons'
@@ -47,6 +48,7 @@ export function AdminDashboardPage() {
   // Reports
   const [reportFilter, setReportFilter] = useState('open');
   const [reports, setReports] = useState<Array<Record<string, unknown>>>([]);
+  const [msgReports, setMsgReports] = useState<Array<Record<string, unknown>>>([]);
 
   // Users
   const [users, setUsers] = useState<AuthUser[]>([]);
@@ -114,6 +116,15 @@ export function AdminDashboardPage() {
     if (res.ok && data?.ok) setReports(data.reports ?? []);
   }, [canModerate, reportFilter]);
 
+  const loadMsgReports = useCallback(async () => {
+    if (!canModerate) return;
+    const res = await fetch(`/api/admin/message-reports?status=${encodeURIComponent(reportFilter)}`, {
+      credentials: 'same-origin',
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setMsgReports(data.reports ?? []);
+  }, [canModerate, reportFilter]);
+
   const loadUsers = useCallback(async () => {
     if (!isAdmin) return;
     const res = await fetch('/api/admin/users', { credentials: 'same-origin' });
@@ -154,6 +165,7 @@ export function AdminDashboardPage() {
     if (tab === 'overview') void loadDashboard();
     if (tab === 'moderation') void loadModeration();
     if (tab === 'reports') void loadReports();
+    if (tab === 'msgReports') void loadMsgReports();
     if (tab === 'users') void loadUsers();
     if (tab === 'explore') void loadExplore();
     if (tab === 'lessons') void loadLessons();
@@ -165,6 +177,7 @@ export function AdminDashboardPage() {
     loadDashboard,
     loadModeration,
     loadReports,
+    loadMsgReports,
     loadUsers,
     loadExplore,
     loadLessons,
@@ -324,6 +337,7 @@ export function AdminDashboardPage() {
   }
 
   async function deleteExplore(id: string) {
+    if (!window.confirm(`Bạn chắc chắn muốn xóa mục "${id}" khỏi D1? Thao tác này không thể hoàn tác.`)) return;
     const res = await fetch(`/api/admin/content/explore?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
       credentials: 'same-origin',
@@ -364,6 +378,7 @@ export function AdminDashboardPage() {
   }
 
   async function deleteLesson(id: string) {
+    if (!window.confirm(`Bạn chắc chắn muốn xóa bài học "${id}"? Thao tác này không thể hoàn tác.`)) return;
     const res = await fetch(`/api/admin/content/lessons?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
       credentials: 'same-origin',
@@ -415,6 +430,7 @@ export function AdminDashboardPage() {
   }
 
   async function deleteWord(id: number) {
+    if (!window.confirm('Bạn chắc chắn muốn xóa mục từ vựng này khỏi từ điển?')) return;
     const res = await fetch(`/api/admin/content/dictionary?id=${id}`, {
       method: 'DELETE',
       credentials: 'same-origin',
@@ -422,6 +438,23 @@ export function AdminDashboardPage() {
     if (res.ok) {
       if (editingWordId === id) setEditingWordId(null);
       await Promise.all([loadDictionary(), refreshContent()]);
+    }
+  }
+
+  async function resolveMsgReport(id: string, nextStatus: 'resolved' | 'dismissed', hideMessage: boolean) {
+    setNotice(null);
+    const res = await fetch('/api/admin/message-reports', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id, status: nextStatus, hideMessage }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({ kind: 'ok', text: 'Đã xử lý báo cáo tin nhắn và ghi audit log.' });
+      await loadMsgReports();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể xử lý báo cáo tin nhắn.' });
     }
   }
 
@@ -449,6 +482,11 @@ export function AdminDashboardPage() {
         {canModerate && (
           <button type="button" aria-pressed={tab === 'reports'} onClick={() => setTab('reports')}>
             Báo cáo vi phạm
+          </button>
+        )}
+        {canModerate && (
+          <button type="button" aria-pressed={tab === 'msgReports'} onClick={() => setTab('msgReports')}>
+            Báo cáo tin nhắn
           </button>
         )}
         {isAdmin && (
@@ -668,6 +706,56 @@ export function AdminDashboardPage() {
                       type="button"
                       className="btn-compact"
                       onClick={() => void resolveReport(String(r.id), 'dismissed', false)}
+                    >
+                      Bỏ qua
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
+        </section>
+      )}
+
+      {tab === 'msgReports' && canModerate && (
+        <section className="body reading">
+          <h2>Báo cáo tin nhắn vi phạm ({msgReports.length})</h2>
+          <p className="muted" style={{ fontSize: '.88rem' }}>
+            Chính sách riêng tư: kiểm duyệt viên chỉ xem được nội dung của các tin nhắn bị báo cáo
+            vi phạm; mọi lượt truy cập và xử lý đều được ghi vào Audit log.
+          </p>
+          <div className="tabs">
+            {(['open', 'resolved', 'dismissed', 'all'] as const).map(s => (
+              <button key={s} type="button" aria-pressed={reportFilter === s} onClick={() => setReportFilter(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+          {msgReports.length === 0 ? (
+            <p className="muted">Không có báo cáo tin nhắn nào.</p>
+          ) : (
+            msgReports.map(r => (
+              <div key={String(r.id)} className="admin-row">
+                <div>
+                  <strong>Lý do: {String(r.reason)}</strong>{' '}
+                  <small className="muted">
+                    Người gửi: @{String(r.sender_username)} · Người báo cáo: @{String(r.reporter_username)} · {String(r.status)}
+                  </small>
+                  <p className="pre-wrap">“{String(r.reported_content)}”</p>
+                </div>
+                {r.status === 'open' && (
+                  <div className="tabs">
+                    <button
+                      type="button"
+                      className="btn-compact"
+                      onClick={() => void resolveMsgReport(String(r.id), 'resolved', true)}
+                    >
+                      Ẩn tin nhắn & Đóng
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-compact"
+                      onClick={() => void resolveMsgReport(String(r.id), 'dismissed', false)}
                     >
                       Bỏ qua
                     </button>

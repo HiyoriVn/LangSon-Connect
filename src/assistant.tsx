@@ -49,6 +49,36 @@ function saveHistory(messages: ChatMessage[]) {
   }
 }
 
+function renderFormattedLine(line: string, keyPrefix: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|_[^_]+_)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={`${keyPrefix}-${idx}`}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('_') && part.endsWith('_') && part.length > 2) {
+      return <em key={`${keyPrefix}-${idx}`}>{part.slice(1, -1)}</em>;
+    }
+    return <span key={`${keyPrefix}-${idx}`}>{part}</span>;
+  });
+}
+
+function FormattedReply({ text }: { text: string }) {
+  const lines = text.split('\n');
+  return (
+    <div className="formatted-reply">
+      {lines.map((line, i) =>
+        line.trim() === '' ? (
+          <br key={i} />
+        ) : (
+          <p key={i} style={{ margin: '.25rem 0' }}>
+            {renderFormattedLine(line, `l${i}`)}
+          </p>
+        ),
+      )}
+    </div>
+  );
+}
+
 export function LangSonAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>(loadHistory);
   const [input, setInput] = useState('');
@@ -185,7 +215,7 @@ export function LangSonAssistant() {
           messages.map(msg => (
             <div key={msg.id} className={`chat-bubble chat-${msg.role}${msg.error ? ' chat-error' : ''}`}>
               <strong>{msg.role === 'user' ? 'Bạn' : 'Trợ lý Xứ Lạng'}</strong>
-              <p className="pre-wrap">{msg.text}</p>
+              <FormattedReply text={msg.text} />
               {msg.sources && msg.sources.length > 0 && (
                 <div className="chat-sources">
                   <small className="muted">Nguồn nội bộ liên quan:</small>

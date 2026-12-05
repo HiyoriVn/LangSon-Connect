@@ -251,3 +251,17 @@ button:disabled { opacity: .67; }
 .conv-list { display: grid; gap: .4rem; }
 .conv-item { width: 100%; justify-content: flex-start; padding: .55rem .65rem; }
 @media (max-width: 780px) { .chat-layout { grid-template-columns: 1fr; } }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: .5rem;
+  z-index: 100;
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  background: var(--dark);
+  color: white;
+  text-decoration: none;
+}
+.skip-link:focus { left: .75rem; }
+.site-search input { width: 13.5rem; font-size: .83rem; }
+@media (max-width: 600px) { .site-search input { width: auto; flex: 1; } }

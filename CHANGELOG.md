@@ -1,26 +1,31 @@
 # Lịch sử thay đổi
 
-## v0.5.0-media-social — 06/12/2026 (nhánh `feat/media-social`)
+## v0.6.0-product-polish — 06/12/2026 (nhánh `feat/product-polish`)
 
-- Merge `feat/ai-translation` (`6fcfdc4`) vào `main`.
-- Thêm migration D1 `migrations/0004_media_social_quota.sql` (`media_objects`, `friendships`, `user_blocks`, `conversations`, `direct_messages`, `message_reports`, `usage_quotas`).
-- Triển khai **Cloudflare R2 Media Storage** (`functions/_lib/media.ts`, `functions/api/media/upload.ts`, `functions/api/media/[id].ts`, `functions/api/admin/media/cleanup.ts`, `src/media.tsx`): kiểm tra chữ ký binary thực tế (JPEG/PNG/WebP ≤5 MB, MP4 ≤20 MB), chặn HTML/SVG, nén ảnh & xóa EXIF phía client, cách ly media chưa duyệt, đồng bộ kiểm duyệt với bài viết/đánh giá, hạn mức dung lượng user/hệ thống và dọn media mồ côi.
-- Triển khai **Bạn bè & Chặn** (`functions/api/friends/*`, `src/social.tsx` `#/friends`): tìm kiếm theo username/tên hiển thị (chặn tìm bằng SĐT), gửi/chấp nhận/từ chối/hủy lời mời, hủy kết bạn, chặn/bỏ chặn.
-- Triển khai **Nhắn tin riêng D1/REST** (`functions/api/messages/*`, `functions/api/admin/message-reports.ts`, `src/social.tsx` `#/messages`): tắt mặc định bằng `MESSAGING_ENABLED=false` vì an toàn trẻ em; khi bật chỉ cho bạn bè hai chiều, chỉ văn bản, polling 8s dừng khi tab ẩn, đếm tin chưa đọc trên header, báo cáo tin nhắn và kiểm duyệt chỉ xem tin bị báo cáo có audit log.
-- Nâng cấp **Bảo vệ chi phí dịch thuật nguyên tử** (`functions/_lib/quota.ts`, `functions/api/translation/text.ts`): kiểm tra và trừ quota ký tự nguyên tử trước khi gọi provider (10k/IP/ngày, 20k/user/ngày, 15k/ngày và 450.000 ký tự/tháng toàn hệ thống).
-- Cập nhật `wrangler.toml`, `.dev.vars.example`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DEPLOYMENT.md`.
+- Merge `feat/media-social` (`6da7542`) vào `main`.
+- Tạo [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md) đối chiếu trung thực toàn bộ 26 mã yêu cầu (`H01–H04`, `K01–K06`, `N01–N05`, `C01–C06`, `G01`, `T01–T05`) và [docs/CONTENT_AUDIT.md](docs/CONTENT_AUDIT.md) kiểm kê toàn bộ ảnh, bài học và 2 mục từ trùng trong từ điển.
+- Bổ sung **Quiz văn hóa Lạng Sơn** (có điểm số, giải thích từ dữ liệu đã kiểm chứng và chơi lại) trong `src/pages.tsx` (`#/games`).
+- Cải thiện hiển thị **Trợ lý Xứ Lạng** (`src/assistant.tsx`): định dạng chữ in đậm/in nghiêng an toàn (không hiện ký tự `**` thô).
+- Bổ sung khối **Cẩm nang an toàn du lịch & trực tuyến** trên `#/community` (`src/community.tsx`).
+- Bổ sung xác nhận trước khi xóa nội dung và tab **Báo cáo tin nhắn** (kèm chính sách riêng tư + audit log) trong `#/admin` (`src/admin.tsx`).
+- Cải thiện Accessibility: thêm liên kết bỏ qua cho bàn phím (`.skip-link`) trong `src/main.tsx` và tinh chỉnh chiều rộng ô tìm kiếm.
+- Đưa toàn bộ 5 bộ kiểm thử tích hợp (45 kịch bản) vào thư mục `tests/` cùng lệnh `npm run test:integration`.
+
+## v0.5.0-media-social — 06/12/2026 (đã merge vào `main`)
+
+- Migration `0004_media_social_quota.sql`, lưu trữ R2 (magic bytes, kiểm duyệt, quota), Bạn bè & Chặn (`#/friends`), Nhắn tin riêng D1/REST (`#/messages`, khóa mặc định bằng `MESSAGING_ENABLED=false`) và bảo vệ chi phí dịch thuật nguyên tử (450.000 ký tự/tháng).
 
 ## v0.4.0-ai-translation — 06/12/2026 (đã merge vào `main`)
 
-- Xây dựng Trợ lý Xứ Lạng (tra cứu D1 an toàn <18), kiến trúc Dịch đa ngôn ngữ, OCR ảnh (`tesseract.js`), trích xuất PDF/DOCX/TXT phía trình duyệt và GitHub Actions workflow `.github/workflows/deploy.yml`.
+- Trợ lý Xứ Lạng (tra cứu D1 an toàn <18), kiến trúc Dịch đa ngôn ngữ, OCR ảnh (`tesseract.js`), trích xuất PDF/DOCX/TXT phía trình duyệt và GitHub Actions workflow `.github/workflows/deploy.yml`.
 
 ## v0.3.5-cms-cloudflare-preview — 06/12/2026 (đã merge vào `main`)
 
-- Kết nối toàn bộ trang công khai với D1 `/api/content` (`src/contentStore.tsx`), bổ sung Sửa CRUD trong `#/admin`, tạo D1 `langson-connect-preview`, triển khai Cloudflare Pages Preview và thêm `docs/DEPLOYMENT.md`.
+- Đồng bộ toàn bộ trang công khai với D1 `/api/content`, bổ sung Sửa CRUD trong `#/admin`, triển khai Cloudflare Pages Preview và thêm `docs/DEPLOYMENT.md`.
 
 ## v0.3.0-community-admin — 06/12/2026 (đã merge vào `main`)
 
-- Migration `0002_community_admin.sql`, seed lặp lại an toàn `0003_seed_initial_content.sql`, diễn đàn Cộng đồng, đánh giá 1–5 sao D1, báo cáo, thông báo, kiểm duyệt và trang quản trị `#/admin` bảo vệ bằng RBAC.
+- Diễn đàn Cộng đồng, đánh giá 1–5 sao D1, báo cáo, thông báo, kiểm duyệt và trang quản trị `#/admin` bảo vệ bằng RBAC.
 
 ## v0.2.0-backend-foundation — 06/12/2026 (đã merge vào `main`)
 

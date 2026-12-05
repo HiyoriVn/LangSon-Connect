@@ -128,6 +128,7 @@ function App() {
   }
 
   return <>
+    <a className="skip-link" href="#main">Chuyển nhanh tới nội dung chính</a>
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href={route('home')}><img src="/assets/langson-connect-logo.jpg" width="49" height="49" alt="" /><span><strong>LANGSON <em>CONNECT</em></strong><small>Học để tự tin · Lan tỏa quê hương</small></span></a>
