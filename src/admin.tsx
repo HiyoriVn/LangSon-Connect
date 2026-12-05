@@ -1,0 +1,906 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
+import { ROLE_LABELS, useAuth } from './auth';
+import type { AuthUser, UserRole } from './auth';
+import { route } from './content';
+
+type AdminTab =
+  | 'overview'
+  | 'moderation'
+  | 'reports'
+  | 'users'
+  | 'explore'
+  | 'lessons'
+  | 'dictionary'
+  | 'audit';
+
+interface DashboardStats {
+  users: number;
+  postsPending: number;
+  postsApproved: number;
+  commentsPending: number;
+  commentsApproved: number;
+  reviewsPending: number;
+  reviewsApproved: number;
+  reportsOpen: number;
+  exploreItems: number;
+  lessons: number;
+  dictionaryWords: number;
+}
+
+export function AdminDashboardPage() {
+  const { status, user } = useAuth();
+  const [tab, setTab] = useState<AdminTab>('overview');
+  const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
+
+  // Overview
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+
+  // Moderation
+  const [modFilter, setModFilter] = useState('pending');
+  const [modPosts, setModPosts] = useState<Array<Record<string, unknown>>>([]);
+  const [modComments, setModComments] = useState<Array<Record<string, unknown>>>([]);
+  const [modReviews, setModReviews] = useState<Array<Record<string, unknown>>>([]);
+
+  // Reports
+  const [reportFilter, setReportFilter] = useState('open');
+  const [reports, setReports] = useState<Array<Record<string, unknown>>>([]);
+
+  // Users
+  const [users, setUsers] = useState<AuthUser[]>([]);
+
+  // CMS Explore
+  const [exploreItems, setExploreItems] = useState<Array<Record<string, unknown>>>([]);
+  const [exId, setExId] = useState('');
+  const [exCat, setExCat] = useState('places');
+  const [exTitle, setExTitle] = useState('');
+  const [exSubtitle, setExSubtitle] = useState('');
+  const [exSummary, setExSummary] = useState('');
+  const [exArea, setExArea] = useState('');
+
+  // CMS Lessons
+  const [lessons, setLessons] = useState<Array<Record<string, unknown>>>([]);
+  const [lesId, setLesId] = useState('');
+  const [lesCat, setLesCat] = useState('video');
+  const [lesName, setLesName] = useState('');
+  const [lesDesc, setLesDesc] = useState('');
+
+  // CMS Dictionary
+  const [words, setWords] = useState<Array<Record<string, unknown>>>([]);
+  const [dictLang, setDictLang] = useState('Tày');
+  const [dictTerm, setDictTerm] = useState('');
+  const [dictMeaning, setDictMeaning] = useState('');
+  const [dictExample, setDictExample] = useState('');
+  const [dictSource, setDictSource] = useState('');
+
+  // Audit logs
+  const [auditLogs, setAuditLogs] = useState<Array<Record<string, unknown>>>([]);
+
+  const isAdmin = user?.role === 'admin';
+  const canModerate = user?.role === 'admin' || user?.role === 'moderator';
+  const canEdit = user?.role === 'admin' || user?.role === 'editor';
+
+  const loadDashboard = useCallback(async () => {
+    const res = await fetch('/api/admin/dashboard', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setStats(data.stats);
+  }, []);
+
+  const loadModeration = useCallback(async () => {
+    if (!canModerate) return;
+    const res = await fetch(`/api/admin/moderation?status=${encodeURIComponent(modFilter)}`, {
+      credentials: 'same-origin',
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setModPosts(data.posts ?? []);
+      setModComments(data.comments ?? []);
+      setModReviews(data.reviews ?? []);
+    }
+  }, [canModerate, modFilter]);
+
+  const loadReports = useCallback(async () => {
+    if (!canModerate) return;
+    const res = await fetch(`/api/admin/reports?status=${encodeURIComponent(reportFilter)}`, {
+      credentials: 'same-origin',
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setReports(data.reports ?? []);
+  }, [canModerate, reportFilter]);
+
+  const loadUsers = useCallback(async () => {
+    if (!isAdmin) return;
+    const res = await fetch('/api/admin/users', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setUsers(data.users ?? []);
+  }, [isAdmin]);
+
+  const loadExplore = useCallback(async () => {
+    if (!canEdit) return;
+    const res = await fetch('/api/admin/content/explore', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setExploreItems(data.items ?? []);
+  }, [canEdit]);
+
+  const loadLessons = useCallback(async () => {
+    if (!canEdit) return;
+    const res = await fetch('/api/admin/content/lessons', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setLessons(data.lessons ?? []);
+  }, [canEdit]);
+
+  const loadDictionary = useCallback(async () => {
+    if (!canEdit) return;
+    const res = await fetch('/api/admin/content/dictionary', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setWords(data.words ?? []);
+  }, [canEdit]);
+
+  const loadAudit = useCallback(async () => {
+    if (!canModerate) return;
+    const res = await fetch('/api/admin/audit-logs?limit=40', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setAuditLogs(data.logs ?? []);
+  }, [canModerate]);
+
+  useEffect(() => {
+    if (!user || user.role === 'user') return;
+    if (tab === 'overview') void loadDashboard();
+    if (tab === 'moderation') void loadModeration();
+    if (tab === 'reports') void loadReports();
+    if (tab === 'users') void loadUsers();
+    if (tab === 'explore') void loadExplore();
+    if (tab === 'lessons') void loadLessons();
+    if (tab === 'dictionary') void loadDictionary();
+    if (tab === 'audit') void loadAudit();
+  }, [
+    user,
+    tab,
+    loadDashboard,
+    loadModeration,
+    loadReports,
+    loadUsers,
+    loadExplore,
+    loadLessons,
+    loadDictionary,
+    loadAudit,
+  ]);
+
+  if (status === 'loading') {
+    return (
+      <>
+        <h1>Quản trị LANGSON CONNECT</h1>
+        <p role="status">Đang kiểm tra quyền truy cập…</p>
+      </>
+    );
+  }
+
+  if (!user) {
+    return (
+      <>
+        <h1>Quản trị LANGSON CONNECT</h1>
+        <section className="placeholder reading">
+          <h2>Yêu cầu đăng nhập</h2>
+          <p>Bạn cần đăng nhập bằng tài khoản quản trị, kiểm duyệt hoặc biên tập để truy cập trang này.</p>
+          <a className="button primary" href={route('account')}>
+            Đi tới đăng nhập
+          </a>
+        </section>
+      </>
+    );
+  }
+
+  if (user.role === 'user') {
+    return (
+      <>
+        <h1>Quản trị LANGSON CONNECT</h1>
+        <section className="placeholder reading">
+          <h2>Không có quyền truy cập</h2>
+          <p>
+            Tài khoản <strong>@{user.username}</strong> hiện có vai trò <strong>Thành viên</strong>.
+            Chỉ Quản trị viên, Kiểm duyệt viên hoặc Biên tập viên mới được truy cập bảng điều khiển này.
+          </p>
+          <a className="button" href={route('home')}>
+            Về trang chủ
+          </a>
+        </section>
+      </>
+    );
+  }
+
+  async function moderate(
+    targetType: 'post' | 'comment' | 'review',
+    targetId: string,
+    decision: 'approved' | 'rejected' | 'hidden',
+  ) {
+    setNotice(null);
+    const res = await fetch('/api/admin/moderation', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ targetType, targetId, decision }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({ kind: 'ok', text: `Đã cập nhật trạng thái kiểm duyệt → ${decision}.` });
+      await loadModeration();
+      await loadDashboard();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể kiểm duyệt.' });
+    }
+  }
+
+  async function resolveReport(id: string, nextStatus: 'resolved' | 'dismissed', hideTarget: boolean) {
+    setNotice(null);
+    const res = await fetch('/api/admin/reports', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id, status: nextStatus, hideTarget }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({ kind: 'ok', text: 'Đã xử lý báo cáo vi phạm.' });
+      await loadReports();
+      await loadDashboard();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể xử lý báo cáo.' });
+    }
+  }
+
+  async function updateUserRole(userId: string, role: UserRole) {
+    setNotice(null);
+    const res = await fetch(`/api/admin/users/${encodeURIComponent(userId)}/role`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ role }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({ kind: 'ok', text: 'Đã cập nhật vai trò tài khoản.' });
+      await loadUsers();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể đổi vai trò.' });
+    }
+  }
+
+  async function toggleUserStatus(target: AuthUser) {
+    setNotice(null);
+    const nextStatus = target.status === 'active' ? 'suspended' : 'active';
+    const res = await fetch(`/api/admin/users/${encodeURIComponent(target.id)}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ status: nextStatus }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({ kind: 'ok', text: `Đã chuyển trạng thái @${target.username} sang ${nextStatus}.` });
+      await loadUsers();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể cập nhật trạng thái.' });
+    }
+  }
+
+  async function createExplore(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(null);
+    const res = await fetch('/api/admin/content/explore', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        id: exId.trim().toLowerCase(),
+        category: exCat,
+        title: exTitle.trim(),
+        subtitle: exSubtitle.trim(),
+        summary: exSummary.trim(),
+        area: exArea.trim(),
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setExId('');
+      setExTitle('');
+      setExSubtitle('');
+      setExSummary('');
+      setExArea('');
+      setNotice({ kind: 'ok', text: 'Đã thêm mục khám phá mới vào D1.' });
+      await loadExplore();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm mục khám phá.' });
+    }
+  }
+
+  async function deleteExplore(id: string) {
+    const res = await fetch(`/api/admin/content/explore?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    });
+    if (res.ok) await loadExplore();
+  }
+
+  async function createLesson(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(null);
+    const res = await fetch('/api/admin/content/lessons', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        id: lesId.trim().toLowerCase(),
+        cat: lesCat,
+        name: lesName.trim(),
+        desc: lesDesc.trim(),
+        steps: [],
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setLesId('');
+      setLesName('');
+      setLesDesc('');
+      setNotice({ kind: 'ok', text: 'Đã thêm bài học kỹ năng số vào D1.' });
+      await loadLessons();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm bài học.' });
+    }
+  }
+
+  async function deleteLesson(id: string) {
+    const res = await fetch(`/api/admin/content/lessons?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    });
+    if (res.ok) await loadLessons();
+  }
+
+  async function createWord(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(null);
+    const res = await fetch('/api/admin/content/dictionary', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({
+        language: dictLang,
+        term: dictTerm.trim(),
+        meaning: dictMeaning.trim(),
+        example: dictExample.trim(),
+        source: dictSource.trim(),
+      }),
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setDictTerm('');
+      setDictMeaning('');
+      setDictExample('');
+      setDictSource('');
+      setNotice({ kind: 'ok', text: 'Đã thêm từ vựng mới vào D1.' });
+      await loadDictionary();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm từ vựng.' });
+    }
+  }
+
+  async function toggleVerifyWord(id: number, current: boolean) {
+    const res = await fetch('/api/admin/content/dictionary', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ id, verified: !current }),
+    });
+    if (res.ok) await loadDictionary();
+  }
+
+  async function deleteWord(id: number) {
+    const res = await fetch(`/api/admin/content/dictionary?id=${id}`, {
+      method: 'DELETE',
+      credentials: 'same-origin',
+    });
+    if (res.ok) await loadDictionary();
+  }
+
+  return (
+    <>
+      <div className="section-heading">
+        <div>
+          <h1>Quản trị LANGSON CONNECT</h1>
+          <p className="muted">
+            Đăng nhập: <strong>{user.displayName}</strong> (@{user.username}) ·{' '}
+            <span className="role-badge">{ROLE_LABELS[user.role]}</span>
+          </p>
+        </div>
+      </div>
+
+      <nav className="tabs" aria-label="Phân hệ quản trị">
+        <button type="button" aria-pressed={tab === 'overview'} onClick={() => setTab('overview')}>
+          Tổng quan
+        </button>
+        {canModerate && (
+          <button type="button" aria-pressed={tab === 'moderation'} onClick={() => setTab('moderation')}>
+            Kiểm duyệt
+          </button>
+        )}
+        {canModerate && (
+          <button type="button" aria-pressed={tab === 'reports'} onClick={() => setTab('reports')}>
+            Báo cáo vi phạm
+          </button>
+        )}
+        {isAdmin && (
+          <button type="button" aria-pressed={tab === 'users'} onClick={() => setTab('users')}>
+            Tài khoản & Vai trò
+          </button>
+        )}
+        {canEdit && (
+          <button type="button" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>
+            Khám phá
+          </button>
+        )}
+        {canEdit && (
+          <button type="button" aria-pressed={tab === 'lessons'} onClick={() => setTab('lessons')}>
+            Bài học số
+          </button>
+        )}
+        {canEdit && (
+          <button type="button" aria-pressed={tab === 'dictionary'} onClick={() => setTab('dictionary')}>
+            Từ điển & Flashcard
+          </button>
+        )}
+        {canModerate && (
+          <button type="button" aria-pressed={tab === 'audit'} onClick={() => setTab('audit')}>
+            Audit log
+          </button>
+        )}
+      </nav>
+
+      {notice && (
+        <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="status">
+          {notice.text}
+        </p>
+      )}
+
+      {tab === 'overview' && (
+        <section className="stats-grid">
+          {!stats ? (
+            <p role="status">Đang tải thống kê thực tế từ D1…</p>
+          ) : (
+            <>
+              <article className="body stat-card">
+                <small>Tài khoản</small>
+                <strong>{stats.users}</strong>
+              </article>
+              <article className="body stat-card">
+                <small>Bài viết chờ duyệt / đã duyệt</small>
+                <strong>
+                  {stats.postsPending} / {stats.postsApproved}
+                </strong>
+              </article>
+              <article className="body stat-card">
+                <small>Bình luận chờ duyệt / đã duyệt</small>
+                <strong>
+                  {stats.commentsPending} / {stats.commentsApproved}
+                </strong>
+              </article>
+              <article className="body stat-card">
+                <small>Đánh giá chờ duyệt / đã duyệt</small>
+                <strong>
+                  {stats.reviewsPending} / {stats.reviewsApproved}
+                </strong>
+              </article>
+              <article className="body stat-card">
+                <small>Báo cáo đang mở</small>
+                <strong>{stats.reportsOpen}</strong>
+              </article>
+              <article className="body stat-card">
+                <small>Nội dung CMS (Khám phá / Bài học / Từ điển)</small>
+                <strong>
+                  {stats.exploreItems} / {stats.lessons} / {stats.dictionaryWords}
+                </strong>
+              </article>
+            </>
+          )}
+        </section>
+      )}
+
+      {tab === 'moderation' && canModerate && (
+        <section className="account-grid">
+          <div className="tabs">
+            {(['pending', 'approved', 'rejected', 'hidden', 'all'] as const).map(s => (
+              <button key={s} type="button" aria-pressed={modFilter === s} onClick={() => setModFilter(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+
+          <article className="body">
+            <h2>Bài viết ({modPosts.length})</h2>
+            {modPosts.length === 0 ? (
+              <p className="muted">Không có bài viết nào.</p>
+            ) : (
+              modPosts.map(p => (
+                <div key={String(p.id)} className="admin-row">
+                  <div>
+                    <strong>{String(p.title)}</strong>{' '}
+                    <small className="muted">
+                      @{String(p.author_username)} · {String(p.moderation_status)}
+                    </small>
+                    <p className="pre-wrap">{String(p.content)}</p>
+                  </div>
+                  <div className="tabs">
+                    <button type="button" className="btn-compact" onClick={() => void moderate('post', String(p.id), 'approved')}>
+                      Duyệt
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('post', String(p.id), 'rejected')}>
+                      Từ chối
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('post', String(p.id), 'hidden')}>
+                      Ẩn
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </article>
+
+          <article className="body">
+            <h2>Bình luận ({modComments.length})</h2>
+            {modComments.length === 0 ? (
+              <p className="muted">Không có bình luận nào.</p>
+            ) : (
+              modComments.map(c => (
+                <div key={String(c.id)} className="admin-row">
+                  <div>
+                    <strong>@{String(c.author_username)}</strong>{' '}
+                    <small className="muted">
+                      trên “{String(c.post_title)}” · {String(c.moderation_status)}
+                    </small>
+                    <p className="pre-wrap">{String(c.content)}</p>
+                  </div>
+                  <div className="tabs">
+                    <button type="button" className="btn-compact" onClick={() => void moderate('comment', String(c.id), 'approved')}>
+                      Duyệt
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('comment', String(c.id), 'rejected')}>
+                      Từ chối
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('comment', String(c.id), 'hidden')}>
+                      Ẩn
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </article>
+
+          <article className="body">
+            <h2>Đánh giá 1–5 sao ({modReviews.length})</h2>
+            {modReviews.length === 0 ? (
+              <p className="muted">Không có đánh giá nào.</p>
+            ) : (
+              modReviews.map(r => (
+                <div key={String(r.id)} className="admin-row">
+                  <div>
+                    <strong>
+                      {String(r.item_type)}:{String(r.item_id)} · {String(r.rating)}★
+                    </strong>{' '}
+                    <small className="muted">
+                      @{String(r.author_username)} · {String(r.moderation_status)}
+                    </small>
+                    {Boolean(r.comment) && <p className="pre-wrap">{String(r.comment)}</p>}
+                  </div>
+                  <div className="tabs">
+                    <button type="button" className="btn-compact" onClick={() => void moderate('review', String(r.id), 'approved')}>
+                      Duyệt
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('review', String(r.id), 'rejected')}>
+                      Từ chối
+                    </button>
+                    <button type="button" className="btn-compact" onClick={() => void moderate('review', String(r.id), 'hidden')}>
+                      Ẩn
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </article>
+        </section>
+      )}
+
+      {tab === 'reports' && canModerate && (
+        <section className="body reading">
+          <h2>Báo cáo nội dung vi phạm ({reports.length})</h2>
+          <div className="tabs">
+            {(['open', 'resolved', 'dismissed', 'all'] as const).map(s => (
+              <button key={s} type="button" aria-pressed={reportFilter === s} onClick={() => setReportFilter(s)}>
+                {s}
+              </button>
+            ))}
+          </div>
+          {reports.length === 0 ? (
+            <p className="muted">Không có báo cáo nào.</p>
+          ) : (
+            reports.map(r => (
+              <div key={String(r.id)} className="admin-row">
+                <div>
+                  <strong>
+                    {String(r.target_type)} ({String(r.reason)})
+                  </strong>{' '}
+                  <small className="muted">
+                    bởi @{String(r.reporter_username)} · {String(r.status)}
+                  </small>
+                  {Boolean(r.details) && <p>{String(r.details)}</p>}
+                </div>
+                {r.status === 'open' && (
+                  <div className="tabs">
+                    <button
+                      type="button"
+                      className="btn-compact"
+                      onClick={() => void resolveReport(String(r.id), 'resolved', true)}
+                    >
+                      Ẩn nội dung & Đóng
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-compact"
+                      onClick={() => void resolveReport(String(r.id), 'dismissed', false)}
+                    >
+                      Bỏ qua
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
+        </section>
+      )}
+
+      {tab === 'users' && isAdmin && (
+        <section className="body">
+          <h2>Quản lý tài khoản & phân quyền ({users.length})</h2>
+          <div className="table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Tài khoản</th>
+                  <th>Tên hiển thị</th>
+                  <th>Vai trò</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                {users.map(u => (
+                  <tr key={u.id}>
+                    <td>@{u.username}</td>
+                    <td>{u.displayName}</td>
+                    <td>
+                      <select
+                        aria-label={`Vai trò của ${u.username}`}
+                        value={u.role}
+                        onChange={e => void updateUserRole(u.id, e.target.value as UserRole)}
+                      >
+                        <option value="user">Thành viên (user)</option>
+                        <option value="editor">Biên tập viên (editor)</option>
+                        <option value="moderator">Kiểm duyệt viên (moderator)</option>
+                        <option value="admin">Quản trị viên (admin)</option>
+                      </select>
+                    </td>
+                    <td>{u.status === 'active' ? 'Hoạt động' : 'Tạm khóa'}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn-compact"
+                        disabled={u.id === user.id}
+                        onClick={() => void toggleUserStatus(u)}
+                      >
+                        {u.status === 'active' ? 'Khóa' : 'Mở khóa'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {tab === 'explore' && canEdit && (
+        <section className="account-grid">
+          <article className="body">
+            <h2>Thêm mục Khám phá Lạng Sơn</h2>
+            <form className="auth-form" onSubmit={createExplore}>
+              <label className="field">
+                <span>Mã slug (ví dụ: chua-tien)</span>
+                <input value={exId} onChange={e => setExId(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Chuyên mục</span>
+                <select value={exCat} onChange={e => setExCat(e.target.value)}>
+                  <option value="places">Du lịch</option>
+                  <option value="food">Ẩm thực</option>
+                  <option value="costume">Trang phục</option>
+                  <option value="festival">Lễ hội</option>
+                  <option value="history">Lịch sử, văn hóa</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Tiêu đề</span>
+                <input value={exTitle} onChange={e => setExTitle(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Phụ đề</span>
+                <input value={exSubtitle} onChange={e => setExSubtitle(e.target.value)} />
+              </label>
+              <label className="field">
+                <span>Khu vực</span>
+                <input value={exArea} onChange={e => setExArea(e.target.value)} />
+              </label>
+              <label className="field">
+                <span>Tóm tắt</span>
+                <textarea rows={2} value={exSummary} onChange={e => setExSummary(e.target.value)} />
+              </label>
+              <button type="submit">Thêm mục khám phá</button>
+            </form>
+          </article>
+          <article className="body">
+            <h2>Danh sách nội dung Khám phá trong D1 ({exploreItems.length})</h2>
+            {exploreItems.map(item => (
+              <div key={String(item.id)} className="admin-row">
+                <div>
+                  <strong>{String(item.title)}</strong>{' '}
+                  <small className="muted">
+                    ({String(item.category)} · {String(item.id)})
+                  </small>
+                </div>
+                <button type="button" className="btn-compact" onClick={() => void deleteExplore(String(item.id))}>
+                  Xóa
+                </button>
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
+
+      {tab === 'lessons' && canEdit && (
+        <section className="account-grid">
+          <article className="body">
+            <h2>Thêm bài học kỹ năng số</h2>
+            <form className="auth-form" onSubmit={createLesson}>
+              <label className="field">
+                <span>Mã slug (ví dụ: capcut-nang-cao)</span>
+                <input value={lesId} onChange={e => setLesId(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Nhóm bài học</span>
+                <select value={lesCat} onChange={e => setLesCat(e.target.value)}>
+                  <option value="video">Dựng phim & thiết kế</option>
+                  <option value="ai">Làm chủ AI</option>
+                  <option value="social">Mạng xã hội</option>
+                  <option value="safety">An toàn số</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Tên bài học</span>
+                <input value={lesName} onChange={e => setLesName(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Mô tả</span>
+                <textarea rows={2} value={lesDesc} onChange={e => setLesDesc(e.target.value)} />
+              </label>
+              <button type="submit">Thêm bài học</button>
+            </form>
+          </article>
+          <article className="body">
+            <h2>Danh sách bài học trong D1 ({lessons.length})</h2>
+            {lessons.map(l => (
+              <div key={String(l.id)} className="admin-row">
+                <div>
+                  <strong>{String(l.name)}</strong>{' '}
+                  <small className="muted">
+                    ({String(l.cat)} · {String(l.id)})
+                  </small>
+                </div>
+                <button type="button" className="btn-compact" onClick={() => void deleteLesson(String(l.id))}>
+                  Xóa
+                </button>
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
+
+      {tab === 'dictionary' && canEdit && (
+        <section className="account-grid">
+          <article className="body">
+            <h2>Thêm từ vựng Tày / Nùng / Dao</h2>
+            <form className="auth-form" onSubmit={createWord}>
+              <label className="field">
+                <span>Ngôn ngữ</span>
+                <select value={dictLang} onChange={e => setDictLang(e.target.value)}>
+                  <option value="Tày">Tiếng Tày</option>
+                  <option value="Nùng">Tiếng Nùng</option>
+                  <option value="Dao">Tiếng Dao</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Từ vựng</span>
+                <input value={dictTerm} onChange={e => setDictTerm(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Nghĩa tiếng Việt</span>
+                <input value={dictMeaning} onChange={e => setDictMeaning(e.target.value)} required />
+              </label>
+              <label className="field">
+                <span>Ví dụ</span>
+                <input value={dictExample} onChange={e => setDictExample(e.target.value)} />
+              </label>
+              <label className="field">
+                <span>Nguồn kiểm chứng</span>
+                <input value={dictSource} onChange={e => setDictSource(e.target.value)} />
+              </label>
+              <button type="submit">Thêm từ vựng</button>
+            </form>
+          </article>
+          <article className="body">
+            <h2>Từ điển trong D1 ({words.length} mục)</h2>
+            {words.slice(0, 80).map(w => (
+              <div key={String(w.id)} className="admin-row">
+                <div>
+                  <strong>
+                    [{String(w.language)}] {String(w.term)}
+                  </strong>{' '}
+                  — {String(w.meaning)}{' '}
+                  <small className="muted">({w.verified ? 'Đã kiểm chứng' : 'Chờ kiểm chứng'})</small>
+                </div>
+                <div className="tabs">
+                  <button
+                    type="button"
+                    className="btn-compact"
+                    onClick={() => void toggleVerifyWord(Number(w.id), Boolean(w.verified))}
+                  >
+                    {w.verified ? 'Bỏ xác nhận' : 'Xác nhận'}
+                  </button>
+                  <button type="button" className="btn-compact" onClick={() => void deleteWord(Number(w.id))}>
+                    Xóa
+                  </button>
+                </div>
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
+
+      {tab === 'audit' && canModerate && (
+        <section className="body">
+          <h2>Nhật ký hệ thống (Audit log)</h2>
+          <div className="table-wrap">
+            <table className="admin-table">
+              <thead>
+                <tr>
+                  <th>Thời gian</th>
+                  <th>Người thực hiện</th>
+                  <th>Hành động</th>
+                  <th>Đối tượng</th>
+                </tr>
+              </thead>
+              <tbody>
+                {auditLogs.map(log => (
+                  <tr key={String(log.id)}>
+                    <td>{new Date(String(log.created_at)).toLocaleString('vi-VN')}</td>
+                    <td>{log.actor_username ? `@${String(log.actor_username)}` : 'system'}</td>
+                    <td>{String(log.action)}</td>
+                    <td>
+                      {log.target_type ? `${String(log.target_type)}:${String(log.target_id ?? '')}` : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

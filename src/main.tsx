@@ -3,7 +3,9 @@ import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { explore, matches, readRoute, route, searchIndex, sections } from './content';
 import type { Page } from './content';
-import { AccountPage, AuthProvider, CommunityPage, UserAvatar, useAuth } from './auth';
+import { AdminDashboardPage } from './admin';
+import { AccountPage, AuthProvider, UserAvatar, useAuth } from './auth';
+import { CommunityForumPage } from './community';
 import { Digital, Explore, Library, Games } from './pages';
 import './style.css';
 
@@ -122,8 +124,9 @@ function App() {
       {page === 'library' && <Library key={params.toString()} params={params} />}
       {page === 'games' && <Games />}
       {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
-      {page === 'community' && <CommunityPage />}
+      {page === 'community' && <CommunityForumPage />}
       {page === 'account' && <AccountPage />}
+      {page === 'admin' && <AdminDashboardPage />}
     </main>
     <footer>LANGSON CONNECT · Lạng Sơn Học tập suốt đời</footer>
   </>;

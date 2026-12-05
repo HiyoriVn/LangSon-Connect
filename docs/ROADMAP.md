@@ -1,16 +1,12 @@
 # Lộ trình
 
-| Mức | Công việc còn lại | Tiêu chí xong |
-| --- | --- | --- |
-| P0 | Cài phụ thuộc từ registry, khóa phiên bản và xác minh TypeScript, build và luồng chính trên build chuẩn. | Build sạch từ checkout mới, kiểm tra kết quả trên desktop và mobile. |
-| P0 | Đối chiếu bản mẫu, ảnh địa phương và dữ liệu Tày/Nùng/Dao. Chuẩn bị logo ứng dụng và ảnh từng bước đã duyệt. | Có nguồn, quyền ảnh và trạng thái xác nhận. Hai mục đang thiếu ảnh được xử lý. |
-| P0 | Chốt ngôn ngữ, định dạng dịch, xác minh điện thoại, tên miền và phạm vi cộng đồng/video/kết bạn. | Ý kiến nhóm được cập nhật trong yêu cầu. |
-| P0 | Tích hợp dịch văn bản thật dùng được trên mobile và chatbot có nguồn ngoài Canvas. | Có kết quả thật, kiểm tra lỗi dịch vụ và không có bí mật ở frontend. |
-| P1 | API tài khoản, hồ sơ, phân quyền, quản trị nội dung, báo cáo và kiểm duyệt. | Kiểm thử đăng nhập, quyền sửa theo vai trò và vòng đời kiểm duyệt. |
-| P1 | Diễn đàn, bình luận, chấm sao công khai, ảnh/video theo phạm vi đã duyệt. | Dữ liệu tồn tại giữa các thiết bị, kiểm soát upload và truy cập nội dung. |
-| P1 | Cẩm nang an toàn, thời tiết có nguồn và thời điểm cập nhật, liên kết chỉ đường rõ ràng. | Nội dung được xác minh và xử lý được lỗi nguồn dữ liệu. |
-| P1 | Hoàn thiện bài học có mục tiêu, thực hành và câu hỏi. Bổ sung quiz văn hóa. | Kiểm thử được các luồng học và câu hỏi có đáp án từ nguồn nhóm duyệt. |
-| P2 | Dịch ảnh và tệp, mở rộng ngôn ngữ và audio từ điển có nguồn, cải thiện hỗ trợ giọng nói. | Ghi rõ định dạng, ngôn ngữ và thiết bị hỗ trợ sau khi kiểm thử. |
-| P2 | Trò chơi dân gian, kết bạn, nhắn tin và thông báo nâng cao. | Thực hiện theo phạm vi đã chốt, có kiểm duyệt và kiểm tra phân quyền. |
-
-Mức ưu tiên là đề xuất triển khai, không thay thế phạm vi nhóm xác nhận. Giai đoạn bàn giao repository chưa có lịch deploy.
+| Mức | Công việc | Trạng thái | Tiêu chí xong |
+| --- | --- | --- | --- |
+| P0 | Cài phụ thuộc từ registry, khóa `package-lock.json`, xác minh TypeScript, build và giao diện desktop/mobile. | Đã hoàn thành | Build sạch từ checkout mới, xác minh 1280×800 và 390×844. |
+| P0 | Nền tảng Backend (Wrangler, Pages Functions, D1) & Xác thực (đăng ký SĐT + username, phiên HttpOnly, CSRF, rate limit, RBAC, hồ sơ). | Đã hoàn thành cục bộ (đã merge `main`) | 12/12 kiểm thử API + kiểm thử trình duyệt đạt. Chờ tạo D1 production trên Cloudflare. |
+| P1 | Cộng đồng (bài viết, bình luận, thích, báo cáo, thông báo), Đánh giá công khai 1–5 sao trên D1, Trang quản trị `#/admin`, Kiểm duyệt & CMS cơ bản. | Đã hoàn thành cục bộ (`feat/community-admin`) | 10/10 kiểm thử API mới + 12/12 regression auth + kiểm thử trình duyệt desktop/mobile đạt. |
+| P0 | Tích hợp Trợ lý AI (Gemini API qua server) và Dịch văn bản đa ngôn ngữ phía máy chủ (kèm giới hạn request). | Tiếp theo | Trả kết quả thật qua Pages Functions, xử lý lỗi dịch vụ rõ ràng, không lộ API key ở frontend. |
+| P1 | Lưu trữ Media trên Cloudflare R2 (tải ảnh/video có giới hạn dung lượng, kiểm tra định dạng và gắn với kiểm duyệt). | Tiếp theo | Tải tệp an toàn qua R2 và cách ly nội dung chưa duyệt. |
+| P1 | Triển khai Cloudflare Pages Preview & Production (cấu hình D1 thật, migration `--remote`, secrets, domain). | Chờ tài khoản Cloudflare | Preview URL chạy đầy đủ API và D1 thực tế. |
+| P1 | Cẩm nang an toàn, thời tiết có nguồn thực, hoàn thiện bài học có thực hành/câu hỏi và đối chiếu quyền ảnh. | Đang chờ nội dung nhóm | Nội dung đã xác minh và nguồn ảnh đầy đủ. |
+| P2 | Dịch ảnh/tài liệu, audio từ điển xác thực, trò chơi dân gian, kết bạn và nhắn tin (có kiểm duyệt). | Sau các mốc cốt lõi | Thực hiện theo phạm vi nhóm chốt. |

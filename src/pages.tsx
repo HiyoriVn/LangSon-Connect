@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { categories, dictionary, explore, guideCategories, guides, languages, matches, phrases, route, security, writingLesson } from './content';
 import type { Category, ExploreItem } from './content';
+import { ItemReviews, ReviewSummaryBadge, useReviewSummaries } from './reviews';
+import type { ReviewSummary } from './reviews';
 import { Translation } from './translation';
 
 function Filter({ label, value, setValue }: { label: string; value: string; setValue: (value: string) => void }) {
@@ -62,41 +64,23 @@ export function Digital({ params }: { params: URLSearchParams }) {
   </>;
 }
 
-function Rating({ id }: { id: string }) {
-  const key = 'langson.rating.' + id;
-  const [value, setValue] = useState(() => {
-    try {
-      const saved = Number(window.localStorage.getItem(key));
-      return Number.isInteger(saved) && saved >= 1 && saved <= 5 ? saved : 0;
-    } catch { return 0; }
-  });
-  const [unavailable, setUnavailable] = useState(false);
-  function save(stars: number) {
-    setValue(stars);
-    try {
-      window.localStorage.setItem(key, String(stars));
-    } catch {
-      setUnavailable(true);
-    }
-  }
-
-  return <fieldset className="rating">
-    <legend>Đánh giá của bạn</legend>
-    <div className="stars">{[1, 2, 3, 4, 5].map(stars => <label key={stars} className={stars <= value ? 'filled' : ''}>
-      <input type="radio" name={key} value={stars} checked={value === stars} onChange={() => save(stars)} aria-label={stars + ' sao'} />
-      <span aria-hidden="true">★</span>
-    </label>)}</div>
-    <small aria-live="polite">{value ? value + '/5 sao · ' : ''}{unavailable ? 'Trình duyệt không lưu được đánh giá sau khi đóng trang.' : 'Lưu riêng trên thiết bị này.'}</small>
-  </fieldset>;
-}
-
 const areas: Record<string, string> = {
   'mau-son': 'Lộc Bình', 'tam-thanh': 'TP. Lạng Sơn', 'thanh-nha-mac': 'TP. Lạng Sơn',
   'bac-son': 'Bắc Sơn', 'chi-lang': 'Chi Lăng', 'ky-cung-ky-lua': 'TP. Lạng Sơn',
   'dang-mo': 'Bình Gia',
 };
 
-function ExploreCard({ item, category, expanded }: { item: ExploreItem; category: Category; expanded: boolean }) {
+function ExploreCard({
+  item,
+  category,
+  expanded,
+  reviewSummary,
+}: {
+  item: ExploreItem;
+  category: Category;
+  expanded: boolean;
+  reviewSummary?: ReviewSummary;
+}) {
   const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.title + ' Lạng Sơn');
   const rateable = category === 'places' || category === 'food';
   return <article className={expanded ? 'explore-card expanded' : 'explore-card'}>
@@ -107,8 +91,11 @@ function ExploreCard({ item, category, expanded }: { item: ExploreItem; category
       {expanded ? <>
         <p>{item.meaning}</p><ul>{item.highlights.map(text => <li key={text}>{text}</li>)}</ul>
         {category === 'places' && <a className="button" href={mapUrl} target="_blank" rel="noreferrer">Tìm trên bản đồ ↗</a>}
-      </> : <a href={route('explore', { category, item: item.id })}>Tìm hiểu thêm →</a>}
-      {rateable && <Rating id={item.id} />}
+        {rateable && <ItemReviews itemType={category} itemId={item.id} />}
+      </> : <>
+        {rateable && <ReviewSummaryBadge summary={reviewSummary} />}
+        <a href={route('explore', { category, item: item.id })}>Tìm hiểu thêm & đánh giá →</a>
+      </>}
     </div>
   </article>;
 }
@@ -119,6 +106,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
   const selected = params.get('item');
   const [query, setQuery] = useState('');
   const [area, setArea] = useState('');
+  const summaries = useReviewSummaries(!selected && (category === 'places' || category === 'food') ? category : null);
   const items = explore[category].filter(item => (!selected || selected === item.id)
     && (!area || (areas[item.id] ?? 'Cửa khẩu Hữu Nghị') === area)
     && matches(query, item.title, item.subtitle, item.summary, areas[item.id] ?? ''));
@@ -135,7 +123,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
       </select></label>}
     </div>}
     {!items.length ? <Empty /> : <div className={selected ? 'reading' : 'cards'}>
-      {items.map(item => <ExploreCard key={item.id} item={item} category={category} expanded={Boolean(selected)} />)}
+      {items.map(item => <ExploreCard key={item.id} item={item} category={category} expanded={Boolean(selected)} reviewSummary={summaries[`${category}:${item.id}`]} />)}
     </div>}
   </>;
 }

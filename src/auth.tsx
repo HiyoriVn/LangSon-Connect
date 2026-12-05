@@ -481,6 +481,11 @@ export function AccountPage() {
               <a className="button" href={route('community')}>
                 Tới Cộng đồng
               </a>
+              {user.role !== 'user' && (
+                <a className="button primary" href={route('admin')}>
+                  Trang quản trị
+                </a>
+              )}
               <button
                 type="button"
                 disabled={busy}

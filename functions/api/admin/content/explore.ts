@@ -1,0 +1,231 @@
+import { logAudit, requireRole } from '../../../_lib/auth';
+import { EXPLORE_CATEGORIES, sanitizeText, validateSlugId } from '../../../_lib/community';
+import { errorResponse, json, parseJsonBody, requireDb } from '../../../_lib/http';
+import type { Env } from '../../../_lib/types';
+
+export const onRequestGet: PagesFunction<Env> = async context => {
+  const db = requireDb(context.env);
+  if (db instanceof Response) return db;
+
+  const auth = await requireRole(db, context.request, ['admin', 'editor']);
+  if (auth instanceof Response) return auth;
+
+  const category = new URL(context.request.url).searchParams.get('category');
+  const validCat = category && EXPLORE_CATEGORIES.includes(category as (typeof EXPLORE_CATEGORIES)[number]);
+
+  const rows = await db
+    .prepare(
+      `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, area, status, updated_at
+       FROM cms_explore_items
+       ${validCat ? 'WHERE category = ?' : ''}
+       ORDER BY category ASC, title ASC`,
+    )
+    .bind(...(validCat ? [category] : []))
+    .all<{
+      id: string;
+      category: string;
+      title: string;
+      subtitle: string;
+      summary: string;
+      meaning: string;
+      highlights_json: string;
+      image: string | null;
+      area: string;
+      status: string;
+      updated_at: string;
+    }>();
+
+  return json({
+    ok: true,
+    items: (rows.results ?? []).map(item => ({
+      ...item,
+      highlights: safeStringArray(item.highlights_json),
+    })),
+  });
+};
+
+export const onRequestPost: PagesFunction<Env> = async context => {
+  const db = requireDb(context.env);
+  if (db instanceof Response) return db;
+
+  const auth = await requireRole(db, context.request, ['admin', 'editor']);
+  if (auth instanceof Response) return auth;
+
+  const parsed = await parseJsonBody<Record<string, unknown>>(context.request, 32 * 1024);
+  if (parsed.error) return parsed.error;
+  const body = parsed.data!;
+
+  const id = validateSlugId(body.id);
+  if (!id) return errorResponse(400, 'INVALID_ID', 'Mã mục phải là slug chữ thường/số/gạch ngang (3–64 ký tự).');
+
+  const category = typeof body.category === 'string' ? body.category.trim() : '';
+  if (!EXPLORE_CATEGORIES.includes(category as (typeof EXPLORE_CATEGORIES)[number])) {
+    return errorResponse(400, 'INVALID_CATEGORY', 'Chuyên mục khám phá không hợp lệ.');
+  }
+
+  const title = sanitizeText(body.title, 2, 160, 'Tiêu đề');
+  if (title.error || !title.value) return errorResponse(400, 'INVALID_TITLE', title.error ?? 'Tiêu đề không hợp lệ.');
+
+  const subtitle = sanitizeText(body.subtitle ?? '', 0, 200, 'Phụ đề');
+  const summary = sanitizeText(body.summary ?? '', 0, 1500, 'Tóm tắt');
+  const meaning = sanitizeText(body.meaning ?? '', 0, 2000, 'Ý nghĩa');
+  const area = sanitizeText(body.area ?? '', 0, 80, 'Khu vực');
+  if (subtitle.error || summary.error || meaning.error || area.error) {
+    return errorResponse(400, 'INVALID_FIELDS', subtitle.error ?? summary.error ?? meaning.error ?? area.error ?? 'Dữ liệu không hợp lệ.');
+  }
+
+  const image = validateAssetImage(body.image);
+  if (image.error) return errorResponse(400, 'INVALID_IMAGE', image.error);
+
+  const highlights = normalizeHighlights(body.highlights);
+  const status = body.status === 'draft' ? 'draft' : 'published';
+  const nowIso = new Date().toISOString();
+
+  const existing = await db.prepare('SELECT id FROM cms_explore_items WHERE id = ?').bind(id).first();
+  if (existing) return errorResponse(409, 'ITEM_EXISTS', 'Mã mục này đã tồn tại.');
+
+  await db
+    .prepare(
+      `INSERT INTO cms_explore_items
+       (id, category, title, subtitle, summary, meaning, highlights_json, image, area, status, updated_by, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .bind(
+      id,
+      category,
+      title.value,
+      subtitle.value ?? '',
+      summary.value ?? '',
+      meaning.value ?? '',
+      JSON.stringify(highlights),
+      image.value ?? null,
+      area.value ?? '',
+      status,
+      auth.user.id,
+      nowIso,
+      nowIso,
+    )
+    .run();
+
+  await logAudit(db, auth.user.id, 'cms.explore_create', 'explore', id, { category });
+  return json({ ok: true, id }, { status: 201 });
+};
+
+export const onRequestPatch: PagesFunction<Env> = async context => {
+  const db = requireDb(context.env);
+  if (db instanceof Response) return db;
+
+  const auth = await requireRole(db, context.request, ['admin', 'editor']);
+  if (auth instanceof Response) return auth;
+
+  const parsed = await parseJsonBody<Record<string, unknown>>(context.request, 32 * 1024);
+  if (parsed.error) return parsed.error;
+  const body = parsed.data!;
+
+  const id = validateSlugId(body.id);
+  if (!id) return errorResponse(400, 'INVALID_ID', 'Thiếu mã mục cần cập nhật.');
+
+  const existing = await db
+    .prepare('SELECT * FROM cms_explore_items WHERE id = ?')
+    .bind(id)
+    .first<{
+      id: string;
+      category: string;
+      title: string;
+      subtitle: string;
+      summary: string;
+      meaning: string;
+      highlights_json: string;
+      image: string | null;
+      area: string;
+      status: string;
+    }>();
+  if (!existing) return errorResponse(404, 'ITEM_NOT_FOUND', 'Không tìm thấy mục cần sửa.');
+
+  const title = body.title !== undefined ? sanitizeText(body.title, 2, 160, 'Tiêu đề') : { value: existing.title };
+  if (title.error || !title.value) return errorResponse(400, 'INVALID_TITLE', title.error ?? 'Tiêu đề không hợp lệ.');
+
+  const subtitle = body.subtitle !== undefined ? sanitizeText(body.subtitle, 0, 200, 'Phụ đề') : { value: existing.subtitle };
+  const summary = body.summary !== undefined ? sanitizeText(body.summary, 0, 1500, 'Tóm tắt') : { value: existing.summary };
+  const meaning = body.meaning !== undefined ? sanitizeText(body.meaning, 0, 2000, 'Ý nghĩa') : { value: existing.meaning };
+  const area = body.area !== undefined ? sanitizeText(body.area, 0, 80, 'Khu vực') : { value: existing.area };
+  if (subtitle.error || summary.error || meaning.error || area.error) {
+    return errorResponse(400, 'INVALID_FIELDS', subtitle.error ?? summary.error ?? meaning.error ?? area.error ?? 'Dữ liệu không hợp lệ.');
+  }
+
+  let nextImage = existing.image;
+  if (body.image !== undefined) {
+    const imgCheck = validateAssetImage(body.image);
+    if (imgCheck.error) return errorResponse(400, 'INVALID_IMAGE', imgCheck.error);
+    nextImage = imgCheck.value ?? null;
+  }
+
+  const nextHighlights = body.highlights !== undefined ? JSON.stringify(normalizeHighlights(body.highlights)) : existing.highlights_json;
+  const nextStatus = body.status === 'draft' || body.status === 'published' ? body.status : existing.status;
+  const nowIso = new Date().toISOString();
+
+  await db
+    .prepare(
+      `UPDATE cms_explore_items
+       SET title = ?, subtitle = ?, summary = ?, meaning = ?, highlights_json = ?, image = ?, area = ?, status = ?, updated_by = ?, updated_at = ?
+       WHERE id = ?`,
+    )
+    .bind(
+      title.value,
+      subtitle.value ?? '',
+      summary.value ?? '',
+      meaning.value ?? '',
+      nextHighlights,
+      nextImage,
+      area.value ?? '',
+      nextStatus,
+      auth.user.id,
+      nowIso,
+      id,
+    )
+    .run();
+
+  await logAudit(db, auth.user.id, 'cms.explore_update', 'explore', id);
+  return json({ ok: true, id });
+};
+
+export const onRequestDelete: PagesFunction<Env> = async context => {
+  const db = requireDb(context.env);
+  if (db instanceof Response) return db;
+
+  const auth = await requireRole(db, context.request, ['admin', 'editor']);
+  if (auth instanceof Response) return auth;
+
+  const id = validateSlugId(new URL(context.request.url).searchParams.get('id'));
+  if (!id) return errorResponse(400, 'INVALID_ID', 'Thiếu mã mục cần xóa.');
+
+  await db.prepare('DELETE FROM cms_explore_items WHERE id = ?').bind(id).run();
+  await logAudit(db, auth.user.id, 'cms.explore_delete', 'explore', id);
+  return json({ ok: true });
+};
+
+function safeStringArray(raw: string): string[] {
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function normalizeHighlights(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((x): x is string => typeof x === 'string')
+    .map(s => s.trim())
+    .filter(Boolean)
+    .slice(0, 12);
+}
+
+function validateAssetImage(raw: unknown): { value?: string | null; error?: string } {
+  if (raw === undefined || raw === null || raw === '') return { value: null };
+  if (typeof raw !== 'string') return { error: 'Đường dẫn ảnh không hợp lệ.' };
+  const trimmed = raw.trim();
+  if (/^\/assets\/[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(trimmed)) return { value: trimmed };
+  return { error: 'Đường dẫn ảnh phải nằm trong /assets/ (jpg, png, webp).' };
+}
