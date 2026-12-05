@@ -3,6 +3,8 @@ import type { FormEvent } from 'react';
 import { ROLE_LABELS, UserAvatar, useAuth } from './auth';
 import type { UserRole } from './auth';
 import { route } from './content';
+import { MediaGallery, MediaUploader } from './media';
+import type { MediaItem } from './media';
 
 export interface ReviewSummary {
   itemType: string;
@@ -21,6 +23,7 @@ interface ReviewItem {
   moderationNote: string | null;
   createdAt: string;
   updatedAt: string;
+  media?: MediaItem[];
   author: {
     id: string;
     username: string;
@@ -93,6 +96,7 @@ export function ItemReviews({
   const [myReview, setMyReview] = useState<ReviewItem | null>(null);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
+  const [reviewMedia, setReviewMedia] = useState<MediaItem[]>([]);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [reportingId, setReportingId] = useState<string | null>(null);
@@ -143,7 +147,13 @@ export function ItemReviews({
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({ itemType, itemId, rating, comment: comment.trim() }),
+        body: JSON.stringify({
+          itemType,
+          itemId,
+          rating,
+          comment: comment.trim(),
+          mediaIds: reviewMedia.map(m => m.id),
+        }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) {
@@ -154,6 +164,7 @@ export function ItemReviews({
             ? 'Đã lưu đánh giá của bạn (đang chờ kiểm duyệt trước khi hiển thị công khai).'
             : 'Đã đăng đánh giá công khai.';
         setNotice({ kind: 'ok', text: statusMsg });
+        setReviewMedia([]);
         await load();
       }
     } catch {
@@ -242,6 +253,7 @@ export function ItemReviews({
               placeholder="Chia sẻ cảm nhận thực tế của bạn để giúp du khách khác…"
             />
           </label>
+          <MediaUploader items={reviewMedia} onChange={setReviewMedia} maxItems={2} />
           {myReview && myReview.moderationStatus !== 'approved' && (
             <p className="status-pill status-pending">
               Trạng thái đánh giá của bạn: {MOD_LABELS[myReview.moderationStatus] ?? myReview.moderationStatus}
@@ -296,6 +308,7 @@ export function ItemReviews({
                 </strong>
               </div>
               {item.comment && <p className="pre-wrap">{item.comment}</p>}
+              <MediaGallery items={item.media} />
               <div className="post-actions">
                 <small className="muted">{new Date(item.updatedAt).toLocaleDateString('vi-VN')}</small>
                 {user && user.id !== item.author.id && (

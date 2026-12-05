@@ -131,6 +131,17 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     .bind(decision, noteCheck.value || null, auth.user.id, nowIso, nowIso, targetId)
     .run();
 
+  if (targetType === 'post' || targetType === 'review') {
+    await db
+      .prepare(
+        `UPDATE media_objects
+         SET moderation_status = ?, updated_at = ?
+         WHERE target_type = ? AND target_id = ?`,
+      )
+      .bind(decision, nowIso, targetType, targetId)
+      .run();
+  }
+
   const labelMap = { post: 'bài viết', comment: 'bình luận', review: 'đánh giá' };
   const decisionLabel =
     decision === 'approved' ? 'đã được duyệt công khai' : decision === 'rejected' ? 'chưa được duyệt' : 'đã bị ẩn';

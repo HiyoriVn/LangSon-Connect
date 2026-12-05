@@ -8,6 +8,7 @@ import {
 } from '../_lib/community';
 import type { ReviewItemType } from '../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../_lib/http';
+import { attachMediaToTarget, getMediaByTargets } from '../_lib/media';
 import { consumeRateLimit } from '../_lib/rateLimit';
 import type { Env, UserRole } from '../_lib/types';
 
@@ -144,6 +145,11 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   }
 
   const total = Number(stats?.review_count ?? 0);
+  const reviewRows = rows.results ?? [];
+  const allIds = [...new Set([...reviewRows.map(r => r.id), ...(myReview ? [myReview.id] : [])])];
+  const isMod = auth ? auth.user.role === 'admin' || auth.user.role === 'moderator' : false;
+  const mediaMap = await getMediaByTargets(db, 'review', allIds, auth?.user.id ?? '', isMod);
+
   return json({
     ok: true,
     itemType,
@@ -152,8 +158,8 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       reviewCount: total,
       averageRating: total > 0 ? Number(stats?.avg_rating ?? 0) : 0,
     },
-    myReview,
-    reviews: (rows.results ?? []).map(mapReview),
+    myReview: myReview ? { ...myReview, media: mediaMap.get(myReview.id) ?? [] } : null,
+    reviews: reviewRows.map(r => ({ ...mapReview(r), media: mediaMap.get(r.id) ?? [] })),
     pagination: {
       page,
       limit,
@@ -186,6 +192,7 @@ async function upsertReview(context: EventContext<Env, string, Record<string, un
     itemId?: unknown;
     rating?: unknown;
     comment?: unknown;
+    mediaIds?: unknown;
   }>(context.request, 12 * 1024);
   if (parsed.error) return parsed.error;
   const body = parsed.data!;
@@ -247,6 +254,14 @@ async function upsertReview(context: EventContext<Env, string, Record<string, un
       )
       .bind(reviewId, itemType, itemId, auth.user.id, rating, commentCheck.value, status, nowIso, nowIso)
       .run();
+  }
+
+  if (Array.isArray(body.mediaIds) && body.mediaIds.length > 0) {
+    const ids = body.mediaIds.filter((x): x is string => typeof x === 'string');
+    const attached = await attachMediaToTarget(db, auth.user.id, ids, 'review', reviewId, status);
+    if (!attached.ok) {
+      return errorResponse(400, 'INVALID_MEDIA_ATTACHMENT', attached.error ?? 'Không thể đính kèm media.');
+    }
   }
 
   const stats = await db

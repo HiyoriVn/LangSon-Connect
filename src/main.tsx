@@ -8,6 +8,7 @@ import { AdminDashboardPage } from './admin';
 import { AccountPage, AuthProvider, UserAvatar, useAuth } from './auth';
 import { CommunityForumPage } from './community';
 import { Digital, Explore, Library, Games } from './pages';
+import { FriendsPage, MessagesPage } from './social';
 import './style.css';
 
 const navigation: Page[] = ['home', 'digital', 'explore', 'library', 'games', 'community'];
@@ -79,6 +80,30 @@ function App() {
   const [{ page, params }, setRoute] = useState(readRoute);
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [unreadDm, setUnreadDm] = useState(0);
+
+  useEffect(() => {
+    if (status !== 'authenticated') {
+      setUnreadDm(0);
+      return;
+    }
+    let active = true;
+    const poll = () => {
+      if (document.hidden) return;
+      fetch('/api/messages/unread', { credentials: 'same-origin' })
+        .then(r => (r.ok ? r.json() : null))
+        .then(data => {
+          if (active && data?.ok) setUnreadDm(Number(data.unreadCount ?? 0));
+        })
+        .catch(() => {});
+    };
+    poll();
+    const id = window.setInterval(poll, 15000);
+    return () => {
+      active = false;
+      window.clearInterval(id);
+    };
+  }, [status]);
 
   useEffect(() => {
     function onNavigate() {
@@ -114,16 +139,28 @@ function App() {
           <input type="search" aria-label="Tìm kiếm toàn trang" placeholder="Tìm trên LANGSON CONNECT" value={search} onChange={event => setSearch(event.target.value)} required maxLength={120} />
           <button type="submit">Tìm</button>
         </form>
-        <a className="button account-link" href={route('account')} aria-current={page === 'account' ? 'page' : undefined}>
-          {status === 'authenticated' && user ? (
+        <div className="header-actions">
+          {status === 'authenticated' && user && (
             <>
-              <UserAvatar user={user} size="sm" />
-              <span>@{user.username}</span>
+              <a className="button account-link" href={route('friends')} aria-current={page === 'friends' ? 'page' : undefined}>
+                Bạn bè
+              </a>
+              <a className="button account-link" href={route('messages')} aria-current={page === 'messages' ? 'page' : undefined}>
+                Tin nhắn{unreadDm > 0 ? <span className="unread-badge">{unreadDm}</span> : null}
+              </a>
             </>
-          ) : (
-            <span>Đăng nhập</span>
           )}
-        </a>
+          <a className="button account-link" href={route('account')} aria-current={page === 'account' ? 'page' : undefined}>
+            {status === 'authenticated' && user ? (
+              <>
+                <UserAvatar user={user} size="sm" />
+                <span>@{user.username}</span>
+              </>
+            ) : (
+              <span>Đăng nhập</span>
+            )}
+          </a>
+        </div>
       </div>
     </header>
     <main id="main" tabIndex={-1}>
@@ -139,6 +176,8 @@ function App() {
       {page === 'games' && <Games />}
       {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
       {page === 'community' && <CommunityForumPage />}
+      {page === 'friends' && <FriendsPage />}
+      {page === 'messages' && <MessagesPage params={params} />}
       {page === 'account' && <AccountPage />}
       {page === 'admin' && <AdminDashboardPage />}
     </main>

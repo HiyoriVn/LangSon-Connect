@@ -4,6 +4,7 @@ export type UserStatus = 'active' | 'suspended';
 
 export interface Env {
   DB?: D1Database;
+  MEDIA?: R2Bucket;
   APP_ENV?: string;
   APP_ORIGIN?: string;
   ASSISTANT_ENABLED?: string;
@@ -14,6 +15,11 @@ export interface Env {
   TRANSLATION_API_KEY?: string;
   TRANSLATION_API_URL?: string;
   TRANSLATION_DAILY_QUOTA?: string;
+  TRANSLATION_DAILY_CHAR_LIMIT?: string;
+  TRANSLATION_MONTHLY_CHAR_LIMIT?: string;
+  MESSAGING_ENABLED?: string;
+  MEDIA_USER_QUOTA_BYTES?: string;
+  MEDIA_GLOBAL_QUOTA_BYTES?: string;
 }
 
 export interface DbUser {

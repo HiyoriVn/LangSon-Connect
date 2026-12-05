@@ -33,7 +33,13 @@ Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload
 
 - Các cờ bật/tắt nằm trong `wrangler.toml`:
   - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_DAILY_QUOTA = "2000"`
-  - `TRANSLATION_ENABLED = "false"`, `TRANSLATION_PROVIDER = "unconfigured"`, `TRANSLATION_DAILY_QUOTA = "1000"`
+  - `TRANSLATION_ENABLED = "false"`, `TRANSLATION_PROVIDER = "unconfigured"`, `TRANSLATION_DAILY_QUOTA = "1000"`, `TRANSLATION_DAILY_CHAR_LIMIT = "15000"`, `TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"`
+  - `MESSAGING_ENABLED = "false"` (tắt mặc định vì an toàn người dùng nhỏ tuổi; chỉ bật khi nhóm xác nhận quy trình an toàn)
+- **Kích hoạt Cloudflare R2 (khi người dùng đồng ý bật trên Cloudflare Dashboard)**:
+  1. Mở Cloudflare Dashboard → **R2 Object Storage** → bật R2 cho tài khoản (gói Free có 10 GB/tháng, cần xác nhận phương thức thanh toán trên Dashboard).
+  2. Tạo bucket riêng cho preview: `npx wrangler r2 bucket create langson-connect-media-preview` (không bật Public Access cho bucket).
+  3. Bỏ chú thích khối `[[r2_buckets]]` (`binding = "MEDIA"`) trong `wrangler.toml` và deploy lại.
+  4. Khi kiểm thử cục bộ không cần bật R2 từ xa: chạy `npx wrangler pages dev dist --r2=MEDIA=langson-connect-media-preview`.
 - Khi nhóm có tài khoản dịch vụ dịch thuật hợp lệ (ví dụ Google Cloud Translation v2 hoặc LibreTranslate tự vận hành):
   1. Đặt secret `TRANSLATION_API_KEY` (và `TRANSLATION_API_URL` nếu dùng LibreTranslate) trong Cloudflare Pages Settings → Environment variables (Secret).
   2. Đổi `TRANSLATION_ENABLED = "true"` và `TRANSLATION_PROVIDER = "google-cloud-v2"` (hoặc `"libretranslate"`).

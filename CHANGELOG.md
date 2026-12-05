@@ -1,13 +1,18 @@
 # Lịch sử thay đổi
 
-## v0.4.0-ai-translation — 06/12/2026 (nhánh `feat/ai-translation`)
+## v0.5.0-media-social — 06/12/2026 (nhánh `feat/media-social`)
 
-- Merge `feat/cloudflare-deployment` (`517a2fc`) vào `main`.
-- Xây dựng **Trợ lý Xứ Lạng** (`functions/_lib/assistant.ts`, `functions/api/assistant/chat.ts`, `src/assistant.tsx`): truy xuất dữ liệu đã công bố từ D1 (địa danh, ẩm thực, văn hóa, bài học kỹ năng số, từ điển Tày/Nùng/Dao, cẩm nang an toàn, gợi ý lịch trình) kèm nguồn nội bộ, giới hạn 500 ký tự, rate limit theo IP/tài khoản và quota ngày toàn hệ thống. Không sử dụng Gemini Developer API do điều khoản độ tuổi <18 và không bịa thông tin.
-- Xây dựng kiến trúc **Dịch đa ngôn ngữ** (`functions/_lib/translation.ts`, `functions/api/translation/config.ts`, `functions/api/translation/text.ts`): hỗ trợ provider chính thức (`google-cloud-v2`, `libretranslate`), timeout, quota ngày, xử lý 429/503 và hiển thị trạng thái chưa cấu hình trung thực (503) khi chưa có credential.
-- Nâng cấp giao diện dịch (`src/translation.tsx`): chọn ngôn ngữ nguồn/đích, tự động nhận diện (khi provider hỗ trợ), đảo chiều, sao chép, TTS/STT, **OCR ảnh phía trình duyệt** (`tesseract.js`), **trích xuất PDF/DOCX/TXT phía trình duyệt** (`pdfjs-dist`, `mammoth`) không gửi tệp riêng tư lên server, cùng liên kết Từ điển Tày/Nùng/Dao đã kiểm chứng.
-- Thêm GitHub Actions workflow `.github/workflows/deploy.yml` (CI build/typecheck, Preview deploy qua Wrangler và Production deploy có phê duyệt thủ công với D1 riêng).
-- Cập nhật `wrangler.toml`, `.dev.vars.example`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md` và `DEPLOYMENT.md`.
+- Merge `feat/ai-translation` (`6fcfdc4`) vào `main`.
+- Thêm migration D1 `migrations/0004_media_social_quota.sql` (`media_objects`, `friendships`, `user_blocks`, `conversations`, `direct_messages`, `message_reports`, `usage_quotas`).
+- Triển khai **Cloudflare R2 Media Storage** (`functions/_lib/media.ts`, `functions/api/media/upload.ts`, `functions/api/media/[id].ts`, `functions/api/admin/media/cleanup.ts`, `src/media.tsx`): kiểm tra chữ ký binary thực tế (JPEG/PNG/WebP ≤5 MB, MP4 ≤20 MB), chặn HTML/SVG, nén ảnh & xóa EXIF phía client, cách ly media chưa duyệt, đồng bộ kiểm duyệt với bài viết/đánh giá, hạn mức dung lượng user/hệ thống và dọn media mồ côi.
+- Triển khai **Bạn bè & Chặn** (`functions/api/friends/*`, `src/social.tsx` `#/friends`): tìm kiếm theo username/tên hiển thị (chặn tìm bằng SĐT), gửi/chấp nhận/từ chối/hủy lời mời, hủy kết bạn, chặn/bỏ chặn.
+- Triển khai **Nhắn tin riêng D1/REST** (`functions/api/messages/*`, `functions/api/admin/message-reports.ts`, `src/social.tsx` `#/messages`): tắt mặc định bằng `MESSAGING_ENABLED=false` vì an toàn trẻ em; khi bật chỉ cho bạn bè hai chiều, chỉ văn bản, polling 8s dừng khi tab ẩn, đếm tin chưa đọc trên header, báo cáo tin nhắn và kiểm duyệt chỉ xem tin bị báo cáo có audit log.
+- Nâng cấp **Bảo vệ chi phí dịch thuật nguyên tử** (`functions/_lib/quota.ts`, `functions/api/translation/text.ts`): kiểm tra và trừ quota ký tự nguyên tử trước khi gọi provider (10k/IP/ngày, 20k/user/ngày, 15k/ngày và 450.000 ký tự/tháng toàn hệ thống).
+- Cập nhật `wrangler.toml`, `.dev.vars.example`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `DEPLOYMENT.md`.
+
+## v0.4.0-ai-translation — 06/12/2026 (đã merge vào `main`)
+
+- Xây dựng Trợ lý Xứ Lạng (tra cứu D1 an toàn <18), kiến trúc Dịch đa ngôn ngữ, OCR ảnh (`tesseract.js`), trích xuất PDF/DOCX/TXT phía trình duyệt và GitHub Actions workflow `.github/workflows/deploy.yml`.
 
 ## v0.3.5-cms-cloudflare-preview — 06/12/2026 (đã merge vào `main`)
 

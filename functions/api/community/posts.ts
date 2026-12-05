@@ -8,6 +8,7 @@ import {
 } from '../../_lib/community';
 import type { PostCategory, SafeAuthor } from '../../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../../_lib/http';
+import { attachMediaToTarget, getMediaByTargets } from '../../_lib/media';
 import { consumeRateLimit } from '../../_lib/rateLimit';
 import type { Env, UserRole } from '../../_lib/types';
 
@@ -121,9 +122,20 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     .all<PostRow>();
 
   const total = Number(countRow?.total ?? 0);
+  const postRows = rows.results ?? [];
+  const mediaMap = await getMediaByTargets(
+    db,
+    'post',
+    postRows.map(r => r.id),
+    viewerId,
+    isMod,
+  );
   return json({
     ok: true,
-    posts: (rows.results ?? []).map(mapPost),
+    posts: postRows.map(row => ({
+      ...mapPost(row),
+      media: mediaMap.get(row.id) ?? [],
+    })),
     pagination: {
       page,
       limit,
@@ -151,10 +163,12 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     );
   }
 
-  const parsed = await parseJsonBody<{ title?: unknown; content?: unknown; category?: unknown }>(
-    context.request,
-    32 * 1024,
-  );
+  const parsed = await parseJsonBody<{
+    title?: unknown;
+    content?: unknown;
+    category?: unknown;
+    mediaIds?: unknown;
+  }>(context.request, 32 * 1024);
   if (parsed.error) return parsed.error;
   const body = parsed.data!;
 
@@ -186,7 +200,21 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     .bind(id, auth.user.id, titleCheck.value, contentCheck.value, rawCategory, status, nowIso, nowIso)
     .run();
 
-  await logAudit(db, auth.user.id, 'community.post_create', 'post', id, { status, category: rawCategory });
+  if (Array.isArray(body.mediaIds) && body.mediaIds.length > 0) {
+    const ids = body.mediaIds.filter((x): x is string => typeof x === 'string');
+    const attached = await attachMediaToTarget(db, auth.user.id, ids, 'post', id, status);
+    if (!attached.ok) {
+      await db.prepare('DELETE FROM community_posts WHERE id = ?').bind(id).run();
+      return errorResponse(400, 'INVALID_MEDIA_ATTACHMENT', attached.error ?? 'Không thể đính kèm media.');
+    }
+  }
+
+  const attachedMedia = (await getMediaByTargets(db, 'post', [id], auth.user.id, false)).get(id) ?? [];
+  await logAudit(db, auth.user.id, 'community.post_create', 'post', id, {
+    status,
+    category: rawCategory,
+    mediaCount: attachedMedia.length,
+  });
 
   return json(
     {
@@ -210,6 +238,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
         likeCount: 0,
         commentCount: 0,
         likedByMe: false,
+        media: attachedMedia,
       },
     },
     { status: 201 },

@@ -92,6 +92,17 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
       )
       .bind(noteCheck.value || 'Ẩn theo báo cáo vi phạm', auth.user.id, nowIso, nowIso, report.target_id)
       .run();
+
+    if (report.target_type === 'post' || report.target_type === 'review') {
+      await db
+        .prepare(
+          `UPDATE media_objects
+           SET moderation_status = 'hidden', updated_at = ?
+           WHERE target_type = ? AND target_id = ?`,
+        )
+        .bind(nowIso, report.target_type, report.target_id)
+        .run();
+    }
   }
 
   await logAudit(db, auth.user.id, 'admin.report_resolve', 'report', reportId, {

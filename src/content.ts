@@ -12,6 +12,8 @@ export const sections = {
   games: { label: 'Tiện ích', icon: '🎮', description: 'Ôn từ bằng thẻ lật và thử tài nhận diện Xứ Lạng qua ảnh.' },
   community: { label: 'Trợ lý AI & Cộng đồng', icon: '👥', description: 'Diễn đàn chia sẻ, bình luận, đánh giá và cập nhật trợ lý AI.' },
   account: { label: 'Tài khoản', icon: '👤' },
+  friends: { label: 'Bạn bè', icon: '🤝' },
+  messages: { label: 'Tin nhắn', icon: '💬' },
   admin: { label: 'Quản trị', icon: '🛡️' },
   search: { label: 'Kết quả tìm kiếm', icon: '⌕' },
 } as const;

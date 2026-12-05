@@ -10,6 +10,9 @@ ASSISTANT_DAILY_QUOTA = "2000"
 TRANSLATION_ENABLED = "false"
 TRANSLATION_PROVIDER = "unconfigured"
 TRANSLATION_DAILY_QUOTA = "1000"
+TRANSLATION_DAILY_CHAR_LIMIT = "15000"
+TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
+MESSAGING_ENABLED = "false"
 
 [[d1_databases]]
 binding = "DB"
@@ -17,6 +20,12 @@ database_name = "langson-connect-preview"
 database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 preview_database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 migrations_dir = "migrations"
+
+# Enable after activating Cloudflare R2 in Cloudflare Dashboard and creating
+# bucket `langson-connect-media-preview`:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "langson-connect-media-preview"
 
 [env.preview.vars]
 APP_ENV = "preview"
@@ -26,6 +35,9 @@ ASSISTANT_DAILY_QUOTA = "2000"
 TRANSLATION_ENABLED = "false"
 TRANSLATION_PROVIDER = "unconfigured"
 TRANSLATION_DAILY_QUOTA = "1000"
+TRANSLATION_DAILY_CHAR_LIMIT = "15000"
+TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
+MESSAGING_ENABLED = "false"
 
 [[env.preview.d1_databases]]
 binding = "DB"

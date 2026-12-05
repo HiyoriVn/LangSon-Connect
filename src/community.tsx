@@ -4,6 +4,8 @@ import { LangSonAssistant } from './assistant';
 import { ROLE_LABELS, UserAvatar, useAuth } from './auth';
 import type { UserRole } from './auth';
 import { route } from './content';
+import { MediaGallery, MediaUploader } from './media';
+import type { MediaItem } from './media';
 
 type PostCategory = 'hoi-dap' | 'trai-nghiem' | 'chia-se' | 'gop-y';
 
@@ -28,6 +30,7 @@ interface CommunityPost {
   likeCount: number;
   commentCount: number;
   likedByMe: boolean;
+  media?: MediaItem[];
 }
 
 interface CommunityComment {
@@ -226,6 +229,7 @@ export function CommunityForumPage() {
   const [title, setTitle] = useState('');
   const [postCategory, setPostCategory] = useState<PostCategory>('chia-se');
   const [content, setContent] = useState('');
+  const [postMedia, setPostMedia] = useState<MediaItem[]>([]);
   const [saving, setSaving] = useState(false);
   const [formNotice, setFormNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
@@ -294,7 +298,12 @@ export function CommunityForumPage() {
         method,
         headers: { 'Content-Type': 'application/json' },
         credentials: 'same-origin',
-        body: JSON.stringify({ title: title.trim(), category: postCategory, content: content.trim() }),
+        body: JSON.stringify({
+          title: title.trim(),
+          category: postCategory,
+          content: content.trim(),
+          ...(editingId ? {} : { mediaIds: postMedia.map(m => m.id) }),
+        }),
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.ok) {
@@ -312,6 +321,7 @@ export function CommunityForumPage() {
         setEditingId(null);
         setTitle('');
         setContent('');
+        setPostMedia([]);
         setPage(1);
         await loadPosts();
       }
@@ -468,6 +478,7 @@ export function CommunityForumPage() {
                 required
               />
             </label>
+            {!editingId && <MediaUploader items={postMedia} onChange={setPostMedia} />}
             {formNotice && (
               <p className={formNotice.kind === 'error' ? 'form-error' : 'form-ok'} role="status">
                 {formNotice.text}
@@ -578,6 +589,7 @@ export function CommunityForumPage() {
               </div>
               <h2>{post.title}</h2>
               <p className="pre-wrap">{post.content}</p>
+              <MediaGallery items={post.media} />
               {post.moderationNote && post.moderationStatus !== 'approved' && (
                 <p className="muted">
                   <small>Ghi chú kiểm duyệt: {post.moderationNote}</small>

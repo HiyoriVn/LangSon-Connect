@@ -2,6 +2,7 @@ import { getSessionAuth } from '../../_lib/auth';
 import { sanitizeText } from '../../_lib/community';
 import { sha256Hex } from '../../_lib/crypto';
 import { errorResponse, getClientIp, json, parseJsonBody, requireDb } from '../../_lib/http';
+import { consumeAtomicQuota } from '../../_lib/quota';
 import { consumeRateLimit } from '../../_lib/rateLimit';
 import {
   ETHNIC_LANGUAGE_CODES,
@@ -13,6 +14,10 @@ import {
 import type { Env } from '../../_lib/types';
 
 const VALID_CODES = new Set(OFFICIAL_PROVIDER_LANGUAGES.map(l => l.code));
+const IP_DAILY_CHAR_LIMIT = 10_000;
+const USER_DAILY_CHAR_LIMIT = 20_000;
+const DEFAULT_GLOBAL_DAILY_CHAR_LIMIT = 15_000;
+const DEFAULT_GLOBAL_MONTHLY_CHAR_LIMIT = 450_000; // Safely below Google Cloud 500k free tier
 
 export const onRequestPost: PagesFunction<Env> = async context => {
   const cfg = getTranslationConfig(context.env);
@@ -25,27 +30,9 @@ export const onRequestPost: PagesFunction<Env> = async context => {
 
   const auth = await getSessionAuth(db, context.request);
   const ipHash = await sha256Hex(getClientIp(context.request));
-  const today = new Date().toISOString().slice(0, 10);
-  const dailyQuota = Math.max(50, Number(context.env.TRANSLATION_DAILY_QUOTA ?? '1000') || 1000);
-
-  const [ipRate, userRate, globalRate] = await Promise.all([
-    consumeRateLimit(db, `translate:ip:${ipHash}`, 20, 15 * 60, 10 * 60),
-    auth
-      ? consumeRateLimit(db, `translate:user:${auth.user.id}`, 35, 15 * 60, 10 * 60)
-      : Promise.resolve({ allowed: true, retryAfter: 0, remaining: 35 }),
-    consumeRateLimit(db, `global:translate:${today}`, dailyQuota, 24 * 60 * 60, 60 * 60),
-  ]);
-
-  if (!ipRate.allowed || !userRate.allowed || !globalRate.allowed) {
-    const retryAfter = Math.max(ipRate.retryAfter, userRate.retryAfter, globalRate.retryAfter);
-    return errorResponse(
-      429,
-      'RATE_LIMITED',
-      'Bạn đã gửi quá nhiều yêu cầu dịch hoặc hệ thống đã đạt giới hạn trong ngày. Vui lòng thử lại sau.',
-      { retryAfter },
-      { 'Retry-After': String(retryAfter) },
-    );
-  }
+  const now = new Date();
+  const today = now.toISOString().slice(0, 10);
+  const month = now.toISOString().slice(0, 7);
 
   const parsed = await parseJsonBody<{ text?: unknown; source?: unknown; target?: unknown }>(
     context.request,
@@ -80,6 +67,78 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(400, 'SAME_LANGUAGE', 'Ngôn ngữ nguồn và ngôn ngữ đích phải khác nhau.');
   }
 
+  // Request-count rate limit
+  const [ipRate, userRate] = await Promise.all([
+    consumeRateLimit(db, `translate:ip:${ipHash}`, 20, 15 * 60, 10 * 60),
+    auth
+      ? consumeRateLimit(db, `translate:user:${auth.user.id}`, 35, 15 * 60, 10 * 60)
+      : Promise.resolve({ allowed: true, retryAfter: 0, remaining: 35 }),
+  ]);
+
+  if (!ipRate.allowed || !userRate.allowed) {
+    const retryAfter = Math.max(ipRate.retryAfter, userRate.retryAfter);
+    return errorResponse(
+      429,
+      'RATE_LIMITED',
+      'Bạn đã gửi quá nhiều yêu cầu dịch trong thời gian ngắn. Vui lòng thử lại sau.',
+      { retryAfter },
+      { 'Retry-After': String(retryAfter) },
+    );
+  }
+
+  // Atomic character-based cost protection checked BEFORE calling provider
+  const charCount = textCheck.value.length;
+  const globalDailyLimit =
+    Number(context.env.TRANSLATION_DAILY_CHAR_LIMIT ?? DEFAULT_GLOBAL_DAILY_CHAR_LIMIT) ||
+    DEFAULT_GLOBAL_DAILY_CHAR_LIMIT;
+  const globalMonthlyLimit =
+    Number(context.env.TRANSLATION_MONTHLY_CHAR_LIMIT ?? DEFAULT_GLOBAL_MONTHLY_CHAR_LIMIT) ||
+    DEFAULT_GLOBAL_MONTHLY_CHAR_LIMIT;
+
+  const monthlyQuota = await consumeAtomicQuota(db, `translate:chars:month:${month}`, charCount, globalMonthlyLimit);
+  if (!monthlyQuota.allowed) {
+    return errorResponse(
+      429,
+      'MONTHLY_CHAR_QUOTA_EXCEEDED',
+      'Hệ thống dịch đã đạt hạn mức ký tự miễn phí trong tháng này để tránh phát sinh chi phí ngoài dự kiến.',
+    );
+  }
+
+  const dailyQuota = await consumeAtomicQuota(db, `translate:chars:day:${today}`, charCount, globalDailyLimit);
+  if (!dailyQuota.allowed) {
+    return errorResponse(
+      429,
+      'DAILY_CHAR_QUOTA_EXCEEDED',
+      'Hệ thống dịch đã đạt hạn mức ký tự trong ngày hôm nay. Vui lòng quay lại vào ngày mai.',
+    );
+  }
+
+  const ipCharQuota = await consumeAtomicQuota(
+    db,
+    `translate:chars:ip:${ipHash}:${today}`,
+    charCount,
+    IP_DAILY_CHAR_LIMIT,
+  );
+  if (!ipCharQuota.allowed) {
+    return errorResponse(429, 'IP_CHAR_QUOTA_EXCEEDED', 'Thiết bị của bạn đã đạt hạn mức ký tự dịch trong ngày.');
+  }
+
+  if (auth) {
+    const userCharQuota = await consumeAtomicQuota(
+      db,
+      `translate:chars:user:${auth.user.id}:${today}`,
+      charCount,
+      USER_DAILY_CHAR_LIMIT,
+    );
+    if (!userCharQuota.allowed) {
+      return errorResponse(
+        429,
+        'USER_CHAR_QUOTA_EXCEEDED',
+        'Tài khoản của bạn đã đạt hạn mức ký tự dịch trong ngày.',
+      );
+    }
+  }
+
   try {
     const result = await translateWithProvider(context.env, {
       text: textCheck.value,
@@ -92,6 +151,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
       detectedSourceLanguage: result.detectedSourceLanguage ?? (source === 'auto' ? undefined : source),
       targetLanguage: target,
       provider: result.provider,
+      charsUsed: charCount,
     });
   } catch (err) {
     if (err instanceof ProviderError) {

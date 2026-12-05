@@ -13,8 +13,13 @@ ASSISTANT_DAILY_QUOTA=2000
 TRANSLATION_ENABLED=false
 TRANSLATION_PROVIDER=unconfigured
 TRANSLATION_DAILY_QUOTA=1000
+TRANSLATION_DAILY_CHAR_LIMIT=15000
+TRANSLATION_MONTHLY_CHAR_LIMIT=450000
 # TRANSLATION_API_KEY=replace-with-secret-in-cloudflare
 # TRANSLATION_API_URL=https://your-libretranslate-instance.example
+
+# Private messaging feature flag (disabled by default for child safety until safety procedures are confirmed)
+MESSAGING_ENABLED=false
 
 # Optional: explicit allowed origin for CSRF checks in non-standard proxy setups
 # APP_ORIGIN=http://localhost:8788
