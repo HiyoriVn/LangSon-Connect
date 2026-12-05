@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "language": "Tày",
+    "term": "ằm u, má",
+    "meaning": "từ xưng hô gọi mẹ",
+    "example": "ằm u pây héc việc – Mẹ đi làm việc.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 2,
+    "language": "Tày",
+    "term": "rườn, slườn, lườn",
+    "meaning": "nhà",
+    "example": "rườn lầu mì slắng – Nhà tôi có vườn.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 3,
+    "language": "Tày",
+    "term": "slon, xon, thon",
+    "meaning": "học",
+    "example": "slon chữ Tày – Học chữ Tày.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 4,
+    "language": "Tày",
+    "term": "Cần",
+    "meaning": "người",
+    "example": "cần Tày – Người Tày.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 5,
+    "language": "Tày",
+    "term": "chin",
+    "meaning": "ăn",
+    "example": "chin khẩu – Ăn cơm.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 6,
+    "language": "Tày",
+    "term": "Chiềng",
+    "meaning": "thưa",
+    "example": "chiềng pù, chiềng má – Thưa ông, thưa mẹ.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 7,
+    "language": "Tày",
+    "term": "dú",
+    "meaning": "ở",
+    "example": "dú rườn – Ở nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 8,
+    "language": "Tày",
+    "term": "Đạ",
+    "meaning": "đã",
+    "example": "đạ chin khẩu – Đã ăn cơm.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 9,
+    "language": "Tày",
+    "term": "Đá",
+    "meaning": "chửi, mắng",
+    "example": "đá cần – Mắng người.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 10,
+    "language": "Tày",
+    "term": "fạ, phạ",
+    "meaning": "trời",
+    "example": "fạ sáng – Trời sáng.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 11,
+    "language": "Tày",
+    "term": "phôn, phân",
+    "meaning": "mưa",
+    "example": "phôn tò – Mưa rơi.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 12,
+    "language": "Tày",
+    "term": "Nắm",
+    "meaning": "không",
+    "example": "nắm pây – Không đi.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 13,
+    "language": "Tày",
+    "term": "Po",
+    "meaning": "bố, cha",
+    "example": "po lầu – Bố tôi.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 14,
+    "language": "Tày",
+    "term": "Nòn",
+    "meaning": "ngủ",
+    "example": "nòn lạp – Ngủ say.",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 15,
+    "language": "Tày",
+    "term": "Pây",
+    "meaning": "đi",
+    "example": "pây chợ – Đi chợ",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 16,
+    "language": "Tày",
+    "term": "Noọng",
+    "meaning": "em",
+    "example": "noọng slon – Em học",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 17,
+    "language": "Tày",
+    "term": "Mì",
+    "meaning": "có",
+    "example": "mì nặm – Có nước",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 18,
+    "language": "Tày",
+    "term": "Đảy",
+    "meaning": "được",
+    "example": "hết đảy – Làm được",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 19,
+    "language": "Tày",
+    "term": "Phuối",
+    "meaning": "nói",
+    "example": "phuối cằm Tày – Nói tiếng Tày",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 20,
+    "language": "Tày",
+    "term": "Nặm",
+    "meaning": "nước",
+    "example": "kin nặm – Uống nước",
+    "status": "pending_review",
+    "source": "Tiếng Tày (Nguồn : https://forum.freemdict.com/uploads/short-url/yg5MfK4mCYqoyD9nvTZz9OM4biC.pdf)"
+  },
+  {
+    "id": 21,
+    "language": "Nùng",
+    "term": "gỏ",
+    "meaning": "tôi, tớ",
+    "example": "gỏ đi lườn – Tôi về nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 22,
+    "language": "Nùng",
+    "term": "nỉ",
+    "meaning": "cậu, anh",
+    "example": "nỉ kíhn khẩu – Cậu ăn cơm.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 23,
+    "language": "Nùng",
+    "term": "đày",
+    "meaning": "được",
+    "example": "héc đày – Làm được.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 24,
+    "language": "Nùng",
+    "term": "non",
+    "meaning": "nằm, ngủ",
+    "example": "non dú lườn – Ngủ ở nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 25,
+    "language": "Nùng",
+    "term": "slón",
+    "meaning": "dạy",
+    "example": "slón cằm Nùng – Dạy tiếng Nùng.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 26,
+    "language": "Nùng",
+    "term": "hảhn",
+    "meaning": "thấy",
+    "example": "hảhn cưhn – Thấy người.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 27,
+    "language": "Nùng",
+    "term": "dú",
+    "meaning": "ở",
+    "example": "dú lườn – Ở nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 28,
+    "language": "Nùng",
+    "term": "kíhn",
+    "meaning": "ăn",
+    "example": "kíhn nặm – Uống nước / ăn uống.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 29,
+    "language": "Nùng",
+    "term": "đi",
+    "meaning": "mừa",
+    "example": "đi lườn – Về nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 30,
+    "language": "Nùng",
+    "term": "mỏ",
+    "meaning": "nồi",
+    "example": "mỏ nặm – Nồi nước.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 31,
+    "language": "Nùng",
+    "term": "cưhn",
+    "meaning": "người",
+    "example": "cưhn Nùng – Người Nùng.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 32,
+    "language": "Nùng",
+    "term": "fay",
+    "meaning": "bếp, lửa",
+    "example": "nặm fay – Nước lửa / bếp lửa.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 33,
+    "language": "Nùng",
+    "term": "lán",
+    "meaning": "con cháu",
+    "example": "lán gỏ – Con cháu tôi.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 34,
+    "language": "Nùng",
+    "term": "pí",
+    "meaning": "năm",
+    "example": "pí mài – Năm mới.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 35,
+    "language": "Nùng",
+    "term": "mỏ",
+    "meaning": "nồi",
+    "example": "mỏ khẩu – Nồi cơm.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 36,
+    "language": "Nùng",
+    "term": "mử",
+    "meaning": "mợ",
+    "example": "mử gỏ – Mợ tôi.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 37,
+    "language": "Nùng",
+    "term": "mìa",
+    "meaning": "vợ",
+    "example": "mìa gỏ – Vợ tôi.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 38,
+    "language": "Nùng",
+    "term": "ray",
+    "meaning": "ruộng",
+    "example": "pây ray – Đi ruộng.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 39,
+    "language": "Nùng",
+    "term": "rằng",
+    "meaning": "ổ",
+    "example": "rằng kày – Ổ gà.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 40,
+    "language": "Nùng",
+    "term": "sện",
+    "meaning": "rẻ",
+    "example": "sện lứ – Rẻ lắm.",
+    "status": "pending_review",
+    "source": "Tiếng Nùng (Nguồn:https://vi.wikipedia.org/wiki/Ti%E1%BA%BFng_N%C3%B9ng)"
+  },
+  {
+    "id": 41,
+    "language": "Dao",
+    "term": "pả",
+    "meaning": "bố",
+    "example": "pả dia – Bố tôi.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 42,
+    "language": "Dao",
+    "term": "mạ",
+    "meaning": "mẹ",
+    "example": "mạ tẩu – Mẹ làm.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 43,
+    "language": "Dao",
+    "term": "pị",
+    "meaning": "anh",
+    "example": "pị hốp vuôm – Anh uống nước.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 44,
+    "language": "Dao",
+    "term": "tọ",
+    "meaning": "chị",
+    "example": "tọ ỏi mìn – Chị muốn đi.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 45,
+    "language": "Dao",
+    "term": "dia",
+    "meaning": "tôi",
+    "example": "dia mìn hản – Tôi đi chợ.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 46,
+    "language": "Dao",
+    "term": "mài",
+    "meaning": "có",
+    "example": "dia mài nhàn – Tôi có tiền.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 47,
+    "language": "Dao",
+    "term": "pua",
+    "meaning": "chúng tôi",
+    "example": "pua mìn púau – Chúng tôi về nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 48,
+    "language": "Dao",
+    "term": "sịa ton",
+    "meaning": "cô gái",
+    "example": "sịa ton mìn hản – Cô gái đi chợ.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 49,
+    "language": "Dao",
+    "term": "miền chặng",
+    "meaning": "con trai",
+    "example": "miền chặng ỏi puẩy – Con trai muốn ngủ.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 50,
+    "language": "Dao",
+    "term": "púau",
+    "meaning": "nhà",
+    "example": "mìn púau – Về nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 51,
+    "language": "Dao",
+    "term": "mìn",
+    "meaning": "đi",
+    "example": "mìn hản – Đi chợ.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 52,
+    "language": "Dao",
+    "term": "tẩu",
+    "meaning": "làm",
+    "example": "tẩu đày – Làm được.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 53,
+    "language": "Dao",
+    "term": "mài",
+    "meaning": "có",
+    "example": "mạ mài vuôm – Mẹ có nước.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 54,
+    "language": "Dao",
+    "term": "ỏi",
+    "meaning": "muốn",
+    "example": "ỏi nhiện – Muốn ăn.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 55,
+    "language": "Dao",
+    "term": "puẩy",
+    "meaning": "ngủ",
+    "example": "puẩy dú púau – Ngủ ở nhà.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 56,
+    "language": "Dao",
+    "term": "hốp",
+    "meaning": "uống",
+    "example": "hốp vuôm – Uống nước.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 57,
+    "language": "Dao",
+    "term": "vuôm",
+    "meaning": "nước",
+    "example": "hốp vuôm – Uống nước.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 58,
+    "language": "Dao",
+    "term": "nhiện",
+    "meaning": "ăn",
+    "example": "pua nhiện – Chúng tôi ăn.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 59,
+    "language": "Dao",
+    "term": "nhàn",
+    "meaning": "tiền",
+    "example": "pả mài nhàn – Bố có tiền.",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  },
+  {
+    "id": 60,
+    "language": "Dao",
+    "term": "hản",
+    "meaning": "chợ",
+    "example": "mìn hản – Đi chợ",
+    "status": "pending_review",
+    "source": "Tiếng Dao (https://youtu.be/d9YpRN4XciY?si=3u14B7T49mde0wuF )"
+  }
+]

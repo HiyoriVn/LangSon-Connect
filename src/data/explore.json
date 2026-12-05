@@ -1,0 +1,355 @@
+{
+  "places": [
+    {
+      "id": "mau-son",
+      "title": "Khu du lịch Đỉnh Mẫu Sơn",
+      "subtitle": "Nóc nhà Xứ Lạng • Độ cao 1.541m (Huyện Lộc Bình)",
+      "image": "/assets/mau-son.jpg",
+      "summary": "Quần thể hơn 80 ngọn núi lớn nhỏ quanh năm mây phủ, khí hậu ôn đới mát mẻ và mùa đông có thể xuất hiện băng tuyết kỳ thú.",
+      "meaning": "Mẫu Sơn không chỉ là thiên đường nghỉ dưỡng sinh thái với những biệt thự cổ kính rêu phong mà còn là nơi sinh sống lâu đời của đồng bào Dao Đỏ, nổi tiếng với bài thuốc tắm lá rừng, rượu Mẫu Sơn chưng cất từ men lá và chè tuyết shan cổ thụ.",
+      "highlights": [
+        "Chinh phục đỉnh Phia Po (1.541m)",
+        "Tắm lá thuốc người Dao Đỏ",
+        "Thưởng thức rượu Mẫu Sơn & gà sáu cựa"
+      ],
+      "status": "pending_review",
+      "imageSource": "Mã nguồn và bản mẫu/Ảnh_logo/du-lich-mau-son-ivivu-1.jpg"
+    },
+    {
+      "id": "tam-thanh",
+      "title": "Quần thể Danh thắng Động Tam Thanh – Nhị Thanh & Nàng Tô Thị",
+      "subtitle": "Đệ nhất Bát cảnh Xứ Lạng • TP. Lạng Sơn",
+      "image": "/assets/tam-thanh.jpg",
+      "summary": "Hệ thống hang động karst kỳ ảo gắn liền với chùa Tam Thanh cổ kính, bia khắc của danh nhân Ngô Thì Sĩ và tượng đá Nàng Tô Thị bồng con chờ chồng.",
+      "meaning": "Biểu tượng bất tử của lòng thủy chung son sắt và vẻ đẹp sơn thủy hữu tình xứ Lạng, được Ngô Thì Sĩ ca ngợi trong \"Trấn Doanh bát cảnh\" từ thế kỷ XVIII.",
+      "highlights": [
+        "Chiêm bái Chùa Tam Thanh trong hang động",
+        "Ngắm tượng Nàng Tô Thị trên đỉnh núi",
+        "Khám phá động Nhị Thanh & suối Ngọc Tuyền"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/động Tam Thanh.jpg"
+    },
+    {
+      "id": "thanh-nha-mac",
+      "title": "Di tích Lịch sử Thành Nhà Mạc",
+      "subtitle": "Pháo đài quân sự thế kỷ XVI • Phường Tam Thanh, TP. Lạng Sơn",
+      "image": "/assets/thanh-nha-mac.jpg",
+      "summary": "Những bức tường thành bằng đá ong và đá hộc vắt ngang qua các hẻm núi hiểm trở, tựa như \"Vạn Lý Trường Thành thu nhỏ\" giữa lòng thành phố.",
+      "meaning": "Phản ánh nghệ thuật kiến trúc quân sự phòng thủ độc đáo thời nhà Mạc (thế kỷ XVI). Từ đỉnh thành có thể phóng tầm mắt ngắm trọn toàn cảnh thành phố Lạng Sơn thơ mộng.",
+      "highlights": [
+        "Check-in cổng thành đá cổ kính",
+        "Ngắm toàn cảnh TP. Lạng Sơn từ trên cao",
+        "Tìm hiểu lịch sử triều Mạc tại biên ải"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Thành nhà Mạc.jpg"
+    },
+    {
+      "id": "bac-son",
+      "title": "Thung lũng Bắc Sơn & Đỉnh Nà Lay",
+      "subtitle": "Vùng đất Cách mạng & Mùa vàng bất tận • Huyện Bắc Sơn",
+      "image": "/assets/bac-son.jpg",
+      "summary": "Thung lũng bằng phẳng được bao bọc bởi những dãy núi đá vôi trùng điệp cùng cánh đồng lúa chín vàng óng ả và dòng sông uốn lượn.",
+      "meaning": "Là cái nôi của nền văn hóa khảo cổ Bắc Sơn thời tiền sử và nơi diễn ra Cuộc khởi nghĩa Bắc Sơn oanh liệt (27/9/1940). Làng du lịch cộng đồng Quỳnh Sơn tại đây giữ nguyên vẹn hàng trăm ngôi nhà sàn truyền thống của người Tày.",
+      "highlights": [
+        "Săn mây và ngắm bình minh trên đỉnh Nà Lay",
+        "Trải nghiệm homestay nhà sàn làng Quỳnh Sơn",
+        "Tham quan Bảo tàng Khởi nghĩa Bắc Sơn"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/núi Nà Lay.jpg"
+    },
+    {
+      "id": "huu-nghi",
+      "title": "Cửa khẩu Quốc tế Hữu Nghị & Cột mốc 1116",
+      "subtitle": "Điểm khởi đầu tuyến hành lang kinh tế Nam Ninh – Lạng Sơn – Hà Nội",
+      "image": "/assets/huu-nghi.jpg",
+      "summary": "Cửa khẩu quốc tế trọng điểm nối liền Việt Nam và Trung Quốc, nơi đặt Cột mốc chủ quyền quốc gia số 1116 uy nghi.",
+      "meaning": "Biểu tượng của tình hữu nghị, hợp tác giao thương quốc tế và khẳng định chủ quyền thiêng liêng nơi địa đầu Tổ quốc (Km0 Quốc lộ 1A).",
+      "highlights": [
+        "Chụp ảnh lưu niệm tại Cột mốc 1116",
+        "Tham quan Tòa nhà Cửa khẩu Quốc tế Hữu Nghị",
+        "Trải nghiệm giao thương biên mậu sôi động"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/cửa khẩu Quốc tế Hữu Nghị.jpg"
+    },
+    {
+      "id": "chi-lang",
+      "title": "Khu Di tích Lịch sử Ải Chi Lăng",
+      "subtitle": "Bức tường thành bằng núi non • Huyện Chi Lăng",
+      "image": "/assets/chi-lang.jpg",
+      "summary": "Thung lũng hẹp dài gần 20km kẹp giữa núi Cai Kinh và dãy núi Bảo Đài với địa thế hiểm yếu bậc nhất lịch sử giữ nước.",
+      "meaning": "Ghi dấu những chiến công hiển hách của dân tộc Việt Nam đánh tan quân xâm lược qua các triều đại Lý, Trần, Lê, đặc biệt là chiến thắng Chi Lăng năm 1427 chém đầu tướng Liễu Thăng.",
+      "highlights": [
+        "Tham quan Đền Chi Lăng & Núi Mặt Quỷ",
+        "Tìm hiểu chiến thuật phục binh của nghĩa quân Lam Sơn",
+        "Thưởng thức đặc sản Na Chi Lăng nổi tiếng"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Ải Chi Lăng.jpg"
+    },
+    {
+      "id": "ky-cung-ky-lua",
+      "title": "Đền Kỳ Cùng, Chùa Thành & Phố đi bộ Kỳ Lừa",
+      "subtitle": "Không gian văn hóa tâm linh & ẩm thực đêm • TP. Lạng Sơn",
+      "image": "/assets/ky-cung-ky-lua.jpg",
+      "summary": "Đền Kỳ Cùng nằm soi bóng bên dòng sông Kỳ Cùng chảy ngược độc đáo, kết nối với Chùa Thành cổ kính và Phố đi bộ Kỳ Lừa nhộn nhịp.",
+      "meaning": "Nơi hội tụ tinh hoa tín ngưỡng và giao lưu văn hóa của nhân dân các dân tộc Xứ Lạng, đặc biệt sôi động vào dịp lễ hội đầu xuân và các tối cuối tuần.",
+      "highlights": [
+        "Dạo bước bên dòng sông Kỳ Cùng chảy ngược",
+        "Khám phá ẩm thực đêm Phố đi bộ Kỳ Lừa",
+        "Chiêm bái ngôi chùa có hệ thống tượng đồng lớn nhất Việt Nam"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/đền Kỳ Cùng.jpg"
+    },
+    {
+      "id": "dang-mo",
+      "title": "Thác Đăng Mò (Mũi Bò)",
+      "subtitle": "Tuyệt tác thiên nhiên giữa đại ngàn • Huyện Bình Gia",
+      "image": "/assets/dang-mo.jpg",
+      "summary": "Dòng thác tung bọt trắng xóa trải dài qua nhiều tầng đá phủ rêu xanh mướt giữa cánh rừng nguyên sinh mát lành.",
+      "meaning": "Điểm đến du lịch sinh thái hoang sơ, giúp du khách hòa mình vào thiên nhiên trong lành và tìm hiểu đời sống văn hóa người Tày, Nùng huyện Bình Gia.",
+      "highlights": [
+        "Tắm suối, dã ngoại bên thác nước 3 tầng",
+        "Check-in cầu treo bắc qua suối",
+        "Thưởng thức cá suối nướng và xôi cẩm"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/thác Đăng Mò.jpg"
+    }
+  ],
+  "food": [
+    {
+      "id": "vit-quay",
+      "title": "Vịt quay Lạng Sơn (Quay lá mắc mật)",
+      "subtitle": "Tinh hoa ẩm thực trứ danh số 1 Xứ Lạng",
+      "image": null,
+      "summary": "Vịt bầu Thất Khê được nhồi lá mắc mật tươi, mật ong rừng và gia vị bí truyền rồi quay trên than hoa cho lớp da vàng ruộm, giòn tan.",
+      "meaning": "Thể hiện sự khéo léo trong nghệ thuật tẩm ướp của người Tày, Nùng với hương thơm nồng nàn đặc trưng của lá mắc mật – loại cây gia vị quý chỉ vùng núi đá vôi Lạng Sơn mới cho hương vị đậm đà nhất.",
+      "highlights": [
+        "Da giòn màu cánh gián, thịt ngọt mềm không ngấy",
+        "Chấm cùng nước xì dầu mắc mật pha tỏi ớt",
+        "Món ăn không thể thiếu trong dịp lễ Tết, đãi khách quý"
+      ],
+      "status": "pending_review"
+    },
+    {
+      "id": "pho-chua",
+      "title": "Phở chua Lạng Sơn",
+      "subtitle": "Sự hòa quyện tinh tế của hơn 10 nguyên liệu",
+      "image": "/assets/pho-chua.png",
+      "summary": "Bánh phở dẻo mềm trộn cùng thịt xá xíu, khoai lang thái sợi chiên giòn, gan lợn rán, lạc rang, dưa chuột và nước sốt chua ngọt đậm đà.",
+      "meaning": "Mang triết lý cân bằng âm dương trong ẩm thực Xứ Lạng: vị chua thanh của giấm đường hòa cùng vị bùi của lạc, béo của thịt và thơm nồng của rau húng, hành phi.",
+      "highlights": [
+        "Thưởng thức ngon nhất vào mùa hè và tiết trời thu",
+        "Nước sốt sánh mịn nấu theo công thức gia truyền",
+        "Ăn kèm lạp xưởng Lạng Sơn và rau thơm"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/phở chua.png"
+    },
+    {
+      "id": "khau-nhuc",
+      "title": "Khâu nhục (Nằm khâu)",
+      "subtitle": "Món ngon cầu kỳ trong cỗ cưới, lễ hội",
+      "image": "/assets/khau-nhuc.png",
+      "summary": "Thịt ba chỉ lợn được châm bì, chiên vàng, tẩm ướp húng lìu, địa liền, tàu soi và hấp cách thủy suốt 4–5 tiếng đồng hồ.",
+      "meaning": "\"Khâu nhục\" có nghĩa là hấp nhừ. Món ăn biểu trưng cho sự sung túc, đoàn viên và lòng hiếu khách nồng hậu của đồng bào Lạng Sơn trong các dịp trọng đại.",
+      "highlights": [
+        "Miếng thịt mềm tan trong miệng nhưng không nát",
+        "Hương thơm đặc trưng của lá tàu soi muối mặn",
+        "Ăn kèm cơm nóng hoặc bánh mì đều tuyệt hảo"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/khâu nhục.png"
+    },
+    {
+      "id": "banh-ngai",
+      "title": "Bánh ngải (Pẻng ngải)",
+      "subtitle": "Món bánh truyền thống gắn với Tết Thanh Minh của người Tày",
+      "image": "/assets/banh-ngai.png",
+      "summary": "Làm từ gạo nếp nương giã nhuyễn với lá ngải cứu non đã luộc kỹ cùng nước tro bếp, nhân vừng đen trộn đường phên ngọt thanh.",
+      "meaning": "Không chỉ là món bánh dẻo thơm thanh mát, bánh ngải còn là vị thuốc dân gian giúp giải nhiệt, tốt cho tiêu hóa và thể hiện lòng biết ơn tổ tiên của người Tày.",
+      "highlights": [
+        "Màu xanh ngọc tự nhiên của lá ngải cứu",
+        "Vị dẻo bùi, ngọt dịu, hoàn toàn không ngán",
+        "Biểu tượng văn hóa ẩm thực ngày Thanh Minh"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh ngải.png"
+    },
+    {
+      "id": "banh-cuon-trung",
+      "title": "Bánh cuốn trứng Lạng Sơn & Bánh coóng phù",
+      "subtitle": "Hương vị ấm áp buổi sớm mai phố núi",
+      "image": "/assets/banh-cuon-trung.jpg",
+      "summary": "Bánh cuốn tráng mỏng đập thêm lòng đỏ trứng gà lòng đào béo ngậy, chan nước dùng xương ninh rắc thịt băm; cùng món bánh coóng phù nóng hổi mùa đông.",
+      "meaning": "Thể hiện nét văn hóa ẩm thực ấm áp, gần gũi giúp xua tan cái se lạnh đặc trưng của vùng biên cương Lạng Sơn.",
+      "highlights": [
+        "Nước chấm ninh từ xương ống ngọt thanh",
+        "Ăn kèm măng ớt ngâm quả mắc mật Lạng Sơn",
+        "Bánh coóng phù gừng ấm áp vào mùa đông"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh cuốn trứng.jpg"
+    },
+    {
+      "id": "na-chi-lang",
+      "title": "Na Chi Lăng & Hồng không hạt Bảo Lâm",
+      "subtitle": "Đặc sản trái cây vùng núi đá vôi",
+      "image": "/assets/na-chi-lang.jpg",
+      "summary": "Những trái na mắt mở to, cùi dày ngọt lịm mọc trên vách núi đá vôi Chi Lăng cùng hồng không hạt Bảo Lâm giòn ngọt.",
+      "meaning": "Thành quả lao động cần cù của người nông dân Lạng Sơn chinh phục núi đá, trở thành thương hiệu nông sản sạch nổi tiếng cả nước.",
+      "highlights": [
+        "Na Dai Chi Lăng có chỉ dẫn địa lý quốc gia",
+        "Hồng Bảo Lâm giòn tan, không hạt, vị ngọt thanh",
+        "Quà biếu ý nghĩa khi đến thăm Lạng Sơn"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/na chi lăng.jpg"
+    }
+  ],
+  "costume": [
+    {
+      "id": "ao-cham-tay",
+      "title": "Trang phục Truyền thống Dân tộc Tày",
+      "subtitle": "Vẻ đẹp mộc mạc, thanh lịch của sắc chàm núi rừng",
+      "image": "/assets/ao-cham-tay.jpg",
+      "summary": "Gồm áo cánh, áo dài năm thân nhuộm chàm tự nhiên, quần chân què, thắt lưng vải xanh/hồng cùng khăn đội đầu và trang sức bạc.",
+      "meaning": "Màu chàm tượng trưng cho sự thủy chung, giản dị và hòa hợp với thiên nhiên núi rừng. Trang phục không thêu thùa cầu kỳ mà tôn lên nét duyên dáng, đoan trang của người phụ nữ Tày.",
+      "highlights": [
+        "Vải bông tự dệt và nhuộm chàm thủ công",
+        "Phụ kiện vòng cổ, xà tích bạc sáng bóng",
+        "Thường mặc trong lễ hội Lồng Tồng, hát Then"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Tày /trang-phuc-nguoi-tay-lang-son-ivivu-3-768x576.jpg"
+    },
+    {
+      "id": "trang-phuc-nung",
+      "title": "Trang phục Dân tộc Nùng (Nùng Phàn Slình, Nùng Cháo)",
+      "subtitle": "Nét khỏe khoắn, tinh tế với khăn vấn và dây xà tích",
+      "image": "/assets/trang-phuc-nung.webp",
+      "summary": "Áo chàm ngắn hoặc lửng cài cúc vải bên nách phải, ống tay rộng có viền vải khác màu, kết hợp khăn vấn đội đầu vuông vắn.",
+      "meaning": "Phản ánh đức tính cần cù, chất phác và tinh thần đoàn kết cộng đồng bền chặt của người Nùng xứ Lạng. Các chi tiết bạc trên áo còn mang ý nghĩa cầu bình an, xua đuổi tà khí.",
+      "highlights": [
+        "Áo cài khuy vải thủ công bên sườn phải",
+        "Khăn vấn đầu tạo hình chữ Nhân độc đáo",
+        "Túi vải chàm thêu hoa văn tinh xảo"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Nùng/Nùng Phàn Slình.webp"
+    },
+    {
+      "id": "trang-phuc-dao",
+      "title": "Trang phục Dân tộc Dao (Dao Đỏ & Dao Thanh Y)",
+      "subtitle": "Kiệt tác nghệ thuật thêu tay rực rỡ sắc màu",
+      "image": "/assets/trang-phuc-dao.jpg",
+      "summary": "Nổi bật với sắc đỏ rực rỡ trên nền chàm đen, hoa văn hình cây thông, dấu chân hổ, chữ Vạn được thêu tay hoàn toàn từ mặt trái vải.",
+      "meaning": "Thể hiện sự khéo léo, kiên nhẫn và niềm tự hào nguồn cội của phụ nữ Dao. Màu đỏ tượng trưng cho hạnh phúc, may mắn và sức sống mãnh liệt trên vùng núi cao Mẫu Sơn, Lộc Bình.",
+      "highlights": [
+        "Kỹ thuật thêu ngược không cần vẽ mẫu trước",
+        "Mũ đội đầu đính tua rua đỏ và hạt cườm bạc",
+        "Di sản văn hóa phi vật thể độc đáo"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Dao/Dao Đỏ.jpg"
+    }
+  ],
+  "festival": [
+    {
+      "id": "long-tong",
+      "title": "Lễ hội Lồng Tồng (Lễ hội Xuống đồng)",
+      "subtitle": "Di sản Văn hóa Phi vật thể Quốc gia • Tháng Giêng Âm lịch",
+      "image": "/assets/long-tong.jpg",
+      "summary": "Lễ hội nông nghiệp lớn nhất đầu xuân của đồng bào Tày, Nùng với nghi thức cúng Thần Nông, cày tịch điền và các trò chơi tung còn, đẩy gậy.",
+      "meaning": "Gửi gắm ước vọng một năm mưa thuận gió hòa, mùa màng bội thu, bản làng bình yên no ấm và thắt chặt tình đoàn kết cộng đồng.",
+      "highlights": [
+        "Nghi thức ném còn cầu may mắn đầu năm",
+        "Giao lưu hát Sli, hát Lượn đối đáp giao duyên",
+        "Mâm cỗ tế lễ với xôi ngũ sắc, lợn quay, bánh khảo"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Lồng Tồng.jpg"
+    },
+    {
+      "id": "ky-cung-ta-phu",
+      "title": "Lễ hội Đền Kỳ Cùng – Tả Phủ",
+      "subtitle": "Lễ hội truyền thống lớn nhất TP. Lạng Sơn (22–27 tháng Giêng)",
+      "image": "/assets/ky-cung-ta-phu.jpg",
+      "summary": "Diễn ra từ ngày 22 đến 27 tháng Giêng với lễ rước kiệu Quan Lớn Tuần Tranh từ Đền Kỳ Cùng lên Đền Tả Phủ và lễ tranh đầu pháo sôi nổi.",
+      "meaning": "Tưởng nhớ công đức của Quan Lớn Tuần Tranh và Tả Đô Đốc Hán Quận Công Thân Công Tài – những bậc tiền nhân có công bảo vệ biên cương và mở mang chợ Kỳ Lừa sầm uất.",
+      "highlights": [
+        "Nghi lễ rước kiệu quy mô hàng vạn người tham dự",
+        "Lễ cướp đầu pháo cầu tài lộc, bình an",
+        "Kết hợp hội Chợ Kỳ Lừa nhộn nhịp suốt 6 ngày đêm"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội đền Kỳ Cùng Tả Phủ.jpg"
+    },
+    {
+      "id": "na-nhem",
+      "title": "Lễ hội Ná Nhèm (Trấn Yên, Bắc Sơn)",
+      "subtitle": "Lễ hội rước \"mặt nhọ\" độc nhất vô nhị • Ngày 15 tháng Giêng",
+      "image": "/assets/na-nhem.jpg",
+      "summary": "Lễ hội dân gian độc đáo của người Tày xã Trấn Yên, tái hiện sự tích đánh giặc giữ làng với nghi thức bôi nhọ mặt và rước lễ vật phồn thực.",
+      "meaning": "Thể hiện tinh thần thượng võ chống giặc ngoại xâm, đồng thời mang triết lý tín ngưỡng phồn thực cầu mong vạn vật sinh sôi nảy nở, con cháu đầy đàn.",
+      "highlights": [
+        "Độc đáo màn bôi nhọ mặt diễn trò đánh giặc",
+        "Di sản văn hóa phi vật thể cấp Quốc gia",
+        "Bảo tồn nguyên vẹn nghi thức cổ truyền"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Ná Nhèm.jpg"
+    },
+    {
+      "id": "hat-then",
+      "title": "Di sản Thực hành Then của người Tày, Nùng, Thái",
+      "subtitle": "Di sản Văn hóa Phi vật thể Đại diện của Nhân loại (UNESCO)",
+      "image": null,
+      "summary": "Loại hình nghệ thuật diễn xướng tổng hợp kết hợp ca hát, âm nhạc cây đàn Tính, múa và nghi lễ tâm linh đặc sắc.",
+      "meaning": "\"Then\" có nghĩa là \"Thiên\" (Trời). Hát Then – Đàn Tính là tiếng lòng của người dân Xứ Lạng gửi tới đất trời cầu bình an, chữa bệnh, chúc phúc và ca ngợi quê hương tươi đẹp.",
+      "highlights": [
+        "Được UNESCO ghi danh năm 2019",
+        "Tiếng đàn Tính 2–3 dây trầm ấm, vang vọng",
+        "Gắn bó mật thiết với đời sống tinh thần xứ Lạng"
+      ],
+      "status": "pending_review"
+    }
+  ],
+  "history": [
+    {
+      "id": "van-hoa-bac-son",
+      "title": "Nền Văn hóa Bắc Sơn – Mai Pha Thời Tiền Sử",
+      "subtitle": "Dấu ấn người Việt cổ cách đây hàng vạn năm",
+      "image": "/assets/van-hoa-bac-son.jpg",
+      "summary": "Lạng Sơn là một trong những cái nôi của loài người với các di chỉ hang động nổi tiếng như Thẩm Khuyên, Thẩm Hai, Kéo Lèng và văn hóa đồ đá mới Bắc Sơn.",
+      "meaning": "Khẳng định bề dày lịch sử cư trú liên tục của cộng đồng cư dân cổ trên mảnh đất Lạng Sơn từ thời đại đồ đá cũ sang thời đại đồ đá mới.",
+      "highlights": [
+        "Di chỉ người vượn Thẩm Khuyên – Thẩm Hai",
+        "Kỹ thuật mài rìu đá đặc trưng Văn hóa Bắc Sơn",
+        "Gốm hoa văn tinh xảo thời Văn hóa Mai Pha"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/văn hóa Bắc Sơn.jpg"
+    },
+    {
+      "id": "phen-dau-to-quoc",
+      "title": "Phên dậu Địa đầu Tổ quốc & Truyền thống Chống giặc Ngoại xâm",
+      "subtitle": "Tấm lá chắn thép bảo vệ giang sơn Đại Việt",
+      "image": "/assets/phen-dau-to-quoc.jpg",
+      "summary": "Trong suốt chiều dài lịch sử dựng nước và giữ nước, Lạng Sơn luôn là tuyến đầu chống ngoại xâm với những chiến công vang dội tại Chi Lăng, Đồng Đăng, Thất Khê.",
+      "meaning": "Hun đúc nên tinh thần yêu nước nồng nàn, ý chí quật cường và tình đoàn kết keo sơn giữa các dân tộc anh em nơi biên cương Tổ quốc.",
+      "highlights": [
+        "Chiến thắng Chi Lăng lịch sử năm 1427",
+        "Khởi nghĩa Bắc Sơn mở đầu phong trào đấu tranh vũ trang (1940)",
+        "Chiến dịch Biên giới Thu – Đông 1950"
+      ],
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/chiến thắng Chi Lăng.jpg"
+    }
+  ]
+}

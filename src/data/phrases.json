@@ -1,0 +1,88 @@
+[
+  {
+    "cat": "1. Chào đón & Hỏi đường đến Lạng Sơn",
+    "items": [
+      {
+        "q_en": "Welcome to Lang Son! How can I help you explore our hometown today?",
+        "q_vi": "Chào mừng bạn đến với Lạng Sơn! Tôi có thể giúp gì cho chuyến khám phá quê hương chúng tôi hôm nay?",
+        "a_en": "Thank you! How do I get from Lang Son City to Mau Son Peak or Tam Thanh Cave?",
+        "a_vi": "Cảm ơn bạn! Tôi đi từ Thành phố Lạng Sơn lên Đỉnh Mẫu Sơn hoặc Động Tam Thanh bằng cách nào?"
+      },
+      {
+        "q_en": "Tam Thanh Cave is right in the city center, just 10 minutes by taxi. Mau Son Peak is about 30 kilometers east of the city.",
+        "q_vi": "Động Tam Thanh nằm ngay trung tâm thành phố, chỉ mất 10 phút đi taxi. Đỉnh Mẫu Sơn cách thành phố khoảng 30 km về phía Đông.",
+        "a_en": "Is the road to Huu Nghi International Border Gate easy to travel?",
+        "a_vi": "Đường đi tới Cửa khẩu Quốc tế Hữu Nghị có dễ di chuyển không?"
+      },
+      {
+        "q_en": "Yes, very convenient! You can take National Highway 1A north for about 17 kilometers to reach Milestone 1116 at Huu Nghi Border Gate.",
+        "q_vi": "Rất thuận tiện ạ! Bạn đi theo Quốc lộ 1A về phía Bắc khoảng 17 km là tới Cột mốc 1116 tại Cửa khẩu Quốc tế Hữu Nghị.",
+        "a_en": "Where is the best place to watch the sunrise and clouds in Bac Son Valley?",
+        "a_vi": "Nơi nào đẹp nhất để ngắm bình minh và săn mây ở Thung lũng Bắc Sơn?"
+      }
+    ]
+  },
+  {
+    "cat": "2. Ẩm thực & Đặc sản Xứ Lạng",
+    "items": [
+      {
+        "q_en": "What are the must-try traditional dishes in Lang Son?",
+        "q_vi": "Những món ăn truyền thống nhất định phải thử ở Lạng Sơn là gì?",
+        "a_en": "You must try Lang Son Roast Duck with Mac Mat leaves, Sour Pho (Pho Chua), Khau Nhuc, and Egg Steamed Rice Rolls!",
+        "a_vi": "Bạn nhất định phải thử Vịt quay Lạng Sơn lá mắc mật, Phở chua, Khâu nhục và Bánh cuốn trứng!"
+      },
+      {
+        "q_en": "What makes Lang Son Roast Duck taste so special and aromatic?",
+        "q_vi": "Điều gì làm cho món Vịt quay Lạng Sơn có hương vị đặc biệt và thơm đến vậy?",
+        "a_en": "It is stuffed with fresh Mac Mat leaves, wild honey, and traditional Tay-Nung spices, giving it crispy golden skin and tender meat.",
+        "a_vi": "Vịt được nhồi lá mắc mật tươi, mật ong rừng và gia vị truyền thống của người Tày – Nùng, tạo nên lớp da vàng giòn và thịt ngọt mềm."
+      },
+      {
+        "q_en": "Can I buy Chi Lang custard apples or Bao Lam seedless persimmons as gifts?",
+        "q_vi": "Tôi có thể mua na Chi Lăng hoặc hồng không hạt Bảo Lâm về làm quà không?",
+        "a_en": "Of course! They are famous local fruits grown on limestone mountains, very sweet and fresh.",
+        "a_vi": "Tất nhiên rồi! Đó là những loại trái cây đặc sản nổi tiếng trồng trên núi đá vôi, rất ngọt và tươi ngon."
+      }
+    ]
+  },
+  {
+    "cat": "3. Hỏi giá cả & Mua sắm tại Chợ Đông Kinh / Kỳ Lừa",
+    "items": [
+      {
+        "q_en": "Excuse me, how much is a whole Lang Son roast duck?",
+        "q_vi": "Xin lỗi, một con vịt quay Lạng Sơn nguyên con giá bao nhiêu tiền?",
+        "a_en": "It is 300,000 VND per duck, including dipping sauce and pickled bamboo shoots with Mac Mat fruit.",
+        "a_vi": "Giá 300.000 đồng một con ạ, đã bao gồm nước chấm và măng ớt ngâm quả mắc mật."
+      },
+      {
+        "q_en": "Could you give me a little discount if I buy three brocade scarves?",
+        "q_vi": "Bạn có thể giảm giá một chút nếu tôi mua ba chiếc khăn thổ cẩm không?",
+        "a_en": "Sure! For three handmade Tay-Nung indigo scarves, the special price is 250,000 VND.",
+        "a_vi": "Chắc chắn rồi! Với ba chiếc khăn nhuộm chàm thủ công của người Tày – Nùng, giá ưu đãi là 250.000 đồng."
+      },
+      {
+        "q_en": "Do you accept QR code bank transfer or cash?",
+        "q_vi": "Cửa hàng có nhận chuyển khoản mã QR hay tiền mặt không?",
+        "a_en": "We accept both cash and QR mobile banking. Thank you for supporting local artisans!",
+        "a_vi": "Chúng tôi nhận cả tiền mặt và quét mã QR ngân hàng. Cảm ơn bạn đã ủng hộ nghệ nhân địa phương!"
+      }
+    ]
+  },
+  {
+    "cat": "4. Văn hóa, Lễ hội & Trang phục Dân tộc",
+    "items": [
+      {
+        "q_en": "When does the Ky Cung - Ta Phu Temple Festival take place?",
+        "q_vi": "Lễ hội Đền Kỳ Cùng – Tả Phủ diễn ra vào thời gian nào?",
+        "a_en": "It takes place annually from the 22nd to the 27th day of the first lunar month with grand palanquin processions.",
+        "a_vi": "Lễ hội diễn ra hàng năm từ ngày 22 đến ngày 27 tháng Giêng Âm lịch với nghi lễ rước kiệu hoành tráng."
+      },
+      {
+        "q_en": "What is \"Hat Then - Dan Tinh\" in Lang Son culture?",
+        "q_vi": "\"Hát Then – Đàn Tính\" trong văn hóa Lạng Sơn là gì?",
+        "a_en": "It is a UNESCO-recognized intangible cultural heritage of the Tay and Nung people, combining singing, lute music, and spiritual storytelling.",
+        "a_vi": "Đó là di sản văn hóa phi vật thể được UNESCO công nhận của người Tày, Nùng, kết hợp giữa ca hát, tiếng đàn Tính và kể chuyện tâm linh."
+      }
+    ]
+  }
+]

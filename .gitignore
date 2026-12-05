@@ -1,0 +1,39 @@
+# Dependencies and generated files
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local deployment and environment configuration
+.wrangler/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.npmrc
+
+# Credentials and local certificates
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*credentials*.json
+
+# Project archives and original reference images
+*.zip
+*.7z
+*.rar
+reference/images/
+
+# Local tooling
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.langson-git/

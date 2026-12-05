@@ -1,0 +1,42 @@
+[
+  {
+    "icon": "🎣",
+    "title": "1. Nhận diện & Phòng tránh Lừa đảo Trực tuyến (Phishing)",
+    "color": "bg-rose-50 border-rose-200",
+    "points": [
+      "Tuyệt đối KHÔNG bấm vào các đường link lạ gửi qua tin nhắn SMS, Zalo, Facebook thông báo trúng thưởng, nhận quà miễn phí hoặc yêu cầu xác minh tài khoản ngân hàng.",
+      "Cảnh giác với các cuộc gọi giả danh Công an, Viện kiểm sát, Điện lực hoặc nhân viên giao hàng yêu cầu chuyển tiền hoặc cài đặt ứng dụng lạ (file .apk).",
+      "Luôn kiểm tra kỹ tên miền trang web chính thống (ví dụ: có khóa bảo mật https://) trước khi nhập bất kỳ thông tin đăng nhập nào."
+    ]
+  },
+  {
+    "icon": "🔐",
+    "title": "2. Bảo mật Tài khoản, Mật khẩu Mạnh & Xác thực 2 Lớp (2FA)",
+    "color": "bg-emerald-50 border-emerald-200",
+    "points": [
+      "Đặt mật khẩu dài từ 8 ký tự trở lên, kết hợp chữ hoa, chữ thường, chữ số và ký tự đặc biệt; không dùng ngày sinh hoặc số điện thoại làm mật khẩu.",
+      "Không sử dụng chung 1 mật khẩu cho tất cả các tài khoản (Facebook, Gmail, Ngân hàng, TikTok).",
+      "Bật tính năng Xác thực 2 yếu tố (2FA) qua ứng dụng xác thực hoặc tin nhắn OTP để ngăn chặn kẻ gian đăng nhập trái phép ngay cả khi lộ mật khẩu."
+    ]
+  },
+  {
+    "icon": "🕵️",
+    "title": "3. Bảo vệ Dữ liệu Cá nhân & Hình ảnh Riêng tư",
+    "color": "bg-sky-50 border-sky-200",
+    "points": [
+      "Không đăng tải công khai ảnh chụp Căn cước công dân (CCCD), thẻ ngân hàng, vé máy bay có mã vạch hoặc địa chỉ nhà riêng lên mạng xã hội.",
+      "Kiểm tra quyền truy cập của các ứng dụng trên điện thoại (Danh bạ, Vị trí, Micro, Ảnh) và tắt các quyền không cần thiết.",
+      "Đăng xuất tài khoản sau khi sử dụng máy tính công cộng tại trường học, thư viện hoặc điểm truy cập internet."
+    ]
+  },
+  {
+    "icon": "🤝",
+    "title": "4. Ứng xử Văn minh & Kiểm chứng Thông tin trên Không gian mạng",
+    "color": "bg-amber-50 border-amber-200",
+    "points": [
+      "Thực hiện quy tắc \"Chậm lại để kiểm chứng\": Không chia sẻ tin giả, tin chưa được xác thực từ các cơ quan báo chí chính thống.",
+      "Tôn trọng bản quyền hình ảnh, video và âm nhạc của người khác khi sáng tạo nội dung số.",
+      "Sử dụng ngôn từ lịch sự, tôn trọng sự đa dạng văn hóa các dân tộc khi bình luận, đánh giá trên cộng đồng trực tuyến."
+    ]
+  }
+]

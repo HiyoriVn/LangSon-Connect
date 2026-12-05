@@ -1,0 +1,124 @@
+import { useEffect, useState } from 'react';
+import type { FormEvent } from 'react';
+import { createRoot } from 'react-dom/client';
+import { explore, matches, readRoute, route, searchIndex, sections } from './content';
+import type { Page } from './content';
+import { Digital, Explore, Library, Games } from './pages';
+import './style.css';
+
+const navigation: Page[] = ['home', 'digital', 'explore', 'library', 'games', 'community'];
+
+function Home() {
+  return <>
+    <section className="hero">
+      <div>
+        <p className="hero-label">Nền tảng học tập suốt đời · Xứ Lạng</p>
+        <h1>Lạng Sơn<br/>Học tập suốt đời</h1>
+        <p className="hero-tagline">Khơi nguồn sáng kiến · Kiến tạo tương lai</p>
+        <p>Học kỹ năng số, khám phá Lạng Sơn và làm quen với ngôn ngữ dân tộc.</p>
+        <div className="actions">
+          <a className="button primary" href={route('digital')}>Bắt đầu học ngay <span aria-hidden="true">→</span></a>
+          <a className="button glass" href={route('explore')}>Khám phá Lạng Sơn</a>
+        </div>
+      </div>
+    </section>
+    <section className="home-section" aria-labelledby="sections-title">
+      <h2 id="sections-title">Các chuyên mục chính</h2>
+      <div className="tiles">
+        {navigation.slice(1).map(page => <a className={'tile tile-' + page} key={page} href={route(page)}>
+          <span className="tile-icon" aria-hidden="true">{sections[page].icon}</span>
+          <h3>{sections[page].label}</h3>
+          {'description' in sections[page] && <p>{sections[page].description}</p>}
+          <span className="tile-arrow" aria-hidden="true">→</span>
+        </a>)}
+      </div>
+    </section>
+    <section className="home-section" aria-labelledby="places-title">
+      <div className="section-heading"><h2 id="places-title">Gợi ý khám phá</h2><a href={route('explore')}>Xem các địa điểm →</a></div>
+      <div className="cards">
+        {explore.places.slice(0, 3).map(item => <article key={item.id} className="feature-card">
+          {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
+          <div className="body"><a href={route('explore', { category: 'places', item: item.id })}>{item.title} →</a></div>
+        </article>)}
+      </div>
+    </section>
+  </>;
+}
+
+function SearchResults({ query }: { query: string }) {
+  const results = query ? searchIndex.filter(result => matches(query, result.title, result.description, result.label, result.keywords)) : [];
+  return <>
+    <h1>Kết quả tìm kiếm</h1>
+    <p role="status">{query ? `${results.length} kết quả cho “${query}”` : 'Nhập từ khóa để tìm bài học, địa danh hoặc từ vựng.'}</p>
+    <div className="result-list">
+      {results.map(result => <article key={result.url} className="body">
+        <small>{result.label}</small><h2><a href={result.url}>{result.title}</a></h2><p>{result.description}</p>
+      </article>)}
+    </div>
+  </>;
+}
+
+function App() {
+  const [{ page, params }, setRoute] = useState(readRoute);
+  const [search, setSearch] = useState(params.get('q') ?? '');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    function onNavigate() {
+      const next = readRoute();
+      setRoute(next);
+      setSearch(next.params.get('q') ?? '');
+      setMenuOpen(false);
+      window.scrollTo(0, 0);
+      document.getElementById('main')?.focus({ preventScroll: true });
+    }
+    window.addEventListener('hashchange', onNavigate);
+    return () => window.removeEventListener('hashchange', onNavigate);
+  }, []);
+
+  useEffect(() => {
+    document.title = page === 'home' ? 'LANGSON CONNECT' : sections[page].label + ' | LANGSON CONNECT';
+  }, [page]);
+
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (search.trim()) window.location.hash = route('search', { q: search.trim() });
+  }
+
+  return <>
+    <header className="site-header">
+      <div className="header-inner">
+        <a className="brand" href={route('home')}><img src="/assets/langson-connect-logo.jpg" width="49" height="49" alt="" /><span><strong>LANGSON <em>CONNECT</em></strong><small>Học để tự tin · Lan tỏa quê hương</small></span></a>
+        <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>☰ Menu</button>
+        <nav id="main-nav" aria-label="Điều hướng chính" className={menuOpen ? 'open' : ''}>
+          {navigation.map(id => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{sections[id].label}</a>)}
+        </nav>
+        <form className="site-search" role="search" onSubmit={submitSearch}>
+          <input type="search" aria-label="Tìm kiếm toàn trang" placeholder="Tìm trên LANGSON CONNECT" value={search} onChange={event => setSearch(event.target.value)} required maxLength={120} />
+          <button type="submit">Tìm</button>
+        </form>
+      </div>
+    </header>
+    <main id="main" tabIndex={-1}>
+      <aside className="preview-note">Bản dùng thử nội bộ · Nội dung địa phương và từ vựng đang được nhóm rà soát.</aside>
+      {page === 'home' && <Home />}
+      {page === 'digital' && <Digital key={params.toString()} params={params} />}
+      {page === 'explore' && <Explore key={params.toString()} params={params} />}
+      {page === 'library' && <Library key={params.toString()} params={params} />}
+      {page === 'games' && <Games />}
+      {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
+      {page === 'community' && <>
+        <h1>Trợ lý AI & Cộng đồng</h1>
+        <section className="placeholder"><h2>Trạng thái bản dùng thử</h2>
+          <p>Trợ lý AI cần cấu hình dịch vụ. Đăng ký, bài viết và đánh giá công khai đang chờ tích hợp hệ thống tài khoản và kiểm duyệt.</p>
+          <a href={route('search')}>Tìm trong tài liệu hiện có →</a>
+        </section>
+      </>}
+    </main>
+    <footer>LANGSON CONNECT · Lạng Sơn Học tập suốt đời</footer>
+  </>;
+}
+
+createRoot(document.getElementById('root')!).render(<App />);
+
+
