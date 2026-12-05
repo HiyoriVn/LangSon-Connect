@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { explore, matches, readRoute, route, searchIndex, sections } from './content';
+import { matches, readRoute, route, sections } from './content';
 import type { Page } from './content';
+import { ContentProvider, useContent } from './contentStore';
 import { AdminDashboardPage } from './admin';
 import { AccountPage, AuthProvider, UserAvatar, useAuth } from './auth';
 import { CommunityForumPage } from './community';
@@ -12,6 +13,7 @@ import './style.css';
 const navigation: Page[] = ['home', 'digital', 'explore', 'library', 'games', 'community'];
 
 function Home() {
+  const { explore, source } = useContent();
   return <>
     <section className="hero">
       <div>
@@ -42,20 +44,27 @@ function Home() {
     <section className="home-section" aria-labelledby="places-title">
       <div className="section-heading"><h2 id="places-title">Gợi ý khám phá</h2><a href={route('explore')}>Xem các địa điểm →</a></div>
       <div className="cards">
-        {explore.places.slice(0, 3).map(item => <article key={item.id} className="feature-card">
-          {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
-          <div className="body"><a href={route('explore', { category: 'places', item: item.id })}>{item.title} →</a></div>
-        </article>)}
+        {source === 'loading' ? (
+          <p role="status">Đang tải gợi ý khám phá…</p>
+        ) : explore.places.length === 0 ? (
+          <p className="empty" role="status">Chưa có địa điểm nào được công bố.</p>
+        ) : (
+          explore.places.slice(0, 3).map(item => <article key={item.id} className="feature-card">
+            {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
+            <div className="body"><a href={route('explore', { category: 'places', item: item.id })}>{item.title} →</a></div>
+          </article>)
+        )}
       </div>
     </section>
   </>;
 }
 
 function SearchResults({ query }: { query: string }) {
+  const { searchIndex, source } = useContent();
   const results = query ? searchIndex.filter(result => matches(query, result.title, result.description, result.label, result.keywords)) : [];
   return <>
     <h1>Kết quả tìm kiếm</h1>
-    <p role="status">{query ? `${results.length} kết quả cho “${query}”` : 'Nhập từ khóa để tìm bài học, địa danh hoặc từ vựng.'}</p>
+    <p role="status">{source === 'loading' ? 'Đang tải dữ liệu tìm kiếm…' : query ? `${results.length} kết quả cho “${query}”` : 'Nhập từ khóa để tìm bài học, địa danh hoặc từ vựng.'}</p>
     <div className="result-list">
       {results.map(result => <article key={result.url} className="body">
         <small>{result.label}</small><h2><a href={result.url}>{result.title}</a></h2><p>{result.description}</p>
@@ -66,6 +75,7 @@ function SearchResults({ query }: { query: string }) {
 
 function App() {
   const { status, user } = useAuth();
+  const { source } = useContent();
   const [{ page, params }, setRoute] = useState(readRoute);
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -117,7 +127,11 @@ function App() {
       </div>
     </header>
     <main id="main" tabIndex={-1}>
-      <aside className="preview-note">Bản dùng thử nội bộ · Nội dung địa phương và từ vựng đang được nhóm rà soát.</aside>
+      <aside className="preview-note">
+        {source === 'fallback'
+          ? 'Không kết nối được máy chủ dữ liệu · Đang hiển thị bản dữ liệu tĩnh dự phòng.'
+          : 'Bản dùng thử nội bộ · Nội dung địa phương và từ vựng đang được nhóm rà soát.'}
+      </aside>
       {page === 'home' && <Home />}
       {page === 'digital' && <Digital key={params.toString()} params={params} />}
       {page === 'explore' && <Explore key={params.toString()} params={params} />}
@@ -134,7 +148,9 @@ function App() {
 
 createRoot(document.getElementById('root')!).render(
   <AuthProvider>
-    <App />
+    <ContentProvider>
+      <App />
+    </ContentProvider>
   </AuthProvider>,
 );
 

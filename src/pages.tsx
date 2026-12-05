@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { categories, dictionary, explore, guideCategories, guides, languages, matches, phrases, route, security, writingLesson } from './content';
-import type { Category, ExploreItem } from './content';
+import { categories, guideCategories, languages, matches, phrases, route, security, writingLesson } from './content';
+import type { Category } from './content';
+import { useContent } from './contentStore';
+import type { ExploreRecord } from './contentStore';
 import { ItemReviews, ReviewSummaryBadge, useReviewSummaries } from './reviews';
 import type { ReviewSummary } from './reviews';
 import { Translation } from './translation';
@@ -15,6 +17,10 @@ function Empty() {
   return <p className="empty" role="status">Không có kết quả phù hợp. Thử từ khóa hoặc bộ lọc khác.</p>;
 }
 
+function LoadingData() {
+  return <p className="empty" role="status">Đang tải dữ liệu từ máy chủ…</p>;
+}
+
 function Photo({ src, alt }: { src: string | null; alt: string }) {
   const [failed, setFailed] = useState(false);
   return src && !failed
@@ -23,6 +29,7 @@ function Photo({ src, alt }: { src: string | null; alt: string }) {
 }
 
 export function Digital({ params }: { params: URLSearchParams }) {
+  const { guides, source } = useContent();
   const [query, setQuery] = useState('');
   const active = params.get('section') ?? 'all';
   const selected = params.get('item');
@@ -42,7 +49,7 @@ export function Digital({ params }: { params: URLSearchParams }) {
       {Object.entries(guideCategories).map(([id, label]) => <a className="button" key={id} aria-current={active === id ? 'page' : undefined} href={route('digital', { section: id })}>{label}</a>)}
     </nav>
     {!selected && <Filter label="Tìm bài học" value={query} setValue={setQuery} />}
-    {active === 'safety' ? (
+    {source === 'loading' && active !== 'safety' ? <LoadingData /> : active === 'safety' ? (
       safety.length ? <div className="cards">{safety.map(topic => <article className="body" key={topic.title}>
         <h2>{topic.icon} {topic.title}</h2>
         <ul>{topic.points.map(point => <li key={point}>{point.replace(' (ví dụ: có khóa bảo mật https://)', '')}</li>)}</ul>
@@ -53,7 +60,7 @@ export function Digital({ params }: { params: URLSearchParams }) {
         {filtered[0].steps.map((step, index) => <section className="lesson-step" key={step.title}>
           <h3>{step.title.startsWith('Bước ') ? step.title : `Bước ${index + 1}: ${step.title}`}</h3>
           <p>{step.detail}</p>
-          {'mockupItems' in step && Array.isArray(step.mockupItems) && step.mockupItems.length > 0 && <ul className="step-hints">{step.mockupItems.map(item => <li key={item}>{item}</li>)}</ul>}
+          {'mockupItems' in step && Array.isArray(step.mockupItems) && step.mockupItems.length > 0 && <ul className="step-hints">{step.mockupItems.map((item: string) => <li key={item}>{item}</li>)}</ul>}
         </section>)}
       </article>
     ) : <div className="cards">{filtered.map(lesson => <article className="body lesson-card" key={lesson.id}>
@@ -64,19 +71,13 @@ export function Digital({ params }: { params: URLSearchParams }) {
   </>;
 }
 
-const areas: Record<string, string> = {
-  'mau-son': 'Lộc Bình', 'tam-thanh': 'TP. Lạng Sơn', 'thanh-nha-mac': 'TP. Lạng Sơn',
-  'bac-son': 'Bắc Sơn', 'chi-lang': 'Chi Lăng', 'ky-cung-ky-lua': 'TP. Lạng Sơn',
-  'dang-mo': 'Bình Gia',
-};
-
 function ExploreCard({
   item,
   category,
   expanded,
   reviewSummary,
 }: {
-  item: ExploreItem;
+  item: ExploreRecord;
   category: Category;
   expanded: boolean;
   reviewSummary?: ReviewSummary;
@@ -89,7 +90,8 @@ function ExploreCard({
       <small className="eyebrow">{categories[category]}</small><h2>{item.title}</h2>
       <p className="muted">{item.subtitle}</p><p>{item.summary}</p>
       {expanded ? <>
-        <p>{item.meaning}</p><ul>{item.highlights.map(text => <li key={text}>{text}</li>)}</ul>
+        {item.meaning && <p>{item.meaning}</p>}
+        {item.highlights.length > 0 && <ul>{item.highlights.map(text => <li key={text}>{text}</li>)}</ul>}
         {category === 'places' && <a className="button" href={mapUrl} target="_blank" rel="noreferrer">Tìm trên bản đồ ↗</a>}
         {rateable && <ItemReviews itemType={category} itemId={item.id} />}
       </> : <>
@@ -101,15 +103,17 @@ function ExploreCard({
 }
 
 export function Explore({ params }: { params: URLSearchParams }) {
+  const { explore, areas, source } = useContent();
   const requested = params.get('category') ?? 'places';
   const category = Object.hasOwn(categories, requested) ? requested as Category : 'places';
   const selected = params.get('item');
   const [query, setQuery] = useState('');
   const [area, setArea] = useState('');
   const summaries = useReviewSummaries(!selected && (category === 'places' || category === 'food') ? category : null);
+  const availableAreas = [...new Set(explore.places.map(p => p.area || areas[p.id] || '').filter(Boolean))];
   const items = explore[category].filter(item => (!selected || selected === item.id)
-    && (!area || (areas[item.id] ?? 'Cửa khẩu Hữu Nghị') === area)
-    && matches(query, item.title, item.subtitle, item.summary, areas[item.id] ?? ''));
+    && (!area || (item.area || areas[item.id] || '') === area)
+    && matches(query, item.title, item.subtitle, item.summary, item.area || areas[item.id] || ''));
   return <>
     <h1>Khám phá Lạng Sơn</h1>
     <nav className="tabs" aria-label="Chủ đề khám phá">
@@ -117,18 +121,19 @@ export function Explore({ params }: { params: URLSearchParams }) {
     </nav>
     {selected ? <p><a href={route('explore', { category })}>← Xem tất cả {categories[category].toLowerCase()}</a></p> : <div className="filters">
       <Filter label="Tìm trong chuyên mục" value={query} setValue={setQuery} />
-      {category === 'places' && <label className="field"><span>Khu vực theo dữ liệu nhóm</span><select value={area} onChange={event => setArea(event.target.value)}>
+      {category === 'places' && availableAreas.length > 0 && <label className="field"><span>Khu vực theo dữ liệu nhóm</span><select value={area} onChange={event => setArea(event.target.value)}>
         <option value="">Tất cả khu vực</option>
-        {[...new Set(Object.values(areas)), 'Cửa khẩu Hữu Nghị'].map(name => <option key={name}>{name}</option>)}
+        {availableAreas.map(name => <option key={name}>{name}</option>)}
       </select></label>}
     </div>}
-    {!items.length ? <Empty /> : <div className={selected ? 'reading' : 'cards'}>
+    {source === 'loading' ? <LoadingData /> : !items.length ? <Empty /> : <div className={selected ? 'reading' : 'cards'}>
       {items.map(item => <ExploreCard key={item.id} item={item} category={category} expanded={Boolean(selected)} reviewSummary={summaries[`${category}:${item.id}`]} />)}
     </div>}
   </>;
 }
 
 export function Library({ params }: { params: URLSearchParams }) {
+  const { dictionary, source } = useContent();
   const mode = params.get('mode') ?? 'dictionary';
   const language = languages.find(value => value === params.get('language')) ?? 'Tày';
   const selected = params.get('item');
@@ -159,10 +164,10 @@ export function Library({ params }: { params: URLSearchParams }) {
         {languages.map(name => <a className="button" key={name} aria-current={name === language ? 'page' : undefined} href={route('library', { language: name })}>Tiếng {name}</a>)}
       </nav>
       {selected && <p><a href={route('library', { language })}>← Xem tất cả từ tiếng {language}</a></p>}
-      {!words.length ? <Empty /> : <div className={selected ? 'reading' : 'cards'}>
+      {source === 'loading' ? <LoadingData /> : !words.length ? <Empty /> : <div className={selected ? 'reading' : 'cards'}>
         {words.map(word => <article className="body" key={word.id}>
           <h2>{word.term}</h2><p>{word.meaning}</p><p>{word.example}</p>
-          {selected && <p><small>{word.source}</small></p>}
+          {selected && word.source && <p><small>{word.source}</small></p>}
         </article>)}
       </div>}
     </>}
@@ -170,14 +175,17 @@ export function Library({ params }: { params: URLSearchParams }) {
 }
 
 function Flashcards() {
+  const { dictionary, source } = useContent();
   const [language, setLanguage] = useState<(typeof languages)[number]>('Tày');
   const [query, setQuery] = useState('');
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const words = dictionary.filter(word => word.language === language && matches(query, word.term, word.meaning));
-  const word = words[index];
+  const safeIndex = words.length ? index % words.length : 0;
+  const word = words[safeIndex];
   function move(offset: number) {
-    setIndex((index + offset + words.length) % words.length);
+    if (!words.length) return;
+    setIndex((safeIndex + offset + words.length) % words.length);
     setFlipped(false);
   }
 
@@ -186,8 +194,8 @@ function Flashcards() {
       {languages.map(name => <button key={name} aria-pressed={name === language} onClick={() => { setLanguage(name); setIndex(0); setFlipped(false); }}>Tiếng {name}</button>)}
     </div>
     <Filter label="Lọc bộ thẻ" value={query} setValue={value => { setQuery(value); setIndex(0); setFlipped(false); }} />
-    {!word ? <Empty /> : <section className="body flash">
-      <p>Thẻ {index + 1} / {words.length}</p>
+    {source === 'loading' ? <LoadingData /> : !word ? <Empty /> : <section className="body flash">
+      <p>Thẻ {safeIndex + 1} / {words.length}</p>
       <button className="flashcard" onClick={() => setFlipped(!flipped)}>
         <strong>{flipped ? word.meaning : word.term}</strong>
         <small>{flipped ? word.example : 'Nhấn để xem nghĩa'}</small>
@@ -197,19 +205,29 @@ function Flashcards() {
   </>;
 }
 
-const costumes = [
-  { answer: 'Tày', item: explore.costume.find(item => item.id === 'ao-cham-tay')! },
-  { answer: 'Nùng', item: explore.costume.find(item => item.id === 'trang-phuc-nung')! },
-  { answer: 'Dao', item: explore.costume.find(item => item.id === 'trang-phuc-dao')! },
-];
+function inferCostumeAnswer(item: ExploreRecord): string | null {
+  const haystack = (item.id + ' ' + item.title).toLowerCase();
+  if (haystack.includes('tày') || haystack.includes('tay')) return 'Tày';
+  if (haystack.includes('nùng') || haystack.includes('nung')) return 'Nùng';
+  if (haystack.includes('dao')) return 'Dao';
+  return null;
+}
 
 function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
+  const { explore, source } = useContent();
   const questions = mode === 'places'
     ? explore.places.filter(item => item.image).map(item => ({ item, answer: item.title }))
-    : costumes;
+    : explore.costume
+        .map(item => ({ item, answer: inferCostumeAnswer(item) }))
+        .filter((q): q is { item: ExploreRecord; answer: string } => Boolean(q.answer && q.item.image));
+
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<string | null>(null);
   const [score, setScore] = useState(0);
+
+  if (source === 'loading') return <LoadingData />;
+  if (questions.length === 0) return <Empty />;
+
   const question = questions[index];
   if (!question) return <section className="body reading"><h2>Kết quả</h2><p>Bạn trả lời đúng {score}/{questions.length} câu.</p>
     <button onClick={() => { setIndex(0); setAnswer(null); setScore(0); }}>Chơi lại</button>
@@ -245,4 +263,3 @@ export function Games() {
     {mode === 'vocab' ? <Flashcards /> : <PhotoQuiz key={mode} mode={mode} />}
   </>;
 }
-

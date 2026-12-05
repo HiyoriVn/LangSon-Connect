@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { ROLE_LABELS, useAuth } from './auth';
 import type { AuthUser, UserRole } from './auth';
 import { route } from './content';
+import { useContent } from './contentStore';
 
 type AdminTab =
   | 'overview'
@@ -30,6 +31,7 @@ interface DashboardStats {
 
 export function AdminDashboardPage() {
   const { status, user } = useAuth();
+  const { refreshContent } = useContent();
   const [tab, setTab] = useState<AdminTab>('overview');
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
 
@@ -51,15 +53,18 @@ export function AdminDashboardPage() {
 
   // CMS Explore
   const [exploreItems, setExploreItems] = useState<Array<Record<string, unknown>>>([]);
+  const [editingExploreId, setEditingExploreId] = useState<string | null>(null);
   const [exId, setExId] = useState('');
   const [exCat, setExCat] = useState('places');
   const [exTitle, setExTitle] = useState('');
   const [exSubtitle, setExSubtitle] = useState('');
   const [exSummary, setExSummary] = useState('');
   const [exArea, setExArea] = useState('');
+  const [exImage, setExImage] = useState('');
 
   // CMS Lessons
   const [lessons, setLessons] = useState<Array<Record<string, unknown>>>([]);
+  const [editingLessonId, setEditingLessonId] = useState<string | null>(null);
   const [lesId, setLesId] = useState('');
   const [lesCat, setLesCat] = useState('video');
   const [lesName, setLesName] = useState('');
@@ -67,6 +72,7 @@ export function AdminDashboardPage() {
 
   // CMS Dictionary
   const [words, setWords] = useState<Array<Record<string, unknown>>>([]);
+  const [editingWordId, setEditingWordId] = useState<number | null>(null);
   const [dictLang, setDictLang] = useState('Tày');
   const [dictTerm, setDictTerm] = useState('');
   const [dictMeaning, setDictMeaning] = useState('');
@@ -283,33 +289,37 @@ export function AdminDashboardPage() {
     }
   }
 
-  async function createExplore(event: FormEvent<HTMLFormElement>) {
+  async function saveExplore(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNotice(null);
+    const isEdit = Boolean(editingExploreId);
     const res = await fetch('/api/admin/content/explore', {
-      method: 'POST',
+      method: isEdit ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       body: JSON.stringify({
-        id: exId.trim().toLowerCase(),
+        id: (editingExploreId ?? exId).trim().toLowerCase(),
         category: exCat,
         title: exTitle.trim(),
         subtitle: exSubtitle.trim(),
         summary: exSummary.trim(),
         area: exArea.trim(),
+        image: exImage.trim() || null,
       }),
     });
     const data = await res.json().catch(() => null);
     if (res.ok && data?.ok) {
+      setEditingExploreId(null);
       setExId('');
       setExTitle('');
       setExSubtitle('');
       setExSummary('');
       setExArea('');
-      setNotice({ kind: 'ok', text: 'Đã thêm mục khám phá mới vào D1.' });
-      await loadExplore();
+      setExImage('');
+      setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật mục khám phá.' : 'Đã thêm mục khám phá mới vào D1.' });
+      await Promise.all([loadExplore(), refreshContent()]);
     } else {
-      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm mục khám phá.' });
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể lưu mục khám phá.' });
     }
   }
 
@@ -318,33 +328,38 @@ export function AdminDashboardPage() {
       method: 'DELETE',
       credentials: 'same-origin',
     });
-    if (res.ok) await loadExplore();
+    if (res.ok) {
+      if (editingExploreId === id) setEditingExploreId(null);
+      await Promise.all([loadExplore(), refreshContent()]);
+    }
   }
 
-  async function createLesson(event: FormEvent<HTMLFormElement>) {
+  async function saveLesson(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNotice(null);
+    const isEdit = Boolean(editingLessonId);
     const res = await fetch('/api/admin/content/lessons', {
-      method: 'POST',
+      method: isEdit ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       body: JSON.stringify({
-        id: lesId.trim().toLowerCase(),
+        id: (editingLessonId ?? lesId).trim().toLowerCase(),
         cat: lesCat,
         name: lesName.trim(),
         desc: lesDesc.trim(),
-        steps: [],
+        ...(isEdit ? {} : { steps: [] }),
       }),
     });
     const data = await res.json().catch(() => null);
     if (res.ok && data?.ok) {
+      setEditingLessonId(null);
       setLesId('');
       setLesName('');
       setLesDesc('');
-      setNotice({ kind: 'ok', text: 'Đã thêm bài học kỹ năng số vào D1.' });
-      await loadLessons();
+      setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật bài học.' : 'Đã thêm bài học kỹ năng số vào D1.' });
+      await Promise.all([loadLessons(), refreshContent()]);
     } else {
-      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm bài học.' });
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể lưu bài học.' });
     }
   }
 
@@ -353,18 +368,22 @@ export function AdminDashboardPage() {
       method: 'DELETE',
       credentials: 'same-origin',
     });
-    if (res.ok) await loadLessons();
+    if (res.ok) {
+      if (editingLessonId === id) setEditingLessonId(null);
+      await Promise.all([loadLessons(), refreshContent()]);
+    }
   }
 
-  async function createWord(event: FormEvent<HTMLFormElement>) {
+  async function saveWord(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setNotice(null);
+    const isEdit = editingWordId !== null;
     const res = await fetch('/api/admin/content/dictionary', {
-      method: 'POST',
+      method: isEdit ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       body: JSON.stringify({
-        language: dictLang,
+        ...(isEdit ? { id: editingWordId } : { language: dictLang }),
         term: dictTerm.trim(),
         meaning: dictMeaning.trim(),
         example: dictExample.trim(),
@@ -373,14 +392,15 @@ export function AdminDashboardPage() {
     });
     const data = await res.json().catch(() => null);
     if (res.ok && data?.ok) {
+      setEditingWordId(null);
       setDictTerm('');
       setDictMeaning('');
       setDictExample('');
       setDictSource('');
-      setNotice({ kind: 'ok', text: 'Đã thêm từ vựng mới vào D1.' });
-      await loadDictionary();
+      setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật từ vựng.' : 'Đã thêm từ vựng mới vào D1.' });
+      await Promise.all([loadDictionary(), refreshContent()]);
     } else {
-      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể thêm từ vựng.' });
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể lưu từ vựng.' });
     }
   }
 
@@ -391,7 +411,7 @@ export function AdminDashboardPage() {
       credentials: 'same-origin',
       body: JSON.stringify({ id, verified: !current }),
     });
-    if (res.ok) await loadDictionary();
+    if (res.ok) await Promise.all([loadDictionary(), refreshContent()]);
   }
 
   async function deleteWord(id: number) {
@@ -399,7 +419,10 @@ export function AdminDashboardPage() {
       method: 'DELETE',
       credentials: 'same-origin',
     });
-    if (res.ok) await loadDictionary();
+    if (res.ok) {
+      if (editingWordId === id) setEditingWordId(null);
+      await Promise.all([loadDictionary(), refreshContent()]);
+    }
   }
 
   return (
@@ -709,15 +732,20 @@ export function AdminDashboardPage() {
       {tab === 'explore' && canEdit && (
         <section className="account-grid">
           <article className="body">
-            <h2>Thêm mục Khám phá Lạng Sơn</h2>
-            <form className="auth-form" onSubmit={createExplore}>
+            <h2>{editingExploreId ? `Chỉnh sửa mục (${editingExploreId})` : 'Thêm mục Khám phá Lạng Sơn'}</h2>
+            <form className="auth-form" onSubmit={saveExplore}>
               <label className="field">
-                <span>Mã slug (ví dụ: chua-tien)</span>
-                <input value={exId} onChange={e => setExId(e.target.value)} required />
+                <span>Mã slug (ổn định để giữ liên kết đánh giá)</span>
+                <input
+                  value={editingExploreId ?? exId}
+                  disabled={Boolean(editingExploreId)}
+                  onChange={e => setExId(e.target.value)}
+                  required
+                />
               </label>
               <label className="field">
                 <span>Chuyên mục</span>
-                <select value={exCat} onChange={e => setExCat(e.target.value)}>
+                <select value={exCat} disabled={Boolean(editingExploreId)} onChange={e => setExCat(e.target.value)}>
                   <option value="places">Du lịch</option>
                   <option value="food">Ẩm thực</option>
                   <option value="costume">Trang phục</option>
@@ -738,10 +766,32 @@ export function AdminDashboardPage() {
                 <input value={exArea} onChange={e => setExArea(e.target.value)} />
               </label>
               <label className="field">
+                <span>Đường dẫn ảnh (/assets/… tùy chọn)</span>
+                <input value={exImage} onChange={e => setExImage(e.target.value)} placeholder="/assets/mau-son.jpg" />
+              </label>
+              <label className="field">
                 <span>Tóm tắt</span>
                 <textarea rows={2} value={exSummary} onChange={e => setExSummary(e.target.value)} />
               </label>
-              <button type="submit">Thêm mục khám phá</button>
+              <div className="tabs">
+                <button type="submit">{editingExploreId ? 'Lưu cập nhật' : 'Thêm mục khám phá'}</button>
+                {editingExploreId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingExploreId(null);
+                      setExId('');
+                      setExTitle('');
+                      setExSubtitle('');
+                      setExSummary('');
+                      setExArea('');
+                      setExImage('');
+                    }}
+                  >
+                    Hủy sửa
+                  </button>
+                )}
+              </div>
             </form>
           </article>
           <article className="body">
@@ -754,9 +804,26 @@ export function AdminDashboardPage() {
                     ({String(item.category)} · {String(item.id)})
                   </small>
                 </div>
-                <button type="button" className="btn-compact" onClick={() => void deleteExplore(String(item.id))}>
-                  Xóa
-                </button>
+                <div className="tabs">
+                  <button
+                    type="button"
+                    className="btn-compact"
+                    onClick={() => {
+                      setEditingExploreId(String(item.id));
+                      setExCat(String(item.category));
+                      setExTitle(String(item.title ?? ''));
+                      setExSubtitle(String(item.subtitle ?? ''));
+                      setExSummary(String(item.summary ?? ''));
+                      setExArea(String(item.area ?? ''));
+                      setExImage(String(item.image ?? ''));
+                    }}
+                  >
+                    Sửa
+                  </button>
+                  <button type="button" className="btn-compact" onClick={() => void deleteExplore(String(item.id))}>
+                    Xóa
+                  </button>
+                </div>
               </div>
             ))}
           </article>
@@ -766,15 +833,20 @@ export function AdminDashboardPage() {
       {tab === 'lessons' && canEdit && (
         <section className="account-grid">
           <article className="body">
-            <h2>Thêm bài học kỹ năng số</h2>
-            <form className="auth-form" onSubmit={createLesson}>
+            <h2>{editingLessonId ? `Chỉnh sửa bài học (${editingLessonId})` : 'Thêm bài học kỹ năng số'}</h2>
+            <form className="auth-form" onSubmit={saveLesson}>
               <label className="field">
                 <span>Mã slug (ví dụ: capcut-nang-cao)</span>
-                <input value={lesId} onChange={e => setLesId(e.target.value)} required />
+                <input
+                  value={editingLessonId ?? lesId}
+                  disabled={Boolean(editingLessonId)}
+                  onChange={e => setLesId(e.target.value)}
+                  required
+                />
               </label>
               <label className="field">
                 <span>Nhóm bài học</span>
-                <select value={lesCat} onChange={e => setLesCat(e.target.value)}>
+                <select value={lesCat} disabled={Boolean(editingLessonId)} onChange={e => setLesCat(e.target.value)}>
                   <option value="video">Dựng phim & thiết kế</option>
                   <option value="ai">Làm chủ AI</option>
                   <option value="social">Mạng xã hội</option>
@@ -789,7 +861,22 @@ export function AdminDashboardPage() {
                 <span>Mô tả</span>
                 <textarea rows={2} value={lesDesc} onChange={e => setLesDesc(e.target.value)} />
               </label>
-              <button type="submit">Thêm bài học</button>
+              <div className="tabs">
+                <button type="submit">{editingLessonId ? 'Lưu cập nhật' : 'Thêm bài học'}</button>
+                {editingLessonId && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingLessonId(null);
+                      setLesId('');
+                      setLesName('');
+                      setLesDesc('');
+                    }}
+                  >
+                    Hủy sửa
+                  </button>
+                )}
+              </div>
             </form>
           </article>
           <article className="body">
@@ -802,9 +889,23 @@ export function AdminDashboardPage() {
                     ({String(l.cat)} · {String(l.id)})
                   </small>
                 </div>
-                <button type="button" className="btn-compact" onClick={() => void deleteLesson(String(l.id))}>
-                  Xóa
-                </button>
+                <div className="tabs">
+                  <button
+                    type="button"
+                    className="btn-compact"
+                    onClick={() => {
+                      setEditingLessonId(String(l.id));
+                      setLesCat(String(l.cat));
+                      setLesName(String(l.name ?? ''));
+                      setLesDesc(String(l.desc ?? ''));
+                    }}
+                  >
+                    Sửa
+                  </button>
+                  <button type="button" className="btn-compact" onClick={() => void deleteLesson(String(l.id))}>
+                    Xóa
+                  </button>
+                </div>
               </div>
             ))}
           </article>
@@ -814,11 +915,11 @@ export function AdminDashboardPage() {
       {tab === 'dictionary' && canEdit && (
         <section className="account-grid">
           <article className="body">
-            <h2>Thêm từ vựng Tày / Nùng / Dao</h2>
-            <form className="auth-form" onSubmit={createWord}>
+            <h2>{editingWordId !== null ? `Chỉnh sửa từ vựng (#${editingWordId})` : 'Thêm từ vựng Tày / Nùng / Dao'}</h2>
+            <form className="auth-form" onSubmit={saveWord}>
               <label className="field">
                 <span>Ngôn ngữ</span>
-                <select value={dictLang} onChange={e => setDictLang(e.target.value)}>
+                <select value={dictLang} disabled={editingWordId !== null} onChange={e => setDictLang(e.target.value)}>
                   <option value="Tày">Tiếng Tày</option>
                   <option value="Nùng">Tiếng Nùng</option>
                   <option value="Dao">Tiếng Dao</option>
@@ -840,7 +941,23 @@ export function AdminDashboardPage() {
                 <span>Nguồn kiểm chứng</span>
                 <input value={dictSource} onChange={e => setDictSource(e.target.value)} />
               </label>
-              <button type="submit">Thêm từ vựng</button>
+              <div className="tabs">
+                <button type="submit">{editingWordId !== null ? 'Lưu cập nhật' : 'Thêm từ vựng'}</button>
+                {editingWordId !== null && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingWordId(null);
+                      setDictTerm('');
+                      setDictMeaning('');
+                      setDictExample('');
+                      setDictSource('');
+                    }}
+                  >
+                    Hủy sửa
+                  </button>
+                )}
+              </div>
             </form>
           </article>
           <article className="body">
@@ -855,6 +972,20 @@ export function AdminDashboardPage() {
                   <small className="muted">({w.verified ? 'Đã kiểm chứng' : 'Chờ kiểm chứng'})</small>
                 </div>
                 <div className="tabs">
+                  <button
+                    type="button"
+                    className="btn-compact"
+                    onClick={() => {
+                      setEditingWordId(Number(w.id));
+                      setDictLang(String(w.language));
+                      setDictTerm(String(w.term ?? ''));
+                      setDictMeaning(String(w.meaning ?? ''));
+                      setDictExample(String(w.example ?? ''));
+                      setDictSource(String(w.source ?? ''));
+                    }}
+                  >
+                    Sửa
+                  </button>
                   <button
                     type="button"
                     className="btn-compact"
