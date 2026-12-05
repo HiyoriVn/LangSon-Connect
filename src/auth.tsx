@@ -1,0 +1,827 @@
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import type { ChangeEvent, FormEvent, ReactNode } from 'react';
+import { route } from './content';
+
+export type UserRole = 'user' | 'editor' | 'moderator' | 'admin';
+
+export interface AuthUser {
+  id: string;
+  username: string;
+  phone: string;
+  phoneVerified: boolean;
+  role: UserRole;
+  status: 'active' | 'suspended';
+  displayName: string;
+  bio: string;
+  avatarUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type AuthStateStatus = 'loading' | 'authenticated' | 'guest' | 'unavailable';
+
+interface ApiErrorPayload {
+  ok?: false;
+  error?: { code?: string; message?: string };
+}
+
+interface AuthResult {
+  ok: boolean;
+  message?: string;
+}
+
+interface AuthContextValue {
+  status: AuthStateStatus;
+  user: AuthUser | null;
+  refresh: () => Promise<void>;
+  login: (identifier: string, password: string) => Promise<AuthResult>;
+  register: (input: {
+    phone: string;
+    username: string;
+    password: string;
+    displayName: string;
+  }) => Promise<AuthResult>;
+  logout: () => Promise<AuthResult>;
+  updateProfile: (input: {
+    displayName?: string;
+    bio?: string;
+    avatarUrl?: string | null;
+  }) => Promise<AuthResult>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<AuthResult>;
+}
+
+export const ROLE_LABELS: Record<UserRole, string> = {
+  user: 'Thành viên',
+  editor: 'Biên tập viên',
+  moderator: 'Kiểm duyệt viên',
+  admin: 'Quản trị viên',
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+async function apiRequest<T>(
+  url: string,
+  options: RequestInit = {},
+): Promise<{ status: number; data: T | null; networkError: boolean }> {
+  try {
+    const headers = new Headers(options.headers);
+    if (options.body && !headers.has('Content-Type')) {
+      headers.set('Content-Type', 'application/json');
+    }
+    const response = await fetch(url, {
+      ...options,
+      headers,
+      credentials: 'same-origin',
+    });
+    const contentType = response.headers.get('Content-Type') ?? '';
+    if (!contentType.includes('application/json')) {
+      return { status: response.status, data: null, networkError: false };
+    }
+    const data = (await response.json()) as T;
+    return { status: response.status, data, networkError: false };
+  } catch {
+    return { status: 0, data: null, networkError: true };
+  }
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [status, setStatus] = useState<AuthStateStatus>('loading');
+  const [user, setUser] = useState<AuthUser | null>(null);
+
+  const refresh = useCallback(async () => {
+    const res = await apiRequest<{ ok: boolean; authenticated?: boolean; user?: AuthUser | null }>(
+      '/api/auth/me',
+    );
+    if (res.networkError || !res.data || res.status === 404 || res.status >= 500) {
+      setUser(null);
+      setStatus('unavailable');
+      return;
+    }
+    if (res.data.ok && res.data.authenticated && res.data.user) {
+      setUser(res.data.user);
+      setStatus('authenticated');
+    } else {
+      setUser(null);
+      setStatus('guest');
+    }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  const login = useCallback(async (identifier: string, password: string): Promise<AuthResult> => {
+    const res = await apiRequest<{ ok: boolean; user?: AuthUser } & ApiErrorPayload>(
+      '/api/auth/login',
+      {
+        method: 'POST',
+        body: JSON.stringify({ identifier, password }),
+      },
+    );
+    if (res.networkError || !res.data) {
+      return { ok: false, message: 'Không thể kết nối máy chủ xác thực.' };
+    }
+    if (res.status >= 200 && res.status < 300 && res.data.ok && res.data.user) {
+      setUser(res.data.user);
+      setStatus('authenticated');
+      return { ok: true };
+    }
+    return { ok: false, message: res.data.error?.message ?? 'Đăng nhập không thành công.' };
+  }, []);
+
+  const register = useCallback(
+    async (input: {
+      phone: string;
+      username: string;
+      password: string;
+      displayName: string;
+    }): Promise<AuthResult> => {
+      const res = await apiRequest<{ ok: boolean; user?: AuthUser } & ApiErrorPayload>(
+        '/api/auth/register',
+        {
+          method: 'POST',
+          body: JSON.stringify(input),
+        },
+      );
+      if (res.networkError || !res.data) {
+        return { ok: false, message: 'Không thể kết nối máy chủ xác thực.' };
+      }
+      if (res.status >= 200 && res.status < 300 && res.data.ok && res.data.user) {
+        setUser(res.data.user);
+        setStatus('authenticated');
+        return { ok: true };
+      }
+      return { ok: false, message: res.data.error?.message ?? 'Đăng ký không thành công.' };
+    },
+    [],
+  );
+
+  const logout = useCallback(async (): Promise<AuthResult> => {
+    const res = await apiRequest<{ ok: boolean } & ApiErrorPayload>('/api/auth/logout', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    });
+    if (res.networkError) {
+      return { ok: false, message: 'Không thể kết nối máy chủ để đăng xuất.' };
+    }
+    setUser(null);
+    setStatus('guest');
+    return { ok: true };
+  }, []);
+
+  const updateProfile = useCallback(
+    async (input: {
+      displayName?: string;
+      bio?: string;
+      avatarUrl?: string | null;
+    }): Promise<AuthResult> => {
+      const res = await apiRequest<{ ok: boolean; user?: AuthUser } & ApiErrorPayload>(
+        '/api/profile',
+        {
+          method: 'PATCH',
+          body: JSON.stringify(input),
+        },
+      );
+      if (res.networkError || !res.data) {
+        return { ok: false, message: 'Không thể kết nối máy chủ để lưu hồ sơ.' };
+      }
+      if (res.status >= 200 && res.status < 300 && res.data.ok && res.data.user) {
+        setUser(res.data.user);
+        return { ok: true, message: 'Đã cập nhật hồ sơ cá nhân.' };
+      }
+      return { ok: false, message: res.data.error?.message ?? 'Cập nhật hồ sơ thất bại.' };
+    },
+    [],
+  );
+
+  const changePassword = useCallback(
+    async (currentPassword: string, newPassword: string): Promise<AuthResult> => {
+      const res = await apiRequest<{ ok: boolean; message?: string } & ApiErrorPayload>(
+        '/api/profile/password',
+        {
+          method: 'POST',
+          body: JSON.stringify({ currentPassword, newPassword }),
+        },
+      );
+      if (res.networkError || !res.data) {
+        return { ok: false, message: 'Không thể kết nối máy chủ để đổi mật khẩu.' };
+      }
+      if (res.status >= 200 && res.status < 300 && res.data.ok) {
+        return { ok: true, message: res.data.message ?? 'Đã đổi mật khẩu thành công.' };
+      }
+      return { ok: false, message: res.data.error?.message ?? 'Đổi mật khẩu thất bại.' };
+    },
+    [],
+  );
+
+  return (
+    <AuthContext.Provider
+      value={{ status, user, refresh, login, register, logout, updateProfile, changePassword }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth(): AuthContextValue {
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
+  return ctx;
+}
+
+export function UserAvatar({
+  user,
+  size = 'sm',
+}: {
+  user: Pick<AuthUser, 'displayName' | 'username' | 'avatarUrl'>;
+  size?: 'sm' | 'lg';
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const label = (user.displayName || user.username).trim();
+  const initials = label
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase() ?? '')
+    .join('');
+
+  if (user.avatarUrl && !imgFailed) {
+    return (
+      <img
+        className={`avatar avatar-${size}`}
+        src={user.avatarUrl}
+        alt={`Ảnh đại diện của ${label}`}
+        onError={() => setImgFailed(true)}
+      />
+    );
+  }
+  return (
+    <span className={`avatar avatar-${size} avatar-fallback`} aria-hidden="true">
+      {initials || '?'}
+    </span>
+  );
+}
+
+async function compressAvatarFile(file: File): Promise<string> {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    throw new Error('Chỉ hỗ trợ ảnh định dạng JPG, PNG hoặc WebP.');
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error('Ảnh gốc tối đa 5 MB.');
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Không thể đọc tệp ảnh này.'));
+      el.src = objectUrl;
+    });
+
+    const maxSize = 256;
+    const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Trình duyệt không hỗ trợ xử lý ảnh.');
+    ctx.drawImage(img, 0, 0, width, height);
+
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+    if (dataUrl.length > 195_000) {
+      throw new Error('Ảnh sau khi nén vẫn vượt quá 150 KB. Vui lòng chọn ảnh nhỏ hơn.');
+    }
+    return dataUrl;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+export function AccountPage() {
+  const { status, user, login, register, logout, updateProfile, changePassword, refresh } = useAuth();
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<{ kind: 'error' | 'ok'; text: string } | null>(null);
+
+  // Login fields
+  const [identifier, setIdentifier] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+
+  // Register fields
+  const [phone, setPhone] = useState('');
+  const [username, setUsername] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [regConfirm, setRegConfirm] = useState('');
+
+  // Profile fields
+  const [editDisplayName, setEditDisplayName] = useState('');
+  const [editBio, setEditBio] = useState('');
+  const [editAvatar, setEditAvatar] = useState<string | null>(null);
+  const [profileNotice, setProfileNotice] = useState<{ kind: 'error' | 'ok'; text: string } | null>(null);
+
+  // Password fields
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [passwordNotice, setPasswordNotice] = useState<{ kind: 'error' | 'ok'; text: string } | null>(null);
+
+  useEffect(() => {
+    if (user) {
+      setEditDisplayName(user.displayName);
+      setEditBio(user.bio);
+      setEditAvatar(user.avatarUrl);
+    }
+  }, [user]);
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(null);
+    setBusy(true);
+    const result = await login(identifier.trim(), loginPassword);
+    setBusy(false);
+    if (!result.ok) {
+      setNotice({ kind: 'error', text: result.message ?? 'Đăng nhập thất bại.' });
+    } else {
+      setLoginPassword('');
+    }
+  }
+
+  async function handleRegister(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setNotice(null);
+    if (regPassword !== regConfirm) {
+      setNotice({ kind: 'error', text: 'Mật khẩu xác nhận không khớp.' });
+      return;
+    }
+    setBusy(true);
+    const result = await register({
+      phone: phone.trim(),
+      username: username.trim().toLowerCase(),
+      displayName: displayName.trim() || username.trim().toLowerCase(),
+      password: regPassword,
+    });
+    setBusy(false);
+    if (!result.ok) {
+      setNotice({ kind: 'error', text: result.message ?? 'Đăng ký thất bại.' });
+    } else {
+      setRegPassword('');
+      setRegConfirm('');
+    }
+  }
+
+  async function handleAvatarSelect(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setProfileNotice(null);
+    try {
+      const compressed = await compressAvatarFile(file);
+      setEditAvatar(compressed);
+      setProfileNotice({ kind: 'ok', text: 'Đã chọn ảnh đại diện mới. Nhấn “Lưu hồ sơ” để áp dụng.' });
+    } catch (err) {
+      setProfileNotice({
+        kind: 'error',
+        text: err instanceof Error ? err.message : 'Không thể xử lý ảnh.',
+      });
+    }
+  }
+
+  async function handleProfileSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setProfileNotice(null);
+    setBusy(true);
+    const result = await updateProfile({
+      displayName: editDisplayName.trim(),
+      bio: editBio.trim(),
+      avatarUrl: editAvatar,
+    });
+    setBusy(false);
+    setProfileNotice({
+      kind: result.ok ? 'ok' : 'error',
+      text: result.message ?? (result.ok ? 'Đã lưu hồ sơ.' : 'Không thể lưu hồ sơ.'),
+    });
+  }
+
+  async function handlePasswordSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPasswordNotice(null);
+    if (newPassword !== confirmNewPassword) {
+      setPasswordNotice({ kind: 'error', text: 'Mật khẩu mới xác nhận không khớp.' });
+      return;
+    }
+    setBusy(true);
+    const result = await changePassword(currentPassword, newPassword);
+    setBusy(false);
+    if (result.ok) {
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+    }
+    setPasswordNotice({
+      kind: result.ok ? 'ok' : 'error',
+      text: result.message ?? (result.ok ? 'Đã đổi mật khẩu.' : 'Không thể đổi mật khẩu.'),
+    });
+  }
+
+  if (status === 'loading') {
+    return (
+      <>
+        <h1>Tài khoản</h1>
+        <p role="status">Đang kiểm tra phiên đăng nhập…</p>
+      </>
+    );
+  }
+
+  if (status === 'unavailable') {
+    return (
+      <>
+        <h1>Tài khoản</h1>
+        <section className="placeholder reading">
+          <h2>Dịch vụ tài khoản chưa sẵn sàng</h2>
+          <p>
+            Trang hiện chạy ở chế độ giao diện tĩnh hoặc chưa kết nối Cloudflare Pages Functions /
+            D1. Bạn vẫn có thể xem toàn bộ nội dung công khai trên LANGSON CONNECT.
+          </p>
+          <div className="tabs">
+            <button type="button" onClick={() => void refresh()}>
+              Thử kết nối lại
+            </button>
+            <a className="button" href={route('home')}>
+              Về trang chủ
+            </a>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  if (status === 'authenticated' && user) {
+    return (
+      <>
+        <h1>Hồ sơ tài khoản</h1>
+        <div className="account-grid">
+          <section className="body profile-summary">
+            <div className="profile-head">
+              <UserAvatar user={{ ...user, avatarUrl: editAvatar }} size="lg" />
+              <div>
+                <h2>{user.displayName}</h2>
+                <p className="muted">
+                  @{user.username} · <span className="role-badge">{ROLE_LABELS[user.role]}</span>
+                </p>
+                <p className="muted">
+                  SĐT: {user.phone}{' '}
+                  <small>({user.phoneVerified ? 'Đã xác minh' : 'Chưa xác minh'})</small>
+                </p>
+              </div>
+            </div>
+            <div className="tabs">
+              <a className="button" href={route('community')}>
+                Tới Cộng đồng
+              </a>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  await logout();
+                  setBusy(false);
+                }}
+              >
+                Đăng xuất
+              </button>
+            </div>
+          </section>
+
+          <section className="body">
+            <h2>Cập nhật hồ sơ & ảnh đại diện</h2>
+            <form className="auth-form" onSubmit={handleProfileSave}>
+              <label className="field">
+                <span>Tên hiển thị</span>
+                <input
+                  type="text"
+                  value={editDisplayName}
+                  onChange={e => setEditDisplayName(e.target.value)}
+                  minLength={2}
+                  maxLength={60}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Giới thiệu ngắn</span>
+                <textarea
+                  rows={3}
+                  value={editBio}
+                  onChange={e => setEditBio(e.target.value)}
+                  maxLength={300}
+                  placeholder="Đôi nét về bạn hoặc nơi bạn yêu thích ở Lạng Sơn…"
+                />
+              </label>
+              <div className="field">
+                <span>Ảnh đại diện (JPG, PNG, WebP)</span>
+                <div className="tabs">
+                  <label className="button">
+                    Chọn ảnh từ máy
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      hidden
+                      onChange={handleAvatarSelect}
+                    />
+                  </label>
+                  {editAvatar && (
+                    <button type="button" onClick={() => setEditAvatar(null)}>
+                      Xóa ảnh đại diện
+                    </button>
+                  )}
+                </div>
+              </div>
+              {profileNotice && (
+                <p
+                  className={profileNotice.kind === 'error' ? 'form-error' : 'form-ok'}
+                  role={profileNotice.kind === 'error' ? 'alert' : 'status'}
+                >
+                  {profileNotice.text}
+                </p>
+              )}
+              <button type="submit" disabled={busy}>
+                Lưu hồ sơ
+              </button>
+            </form>
+          </section>
+
+          <section className="body">
+            <h2>Đổi mật khẩu</h2>
+            <form className="auth-form" onSubmit={handlePasswordSave}>
+              <label className="field">
+                <span>Mật khẩu hiện tại</span>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={currentPassword}
+                  onChange={e => setCurrentPassword(e.target.value)}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Mật khẩu mới (ít nhất 8 ký tự, có chữ và số)</span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={newPassword}
+                  onChange={e => setNewPassword(e.target.value)}
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Xác nhận mật khẩu mới</span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirmNewPassword}
+                  onChange={e => setConfirmNewPassword(e.target.value)}
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              {passwordNotice && (
+                <p
+                  className={passwordNotice.kind === 'error' ? 'form-error' : 'form-ok'}
+                  role={passwordNotice.kind === 'error' ? 'alert' : 'status'}
+                >
+                  {passwordNotice.text}
+                </p>
+              )}
+              <button type="submit" disabled={busy}>
+                Cập nhật mật khẩu
+              </button>
+            </form>
+          </section>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h1>Tài khoản LANGSON CONNECT</h1>
+      <p>
+        Khách chưa đăng nhập vẫn có thể xem toàn bộ bài học, địa danh và từ điển. Đăng nhập để lưu
+        hồ sơ cá nhân và tham gia tương tác cộng đồng.
+      </p>
+      <div className="tabs" role="tablist" aria-label="Chế độ tài khoản">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'login'}
+          aria-pressed={mode === 'login'}
+          onClick={() => {
+            setMode('login');
+            setNotice(null);
+          }}
+        >
+          Đăng nhập
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'register'}
+          aria-pressed={mode === 'register'}
+          onClick={() => {
+            setMode('register');
+            setNotice(null);
+          }}
+        >
+          Đăng ký tài khoản
+        </button>
+      </div>
+
+      <section className="body reading">
+        {mode === 'login' ? (
+          <form className="auth-form" onSubmit={handleLogin}>
+            <h2>Đăng nhập</h2>
+            <label className="field">
+              <span>Tên đăng nhập hoặc số điện thoại</span>
+              <input
+                type="text"
+                autoComplete="username"
+                value={identifier}
+                onChange={e => setIdentifier(e.target.value)}
+                placeholder="ví dụ: minh_langson hoặc 0912345678"
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Mật khẩu</span>
+              <input
+                type="password"
+                autoComplete="current-password"
+                value={loginPassword}
+                onChange={e => setLoginPassword(e.target.value)}
+                required
+              />
+            </label>
+            {notice && (
+              <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="alert">
+                {notice.text}
+              </p>
+            )}
+            <button type="submit" disabled={busy}>
+              {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+            </button>
+          </form>
+        ) : (
+          <form className="auth-form" onSubmit={handleRegister}>
+            <h2>Đăng ký bằng số điện thoại</h2>
+            <label className="field">
+              <span>Số điện thoại (di động Việt Nam)</span>
+              <input
+                type="tel"
+                autoComplete="tel"
+                value={phone}
+                onChange={e => setPhone(e.target.value)}
+                placeholder="0912345678"
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Tên đăng nhập duy nhất (3–24 ký tự, chữ thường, số, _)</span>
+              <input
+                type="text"
+                autoComplete="username"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                placeholder="minh_langson"
+                minLength={3}
+                maxLength={24}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Tên hiển thị</span>
+              <input
+                type="text"
+                autoComplete="name"
+                value={displayName}
+                onChange={e => setDisplayName(e.target.value)}
+                placeholder="Nguyễn Minh"
+                minLength={2}
+                maxLength={60}
+              />
+            </label>
+            <label className="field">
+              <span>Mật khẩu (tối thiểu 8 ký tự, gồm chữ cái và chữ số)</span>
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={regPassword}
+                onChange={e => setRegPassword(e.target.value)}
+                minLength={8}
+                maxLength={128}
+                required
+              />
+            </label>
+            <label className="field">
+              <span>Xác nhận mật khẩu</span>
+              <input
+                type="password"
+                autoComplete="new-password"
+                value={regConfirm}
+                onChange={e => setRegConfirm(e.target.value)}
+                minLength={8}
+                maxLength={128}
+                required
+              />
+            </label>
+            {notice && (
+              <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="alert">
+                {notice.text}
+              </p>
+            )}
+            <button type="submit" disabled={busy}>
+              {busy ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+            </button>
+          </form>
+        )}
+      </section>
+    </>
+  );
+}
+
+export function CommunityPage() {
+  const { status, user } = useAuth();
+
+  return (
+    <>
+      <h1>Trợ lý AI & Cộng đồng</h1>
+      <div className="account-grid">
+        <section className="placeholder">
+          <h2>Tài khoản & Tương tác cộng đồng</h2>
+          {status === 'authenticated' && user ? (
+            <>
+              <div className="profile-head">
+                <UserAvatar user={user} size="sm" />
+                <div>
+                  <strong>{user.displayName}</strong>{' '}
+                  <span className="role-badge">{ROLE_LABELS[user.role]}</span>
+                  <p className="muted">Đã đăng nhập với @{user.username}.</p>
+                </div>
+              </div>
+              <p>
+                Tài khoản của bạn đã sẵn sàng cho các tính năng diễn đàn, bình luận, đánh giá công
+                khai 1–5 sao và báo cáo nội dung đang được tích hợp ở giai đoạn tiếp theo.
+              </p>
+              <div className="tabs">
+                <a className="button" href={route('account')}>
+                  Quản lý hồ sơ
+                </a>
+                <a className="button" href={route('explore')}>
+                  Khám phá Lạng Sơn
+                </a>
+              </div>
+            </>
+          ) : status === 'unavailable' ? (
+            <>
+              <p>
+                Hệ thống tài khoản và cơ sở dữ liệu chưa được kết nối trong bản xem tĩnh này. Bạn
+                vẫn có thể xem toàn bộ nội dung công khai.
+              </p>
+              <a className="button" href={route('search')}>
+                Tìm trong tài liệu hiện có →
+              </a>
+            </>
+          ) : (
+            <>
+              <p>
+                Khách chưa đăng nhập có thể xem tự do toàn bộ bài học, địa danh và từ điển. Khi đăng
+                bài, bình luận hoặc gửi đánh giá công khai, hệ thống yêu cầu đăng nhập tài khoản.
+              </p>
+              <div className="tabs">
+                <a className="button primary" href={route('account')}>
+                  Đăng nhập / Đăng ký
+                </a>
+                <a className="button" href={route('search')}>
+                  Tìm trong tài liệu hiện có →
+                </a>
+              </div>
+            </>
+          )}
+        </section>
+
+        <section className="placeholder">
+          <h2>Trợ lý AI & Kiểm duyệt</h2>
+          <p>
+            Trợ lý AI hỏi đáp về học tập, văn hóa và du lịch Lạng Sơn sẽ kết nối qua máy chủ để bảo
+            vệ khóa API và kiểm soát giới hạn sử dụng. Tính năng cộng đồng cho người dùng nhỏ tuổi
+            sẽ đi kèm cơ chế báo cáo nội dung và kiểm duyệt.
+          </p>
+        </section>
+      </div>
+    </>
+  );
+}

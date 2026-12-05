@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { explore, matches, readRoute, route, searchIndex, sections } from './content';
 import type { Page } from './content';
+import { AccountPage, AuthProvider, CommunityPage, UserAvatar, useAuth } from './auth';
 import { Digital, Explore, Library, Games } from './pages';
 import './style.css';
 
@@ -25,12 +26,15 @@ function Home() {
     <section className="home-section" aria-labelledby="sections-title">
       <h2 id="sections-title">Các chuyên mục chính</h2>
       <div className="tiles">
-        {navigation.slice(1).map(page => <a className={'tile tile-' + page} key={page} href={route(page)}>
-          <span className="tile-icon" aria-hidden="true">{sections[page].icon}</span>
-          <h3>{sections[page].label}</h3>
-          {'description' in sections[page] && <p>{sections[page].description}</p>}
-          <span className="tile-arrow" aria-hidden="true">→</span>
-        </a>)}
+        {navigation.slice(1).map(page => {
+          const section = sections[page];
+          return <a className={'tile tile-' + page} key={page} href={route(page)}>
+            <span className="tile-icon" aria-hidden="true">{section.icon}</span>
+            <h3>{section.label}</h3>
+            {'description' in section && <p>{section.description}</p>}
+            <span className="tile-arrow" aria-hidden="true">→</span>
+          </a>;
+        })}
       </div>
     </section>
     <section className="home-section" aria-labelledby="places-title">
@@ -59,6 +63,7 @@ function SearchResults({ query }: { query: string }) {
 }
 
 function App() {
+  const { status, user } = useAuth();
   const [{ page, params }, setRoute] = useState(readRoute);
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -97,6 +102,16 @@ function App() {
           <input type="search" aria-label="Tìm kiếm toàn trang" placeholder="Tìm trên LANGSON CONNECT" value={search} onChange={event => setSearch(event.target.value)} required maxLength={120} />
           <button type="submit">Tìm</button>
         </form>
+        <a className="button account-link" href={route('account')} aria-current={page === 'account' ? 'page' : undefined}>
+          {status === 'authenticated' && user ? (
+            <>
+              <UserAvatar user={user} size="sm" />
+              <span>@{user.username}</span>
+            </>
+          ) : (
+            <span>Đăng nhập</span>
+          )}
+        </a>
       </div>
     </header>
     <main id="main" tabIndex={-1}>
@@ -107,18 +122,17 @@ function App() {
       {page === 'library' && <Library key={params.toString()} params={params} />}
       {page === 'games' && <Games />}
       {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
-      {page === 'community' && <>
-        <h1>Trợ lý AI & Cộng đồng</h1>
-        <section className="placeholder"><h2>Trạng thái bản dùng thử</h2>
-          <p>Trợ lý AI cần cấu hình dịch vụ. Đăng ký, bài viết và đánh giá công khai đang chờ tích hợp hệ thống tài khoản và kiểm duyệt.</p>
-          <a href={route('search')}>Tìm trong tài liệu hiện có →</a>
-        </section>
-      </>}
+      {page === 'community' && <CommunityPage />}
+      {page === 'account' && <AccountPage />}
     </main>
     <footer>LANGSON CONNECT · Lạng Sơn Học tập suốt đời</footer>
   </>;
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(
+  <AuthProvider>
+    <App />
+  </AuthProvider>,
+);
 
 

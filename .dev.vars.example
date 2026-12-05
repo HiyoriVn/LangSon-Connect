@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars for local Cloudflare Pages Functions development.
+# Never commit .dev.vars or real secrets to Git.
+
+# Optional: explicit allowed origin for CSRF checks in non-standard proxy setups
+# APP_ORIGIN=http://localhost:8788
+
+# Environment label (development | preview | production)
+APP_ENV=development

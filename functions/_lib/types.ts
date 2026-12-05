@@ -1,0 +1,46 @@
+export const USER_ROLES = ['user', 'editor', 'moderator', 'admin'] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+export type UserStatus = 'active' | 'suspended';
+
+export interface Env {
+  DB?: D1Database;
+  APP_ENV?: string;
+  APP_ORIGIN?: string;
+}
+
+export interface DbUser {
+  id: string;
+  username: string;
+  phone: string;
+  phone_verified: number;
+  password_hash: string;
+  role: UserRole;
+  status: UserStatus;
+  display_name: string;
+  bio: string;
+  avatar_url: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PublicUser {
+  id: string;
+  username: string;
+  phone: string;
+  phoneVerified: boolean;
+  role: UserRole;
+  status: UserStatus;
+  displayName: string;
+  bio: string;
+  avatarUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AuthSession {
+  user: PublicUser;
+  dbUser: DbUser;
+  sessionId: string;
+}
+
+export type ApiContext = EventContext<Env, string, Record<string, unknown>>;

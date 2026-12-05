@@ -11,6 +11,7 @@ export const sections = {
   library: { label: 'Thư viện số', icon: '📖', description: 'Tra từ Tày, Nùng, Dao và luyện hội thoại Việt–Anh khi đi du lịch.' },
   games: { label: 'Tiện ích', icon: '🎮', description: 'Ôn từ bằng thẻ lật và thử tài nhận diện Xứ Lạng qua ảnh.' },
   community: { label: 'Trợ lý AI & Cộng đồng', icon: '👥', description: 'Theo dõi tình trạng mở các chức năng hỏi đáp và cộng đồng.' },
+  account: { label: 'Tài khoản', icon: '👤' },
   search: { label: 'Kết quả tìm kiếm', icon: '⌕' },
 } as const;
 
