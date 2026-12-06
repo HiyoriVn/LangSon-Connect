@@ -6,6 +6,14 @@
 
 # Lịch sử thay đổi
 
+## v1.0.0-public-beta — 06/12/2026 (Production Release — https://langson-connect.pages.dev)
+
+- **Phát hành Public Beta chính thức** tại https://langson-connect.pages.dev (`APP_ENV = "production"`).
+- Tách riêng cấu hình `[env.production]` trong `wrangler.toml` trỏ vào D1 Production độc lập `langson-connect-prod` (`f86cd4c7-bd28-4073-b308-e7cb30941f79`), áp dụng đủ migrations `0001`–`0014` (`54/54` mục Khám phá đủ ảnh gồm ảnh Vịt quay Thất Khê `CC BY-SA 4.0` của `Hoangvanjidan`, `0` tài khoản test từ Preview).
+- Kích hoạt **Cloudflare Workers AI (`@cf/meta/m2m100-1.2b`)** miễn phí trên Production (9 ngôn ngữ + Glossary bảo vệ tên riêng Lạng Sơn, giới hạn `4.000 Neurons/ngày`, giữ Trợ lý Xứ Lạng ở chế độ D1 Retrieval).
+- Mở quyền nhắn tin theo danh sách cấp quyền bởi Admin (`preview_messaging_access` + 1 chạm tại `#/admin`) cho môi trường Production (`functions/_lib/social.ts`).
+- Xóa vĩnh viễn deployment Preview cũ `c6bbc3d4-3a69-4a88-a8fd-8a4f4627dfc5` chứa ảnh `youtube-4.jpg` chưa che và bổ sung phương án Rollback / Tạm dừng khẩn cấp trong [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## v1.2.0-final-completion — 06/12/2026 (nhánh `feat/final-integration`)
 
 - **Hoàn thiện bài học Kỹ năng số (`H04` → Đầy đủ)**: bổ sung mục tiêu bài học, bài tập thực hành, **21 câu hỏi kiểm tra cuối bài kèm giải thích đáp án** (3 câu/ứng dụng × 7 ứng dụng), trạng thái hoàn thành thực tế và quản lý câu hỏi qua CMS (`src/data/guides.json`, `src/pages.tsx`, `src/admin.tsx`, `functions/api/admin/content/lessons.ts`, `migrations/0011_lesson_quiz_and_verification.sql`).

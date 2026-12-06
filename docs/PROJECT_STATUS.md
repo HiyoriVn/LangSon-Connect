@@ -1,8 +1,9 @@
 # Trạng thái dự án
 
-Mốc đánh giá: **Final Feature Completion (`feat/final-integration`)** — ngày 06/12/2026.
+Mốc đánh giá: **PRODUCTION RELEASE V1.0 (Public Beta)** — ngày 06/12/2026.
 
-- Đối chiếu đủ **27/27 mã yêu cầu**: [docs/REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) (`17 Đầy đủ`, `9 Một phần`, `0 Chờ cấu hình`, `1 Chờ xác nhận`, `0 Chưa làm`).
+- **Production URL (Public Beta)**: https://langson-connect.pages.dev (`APP_ENV = "production"`, D1 độc lập `langson-connect-prod`)
+- Đối chiếu đủ **27/27 mã yêu cầu**: [docs/REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) (`18 Đầy đủ`, `8 Một phần`, `0 Chờ cấu hình`, `1 Chờ xác nhận`, `0 Chưa làm`).
 - Kiểm kê toàn bộ **131 tệp gốc**, **54 mục Khám phá + 5 album cùng chủ thể**, **47 ảnh bài học (40 bước + 21 câu quiz H04)** và **quy trình xác minh 4 trạng thái**: [docs/FULL_ASSET_INVENTORY.md](FULL_ASSET_INVENTORY.md), [docs/LESSON_ASSET_MAPPING.md](LESSON_ASSET_MAPPING.md), [docs/CONTENT_VERIFICATION_CHECKLIST.md](CONTENT_VERIFICATION_CHECKLIST.md), [docs/CONTENT_AUDIT.md](CONTENT_AUDIT.md).
 - Kiến trúc `MediaStorageProvider` hỗ trợ **Cloudinary Free** (không cần thẻ thanh toán) + giữ nguyên **R2**: [docs/ARCHITECTURE.md](ARCHITECTURE.md).
 - Tài liệu bàn giao & nghiệm thu: [docs/UAT_CHECKLIST.md](UAT_CHECKLIST.md), [docs/USER_GUIDE.md](USER_GUIDE.md), [docs/ADMIN_GUIDE.md](ADMIN_GUIDE.md), [docs/DEPLOYMENT.md](DEPLOYMENT.md).
@@ -28,11 +29,10 @@ Mốc đánh giá: **Final Feature Completion (`feat/final-integration`)** — n
 - **Thời tiết thực tế**: `GET /api/weather` (Open-Meteo) hoạt động thực tế cho TP. Lạng Sơn kèm nguồn, giờ cập nhật và xử lý lỗi (không dùng dữ liệu giả).
 - **CSP & Security Headers**: `public/_headers` đã đóng gói thành `dist/_headers` và kiểm chứng trực tiếp trên Cloudflare Pages Preview.
 
-## Đánh giá Go / No-Go cho Production
+## Trạng thái Phát hành Production V1.0 (Public Beta)
 
-- **Khuyến nghị hiện tại**: **NO-GO cho Production công khai** (sẵn sàng **GO cho UAT/Nghiệm thu nội bộ trên Preview**).
-- **Lý do chưa Go Production**:
-  1. Còn 2 mục nội dung Khám phá thiếu ảnh gốc đúng món/chủ đề (`vit-quay`, `hat-then`), 2 từ trùng trong từ điển (`Nùng: mỏ`, `Dao: mài`) và luật chơi dân gian cần nhóm duyệt; nhóm chưa ký biên bản nghiệm thu theo [docs/UAT_CHECKLIST.md](UAT_CHECKLIST.md).
-  2. Chưa tạo D1 Production riêng (`langson-connect-prod`) và chưa cấu hình GitHub Actions Secrets / Environment `production`.
-  3. Chưa gắn 3 secret **Cloudinary Free** (`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`) trên Cloudflare Pages nên upload ảnh/video cộng đồng đang ở trạng thái `503` trên Preview (đã thay thế yêu cầu bắt buộc kích hoạt R2).
-  4. Nhóm chưa chốt quy trình an toàn trước khi mở `MESSAGING_ENABLED=true` hoặc `ASSISTANT_AI_SYNTHESIS_ENABLED=true`.
+- **Trạng thái hiện tại**: **ĐÃ PHÁT HÀNH PUBLIC BETA** tại https://langson-connect.pages.dev (D1 riêng `langson-connect-prod`, Workers AI `@cf/meta/m2m100-1.2b` miễn phí hoạt động thật, **54/54** mục Khám phá đủ ảnh, `65/65` kiểm thử tích hợp đạt, đã xóa deployment cũ `c6bbc3d4` chứa ảnh chưa che).
+- **Giới hạn đã biết trong giai đoạn Public Beta**:
+  1. Upload ảnh/video cộng đồng & đánh giá đang ở trạng thái chưa khả dụng (`503`) do chưa cấu hình 3 secret **Cloudinary Free** trên Production (không chặn các chức năng khác).
+  2. Chủ dự án đăng ký tài khoản `lscadmin` (`LANGSON CONNECT Admin`) trên Production rồi kích hoạt quyền `admin` bằng 1 lệnh D1 bootstrap an toàn (không lưu mật khẩu plaintext trong code/SQL/log).
+  3. Các mục Khám phá giữ trạng thái `pending_verification` và Từ điển giữ `verified = 0` chờ nhóm học sinh (Như, Tú, Hà Anh) tiếp tục rà soát trong CMS; audio tiếng dân tộc và luật chơi dân gian chi tiết ở trạng thái đang cập nhật.

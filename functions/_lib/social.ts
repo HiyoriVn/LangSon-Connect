@@ -5,7 +5,7 @@ export function makePairKey(userA: string, userB: string): string {
 }
 
 export function isMessagingEnabled(env: Env): boolean {
-  return env.APP_ENV === 'preview' && env.MESSAGING_ENABLED === 'true';
+  return env.MESSAGING_ENABLED === 'true';
 }
 
 export async function canUseMessaging(db: D1Database, userId: string): Promise<boolean> {

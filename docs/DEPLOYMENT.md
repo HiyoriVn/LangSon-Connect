@@ -2,19 +2,29 @@
 
 Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON CONNECT** trên Cloudflare Pages, Pages Functions và D1 Database.
 
-## 1. Tài nguyên môi trường Preview hiện tại
+## 1. Tài nguyên môi trường Production & Preview hiện tại
 
 - **Cloudflare Pages Project**: `langson-connect`
-- **Production domain mặc định**: `https://langson-connect.pages.dev`
-- **Preview URL mới nhất (`feat/final-integration`)**: `https://feat-final-integration.langson-connect.pages.dev`
-- **D1 Database (Preview/Test)**: `langson-connect-preview` (Region: `APAC`, ID: `08307b18-5113-4f07-b422-b86a0107df46`)
-- **D1 Binding**: `DB` (cấu hình trong `wrangler.toml`)
-- **Migrations đã áp dụng (`0001`–`0010`)**:
-  - `0001_backend_foundation.sql` .. `0005_lesson_step_images.sql`
-  - `0006`–`0008`: mở rộng 54 mục Khám phá & album ảnh từ ZIP gốc
-  - `0009_fix_explore_classification_and_lessons.sql`: tách `banh-coong-phu` & `hong-bao-lam`, giữ 5 album cùng chủ thể, đồng bộ 47 ảnh bài học (40 bước)
-  - `0010_sync_cleaned_explore_descriptions.sql`: đồng bộ mô tả sạch của `banh-cuon-trung` và `na-chi-lang`
-- **Workers AI Binding (Preview)**: `[env.preview.ai] binding = "AI"` (gói Workers Free 10.000 Neurons/ngày, không bật billing, không áp dụng lên Production).
+- **Production URL (V1.0 Public Beta)**: https://langson-connect.pages.dev (`APP_ENV = "production"`)
+  - **D1 Database Production (độc lập)**: `langson-connect-prod` (`f86cd4c7-bd28-4073-b308-e7cb30941f79`, đã áp dụng đủ migrations `0001`–`0014`, `54/54` mục Khám phá đủ ảnh, `0` tài khoản test từ Preview)
+  - **Workers AI Binding**: `[env.production.ai] binding = "AI"` (`@cf/meta/m2m100-1.2b`, gói Workers Free 10.000 Neurons/ngày, giới hạn `4.000 Neurons/ngày`, `ASSISTANT_AI_SYNTHESIS_ENABLED = "false"`)
+  - **Nhắn tin riêng**: `MESSAGING_ENABLED = "true"`, cấp quyền theo từng tài khoản trong `preview_messaging_access` qua Admin Dashboard (`#/admin`)
+- **Preview URL (`feat/final-integration`)**: https://feat-final-integration.langson-connect.pages.dev (`APP_ENV = "preview"`)
+  - **D1 Database Preview**: `langson-connect-preview` (`08307b18-5113-4f07-b422-b86a0107df46`, migrations `0001`–`0014`)
+- **Deployment cũ chứa ảnh chưa che (`c6bbc3d4-3a69-4a88-a8fd-8a4f4627dfc5`)**: Đã xóa vĩnh viễn khỏi Cloudflare Pages.
+
+## 1b. Phương án Rollback & Tạm dừng khẩn cấp (Production)
+
+1. **Rollback tức thời về bản triển khai trước (< 30 giây)**:
+   - Vào **Cloudflare Dashboard → Workers & Pages → `langson-connect` → Deployments** → chọn bản Production ổn định trước đó → bấm **Rollback to this deployment**.
+2. **Tắt nhanh từng phân hệ mà không cần xóa website** (chỉnh trong `wrangler.toml` `[env.production.vars]` và deploy lại, hoặc chỉnh trực tiếp trên Dashboard):
+   - Tắt dịch thuật Workers AI: đặt `WORKERS_AI_ENABLED = "false"` hoặc `TRANSLATION_ENABLED = "false"`.
+   - Tắt nhắn tin toàn cục: đặt `MESSAGING_ENABLED = "false"`.
+   - Tắt Trợ lý Xứ Lạng: đặt `ASSISTANT_ENABLED = "false"`.
+3. **Sao lưu D1 Production trước mọi migration mới**:
+   ```powershell
+   npx wrangler d1 export langson-connect-prod --remote --output=backup-prod.sql
+   ```
 
 > [!IMPORTANT]
 > Không sử dụng `langson-connect-preview` cho dữ liệu người dùng Production thật. Khi phát hành Production, hãy tạo database riêng `langson-connect-prod` (`npx wrangler d1 create langson-connect-prod`), áp dụng migrations `0001–0003` và gắn binding `DB` cho môi trường Production trên Cloudflare Pages.

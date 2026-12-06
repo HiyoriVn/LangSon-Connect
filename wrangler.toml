@@ -56,3 +56,29 @@ binding = "DB"
 database_name = "langson-connect-preview"
 database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 migrations_dir = "migrations"
+
+[env.production.vars]
+APP_ENV = "production"
+ASSISTANT_ENABLED = "true"
+AI_PROVIDER = "d1-retrieval"
+ASSISTANT_AI_SYNTHESIS_ENABLED = "false"
+ASSISTANT_DAILY_QUOTA = "2000"
+WORKERS_AI_ENABLED = "true"
+WORKERS_AI_DAILY_NEURON_LIMIT = "4000"
+TRANSLATION_ENABLED = "true"
+TRANSLATION_PROVIDER = "workers-ai"
+TRANSLATION_MODEL = "@cf/meta/m2m100-1.2b"
+TRANSLATION_DAILY_QUOTA = "1000"
+TRANSLATION_DAILY_CHAR_LIMIT = "15000"
+TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
+MESSAGING_ENABLED = "true"
+MEDIA_PROVIDER = "cloudinary"
+
+[env.production.ai]
+binding = "AI"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "langson-connect-prod"
+database_id = "f86cd4c7-bd28-4073-b308-e7cb30941f79"
+migrations_dir = "migrations"
