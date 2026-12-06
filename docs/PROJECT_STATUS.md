@@ -1,11 +1,11 @@
 # Trạng thái dự án
 
-Mốc đánh giá: **Release Candidate (`feat/release-candidate`)** — ngày 06/12/2026 (sau khi merge `feat/product-polish` vào `main` tại `e3930c6`).
+Mốc đánh giá: **Release Candidate 2 (`v1.0.0-rc.2`, nhánh `feat/release-candidate`)** — ngày 06/12/2026.
 
-- Đối chiếu đủ **27/27 mã yêu cầu**: [docs/REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) (`14 Đầy đủ`, `11 Một phần`, `1 Chờ cấu hình`, `1 Chờ xác nhận`, `0 Chưa làm`).
-- Kiểm kê nội dung & tài nguyên: [docs/CONTENT_AUDIT.md](CONTENT_AUDIT.md).
+- Đối chiếu đủ **27/27 mã yêu cầu**: [docs/REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) (`15 Đầy đủ`, `10 Một phần`, `1 Chờ cấu hình`, `1 Chờ xác nhận`, `0 Chưa làm`).
+- Kiểm kê nội dung & tài nguyên (đã khôi phục 27 ảnh gốc + 7 logo SVG): [docs/CONTENT_AUDIT.md](CONTENT_AUDIT.md).
 - Rà soát bảo mật độc lập: [docs/SECURITY_AUDIT.md](SECURITY_AUDIT.md) (`0 Critical/High`, `6 Medium/Low` đã khắc phục toàn bộ).
-- Hướng dẫn triển khai Cloudflare & CI/CD: [docs/DEPLOYMENT.md](DEPLOYMENT.md).
+- Tài liệu bàn giao & nghiệm thu: [docs/UAT_CHECKLIST.md](UAT_CHECKLIST.md), [docs/USER_GUIDE.md](USER_GUIDE.md), [docs/ADMIN_GUIDE.md](ADMIN_GUIDE.md), [docs/DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Kết quả kiểm thử Release Candidate
 
@@ -20,7 +20,7 @@ Mốc đánh giá: **Release Candidate (`feat/release-candidate`)** — ngày 06
 
 - **Khuyến nghị hiện tại**: **NO-GO cho Production công khai** (sẵn sàng **GO cho UAT/Nghiệm thu nội bộ trên Preview**).
 - **Lý do chưa Go Production**:
-  1. Chưa có tài liệu/tài nguyên gốc trong `reference/original/` (logo 7 ứng dụng, ảnh từng bước bài học, ảnh `vit-quay` và `hat-then`) và chưa có xác nhận bản quyền ảnh + nghiệm thu của nhóm.
+  1. Còn 2 mục nội dung Khám phá thiếu ảnh gốc đúng món/chủ đề (`vit-quay`, `hat-then`), 2 từ trùng trong từ điển (`Nùng: mỏ`, `Dao: mài`) và luật chơi dân gian cần nhóm duyệt; nhóm chưa ký biên bản nghiệm thu theo [docs/UAT_CHECKLIST.md](UAT_CHECKLIST.md).
   2. Chưa tạo D1 Production riêng (`langson-connect-prod`) và chưa cấu hình GitHub Actions Secrets / Environment `production`.
   3. Cloudflare R2 chưa được kích hoạt trên Dashboard (`code: 10042`) nên upload ảnh/video cộng đồng đang ở trạng thái `503` trên Preview.
   4. Chưa có `TRANSLATION_API_KEY` cho dịch đa ngôn ngữ phía máy chủ và nhóm chưa chốt quy trình an toàn trước khi mở `MESSAGING_ENABLED=true`.

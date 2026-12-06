@@ -23,7 +23,7 @@
 | `public/assets/` | Ảnh được giao diện sử dụng. Bộ ảnh tham chiếu gốc nằm ngoài Git. |
 | `functions/api/` | Cloudflare Pages Functions: `/api/health`, `/api/auth/*`, `/api/profile/*`, `/api/community/*`, `/api/reviews/*`, `/api/media/*`, `/api/friends/*`, `/api/messages/*`, `/api/reports`, `/api/notifications`, `/api/content`, `/api/assistant/chat`, `/api/translation/*`, `/api/admin/*`. |
 | `functions/_lib/` | Tiện ích máy chủ: `crypto.ts`, `http.ts`, `validation.ts`, `rateLimit.ts`, `quota.ts` (quota ký tự nguyên tử), `media.ts` (kiểm tra magic bytes R2), `social.ts`, `assistant.ts`, `translation.ts`. |
-| `migrations/` | Migration SQL có đánh phiên bản cho Cloudflare D1 (`0001`–`0004`). |
+| `migrations/` | Migration SQL có đánh phiên bản cho Cloudflare D1 (`0001`–`0005`). |
 
 Điều hướng hash phục vụ được từ một `index.html`. Đánh giá 1–5 sao đã chuyển hoàn toàn từ `localStorage` sang D1 (`/api/reviews`), mỗi tài khoản chỉ giữ 1 đánh giá/mục (có thể cập nhật). Nội dung cộng đồng của thành viên mới mặc định ở trạng thái `pending` để kiểm duyệt viên phê duyệt trước khi hiển thị công khai nhằm bảo vệ người dùng nhỏ tuổi. Xác thực sử dụng cookie `ls_session` (`HttpOnly`, `SameSite=Lax`, tự bật `Secure` trên HTTPS) kết hợp bảng `sessions` lưu hash SHA-256 của token.
 
@@ -45,4 +45,19 @@ npx wrangler d1 execute langson-connect-db --remote --command "UPDATE users SET 
 4. **R2** Lưu ảnh/video. D1 giữ tham chiếu đối tượng, chủ sở hữu và trạng thái kiểm duyệt. Giới hạn loại và dung lượng tệp, cách ly nội dung mới tải lên và cấp quyền đọc theo trạng thái nội dung.
 5. **Dịch và AI** Functions gọi nhà cung cấp qua cấu hình phía máy chủ. Thống nhất ngôn ngữ, định dạng, giới hạn sử dụng, nguồn trả lời và quy tắc xử lý dữ liệu trước khi cho người dùng gửi nội dung.
 
-Tham khảo [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/) và [bindings D1, R2 cho Pages](https://developers.cloudflare.com/pages/functions/bindings/). Các thành phần này là phương án tích hợp. Kho mã hiện chưa tạo tài nguyên Cloudflare.
+Tham khảo [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/) và [bindings D1, R2 cho Pages](https://developers.cloudflare.com/pages/functions/bindings/).
+
+## Đánh giá Nhà cung cấp AI cho Người dùng Dưới 18 tuổi (Cloudflare Workers AI)
+
+Trong RC.2, nhóm đã đánh giá phương án nâng cấp **Trợ lý Xứ Lạng** từ chế độ truy xuất D1 thuần (`d1-retrieval`) sang kết hợp mô hình ngôn ngữ lớn (LLM) phù hợp cho học sinh:
+
+| Tiêu chí | D1 Retrieval (Mặc định hiện tại) | Cloudflare Workers AI (Phương án đề xuất tương lai) | Gemini Developer API |
+| --- | --- | --- | --- |
+| **Điều khoản < 18 tuổi** | An toàn 100%, không phụ thuộc bên thứ ba | Chạy mô hình mở (Llama 3.1 / Gemma) trong mạng Cloudflare, không có điều khoản cấm riêng cho ứng dụng giáo dục hướng tới học sinh khi nhà phát triển kiểm soát đầu vào/đầu ra | Điều khoản cấm trực tiếp người dùng dưới 18 tuổi ở một số khu vực/gói tiêu chuẩn |
+| **Quyền riêng tư dữ liệu** | Dữ liệu ở nguyên D1 nội bộ | Xử lý nội bộ hạ tầng Cloudflare, không dùng prompt của người dùng để huấn luyện mô hình bên thứ ba | Cần gói doanh nghiệp/Vertex AI để bảo đảm không lưu dữ liệu |
+| **Chi phí** | \$0 (miễn phí theo hạn mức D1) | Miễn phí **10.000 Neurons/ngày**; vượt hạn mức tính `~$0,011 / 1.000 Neurons` (cần giới hạn rate limit & quota ngày) | Tính phí theo token hoặc cần gắn billing |
+| **Rủi ro bịa đặt (Hallucination)** | **0%** (chỉ trả dữ liệu đã công bố trong D1 kèm trích dẫn nguồn) | Có rủi ro nếu không ép RAG nghiêm ngặt và lọc kiểm duyệt nội dung | Có rủi ro tương tự |
+
+**Quyết định kiến trúc cho RC.2**:
+- Giữ **D1 Grounded Retrieval** (`AI_PROVIDER = "d1-retrieval"`) làm chế độ mặc định và fallback bắt buộc để bảo đảm **0 chi phí phát sinh**, **0 bịa đặt thông tin địa phương** và **100% an toàn cho học sinh**.
+- Chỉ bật **Cloudflare Workers AI** ở giai đoạn sau khi nhóm phê duyệt hạn mức sử dụng hằng ngày, gắn bộ lọc nội dung an toàn và cấu hình binding `[ai]` trong Cloudflare Dashboard.

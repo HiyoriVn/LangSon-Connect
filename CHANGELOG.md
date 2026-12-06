@@ -1,5 +1,14 @@
 # Lịch sử thay đổi
 
+## v1.0.0-rc.2 — 06/12/2026 (nhánh `feat/release-candidate`)
+
+- Khôi phục và tích hợp tài nguyên thật từ `reference/original/` (loại trừ `reference/original/` khỏi Git qua `.gitignore`):
+  - **21 ảnh hướng dẫn từng bước** cho 7 ứng dụng Kỹ năng số (`public/assets/lessons/`) + **7 logo vector SVG** (`public/assets/logos/`), đồng bộ cả `src/data/guides.json` lẫn D1 qua `migrations/0005_lesson_step_images.sql` (nâng `H01` lên **Đầy đủ**: `15/27` mã đạt đầy đủ).
+  - **6 ảnh đại diện mẫu Việt Nam** (`public/assets/avatars/`: Nón lá, Áo dài xanh/đỏ/hồng/sen, Cờ Việt Nam) tích hợp chọn nhanh 1 chạm tại `#/account` và cập nhật kiểm tra hợp lệ `ASSET_AVATAR_PATTERN`.
+- Đối chiếu giao diện React với `reference/original/file chốt.html` và kiểm tra trực quan ảnh địa phương (xác nhận `vit-quay` và `hat-then` chưa có ảnh phù hợp trong tài liệu gốc).
+- Bổ sung đánh giá **Cloudflare Workers AI** cho người dùng dưới 18 tuổi trong [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (giữ D1 Grounded Retrieval làm mặc định an toàn).
+- Tạo đủ 3 bộ tài liệu nghiệm thu & bàn giao tiếng Việt: [docs/UAT_CHECKLIST.md](docs/UAT_CHECKLIST.md), [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md).
+
 ## v0.7.0-rc1 — 06/12/2026 (nhánh `feat/release-candidate`)
 
 - Merge `feat/product-polish` (`e3930c6`) vào `main`.

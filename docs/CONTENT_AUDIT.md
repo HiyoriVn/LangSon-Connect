@@ -2,35 +2,34 @@
 
 Báo cáo kiểm kê thực tế ngày 06/12/2026 trên repository `LangSon-Connect` (`public/assets/`, `reference/asset-manifest.json`, `src/data/*.json`). Không tạo dữ liệu giả để che phần còn thiếu.
 
-## 1. Tệp tài liệu gốc ngoài Git
+## 1. Tệp tài liệu gốc ngoài Git (`reference/original/`)
 
-Đã kiểm tra thư mục `reference/original/` (kết quả: chưa tồn tại trong workspace; thư mục `reference/` hiện chỉ chứa `asset-manifest.json`). Các tệp sau chưa có trong workspace Git (loại trừ theo `.gitignore`):
-- `Yêu cầu phần mềm.docx` (đã được tóm tắt vào `docs/REQUIREMENTS.md`).
-- `file chốt.html` (bản mẫu HTML gốc — cần đặt vào `reference/original/` nếu muốn đối chiếu trực tiếp).
-- ZIP tài nguyên gốc & thư mục `reference/images/` (127 tệp tham chiếu được lập chỉ mục trong `reference/asset-manifest.json`).
+Đã kiểm tra trực tiếp thư mục `reference/original/` (được loại trừ khỏi Git qua `.gitignore` để không commit tài liệu thô và giữ bản quyền):
+- `Yêu cầu phần mềm.docx` (đã đối chiếu đủ 27 mã yêu cầu vào `docs/REQUIREMENTS.md` và `docs/REQUIREMENTS_MATRIX.md`).
+- `file chốt.html` (`248.721` bytes) — bản mẫu HTML đơn tệp gốc với 7 view (`home`, `digital`, `explore`, `friends`, `community`, `library`, `games`), phông `Be Vietnam Pro` + `Nunito`, khẩu hiệu `"LANGSON CONNECT - Học để tự tin • Lan tỏa quê hương"` và tiêu đề `"LẠNG SƠN HỌC TẬP SUỐT ĐỜI"`. Giao diện React hiện tại giữ nguyên toàn bộ cấu trúc 7 mục và thương hiệu này, đồng thời bổ sung `#/account`, `#/admin`, xác thực D1, kiểm duyệt, đánh giá 1–5 sao, Trợ lý Xứ Lạng, dịch thuật/OCR và bảo mật CSP.
+- `Tài liệu không có tiêu đề.docx` — tài liệu từ vựng Tày – Nùng – Dao gốc (khớp với `src/data/dictionary.json`, xác nhận 2 mục trùng `Nùng: mỏ` và `Dao: mài` xuất phát từ chính tài liệu nguồn).
+- `Lạng sơn connect/` (`128` tệp) — bộ tài nguyên ảnh địa phương, ảnh hướng dẫn 7 ứng dụng kỹ năng số, logo chính thức và 6 ảnh đại diện mẫu Việt Nam.
 
-## 2. Kiểm kê hình ảnh
+## 2. Kiểm kê hình ảnh & Khôi phục tài nguyên gốc (RC.2)
 
-- **Tổng số tệp trong `reference/asset-manifest.json`**: `127` tệp.
-- **Số ảnh đã đưa vào `public/assets/` và đang sử dụng**: `23` tệp (`21` ảnh nội dung Khám phá + `langson-connect-logo.jpg` + `langson-hero.jpg`).
-- **Ảnh không dùng trong `public/assets/`**: `0` tệp.
-- **Liên kết ảnh lỗi (404 / sai đường dẫn)**: `0` tệp.
-- **Số tệp tham chiếu trong ZIP gốc chưa được đưa vào `public/assets/`**: `106` tệp, gồm:
-  - Ảnh logo các ứng dụng (Canva, CapCut, TikTok, Facebook, Gemini, ChatGPT, YouTube) trong `Mã nguồn và bản mẫu/Ảnh_logo/`.
-  - Ảnh chụp màn hình từng bước bài học trong `Nội dung bài học/{Canva,Capcut,Chat gpt,Facebook,Gemini,Tiktok,Youtube}/`.
-  - Một số ảnh địa phương bổ sung trong `Ảnh và nội dung địa phương/` (ví dụ `phở vịt quay.png`, `lợn quay.png`, `Núi Tô Thị.jpg`, `Phố đi bộ kì lừa.jpg`, `chùa Thành.jpg`, `lễ hội đầu pháo.jpg`, v.v.).
+- **Tổng số tệp trong `public/assets/` đang sử dụng**: `57` tệp (`0` tệp thừa, `0` liên kết lỗi):
+  - `23` ảnh cốt lõi ban đầu (`21` ảnh Khám phá + `langson-connect-logo.jpg` + `langson-hero.jpg`).
+  - `21` ảnh chụp màn hình hướng dẫn từng bước cho 7 ứng dụng (`public/assets/lessons/`: CapCut 4, Canva 4, Gemini 2, ChatGPT 3, TikTok 3, Facebook 3, YouTube 2) — khôi phục từ `reference/original/Lạng sơn connect/Nội dung bài học/` và đồng bộ D1 qua `migrations/0005_lesson_step_images.sql`.
+  - `7` logo vector SVG cho 7 ứng dụng (`public/assets/logos/{capcut,canva,gemini,chatgpt,tiktok,facebook,youtube}.svg`) vì thư mục `Mã nguồn và bản mẫu/Ảnh_logo/` không chứa tệp logo ứng dụng bên thứ ba.
+  - `6` ảnh đại diện mẫu Việt Nam (`public/assets/avatars/`: `non-la.jpg`, `ao-dai-xanh.jpg`, `ao-dai-do.jpg`, `ao-dai-hong.jpg`, `ao-dai-sen.jpg`, `co-viet-nam.jpg`) — khôi phục từ `Mã nguồn và bản mẫu/Ảnh_logo/IMG_20261204_*.jpg` và tích hợp bộ chọn nhanh 1 chạm tại `#/account`.
 
 ### Mục Khám phá đang thiếu ảnh (`image: null`)
 
 | Chuyên mục | Mã mục (`id`) | Tiêu đề | Tình trạng |
 | --- | --- | --- | --- |
-| Ẩm thực (`food`) | `vit-quay` | Vịt quay Lạng Sơn | Chưa có ảnh phù hợp (`reference/images/` có `phở vịt quay.png`, cần nhóm xác nhận ảnh vịt quay nguyên con đúng món). |
-| Lễ hội (`festival`) | `hat-then` | Hát Then – Đàn Tính | Chưa có ảnh trong bộ tài nguyên bàn giao; cần nhóm bổ sung ảnh có nguồn và quyền sử dụng. |
+| Ẩm thực (`food`) | `vit-quay` | Vịt quay Lạng Sơn | Đã kiểm tra trực quan toàn bộ thư mục `Ảnh và nội dung địa phương/Món ăn/` (kể cả `IMG_1796479258245_1796479350785.jpg` thực chất là ảnh **Hồng Bảo Lâm**, không phải vịt quay). Không có ảnh vịt quay nguyên con trong tài liệu gốc; giữ `image: null` và chờ nhóm cung cấp ảnh thật đúng món. |
+| Lễ hội (`festival`) | `hat-then` | Hát Then – Đàn Tính | Không có ảnh Hát Then trong bộ tài nguyên gốc; giữ `image: null` và chờ nhóm bổ sung ảnh có nguồn và quyền sử dụng. |
 
 ## 3. Kiểm kê bài học Kỹ năng số (`src/data/guides.json`)
 
 - Đủ 7 công cụ theo yêu cầu (`capcut`, `canva`, `gemini`, `chatgpt`, `tiktok`, `facebook`, `youtube`) + 1 bài `viet-bai-gioi-thieu` + 4 chủ đề An toàn số (`security.json`).
-- **Còn thiếu**: logo chính thức từng ứng dụng, ảnh minh họa từng bước (từ bộ 106 tệp chưa copy do chưa có ZIP trong workspace), phần mục tiêu bài học và câu hỏi ôn tập ngắn cuối mỗi bài.
+- **Đã hoàn thiện ở RC.2**: tích hợp đủ 7 logo ứng dụng và 21 ảnh chụp màn hình hướng dẫn từng bước thật (đồng bộ cả `src/data/guides.json` lẫn bảng `cms_lessons` trong D1).
+- **Còn thiếu (tùy chọn bổ sung sau UAT)**: phần mục tiêu bài học và câu hỏi ôn tập ngắn cuối mỗi bài.
 
 ## 4. Kiểm kê Từ điển Tày – Nùng – Dao (`src/data/dictionary.json`)
 
