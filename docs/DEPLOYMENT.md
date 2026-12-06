@@ -9,9 +9,12 @@ Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON
 - **Preview URL mới nhất (`feat/final-integration`)**: `https://feat-final-integration.langson-connect.pages.dev`
 - **D1 Database (Preview/Test)**: `langson-connect-preview` (Region: `APAC`, ID: `08307b18-5113-4f07-b422-b86a0107df46`)
 - **D1 Binding**: `DB` (cấu hình trong `wrangler.toml`)
-- **Migrations đã áp dụng (`0001`–`0006`)**:
+- **Migrations đã áp dụng (`0001`–`0010`)**:
   - `0001_backend_foundation.sql` .. `0005_lesson_step_images.sql`
-  - `0006_explore_content_expansion.sql` (thêm `gallery_json`, `source`, 8 album ảnh và 29 mục Khám phá mới bằng `INSERT OR IGNORE`)
+  - `0006`–`0008`: mở rộng 54 mục Khám phá & album ảnh từ ZIP gốc
+  - `0009_fix_explore_classification_and_lessons.sql`: tách `banh-coong-phu` & `hong-bao-lam`, giữ 5 album cùng chủ thể, đồng bộ 47 ảnh bài học (40 bước)
+  - `0010_sync_cleaned_explore_descriptions.sql`: đồng bộ mô tả sạch của `banh-cuon-trung` và `na-chi-lang`
+- **Workers AI Binding (Preview)**: `[env.preview.ai] binding = "AI"` (gói Workers Free 10.000 Neurons/ngày, không bật billing, không áp dụng lên Production).
 
 > [!IMPORTANT]
 > Không sử dụng `langson-connect-preview` cho dữ liệu người dùng Production thật. Khi phát hành Production, hãy tạo database riêng `langson-connect-prod` (`npx wrangler d1 create langson-connect-prod`), áp dụng migrations `0001–0003` và gắn binding `DB` cho môi trường Production trên Cloudflare Pages.
@@ -31,9 +34,14 @@ Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload
 ## 2b. Feature Flags & Secrets cho Trợ lý / Dịch thuật
 
 - Các cờ bật/tắt nằm trong `wrangler.toml`:
-  - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_DAILY_QUOTA = "2000"`
-  - `TRANSLATION_ENABLED = "false"`, `TRANSLATION_PROVIDER = "unconfigured"`, `TRANSLATION_DAILY_QUOTA = "1000"`, `TRANSLATION_DAILY_CHAR_LIMIT = "15000"`, `TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"`
-  - `MESSAGING_ENABLED = "false"` (tắt mặc định vì an toàn người dùng nhỏ tuổi; chỉ bật khi nhóm xác nhận quy trình an toàn)
+  - **Local / Mặc định**: `WORKERS_AI_ENABLED = "false"`, `TRANSLATION_ENABLED = "false"`, `ASSISTANT_AI_SYNTHESIS_ENABLED = "false"` (đảm bảo kiểm thử local không tiêu tốn Neurons thật và chưa bật trên Production).
+  - **Cloudflare Pages Preview (`[env.preview.vars]`)**:
+    - `WORKERS_AI_ENABLED = "true"`, `WORKERS_AI_DAILY_NEURON_LIMIT = "4000"` (giới hạn 40% gói miễn phí 10.000 Neurons/ngày, không tự nâng cấp trả phí)
+    - `TRANSLATION_ENABLED = "true"`, `TRANSLATION_PROVIDER = "workers-ai"`, `TRANSLATION_MODEL = "@cf/meta/m2m100-1.2b"`
+    - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_AI_SYNTHESIS_ENABLED = "false"`
+    - `TRANSLATION_DAILY_QUOTA = "1000"`, `TRANSLATION_DAILY_CHAR_LIMIT = "15000"`, `TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"`
+    - `MESSAGING_ENABLED = "false"` (tắt mặc định vì an toàn người dùng nhỏ tuổi; chỉ bật khi nhóm xác nhận quy trình an toàn)
+- **Lưu ý dọn deployment Preview cũ**: Các URL Preview cũ theo mã hash (như `c6bbc3d4.langson-connect.pages.dev`) vẫn lưu ảnh tĩnh bất biến trước khi che PII trên `youtube-4.jpg`. Sau khi kết thúc UAT, chủ tài khoản nên xóa các deployment Preview cũ trong Cloudflare Dashboard (`Workers & Pages → langson-connect → Deployments`).
 - **Kích hoạt lưu trữ media bằng Cloudinary Free (Ưu tiên — không yêu cầu thẻ thanh toán)**:
   - Gói Cloudinary Free cung cấp **25 credits/tháng** (tương đương ~25 GB lưu trữ hoặc 25 GB băng thông), không yêu cầu thẻ khi đăng ký và không tự động nâng cấp trả phí.
   - Cách bật trên Cloudflare Pages Preview (tuyệt đối không gửi API secret qua chat và không commit lên Git):

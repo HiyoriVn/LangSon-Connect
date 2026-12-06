@@ -2,16 +2,25 @@ export const USER_ROLES = ['user', 'editor', 'moderator', 'admin'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 export type UserStatus = 'active' | 'suspended';
 
+export interface AiBinding {
+  run(model: string, inputs: Record<string, unknown>): Promise<unknown>;
+}
+
 export interface Env {
   DB?: D1Database;
   MEDIA?: R2Bucket;
+  AI?: AiBinding;
   APP_ENV?: string;
   APP_ORIGIN?: string;
   ASSISTANT_ENABLED?: string;
+  ASSISTANT_AI_SYNTHESIS_ENABLED?: string;
   AI_PROVIDER?: string;
   ASSISTANT_DAILY_QUOTA?: string;
+  WORKERS_AI_ENABLED?: string;
+  WORKERS_AI_DAILY_NEURON_LIMIT?: string;
   TRANSLATION_ENABLED?: string;
   TRANSLATION_PROVIDER?: string;
+  TRANSLATION_MODEL?: string;
   TRANSLATION_API_KEY?: string;
   TRANSLATION_API_URL?: string;
   TRANSLATION_DAILY_QUOTA?: string;

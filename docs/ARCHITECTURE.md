@@ -58,6 +58,6 @@ Trong RC.2, nhóm đã đánh giá phương án nâng cấp **Trợ lý Xứ L�
 | **Chi phí** | \$0 (miễn phí theo hạn mức D1) | Miễn phí **10.000 Neurons/ngày**; vượt hạn mức tính `~$0,011 / 1.000 Neurons` (cần giới hạn rate limit & quota ngày) | Tính phí theo token hoặc cần gắn billing |
 | **Rủi ro bịa đặt (Hallucination)** | **0%** (chỉ trả dữ liệu đã công bố trong D1 kèm trích dẫn nguồn) | Có rủi ro nếu không ép RAG nghiêm ngặt và lọc kiểm duyệt nội dung | Có rủi ro tương tự |
 
-**Quyết định kiến trúc cho RC.2**:
-- Giữ **D1 Grounded Retrieval** (`AI_PROVIDER = "d1-retrieval"`) làm chế độ mặc định và fallback bắt buộc để bảo đảm **0 chi phí phát sinh**, **0 bịa đặt thông tin địa phương** và **100% an toàn cho học sinh**.
-- Chỉ bật **Cloudflare Workers AI** ở giai đoạn sau khi nhóm phê duyệt hạn mức sử dụng hằng ngày, gắn bộ lọc nội dung an toàn và cấu hình binding `[ai]` trong Cloudflare Dashboard.
+**Quyết định kiến trúc đã triển khai (`feat/final-integration`)**:
+- **Dịch đa ngôn ngữ (`WorkersAITranslationProvider`)**: Đã kích hoạt thật trên Preview qua binding `[env.preview.ai]` (`env.AI`) với mô hình mở **`@cf/meta/m2m100-1.2b`** (Meta M2M100, Zero Data Retention, No Training, gói Free 10.000 Neurons/ngày không cần thẻ thanh toán). Áp dụng hạn mức bảo vệ riêng **`WORKERS_AI_DAILY_NEURON_LIMIT = 4000` Neurons/ngày** (40% gói miễn phí), chia đoạn văn bản dài (`<= 420` ký tự/đoạn), không giả lập auto-detect (`autoDetectSupported = false`) và chặn tuyệt đối dịch tiếng Tày/Nùng/Dao.
+- **Trợ lý Xứ Lạng**: Giữ **D1 Grounded Retrieval** (`AI_PROVIDER = "d1-retrieval"`) làm mặc định và fallback bắt buộc. Đã xây dựng sẵn lớp tổng hợp Workers AI (`synthesizeGroundedAnswerWithWorkersAI`, chống prompt injection, giới hạn context/output, không gửi PII/draft/admin) nhưng giữ cờ **`ASSISTANT_AI_SYNTHESIS_ENABLED = "false"`** nhằm đảm bảo **0 bịa đặt thông tin lịch sử/địa danh** cho học sinh dưới 18 tuổi cho đến khi nhóm duyệt thử nghiệm có kiểm soát.

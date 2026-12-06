@@ -1,5 +1,13 @@
 # Lịch sử thay đổi
 
+## v1.1.0-workers-ai — 06/12/2026 (nhánh `feat/final-integration`)
+
+- Cấu hình binding **Cloudflare Workers AI** (`[env.preview.ai] binding = "AI"`) cho môi trường Preview trên gói Workers Free (không bật billing, không bật Production).
+- Triển khai `WorkersAITranslationProvider` (`@cf/meta/m2m100-1.2b`) trong `functions/_lib/translation.ts` và `functions/api/translation/text.ts`: hỗ trợ **9 ngôn ngữ đã kiểm chứng trực tiếp trên Preview** (`vi, en, zh, fr, ja, ko, th, de, es`), chia đoạn văn bản dài (`<= 420` ký tự/đoạn), không giả lập auto-detect (`400 AUTO_DETECT_UNSUPPORTED`), chặn dịch tiếng Tày/Nùng/Dao (`400 ETHNIC_DICTIONARY_ONLY`), bảo vệ hạn mức miễn phí nguyên tử `WORKERS_AI_DAILY_NEURON_LIMIT = 4000` Neurons/ngày cùng kill-switch `WORKERS_AI_ENABLED`.
+- Bổ sung lớp tổng hợp Trợ lý Xứ Lạng có chống prompt injection, giới hạn context/output và tự động fallback về D1 Retrieval (`synthesizeGroundedAnswerWithWorkersAI`), giữ cờ `ASSISTANT_AI_SYNTHESIS_ENABLED = "false"` mặc định để bảo đảm 0 bịa đặt cho học sinh <18.
+- Áp dụng migration bổ sung `migrations/0010_sync_cleaned_explore_descriptions.sql` đồng bộ mô tả sạch của `banh-cuon-trung` & `na-chi-lang` trong D1 (local & remote Preview).
+- Bổ sung bộ kiểm thử `tests/phase09-workers-ai.test.mjs`, nâng tổng kiểm thử tích hợp lên **60/60 kịch bản đạt (`8/8` suite)** và nâng `N01` lên **Đầy đủ (`16/27` yêu cầu đạt đầy đủ)**.
+
 ## v1.0.2-final-qa — 06/12/2026 (nhánh `feat/final-integration`)
 
 - Hoàn tất **Live Services & Final Functional QA**: xác nhận không có mục trùng `nang-to-thi` (chỉ có `nui-to-thi`), làm sạch mô tả chéo còn sót của `banh-cuon-trung` và `na-chi-lang` trong `src/data/explore.json`.

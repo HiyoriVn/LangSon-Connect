@@ -6,12 +6,12 @@
 
 | Trạng thái đáp ứng | Số lượng | Danh sách mã (không trùng, không sót) |
 | --- | --- | --- |
-| **Đầy đủ** | **15** | `H01`, `H02`, `H03`, `K01`, `K03`, `K05`, `K06`, `N04`, `N05`, `C06`, `T01`, `T02`, `T03`, `T04`, `T05` |
+| **Đầy đủ** | **16** | `H01`, `H02`, `H03`, `K01`, `K03`, `K05`, `K06`, `N01`, `N04`, `N05`, `C06`, `T01`, `T02`, `T03`, `T04`, `T05` |
 | **Một phần** | **10** | `H04`, `K02`, `K04`, `N02`, `N03`, `C01`, `C02`, `C03`, `C04`, `G01` |
-| **Chờ cấu hình** | **1** | `N01` |
+| **Chờ cấu hình** | **0** | *(không có)* |
 | **Chờ xác nhận** | **1** | `C05` |
 | **Chưa làm** | **0** | *(không có)* |
-| **Tổng cộng** | **27** | `15 + 10 + 1 + 1 + 0 = 27` |
+| **Tổng cộng** | **27** | `16 + 10 + 0 + 1 + 0 = 27` |
 
 > [!NOTE]
 > Cột **Nghiệm thu nhóm** hiện ghi `Chờ nghiệm thu` cho toàn bộ 27 mã vì bản Release Candidate chưa được nhóm (Như, Tú, Hà Anh) ký nghiệm thu chính thức trên URL Preview. Không đánh đồng “đã lập trình / kiểm thử kỹ thuật” với “đã nghiệm thu”.
@@ -30,12 +30,12 @@
 | 8 | **K04** | Lễ hội có hình, tên, ý nghĩa, địa điểm, thời gian kiểm chứng | `#/explore?category=festival` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng 4 → **14 lễ hội** (13/14 có ảnh ZIP gốc); thiếu ảnh `hat-then`; chờ nhóm bổ sung thời gian & lịch lễ hội chi tiết. |
 | 9 | **K05** | Lịch sử, văn hóa, phong tục, di sản có ảnh minh họa | `#/explore?category=history` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng 2 → **3 chuyên đề** (thêm Khởi nghĩa Bắc Sơn & Kháng chiến chống Pháp). |
 | 10 | **K06** | Tìm địa danh theo khu vực, chủ đề & liên kết chỉ đường | `#/explore` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Có lọc khu vực, tìm không dấu và liên kết Google Maps. |
-| 11 | **N01** | Dịch văn bản đa ngôn ngữ, thêm ảnh & tệp tải lên | `#/library?mode=translation`, `/api/translation/*` | Có | Có (mock) | Một phần (OCR/tệp online, API chờ kích hoạt) | **Chờ cấu hình** | Chờ nghiệm thu | OCR (`tesseract.js`) & PDF/DOCX/TXT chạy online tại trình duyệt; dịch máy chủ đề xuất **Cloudflare Workers AI (`@cf/meta/m2m100-1.2b`, 10.000 Neurons/ngày miễn phí không cần thẻ, ZDR)** hoặc **DeepL API Free (500k ký tự/tháng)** chờ chủ tài khoản bật. |
+| 11 | **N01** | Dịch văn bản đa ngôn ngữ, thêm ảnh & tệp tải lên | `#/library?mode=translation`, `/api/translation/*` | Có | Có | Có (Workers AI live) | **Đầy đủ** | Chờ nghiệm thu | **Đã chạy thật trên Preview** bằng **Cloudflare Workers AI (`@cf/meta/m2m100-1.2b`)** cho 9 ngôn ngữ (`vi, en, zh, fr, ja, ko, th, de, es`), hỗ trợ chia đoạn văn bản dài, OCR ảnh, PDF/DOCX/TXT, bảo vệ quota `4.000 Neurons/ngày` (gói Free, Zero Data Retention); không tự động nhận diện ngôn ngữ và không dịch tiếng Tày/Nùng/Dao. |
 | 12 | **N02** | Nhập giọng nói & nghe văn bản gốc/bản dịch hai chiều | `#/library?mode=translation` | Có | Có | Có (tùy thiết bị) | **Một phần** | Chờ nghiệm thu | Web Speech API có thông báo rõ khi thiết bị không hỗ trợ. |
 | 13 | **N03** | Từ điển Tày, Nùng, Dao (20 từ/tiếng, nghĩa, ví dụ, audio xác thực) | `#/library`, `/api/content`, `/api/admin/content/dictionary` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | 60 dòng JSON nhưng 2 từ trùng (`Nùng: mỏ`, `Dao: mài`) -> 58 từ D1; chưa có audio xác thực. |
 | 14 | **N04** | Hội thoại cho khách nước ngoài | `#/library?mode=phrases` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | 4 nhóm, 11 cặp hỏi–đáp Việt–Anh có tìm kiếm. |
 | 15 | **N05** | Thẻ lật và ôn tập theo dữ liệu từ vựng thật | `#/games` (Flashcard) | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đọc trực tiếp từ D1 `/api/content`. |
-| 16 | **C01** | Trợ lý AI hỏi đáp ưu tiên nguồn, trả lời rõ khi thiếu thông tin | `#/community`, `POST /api/assistant/chat` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | **Trợ lý Xứ Lạng** tra cứu D1 kèm nguồn nội bộ; đã đánh giá Cloudflare Workers AI cho người dùng <18 trong `ARCHITECTURE.md` (giữ D1 làm mặc định an toàn). |
+| 16 | **C01** | Trợ lý AI hỏi đáp ưu tiên nguồn, trả lời rõ khi thiếu thông tin | `#/community`, `POST /api/assistant/chat` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | **Trợ lý Xứ Lạng** tra cứu D1 kèm nguồn nội bộ; đã tích hợp lớp tổng hợp Workers AI có chống prompt injection & fallback D1 nhưng giữ khóa `ASSISTANT_AI_SYNTHESIS_ENABLED=false` để đảm bảo 0 bịa đặt cho học sinh <18 tuổi. |
 | 17 | **C02** | Diễn đàn đặt câu hỏi, đăng bài, bình luận, hỗ trợ ảnh/video | `#/community`, `/api/community/*`, `/api/media/*` | Có | Có (R2 + Cloudinary mock) | Một phần (chờ secret Cloudinary) | **Một phần** | Chờ nghiệm thu | Đã chuyển kiến trúc sang `MediaStorageProvider` hỗ trợ **Cloudinary Free** (không cần thẻ thanh toán) & giữ R2 fallback; chờ đặt 3 secret `CLOUDINARY_*`. |
 | 18 | **C03** | Đánh giá 1–5 sao kèm bình luận, ảnh & video | `#/explore`, `/api/reviews`, `/api/media/*` | Có | Có (R2 + Cloudinary mock) | Một phần (chờ secret Cloudinary) | **Một phần** | Chờ nghiệm thu | 1–5 sao & nhận xét D1 chạy online; đính kèm media chờ đặt 3 secret `CLOUDINARY_*`. |
 | 19 | **C04** | Cẩm nang an toàn (bị lạc, hỗ trợ, thời tiết, đi lại) kiểm chứng | `#/community`, `GET /api/weather` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Đã có thời tiết thực Open-Meteo + tổng đài 113/114/115 + an toàn số; chờ danh bạ địa phương cấp xã/huyện. |

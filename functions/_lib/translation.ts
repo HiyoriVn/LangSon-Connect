@@ -14,15 +14,22 @@ export const OFFICIAL_PROVIDER_LANGUAGES: readonly LanguageOption[] = [
   { code: 'ja', name: 'Tiếng Nhật', nativeName: '日本語' },
   { code: 'ko', name: 'Tiếng Hàn', nativeName: '한국어' },
   { code: 'th', name: 'Tiếng Thái', nativeName: 'ไทย' },
+  { code: 'de', name: 'Tiếng Đức', nativeName: 'Deutsch' },
+  { code: 'es', name: 'Tiếng Tây Ban Nha', nativeName: 'Español' },
 ] as const;
 
 export const ETHNIC_LANGUAGE_CODES = new Set(['tay', 'nung', 'dao', 'tyz', 'nut', 'ium']);
 
-export type TranslationProviderName = 'unconfigured' | 'google-cloud-v2' | 'libretranslate';
+export const DEFAULT_WORKERS_AI_TRANSLATION_MODEL = '@cf/meta/m2m100-1.2b';
+export const DEFAULT_WORKERS_AI_DAILY_NEURON_LIMIT = 4_000; // 40% of Workers Free 10,000 Neurons/day
+const WORKERS_AI_CHUNK_MAX_CHARS = 420;
+
+export type TranslationProviderName = 'unconfigured' | 'workers-ai' | 'google-cloud-v2' | 'libretranslate';
 
 export interface TranslationConfigInfo {
   enabled: boolean;
   provider: TranslationProviderName;
+  model?: string;
   configured: boolean;
   autoDetectSupported: boolean;
   maxChars: number;
@@ -30,20 +37,97 @@ export interface TranslationConfigInfo {
   notice: string;
 }
 
+/**
+ * Conservative Neuron estimate for @cf/meta/m2m100-1.2b:
+ * Official pricing: $0.342 / 1M input tokens + $0.342 / 1M output tokens, 1,000 Neurons = $0.011
+ * (~31.1 Neurons per 1,000 tokens). Assuming <= 0.5 tokens/char for Vietnamese/CJK and equal output length,
+ * input+output tokens ~= charCount => ~0.032 Neurons/char.
+ */
+export function estimateTranslationNeurons(charCount: number): number {
+  const safeChars = Math.max(1, Math.floor(charCount));
+  const estimatedInputTokens = Math.ceil(safeChars / 2);
+  const estimatedTotalTokens = estimatedInputTokens * 2;
+  return Math.max(1, Math.ceil((estimatedTotalTokens * 32) / 1000));
+}
+
+export function splitTextIntoChunks(text: string, maxChunkChars = WORKERS_AI_CHUNK_MAX_CHARS): string[] {
+  const normalized = text.replace(/\r\n/g, '\n').trim();
+  if (!normalized) return [];
+  if (normalized.length <= maxChunkChars) return [normalized];
+
+  const paragraphs = normalized.split(/\n{2,}/);
+  const chunks: string[] = [];
+
+  for (const para of paragraphs) {
+    const cleanPara = para.trim();
+    if (!cleanPara) continue;
+    if (cleanPara.length <= maxChunkChars) {
+      chunks.push(cleanPara);
+      continue;
+    }
+
+    // Split long paragraph by sentence or newline
+    const sentences = cleanPara.split(/(?<=[.!?。！？\n])\s+/);
+    let current = '';
+    for (const sentence of sentences) {
+      if (!sentence) continue;
+      if (sentence.length > maxChunkChars) {
+        if (current) {
+          chunks.push(current);
+          current = '';
+        }
+        // Fallback word-level split
+        const words = sentence.split(/\s+/);
+        let buf = '';
+        for (const w of words) {
+          if (w.length > maxChunkChars) {
+            if (buf) {
+              chunks.push(buf);
+              buf = '';
+            }
+            for (let i = 0; i < w.length; i += maxChunkChars) {
+              chunks.push(w.slice(i, i + maxChunkChars));
+            }
+          } else if ((buf ? buf.length + 1 : 0) + w.length > maxChunkChars) {
+            chunks.push(buf);
+            buf = w;
+          } else {
+            buf = buf ? `${buf} ${w}` : w;
+          }
+        }
+        if (buf) chunks.push(buf);
+      } else if ((current ? current.length + 1 : 0) + sentence.length > maxChunkChars) {
+        chunks.push(current);
+        current = sentence;
+      } else {
+        current = current ? `${current} ${sentence}` : sentence;
+      }
+    }
+    if (current) chunks.push(current);
+  }
+
+  return chunks;
+}
+
 export function getTranslationConfig(env: Env): TranslationConfigInfo {
   const enabled = env.TRANSLATION_ENABLED === 'true';
   const rawProvider = (env.TRANSLATION_PROVIDER ?? 'unconfigured').trim().toLowerCase();
   const provider: TranslationProviderName =
-    rawProvider === 'google-cloud-v2' || rawProvider === 'libretranslate'
+    rawProvider === 'workers-ai' || rawProvider === 'google-cloud-v2' || rawProvider === 'libretranslate'
       ? rawProvider
       : 'unconfigured';
 
+  const workersAiAllowed = env.WORKERS_AI_ENABLED !== 'false';
+  const model = (env.TRANSLATION_MODEL ?? DEFAULT_WORKERS_AI_TRANSLATION_MODEL).trim() || DEFAULT_WORKERS_AI_TRANSLATION_MODEL;
+
   const hasCredentials =
-    provider === 'google-cloud-v2'
-      ? Boolean(env.TRANSLATION_API_KEY?.trim())
-      : provider === 'libretranslate'
-        ? Boolean(env.TRANSLATION_API_URL?.trim())
-        : false;
+    provider === 'workers-ai'
+      ? workersAiAllowed && Boolean(env.AI && typeof env.AI.run === 'function')
+      : provider === 'google-cloud-v2'
+        ? Boolean(env.TRANSLATION_API_KEY?.trim())
+        : provider === 'libretranslate'
+          ? Boolean(env.TRANSLATION_API_URL?.trim())
+          : false;
 
   const configured = enabled && hasCredentials;
 
@@ -51,9 +135,16 @@ export function getTranslationConfig(env: Env): TranslationConfigInfo {
   if (!enabled || provider === 'unconfigured') {
     notice =
       'Dịch vụ dịch máy chủ chưa được kích hoạt (chưa cấu hình credential nhà cung cấp). Trình duyệt Chrome hỗ trợ gói ngôn ngữ vẫn có thể dùng dịch tại chỗ Việt–Anh, hoặc dùng Hội thoại Việt–Anh và Từ điển dân tộc.';
+  } else if (provider === 'workers-ai' && !workersAiAllowed) {
+    notice =
+      'Cloudflare Workers AI đang tạm tắt qua cờ cấu hình (WORKERS_AI_ENABLED=false) để bảo vệ hạn mức miễn phí.';
   } else if (!hasCredentials) {
     notice =
-      'Nhà cung cấp dịch đã được chọn nhưng thiếu khóa cấu hình (Secret) trên máy chủ. Vui lòng thiết lập Cloudflare Secret trước khi sử dụng.';
+      provider === 'workers-ai'
+        ? 'Nhà cung cấp Cloudflare Workers AI đã được chọn nhưng thiếu binding env.AI trên Cloudflare Pages.'
+        : 'Nhà cung cấp dịch đã được chọn nhưng thiếu khóa cấu hình (Secret) trên máy chủ. Vui lòng thiết lập Cloudflare Secret trước khi sử dụng.';
+  } else if (provider === 'workers-ai') {
+    notice = `Đang sử dụng Cloudflare Workers AI (${model}, gói miễn phí, Zero Data Retention). Vui lòng chọn rõ ngôn ngữ nguồn và ngôn ngữ đích.`;
   } else {
     notice = `Đang sử dụng dịch vụ dịch phía máy chủ (${provider}) với danh sách ngôn ngữ đã kiểm chứng.`;
   }
@@ -61,8 +152,10 @@ export function getTranslationConfig(env: Env): TranslationConfigInfo {
   return {
     enabled,
     provider,
+    model: provider === 'workers-ai' ? model : undefined,
     configured,
-    autoDetectSupported: configured,
+    // @cf/meta/m2m100-1.2b defaults omitted source_lang to English and does NOT auto-detect
+    autoDetectSupported: configured && provider !== 'workers-ai',
     maxChars: 2500,
     languages: OFFICIAL_PROVIDER_LANGUAGES,
     notice,
@@ -73,6 +166,8 @@ export interface TranslateResult {
   translatedText: string;
   detectedSourceLanguage?: string;
   provider: TranslationProviderName;
+  model?: string;
+  chunksProcessed?: number;
 }
 
 export class ProviderError extends Error {
@@ -99,6 +194,76 @@ export async function translateWithProvider(
   const timer = setTimeout(() => controller.abort(), 10_000);
 
   try {
+    if (cfg.provider === 'workers-ai') {
+      if (!env.AI || typeof env.AI.run !== 'function') {
+        throw new ProviderError(503, 'TRANSLATION_NOT_CONFIGURED', cfg.notice);
+      }
+      if (!input.source || input.source === 'auto') {
+        throw new ProviderError(
+          400,
+          'AUTO_DETECT_UNSUPPORTED',
+          'Mô hình dịch Cloudflare Workers AI không hỗ trợ tự động nhận diện ngôn ngữ. Vui lòng chọn rõ ngôn ngữ nguồn.',
+        );
+      }
+      const model = cfg.model ?? DEFAULT_WORKERS_AI_TRANSLATION_MODEL;
+      const chunks = splitTextIntoChunks(input.text, WORKERS_AI_CHUNK_MAX_CHARS);
+      const translatedChunks: string[] = [];
+
+      const runWithTimeout = async <T,>(promise: Promise<T>, ms: number): Promise<T> => {
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+        const timeoutPromise = new Promise<never>((_, reject) => {
+          timeoutId = setTimeout(() => {
+            reject(new ProviderError(504, 'UPSTREAM_TIMEOUT', 'Yêu cầu dịch quá thời gian chờ. Vui lòng thử lại.'));
+          }, ms);
+        });
+        try {
+          return await Promise.race([promise, timeoutPromise]);
+        } finally {
+          if (timeoutId) clearTimeout(timeoutId);
+        }
+      };
+
+      for (const chunk of chunks) {
+        let raw: unknown;
+        try {
+          raw = await runWithTimeout(
+            env.AI.run(model, {
+              text: chunk,
+              source_lang: input.source,
+              target_lang: input.target,
+            }),
+            15_000,
+          );
+        } catch (aiErr) {
+          if (aiErr instanceof ProviderError) throw aiErr;
+          const msg = aiErr instanceof Error ? aiErr.message.toLowerCase() : String(aiErr).toLowerCase();
+          if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('neurons')) {
+            throw new ProviderError(
+              429,
+              'WORKERS_AI_QUOTA_EXCEEDED',
+              'Cloudflare Workers AI đã chạm hạn mức miễn phí trong ngày (10.000 Neurons). Hệ thống không tự chuyển sang dịch vụ trả phí — vui lòng thử lại vào ngày mai.',
+            );
+          }
+          throw new ProviderError(503, 'UPSTREAM_ERROR', 'Dịch vụ Cloudflare Workers AI tạm thời gặp lỗi. Vui lòng thử lại sau.');
+        }
+
+        const parsed = raw as { translated_text?: string } | null;
+        const piece = typeof parsed?.translated_text === 'string' ? parsed.translated_text.trim() : '';
+        if (!piece) {
+          throw new ProviderError(503, 'UPSTREAM_EMPTY', 'Cloudflare Workers AI không trả về bản dịch hợp lệ.');
+        }
+        translatedChunks.push(piece);
+      }
+
+      return {
+        translatedText: translatedChunks.join('\n\n'),
+        detectedSourceLanguage: input.source,
+        provider: 'workers-ai',
+        model,
+        chunksProcessed: chunks.length,
+      };
+    }
+
     if (cfg.provider === 'google-cloud-v2') {
       const apiKey = env.TRANSLATION_API_KEY!.trim();
       const body: Record<string, string> = {

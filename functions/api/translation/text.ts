@@ -5,6 +5,8 @@ import { errorResponse, getClientIp, json, parseJsonBody, requireDb } from '../.
 import { consumeAtomicQuota } from '../../_lib/quota';
 import { consumeRateLimit } from '../../_lib/rateLimit';
 import {
+  DEFAULT_WORKERS_AI_DAILY_NEURON_LIMIT,
+  estimateTranslationNeurons,
   ETHNIC_LANGUAGE_CODES,
   getTranslationConfig,
   OFFICIAL_PROVIDER_LANGUAGES,
@@ -57,6 +59,13 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     );
   }
 
+  if (source === 'auto' && !cfg.autoDetectSupported) {
+    return errorResponse(
+      400,
+      'AUTO_DETECT_UNSUPPORTED',
+      'Nhà cung cấp dịch hiện tại không hỗ trợ tự động nhận diện ngôn ngữ. Vui lòng chọn rõ ngôn ngữ nguồn.',
+    );
+  }
   if (source !== 'auto' && !VALID_CODES.has(source)) {
     return errorResponse(400, 'UNSUPPORTED_SOURCE_LANGUAGE', 'Ngôn ngữ nguồn chưa nằm trong danh sách được hỗ trợ.');
   }
@@ -139,6 +148,27 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     }
   }
 
+  let estimatedNeurons = 0;
+  if (cfg.provider === 'workers-ai') {
+    estimatedNeurons = estimateTranslationNeurons(charCount);
+    const dailyNeuronLimit =
+      Number(context.env.WORKERS_AI_DAILY_NEURON_LIMIT ?? DEFAULT_WORKERS_AI_DAILY_NEURON_LIMIT) ||
+      DEFAULT_WORKERS_AI_DAILY_NEURON_LIMIT;
+    const neuronQuota = await consumeAtomicQuota(
+      db,
+      `workers-ai:neurons:day:${today}`,
+      estimatedNeurons,
+      dailyNeuronLimit,
+    );
+    if (!neuronQuota.allowed) {
+      return errorResponse(
+        429,
+        'WORKERS_AI_DAILY_NEURON_LIMIT_EXCEEDED',
+        'Hệ thống đã đạt hạn mức Neurons miễn phí trong ngày dành cho LANGSON CONNECT để bảo vệ gói Workers Free. Vui lòng quay lại vào ngày mai.',
+      );
+    }
+  }
+
   try {
     const result = await translateWithProvider(context.env, {
       text: textCheck.value,
@@ -151,7 +181,10 @@ export const onRequestPost: PagesFunction<Env> = async context => {
       detectedSourceLanguage: result.detectedSourceLanguage ?? (source === 'auto' ? undefined : source),
       targetLanguage: target,
       provider: result.provider,
+      model: result.model,
+      chunksProcessed: result.chunksProcessed,
       charsUsed: charCount,
+      estimatedNeurons: estimatedNeurons || undefined,
     });
   } catch (err) {
     if (err instanceof ProviderError) {

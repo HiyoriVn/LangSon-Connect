@@ -1,4 +1,4 @@
-import { answerFromPublishedD1 } from '../../_lib/assistant';
+import { answerFromPublishedD1, synthesizeGroundedAnswerWithWorkersAI } from '../../_lib/assistant';
 import { getSessionAuth } from '../../_lib/auth';
 import { sanitizeText } from '../../_lib/community';
 import { sha256Hex } from '../../_lib/crypto';
@@ -51,7 +51,8 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   }
 
   const provider = context.env.AI_PROVIDER || 'd1-retrieval';
-  const result = await answerFromPublishedD1(db, check.value, provider);
+  const baseResult = await answerFromPublishedD1(db, check.value, provider);
+  const result = await synthesizeGroundedAnswerWithWorkersAI(db, context.env, check.value, baseResult);
 
   return json({
     ok: true,

@@ -11,6 +11,7 @@ interface LanguageOption {
 interface ServerTranslationConfig {
   enabled: boolean;
   provider: string;
+  model?: string;
   configured: boolean;
   autoDetectSupported: boolean;
   maxChars: number;
@@ -53,6 +54,8 @@ const SPEECH_LOCALE: Record<string, string> = {
   ja: 'ja-JP',
   ko: 'ko-KR',
   th: 'th-TH',
+  de: 'de-DE',
+  es: 'es-ES',
 };
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
@@ -83,7 +86,11 @@ export function Translation() {
       .then(res => (res.ok ? res.json() : null))
       .then(data => {
         if (active && data?.ok) {
-          setConfig(data as ServerTranslationConfig);
+          const nextCfg = data as ServerTranslationConfig;
+          setConfig(nextCfg);
+          if (!nextCfg.autoDetectSupported) {
+            setSource(prev => (prev === 'auto' ? 'vi' : prev));
+          }
         }
       })
       .catch(() => {
@@ -146,7 +153,11 @@ export function Translation() {
           if (res.ok && data?.ok && typeof data.translatedText === 'string') {
             setTranslation(data.translatedText);
             setDetectedLang(data.detectedSourceLanguage ?? '');
-            setNotice(`Đã dịch xong (${data.provider}).`);
+            setNotice(
+              data.provider === 'workers-ai'
+                ? `Đã dịch xong qua Cloudflare Workers AI (${data.model ?? '@cf/meta/m2m100-1.2b'}).`
+                : `Đã dịch xong (${data.provider}).`,
+            );
           } else {
             setNotice(data?.error?.message ?? 'Không thể dịch văn bản lúc này.');
           }
@@ -358,7 +369,9 @@ export function Translation() {
         <h2>Dịch văn bản, ảnh & tài liệu</h2>
         <span className={`status-pill ${config?.configured ? '' : 'status-pending'}`}>
           {config?.configured
-            ? `Dịch máy chủ: ${config.provider}`
+            ? config.provider === 'workers-ai'
+              ? `Workers AI (${config.model ?? '@cf/meta/m2m100-1.2b'})`
+              : `Dịch máy chủ: ${config.provider}`
             : 'Máy chủ dịch chưa cấu hình credential'}
         </span>
       </div>
