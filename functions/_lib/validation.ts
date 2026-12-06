@@ -11,7 +11,7 @@ const RESERVED_USERNAMES = new Set([
 
 const USERNAME_PATTERN = /^[a-z0-9](?:[a-z0-9_]{1,22})[a-z0-9]$/;
 const VN_PHONE_PATTERN = /^0[35789]\d{8}$/;
-const ASSET_AVATAR_PATTERN = /^\/assets\/[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i;
+const ASSET_AVATAR_PATTERN = /^\/assets\/(?:avatars\/)?[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i;
 const DATA_AVATAR_PATTERN = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/;
 const MAX_AVATAR_DATA_LENGTH = 200_000;
 

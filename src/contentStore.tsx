@@ -29,6 +29,7 @@ export type ExploreByCategory = Record<Category, ExploreRecord[]>;
 export interface LessonStep {
   title: string;
   detail: string;
+  image?: string;
   mockupItems?: string[];
 }
 

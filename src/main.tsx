@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/500.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '@fontsource/be-vietnam-pro/700.css';
+import '@fontsource/be-vietnam-pro/800.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
+import '@fontsource/nunito/900.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
 import { matches, readRoute, route, sections } from './content';
 import type { Page } from './content';
 import { ContentProvider, useContent } from './contentStore';
@@ -9,69 +19,294 @@ import { AccountPage, AuthProvider, UserAvatar, useAuth } from './auth';
 import { CommunityForumPage } from './community';
 import { Digital, Explore, Library, Games } from './pages';
 import { FriendsPage, MessagesPage } from './social';
+import { WeatherWidget } from './weather';
 import './style.css';
 
-const navigation: Page[] = ['home', 'digital', 'explore', 'library', 'games', 'community'];
+const NAV_ITEMS: Array<{ id: Page; label: string; icon: string }> = [
+  { id: 'home', label: 'Học tập', icon: 'fa-solid fa-house' },
+  { id: 'digital', label: 'Kỹ năng số', icon: 'fa-solid fa-laptop-code' },
+  { id: 'explore', label: 'Khám phá', icon: 'fa-solid fa-map-location-dot' },
+  { id: 'friends', label: 'Kết nối', icon: 'fa-solid fa-user-group' },
+  { id: 'community', label: 'Cộng đồng', icon: 'fa-solid fa-comments' },
+  { id: 'library', label: 'Thư viện số', icon: 'fa-solid fa-book-open' },
+  { id: 'games', label: 'Tiện ích', icon: 'fa-solid fa-gamepad' },
+];
+
+const HOME_TILES = [
+  {
+    page: 'digital' as Page,
+    emoji: '💻',
+    title: 'Học kỹ năng số',
+    desc: 'Sử dụng công nghệ thật dễ dàng',
+    cardClass: 'bg-gradient-to-b from-[#E5F0FF] to-[#D6E6FF] border-blue-100',
+    arrowClass: 'bg-blue-600/15 text-blue-700',
+  },
+  {
+    page: 'explore' as Page,
+    emoji: '🗺️',
+    title: 'Khám phá Lạng Sơn',
+    desc: 'Du lịch, văn hóa, ẩm thực',
+    cardClass: 'bg-gradient-to-b from-[#E3F5E8] to-[#D1EDD9] border-emerald-200',
+    arrowClass: 'bg-emerald-600/15 text-emerald-700',
+  },
+  {
+    page: 'community' as Page,
+    emoji: '👥',
+    title: 'Cộng đồng',
+    desc: 'Hỏi đáp, chia sẻ, hỗ trợ',
+    cardClass: 'bg-gradient-to-b from-[#FFEDD5] to-[#FED7AA] border-orange-200',
+    arrowClass: 'bg-orange-600/15 text-orange-700',
+  },
+  {
+    page: 'library' as Page,
+    emoji: '📖',
+    title: 'Thư viện số',
+    desc: 'Dịch thuật, từ điển dân tộc',
+    cardClass: 'bg-gradient-to-b from-[#DCFCE7] to-[#BBF7D0] border-teal-200',
+    arrowClass: 'bg-teal-600/15 text-teal-700',
+  },
+  {
+    page: 'games' as Page,
+    emoji: '🎮',
+    title: 'Giải trí',
+    desc: 'Trò chơi văn hóa, flashcard',
+    cardClass: 'bg-gradient-to-b from-[#FCE7F3] to-[#FBCFE8] border-pink-200',
+    arrowClass: 'bg-pink-600/15 text-pink-700',
+  },
+];
 
 function Home() {
-  const { explore, source } = useContent();
-  return <>
-    <section className="hero">
-      <div>
-        <p className="hero-label">Nền tảng học tập suốt đời · Xứ Lạng</p>
-        <h1>Lạng Sơn<br/>Học tập suốt đời</h1>
-        <p className="hero-tagline">Khơi nguồn sáng kiến · Kiến tạo tương lai</p>
-        <p>Học kỹ năng số, khám phá Lạng Sơn và làm quen với ngôn ngữ dân tộc.</p>
-        <div className="actions">
-          <a className="button primary" href={route('digital')}>Bắt đầu học ngay <span aria-hidden="true">→</span></a>
-          <a className="button glass" href={route('explore')}>Khám phá Lạng Sơn</a>
+  const { explore, dictionary, guides, source } = useContent();
+  return (
+    <div className="space-y-7">
+      {/* Hero Banner Xứ Lạng */}
+      <section className="hero-ls-bg rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div className="max-w-2xl space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" aria-hidden="true"></span>
+            <span>Nền tảng Học tập Suốt đời • Xứ Lạng</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-black leading-tight tracking-tight uppercase">
+            LẠNG SƠN
+            <br />
+            HỌC TẬP SUỐT ĐỜI
+          </h1>
+          <p className="text-lg sm:text-xl font-bold text-amber-200">
+            Khơi nguồn sáng kiến • Kiến tạo tương lai
+          </p>
+          <p className="text-sm sm:text-base text-emerald-50/95 leading-relaxed max-w-xl">
+            Nền tảng học tập cộng đồng, phát triển kỹ năng số, du lịch sinh thái, dịch thuật đa ngôn ngữ và bảo tồn văn hóa bản địa xứ Lạng.
+          </p>
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <a
+              href={route('digital')}
+              className="px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm shadow-lg shadow-amber-900/25 transition inline-flex items-center gap-2 no-underline"
+            >
+              <span>Bắt đầu học ngay</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a
+              href={route('explore')}
+              className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition no-underline"
+            >
+              Khám phá Lạng Sơn
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
-    <section className="home-section" aria-labelledby="sections-title">
-      <h2 id="sections-title">Các chuyên mục chính</h2>
-      <div className="tiles">
-        {navigation.slice(1).map(page => {
-          const section = sections[page];
-          return <a className={'tile tile-' + page} key={page} href={route(page)}>
-            <span className="tile-icon" aria-hidden="true">{section.icon}</span>
-            <h3>{section.label}</h3>
-            {'description' in section && <p>{section.description}</p>}
-            <span className="tile-arrow" aria-hidden="true">→</span>
-          </a>;
-        })}
-      </div>
-    </section>
-    <section className="home-section" aria-labelledby="places-title">
-      <div className="section-heading"><h2 id="places-title">Gợi ý khám phá</h2><a href={route('explore')}>Xem các địa điểm →</a></div>
-      <div className="cards">
+
+        {/* Widget Thời tiết thực tế Open-Meteo */}
+        <WeatherWidget variant="hero" />
+      </section>
+
+      {/* Các Chuyên Mục Chính */}
+      <section aria-labelledby="sections-title">
+        <div className="flex items-center justify-between mb-4">
+          <h2 id="sections-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+            <i className="fa-solid fa-graduation-cap text-[#157A4B]" aria-hidden="true"></i>
+            <span>CÁC CHUYÊN MỤC CHÍNH</span>
+          </h2>
+          <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+            Chọn chuyên mục để trải nghiệm đầy đủ tính năng
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {HOME_TILES.map((tile) => (
+            <a
+              key={tile.page}
+              href={route(tile.page)}
+              className={`card-hover rounded-3xl p-5 border flex flex-col items-center text-center justify-between min-h-[195px] no-underline ${tile.cardClass}`}
+            >
+              <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-3" aria-hidden="true">
+                {tile.emoji}
+              </div>
+              <div>
+                <h3 className="font-display font-extrabold text-slate-800 text-base">{tile.title}</h3>
+                <p className="text-xs text-slate-600 mt-1">{tile.desc}</p>
+              </div>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs mt-3 ${tile.arrowClass}`} aria-hidden="true">
+                <i className="fa-solid fa-arrow-right"></i>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Điểm nhấn nhanh (dữ liệu thực từ hệ thống) */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-5" aria-label="Điểm nổi bật">
+        <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-[#157A4B] flex items-center justify-center text-2xl shrink-0">
+            <i className="fa-solid fa-video" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-800 text-sm">Làm chủ {guides.length} Công cụ Kỹ năng số</h3>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Hướng dẫn trực quan từng bước kèm ảnh chụp thực tế: CapCut, Canva, TikTok, Facebook, YouTube, Gemini & ChatGPT.
+            </p>
+          </div>
+        </div>
+        <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">
+            <i className="fa-solid fa-language" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-800 text-sm">Bảo tồn Tiếng Tày – Nùng & Dao</h3>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Kho {dictionary.length} từ vựng giao tiếp bản địa kèm thẻ lật Flashcard 3D, công cụ đọc tài liệu & nhận diện chữ ảnh.
+            </p>
+          </div>
+        </div>
+        <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0">
+            <i className="fa-solid fa-comments" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 className="font-bold text-slate-800 text-sm">Cộng đồng Du lịch & Học tập An toàn</h3>
+            <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+              Đánh giá 1–5 sao địa điểm thực tế, Trợ lý Xứ Lạng tra cứu có nguồn và diễn đàn kiểm duyệt thân thiện học sinh.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Gợi ý khám phá nổi bật từ D1 */}
+      <section aria-labelledby="places-title">
+        <div className="flex items-center justify-between mb-4">
+          <h2 id="places-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+            <i className="fa-solid fa-compass text-[#157A4B]" aria-hidden="true"></i>
+            <span>Gợi ý khám phá Xứ Lạng</span>
+          </h2>
+          <a
+            href={route('explore')}
+            className="text-xs sm:text-sm font-bold text-[#157A4B] hover:text-[#0F5C38] inline-flex items-center gap-1 no-underline"
+          >
+            <span>Xem tất cả</span>
+            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
         {source === 'loading' ? (
-          <p role="status">Đang tải gợi ý khám phá…</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" role="status" aria-label="Đang tải gợi ý khám phá">
+            {[1, 2, 3].map((n) => (
+              <div key={n} className="bg-white rounded-3xl border border-emerald-100 overflow-hidden animate-pulse">
+                <div className="h-48 bg-emerald-100/70"></div>
+                <div className="p-4 space-y-2">
+                  <div className="h-4 bg-emerald-100 rounded w-2/3"></div>
+                  <div className="h-3 bg-slate-100 rounded w-full"></div>
+                </div>
+              </div>
+            ))}
+          </div>
         ) : explore.places.length === 0 ? (
-          <p className="empty" role="status">Chưa có địa điểm nào được công bố.</p>
+          <p className="empty" role="status">
+            Chưa có địa điểm nào được công bố.
+          </p>
         ) : (
-          explore.places.slice(0, 3).map(item => <article key={item.id} className="feature-card">
-            {item.image && <img src={item.image} alt={item.title} loading="lazy" />}
-            <div className="body"><a href={route('explore', { category: 'places', item: item.id })}>{item.title} →</a></div>
-          </article>)
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {explore.places.slice(0, 3).map((item) => (
+              <a
+                key={item.id}
+                href={route('explore', { category: 'places', item: item.id })}
+                className="card-hover group bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col no-underline"
+              >
+                <div className="relative h-48 bg-emerald-50 overflow-hidden">
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-4xl text-emerald-300">🌄</div>
+                  )}
+                  {item.area && (
+                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
+                      <i className="fa-solid fa-location-dot text-rose-400 mr-1" aria-hidden="true"></i>
+                      {item.area}
+                    </span>
+                  )}
+                </div>
+                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <h3 className="font-display font-extrabold text-slate-800 text-base group-hover:text-[#157A4B] transition">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{item.summary}</p>
+                  </div>
+                  <span className="text-xs font-bold text-[#157A4B] inline-flex items-center gap-1 pt-1">
+                    Khám phá chi tiết <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
         )}
-      </div>
-    </section>
-  </>;
+      </section>
+    </div>
+  );
 }
 
 function SearchResults({ query }: { query: string }) {
   const { searchIndex, source } = useContent();
-  const results = query ? searchIndex.filter(result => matches(query, result.title, result.description, result.label, result.keywords)) : [];
-  return <>
-    <h1>Kết quả tìm kiếm</h1>
-    <p role="status">{source === 'loading' ? 'Đang tải dữ liệu tìm kiếm…' : query ? `${results.length} kết quả cho “${query}”` : 'Nhập từ khóa để tìm bài học, địa danh hoặc từ vựng.'}</p>
-    <div className="result-list">
-      {results.map(result => <article key={result.url} className="body">
-        <small>{result.label}</small><h2><a href={result.url}>{result.title}</a></h2><p>{result.description}</p>
-      </article>)}
+  const results = query
+    ? searchIndex.filter((result) => matches(query, result.title, result.description, result.label, result.keywords))
+    : [];
+  return (
+    <div className="space-y-5">
+      <div className="bg-white rounded-3xl p-6 border border-emerald-100 shadow-sm">
+        <h1 className="font-display text-2xl font-black text-[#157A4B] mb-1">
+          <i className="fa-solid fa-magnifying-glass mr-2" aria-hidden="true"></i>Kết quả tìm kiếm
+        </h1>
+        <p className="text-sm text-slate-600" role="status">
+          {source === 'loading'
+            ? 'Đang tải dữ liệu tìm kiếm…'
+            : query
+              ? `Tìm thấy ${results.length} kết quả cho “${query}”`
+              : 'Nhập từ khóa vào ô tìm kiếm để tìm bài học, địa danh hoặc từ vựng.'}
+        </p>
+      </div>
+      {results.length === 0 && query && source !== 'loading' ? (
+        <div className="empty">Không tìm thấy kết quả phù hợp cho “{query}”. Hãy thử từ khóa ngắn hơn (ví dụ: Mẫu Sơn, CapCut, Phở chua).</div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {results.map((result) => (
+            <a
+              key={result.url}
+              href={result.url}
+              className="card-hover bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm block no-underline"
+            >
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#157A4B] text-[11px] font-bold mb-2">
+                {result.label}
+              </span>
+              <h2 className="font-display font-extrabold text-slate-800 text-base mb-1">{result.title}</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">{result.description}</p>
+            </a>
+          ))}
+        </div>
+      )}
     </div>
-  </>;
+  );
 }
 
 function App() {
@@ -82,6 +317,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [unreadDm, setUnreadDm] = useState(0);
 
+  const isStaff = status === 'authenticated' && user && ['admin', 'moderator', 'editor'].includes(user.role);
+
   useEffect(() => {
     if (status !== 'authenticated') {
       setUnreadDm(0);
@@ -91,8 +328,8 @@ function App() {
     const poll = () => {
       if (document.hidden) return;
       fetch('/api/messages/unread', { credentials: 'same-origin' })
-        .then(r => (r.ok ? r.json() : null))
-        .then(data => {
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
           if (active && data?.ok) setUnreadDm(Number(data.unreadCount ?? 0));
         })
         .catch(() => {});
@@ -119,7 +356,10 @@ function App() {
   }, []);
 
   useEffect(() => {
-    document.title = page === 'home' ? 'LANGSON CONNECT' : sections[page].label + ' | LANGSON CONNECT';
+    document.title =
+      page === 'home'
+        ? 'LANGSON CONNECT - Học để tự tin • Lan tỏa quê hương'
+        : `${sections[page].label} | LANGSON CONNECT`;
   }, [page]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -127,66 +367,231 @@ function App() {
     if (search.trim()) window.location.hash = route('search', { q: search.trim() });
   }
 
-  return <>
-    <a className="skip-link" href="#main">Chuyển nhanh tới nội dung chính</a>
-    <header className="site-header">
-      <div className="header-inner">
-        <a className="brand" href={route('home')}><img src="/assets/langson-connect-logo.jpg" width="49" height="49" alt="" /><span><strong>LANGSON <em>CONNECT</em></strong><small>Học để tự tin · Lan tỏa quê hương</small></span></a>
-        <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => setMenuOpen(!menuOpen)}>☰ Menu</button>
-        <nav id="main-nav" aria-label="Điều hướng chính" className={menuOpen ? 'open' : ''}>
-          {navigation.map(id => <a key={id} href={route(id)} aria-current={page === id ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{sections[id].label}</a>)}
-        </nav>
-        <form className="site-search" role="search" onSubmit={submitSearch}>
-          <input type="search" aria-label="Tìm kiếm toàn trang" placeholder="Tìm trên LANGSON CONNECT" value={search} onChange={event => setSearch(event.target.value)} required maxLength={120} />
-          <button type="submit">Tìm</button>
-        </form>
-        <div className="header-actions">
-          {status === 'authenticated' && user && (
-            <>
-              <a className="button account-link" href={route('friends')} aria-current={page === 'friends' ? 'page' : undefined}>
-                Bạn bè
-              </a>
-              <a className="button account-link" href={route('messages')} aria-current={page === 'messages' ? 'page' : undefined}>
-                Tin nhắn{unreadDm > 0 ? <span className="unread-badge">{unreadDm}</span> : null}
-              </a>
-            </>
-          )}
-          <a className="button account-link" href={route('account')} aria-current={page === 'account' ? 'page' : undefined}>
-            {status === 'authenticated' && user ? (
-              <>
-                <UserAvatar user={user} size="sm" />
-                <span>@{user.username}</span>
-              </>
-            ) : (
-              <span>Đăng nhập</span>
-            )}
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F3FAF6] text-[#1E293B]">
+      <a className="skip-link" href="#main">
+        Chuyển nhanh tới nội dung chính
+      </a>
+
+      {/* ==================== HEADER BẢN MẪU NÂNG CẤP ==================== */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Logo chính thức LANGSON CONNECT */}
+          <a href={route('home')} className="flex items-center gap-2.5 text-left shrink-0 group no-underline">
+            <img
+              src="/assets/langson-connect-logo.jpg"
+              width={44}
+              height={44}
+              alt="Logo LANGSON CONNECT"
+              className="w-11 h-11 rounded-xl object-contain transition-transform group-hover:scale-105"
+            />
+            <div>
+              <div className="font-display font-black text-[15px] leading-none tracking-tight text-[#0F4C81]">
+                LANGSON
+              </div>
+              <div className="font-display font-black text-[15px] leading-tight tracking-tight text-[#16A34A]">
+                CONNECT
+              </div>
+              <div className="text-[9.5px] text-slate-500 font-medium hidden sm:block">
+                Học để tự tin • Lan tỏa quê hương
+              </div>
+            </div>
           </a>
+
+          {/* Menu chính Desktop — luôn gọn trên 1 hàng */}
+          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-0.5 text-[13.5px] font-semibold text-slate-700">
+            {NAV_ITEMS.map((item) => {
+              const active = page === item.id || (item.id === 'friends' && page === 'messages');
+              return (
+                <a
+                  key={item.id}
+                  href={route(item.id)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`px-3 py-2 rounded-xl transition whitespace-nowrap no-underline ${
+                    active
+                      ? 'bg-[#157A4B] text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-emerald-50 hover:text-[#157A4B]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
+            {isStaff && (
+              <a
+                href={route('admin')}
+                aria-current={page === 'admin' ? 'page' : undefined}
+                className={`px-3 py-2 rounded-xl transition whitespace-nowrap no-underline ${
+                  page === 'admin'
+                    ? 'bg-[#0F4C81] text-white shadow-sm'
+                    : 'text-[#0F4C81] bg-blue-50 hover:bg-blue-100'
+                }`}
+              >
+                <i className="fa-solid fa-shield-halved mr-1" aria-hidden="true"></i>Quản trị
+              </a>
+            )}
+          </nav>
+
+          {/* Tìm kiếm toàn cục + Tin nhắn + Tài khoản + Mobile Toggle */}
+          <div className="flex items-center gap-2 shrink-0">
+            <form role="search" onSubmit={submitSearch} className="relative hidden md:block w-48 lg:w-56">
+              <i
+                className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="search"
+                aria-label="Tìm kiếm toàn trang"
+                placeholder="Tìm bài học, địa điểm..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                required
+                maxLength={120}
+                className="w-full pl-9 pr-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200 focus:bg-white focus:border-[#157A4B] outline-none text-xs text-slate-700"
+              />
+            </form>
+
+            {status === 'authenticated' && user && (
+              <a
+                href={route('messages')}
+                title="Tin nhắn & Kết nối"
+                aria-label="Tin nhắn"
+                className="relative w-9 h-9 rounded-full bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#157A4B] flex items-center justify-center transition no-underline"
+              >
+                <i className="fa-regular fa-bell" aria-hidden="true"></i>
+                {unreadDm > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">
+                    {unreadDm}
+                  </span>
+                )}
+              </a>
+            )}
+
+            <a
+              href={route('account')}
+              aria-current={page === 'account' ? 'page' : undefined}
+              className={`inline-flex items-center gap-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition no-underline ${
+                status === 'authenticated' && user
+                  ? 'pl-1.5 pr-3 py-1 bg-emerald-50 hover:bg-emerald-100 text-[#0F5C38] border border-emerald-200'
+                  : 'px-4 py-2 bg-[#157A4B] hover:bg-[#0F5C38] text-white'
+              }`}
+            >
+              {status === 'authenticated' && user ? (
+                <>
+                  <UserAvatar user={user} size="sm" />
+                  <span className="max-w-[90px] truncate hidden sm:inline">@{user.username}</span>
+                </>
+              ) : (
+                <>
+                  <i className="fa-solid fa-right-to-bracket text-xs" aria-hidden="true"></i>
+                  <span>Đăng nhập</span>
+                </>
+              )}
+            </a>
+
+            <button
+              type="button"
+              aria-label="Mở menu điều hướng"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="xl:hidden w-9 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#157A4B] flex items-center justify-center transition"
+            >
+              <i className={`fa-solid ${menuOpen ? 'fa-xmark' : 'fa-bars'}`} aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
-    <main id="main" tabIndex={-1}>
-      <aside className="preview-note">
-        {source === 'fallback'
-          ? 'Không kết nối được máy chủ dữ liệu · Đang hiển thị bản dữ liệu tĩnh dự phòng.'
-          : 'Bản dùng thử nội bộ · Nội dung địa phương và từ vựng đang được nhóm rà soát.'}
-      </aside>
-      {page === 'home' && <Home />}
-      {page === 'digital' && <Digital key={params.toString()} params={params} />}
-      {page === 'explore' && <Explore key={params.toString()} params={params} />}
-      {page === 'library' && <Library key={params.toString()} params={params} />}
-      {page === 'games' && <Games />}
-      {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
-      {page === 'community' && <CommunityForumPage />}
-      {page === 'friends' && <FriendsPage />}
-      {page === 'messages' && <MessagesPage params={params} />}
-      {page === 'account' && <AccountPage />}
-      {page === 'admin' && <AdminDashboardPage />}
-    </main>
-    <footer>
-      LANGSON CONNECT · Lạng Sơn Học tập suốt đời ·{' '}
-      <a href={route('community')}>Quy tắc cộng đồng & Quyền riêng tư</a>
-    </footer>
-  </>;
+
+        {/* Menu Mobile / Tablet */}
+        {menuOpen && (
+          <div id="mobile-menu" className="xl:hidden bg-white border-t border-emerald-100 px-4 py-3 space-y-3 shadow-lg">
+            <form role="search" onSubmit={submitSearch} className="md:hidden relative">
+              <i
+                className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"
+                aria-hidden="true"
+              ></i>
+              <input
+                type="search"
+                aria-label="Tìm kiếm toàn trang"
+                placeholder="Tìm bài học, địa điểm, từ vựng..."
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+                required
+                maxLength={120}
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-[#157A4B] outline-none text-xs"
+              />
+            </form>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold">
+              {NAV_ITEMS.map((item) => {
+                const active = page === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={route(item.id)}
+                    onClick={() => setMenuOpen(false)}
+                    className={`p-2.5 rounded-xl text-left flex items-center gap-2 no-underline transition ${
+                      active
+                        ? 'bg-[#157A4B] text-white shadow-sm'
+                        : 'bg-slate-50 hover:bg-emerald-50 text-slate-700'
+                    }`}
+                  >
+                    <i className={item.icon} aria-hidden="true"></i>
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
+              {isStaff && (
+                <a
+                  href={route('admin')}
+                  onClick={() => setMenuOpen(false)}
+                  className="p-2.5 rounded-xl text-left flex items-center gap-2 no-underline bg-blue-50 text-[#0F4C81]"
+                >
+                  <i className="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                  <span>Quản trị</span>
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* ==================== NỘI DUNG CHÍNH ==================== */}
+      <main id="main" tabIndex={-1} className="flex-1 max-w-[1400px] w-full mx-auto px-3 sm:px-6 py-5 outline-none">
+        {source === 'fallback' && (
+          <aside className="mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-2">
+            <i className="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <span>Không kết nối được máy chủ dữ liệu • Đang hiển thị bản dữ liệu tĩnh dự phòng.</span>
+          </aside>
+        )}
+        {page === 'home' && <Home />}
+        {page === 'digital' && <Digital key={params.toString()} params={params} />}
+        {page === 'explore' && <Explore key={params.toString()} params={params} />}
+        {page === 'library' && <Library key={params.toString()} params={params} />}
+        {page === 'games' && <Games />}
+        {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
+        {page === 'community' && <CommunityForumPage />}
+        {page === 'friends' && <FriendsPage />}
+        {page === 'messages' && <MessagesPage params={params} />}
+        {page === 'account' && <AccountPage />}
+        {page === 'admin' && <AdminDashboardPage />}
+      </main>
+
+      {/* ==================== FOOTER BẢN MẪU ==================== */}
+      <footer className="bg-white border-t border-emerald-100 mt-10 py-6 px-4 text-xs text-slate-500">
+        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <div className="font-bold text-[#157A4B]">
+            LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>Khơi nguồn sáng kiến • Kiến tạo tương lai</span>
+            <a href={route('community')} className="text-[#157A4B] font-semibold hover:underline">
+              Quy tắc cộng đồng & Quyền riêng tư
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
 
 createRoot(document.getElementById('root')!).render(
@@ -196,5 +601,3 @@ createRoot(document.getElementById('root')!).render(
     </ContentProvider>
   </AuthProvider>,
 );
-
-

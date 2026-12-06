@@ -30,6 +30,7 @@ coverage/
 *.7z
 *.rar
 reference/images/
+reference/original/
 
 # Local tooling
 .DS_Store

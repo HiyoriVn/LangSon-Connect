@@ -13,7 +13,15 @@ interface WeatherData {
   sourceUrl: string;
 }
 
-export function WeatherWidget() {
+function pickWeatherEmoji(condition: string): string {
+  const c = condition.toLowerCase();
+  if (c.includes('mưa') || c.includes('dông')) return '🌧️';
+  if (c.includes('nắng') || c.includes('quang')) return '☀️';
+  if (c.includes('sương')) return '🌫️';
+  return '⛅';
+}
+
+export function WeatherWidget({ variant = 'card' }: { variant?: 'hero' | 'card' }) {
   const [data, setData] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -42,38 +50,124 @@ export function WeatherWidget() {
     void load();
   }, [load]);
 
-  return (
-    <section className="body weather-card" aria-label="Thời tiết Lạng Sơn">
-      <div className="section-heading" style={{ marginBottom: '.35rem' }}>
-        <h2 style={{ margin: 0, fontSize: '1.05rem' }}>Thời tiết thực tế · TP. Lạng Sơn</h2>
-        <button type="button" className="btn-compact" disabled={loading} onClick={() => void load()}>
-          {loading ? 'Đang tải…' : 'Làm mới'}
-        </button>
+  if (variant === 'hero') {
+    return (
+      <div
+        className="bg-black/25 backdrop-blur-md border border-white/20 rounded-2xl p-5 text-right min-w-[235px] w-full sm:w-auto self-end lg:self-center shadow-lg"
+        aria-label="Thời tiết Lạng Sơn"
+      >
+        <div className="flex items-center justify-end gap-1.5 text-xs font-semibold text-emerald-100 mb-1">
+          <i className="fa-solid fa-location-dot text-rose-400" aria-hidden="true"></i>
+          <span>{data?.location ?? 'TP. Lạng Sơn'}</span>
+        </div>
+        {loading && !data ? (
+          <div className="py-4 text-xs text-emerald-100/90" role="status">
+            Đang tải thời tiết thực tế…
+          </div>
+        ) : error ? (
+          <div className="py-2 text-xs text-amber-200" role="status">
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => void load()}
+              className="mt-2 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-semibold transition"
+            >
+              Thử lại
+            </button>
+          </div>
+        ) : data ? (
+          <>
+            <div className="flex items-center justify-end gap-3 my-1">
+              <span className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white">
+                {Math.round(data.temperatureC)}°C
+              </span>
+              <span className="text-3xl" aria-hidden="true">
+                {pickWeatherEmoji(data.condition)}
+              </span>
+            </div>
+            <div className="text-xs text-emerald-50 font-medium">{data.condition}</div>
+            <div className="text-xs text-emerald-100/90 mt-0.5">
+              {data.humidityPercent !== null ? `Độ ẩm: ${data.humidityPercent}%` : ''}
+              {data.windKmh !== null ? ` • Gió: ${data.windKmh.toFixed(1)} km/h` : ''}
+            </div>
+            <div className="mt-2.5 flex items-center justify-end gap-2">
+              <a
+                href={data.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[10px] font-semibold text-white hover:bg-white/25 transition"
+              >
+                Nguồn: {data.source}
+              </a>
+              <button
+                type="button"
+                onClick={() => void load()}
+                disabled={loading}
+                aria-label="Làm mới thời tiết"
+                className="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-[10px] flex items-center justify-center transition"
+              >
+                <i className={`fa-solid fa-rotate-right ${loading ? 'animate-spin' : ''}`} aria-hidden="true"></i>
+              </button>
+            </div>
+          </>
+        ) : null}
       </div>
-      {loading && !data ? (
-        <p className="muted" role="status">
-          Đang lấy dữ liệu thời tiết từ Open-Meteo…
-        </p>
-      ) : error ? (
-        <p className="form-error" role="status" style={{ margin: '.35rem 0 0' }}>
-          {error}
-        </p>
-      ) : data ? (
-        <>
-          <p style={{ margin: '.35rem 0' }}>
-            <strong>{data.temperatureC.toFixed(1)}°C</strong> · {data.condition}
-            {data.humidityPercent !== null ? ` · Độ ẩm ${data.humidityPercent}%` : ''}
-            {data.windKmh !== null ? ` · Gió ${data.windKmh.toFixed(1)} km/h` : ''}
-          </p>
-          <small className="muted">
-            Nguồn:{' '}
-            <a href={data.sourceUrl} target="_blank" rel="noreferrer">
-              {data.source}
-            </a>{' '}
-            · Cập nhật: {data.observedAt ? data.observedAt.replace('T', ' ') + ' (GMT+7)' : new Date(data.fetchedAt).toLocaleString('vi-VN')}
-          </small>
-        </>
-      ) : null}
+    );
+  }
+
+  return (
+    <section
+      className="bg-white rounded-3xl p-4 sm:p-5 border border-emerald-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+      aria-label="Thời tiết Lạng Sơn"
+    >
+      <div className="flex items-center gap-3.5">
+        <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#157A4B] flex items-center justify-center text-2xl shrink-0">
+          {data ? pickWeatherEmoji(data.condition) : '🌤️'}
+        </div>
+        <div>
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="font-display font-extrabold text-slate-800 text-sm sm:text-base m-0">
+              Thời tiết thực tế • {data?.location ?? 'TP. Lạng Sơn'}
+            </h2>
+          </div>
+          {loading && !data ? (
+            <p className="text-xs text-slate-500 mt-0.5" role="status">
+              Đang lấy dữ liệu thời tiết từ Open-Meteo…
+            </p>
+          ) : error ? (
+            <p className="text-xs text-rose-600 font-semibold mt-0.5" role="status">
+              {error}
+            </p>
+          ) : data ? (
+            <p className="text-xs sm:text-sm text-slate-700 mt-0.5">
+              <strong className="text-[#157A4B] font-extrabold">{data.temperatureC.toFixed(1)}°C</strong> • {data.condition}
+              {data.humidityPercent !== null ? ` • Độ ẩm ${data.humidityPercent}%` : ''}
+              {data.windKmh !== null ? ` • Gió ${data.windKmh.toFixed(1)} km/h` : ''}
+            </p>
+          ) : null}
+          {data && (
+            <p className="text-[11px] text-slate-500 mt-0.5">
+              Nguồn:{' '}
+              <a href={data.sourceUrl} target="_blank" rel="noreferrer" className="text-[#157A4B] underline font-semibold">
+                {data.source}
+              </a>{' '}
+              • Cập nhật:{' '}
+              {data.observedAt
+                ? `${data.observedAt.replace('T', ' ')} (GMT+7)`
+                : new Date(data.fetchedAt).toLocaleString('vi-VN')}
+            </p>
+          )}
+        </div>
+      </div>
+      <button
+        type="button"
+        disabled={loading}
+        onClick={() => void load()}
+        className="self-start sm:self-center px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#157A4B] text-xs font-bold transition inline-flex items-center gap-1.5 shrink-0"
+      >
+        <i className={`fa-solid fa-rotate-right ${loading ? 'animate-spin' : ''}`} aria-hidden="true"></i>
+        <span>{loading ? 'Đang tải…' : 'Làm mới'}</span>
+      </button>
     </section>
   );
 }

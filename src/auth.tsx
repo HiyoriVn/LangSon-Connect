@@ -525,10 +525,34 @@ export function AccountPage() {
                 />
               </label>
               <div className="field">
-                <span>Ảnh đại diện (JPG, PNG, WebP)</span>
+                <span>Ảnh đại diện (Chọn mẫu Việt Nam hoặc tải ảnh JPG, PNG, WebP)</span>
+                <div className="grid grid-cols-6 gap-2 my-1">
+                  {[
+                    { src: '/assets/avatars/non-la.jpg', label: 'Nón lá' },
+                    { src: '/assets/avatars/ao-dai-xanh.jpg', label: 'Áo dài xanh' },
+                    { src: '/assets/avatars/ao-dai-do.jpg', label: 'Áo dài đỏ' },
+                    { src: '/assets/avatars/ao-dai-hong.jpg', label: 'Áo dài hồng' },
+                    { src: '/assets/avatars/ao-dai-sen.jpg', label: 'Áo dài sen' },
+                    { src: '/assets/avatars/co-viet-nam.jpg', label: 'Cờ Việt Nam' },
+                  ].map(preset => (
+                    <button
+                      key={preset.src}
+                      type="button"
+                      title={preset.label}
+                      onClick={() => setEditAvatar(preset.src)}
+                      className={`p-1 rounded-full border-2 transition bg-white ${
+                        editAvatar === preset.src
+                          ? 'border-[#157A4B] ring-2 ring-emerald-200 scale-105'
+                          : 'border-emerald-100 hover:border-emerald-400'
+                      }`}
+                    >
+                      <img src={preset.src} alt={preset.label} className="w-11 h-11 rounded-full object-cover mx-auto" />
+                    </button>
+                  ))}
+                </div>
                 <div className="tabs">
                   <label className="button">
-                    Chọn ảnh từ máy
+                    <i className="fa-solid fa-upload" aria-hidden="true"></i> Chọn ảnh từ máy
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -613,148 +637,192 @@ export function AccountPage() {
   }
 
   return (
-    <>
-      <h1>Tài khoản LANGSON CONNECT</h1>
-      <p>
-        Khách chưa đăng nhập vẫn có thể xem toàn bộ bài học, địa danh và từ điển. Đăng nhập để lưu
-        hồ sơ cá nhân và tham gia tương tác cộng đồng.
-      </p>
-      <div className="tabs" role="tablist" aria-label="Chế độ tài khoản">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'login'}
-          aria-pressed={mode === 'login'}
-          onClick={() => {
-            setMode('login');
-            setNotice(null);
-          }}
-        >
-          Đăng nhập
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={mode === 'register'}
-          aria-pressed={mode === 'register'}
-          onClick={() => {
-            setMode('register');
-            setNotice(null);
-          }}
-        >
-          Đăng ký tài khoản
-        </button>
-      </div>
+    <div className="max-w-4xl mx-auto">
+      <div className="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Cột trái: Thương hiệu bản mẫu gốc */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-[#0F5C38] via-[#157A4B] to-[#1D976C] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div className="absolute -left-10 top-10 w-32 h-32 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
+          <div className="relative z-10">
+            <div className="bg-white rounded-3xl p-3 inline-flex items-center justify-center shadow-lg mb-5">
+              <img
+                src="/assets/langson-connect-logo.jpg"
+                alt="LANGSON CONNECT"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain"
+              />
+            </div>
+            <div className="mb-3">
+              <span className="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold">
+                Cuộc thi Lạng Sơn Học tập suốt đời
+              </span>
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-black leading-snug mb-3 text-white">
+              Chào mừng đến với không gian số Xứ Lạng!
+            </h1>
+            <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed mb-5">
+              Khách chưa đăng nhập vẫn xem được toàn bộ bài học, địa danh và từ điển. Đăng nhập để lưu hồ sơ, đánh giá địa điểm và tham gia cộng đồng.
+            </p>
+          </div>
+          <div className="relative z-10 space-y-2.5 text-xs text-emerald-100 bg-white/10 p-4 rounded-2xl border border-white/15">
+            <div className="flex items-center gap-2">
+              <i className="fa-solid fa-shield-halved text-amber-300" aria-hidden="true"></i>
+              <span>Xác thực an toàn phía máy chủ (PBKDF2 & cookie HttpOnly)</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <i className="fa-solid fa-star text-amber-300" aria-hidden="true"></i>
+              <span>Đánh giá 1–5 sao địa danh, ẩm thực và đăng bài cộng đồng</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <i className="fa-solid fa-user-check text-amber-300" aria-hidden="true"></i>
+              <span>Hồ sơ cá nhân kèm 6 ảnh đại diện truyền thống Việt Nam</span>
+            </div>
+          </div>
+        </div>
 
-      <section className="body reading">
-        {mode === 'login' ? (
-          <form className="auth-form" onSubmit={handleLogin}>
-            <h2>Đăng nhập</h2>
-            <label className="field">
-              <span>Tên đăng nhập hoặc số điện thoại</span>
-              <input
-                type="text"
-                autoComplete="username"
-                value={identifier}
-                onChange={e => setIdentifier(e.target.value)}
-                placeholder="ví dụ: minh_langson hoặc 0912345678"
-                required
-              />
-            </label>
-            <label className="field">
-              <span>Mật khẩu</span>
-              <input
-                type="password"
-                autoComplete="current-password"
-                value={loginPassword}
-                onChange={e => setLoginPassword(e.target.value)}
-                required
-              />
-            </label>
-            {notice && (
-              <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="alert">
-                {notice.text}
-              </p>
-            )}
-            <button type="submit" disabled={busy}>
-              {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+        {/* Cột phải: Form Đăng nhập / Đăng ký */}
+        <div className="lg:col-span-7 p-6 sm:p-8">
+          <div className="flex bg-emerald-50 p-1 rounded-2xl mb-6 border border-emerald-100" role="tablist" aria-label="Chế độ tài khoản">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'login'}
+              onClick={() => {
+                setMode('login');
+                setNotice(null);
+              }}
+              className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition ${
+                mode === 'login' ? 'bg-[#157A4B] text-white shadow' : 'text-slate-600 hover:text-emerald-800'
+              }`}
+            >
+              <i className="fa-solid fa-right-to-bracket mr-1.5" aria-hidden="true"></i>Đăng nhập
             </button>
-          </form>
-        ) : (
-          <form className="auth-form" onSubmit={handleRegister}>
-            <h2>Đăng ký bằng số điện thoại</h2>
-            <label className="field">
-              <span>Số điện thoại (di động Việt Nam)</span>
-              <input
-                type="tel"
-                autoComplete="tel"
-                value={phone}
-                onChange={e => setPhone(e.target.value)}
-                placeholder="0912345678"
-                required
-              />
-            </label>
-            <label className="field">
-              <span>Tên đăng nhập duy nhất (3–24 ký tự, chữ thường, số, _)</span>
-              <input
-                type="text"
-                autoComplete="username"
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                placeholder="minh_langson"
-                minLength={3}
-                maxLength={24}
-                required
-              />
-            </label>
-            <label className="field">
-              <span>Tên hiển thị</span>
-              <input
-                type="text"
-                autoComplete="name"
-                value={displayName}
-                onChange={e => setDisplayName(e.target.value)}
-                placeholder="Nguyễn Minh"
-                minLength={2}
-                maxLength={60}
-              />
-            </label>
-            <label className="field">
-              <span>Mật khẩu (tối thiểu 8 ký tự, gồm chữ cái và chữ số)</span>
-              <input
-                type="password"
-                autoComplete="new-password"
-                value={regPassword}
-                onChange={e => setRegPassword(e.target.value)}
-                minLength={8}
-                maxLength={128}
-                required
-              />
-            </label>
-            <label className="field">
-              <span>Xác nhận mật khẩu</span>
-              <input
-                type="password"
-                autoComplete="new-password"
-                value={regConfirm}
-                onChange={e => setRegConfirm(e.target.value)}
-                minLength={8}
-                maxLength={128}
-                required
-              />
-            </label>
-            {notice && (
-              <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="alert">
-                {notice.text}
-              </p>
-            )}
-            <button type="submit" disabled={busy}>
-              {busy ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'register'}
+              onClick={() => {
+                setMode('register');
+                setNotice(null);
+              }}
+              className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition ${
+                mode === 'register' ? 'bg-[#157A4B] text-white shadow' : 'text-slate-600 hover:text-emerald-800'
+              }`}
+            >
+              <i className="fa-solid fa-user-plus mr-1.5" aria-hidden="true"></i>Đăng ký mới
             </button>
-          </form>
-        )}
-      </section>
-    </>
+          </div>
+
+          {mode === 'login' ? (
+            <form className="auth-form" onSubmit={handleLogin}>
+              <h2 className="font-display text-xl font-extrabold text-slate-800 m-0">Đăng nhập tài khoản</h2>
+              <label className="field">
+                <span>Tên đăng nhập hoặc số điện thoại</span>
+                <input
+                  type="text"
+                  autoComplete="username"
+                  value={identifier}
+                  onChange={e => setIdentifier(e.target.value)}
+                  placeholder="ví dụ: minh_langson hoặc 0912345678"
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Mật khẩu</span>
+                <input
+                  type="password"
+                  autoComplete="current-password"
+                  value={loginPassword}
+                  onChange={e => setLoginPassword(e.target.value)}
+                  required
+                />
+              </label>
+              {notice && (
+                <p className={notice.kind === 'error' ? 'form-error' : 'form-success'} role="alert">
+                  {notice.text}
+                </p>
+              )}
+              <button type="submit" disabled={busy} className="button primary w-full py-3">
+                <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                <span>{busy ? 'Đang đăng nhập…' : 'Đăng nhập vào LANGSON CONNECT'}</span>
+              </button>
+            </form>
+          ) : (
+            <form className="auth-form" onSubmit={handleRegister}>
+              <h2 className="font-display text-xl font-extrabold text-slate-800 m-0">Đăng ký bằng số điện thoại</h2>
+              <label className="field">
+                <span>Số điện thoại (di động Việt Nam)</span>
+                <input
+                  type="tel"
+                  autoComplete="tel"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
+                  placeholder="0912345678"
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Tên đăng nhập duy nhất (3–24 ký tự, chữ thường, số, _)</span>
+                <input
+                  type="text"
+                  autoComplete="username"
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
+                  placeholder="minh_langson"
+                  minLength={3}
+                  maxLength={24}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Tên hiển thị</span>
+                <input
+                  type="text"
+                  autoComplete="name"
+                  value={displayName}
+                  onChange={e => setDisplayName(e.target.value)}
+                  placeholder="Nguyễn Minh"
+                  minLength={2}
+                  maxLength={60}
+                />
+              </label>
+              <label className="field">
+                <span>Mật khẩu (tối thiểu 8 ký tự, gồm chữ cái và chữ số)</span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={regPassword}
+                  onChange={e => setRegPassword(e.target.value)}
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              <label className="field">
+                <span>Xác nhận mật khẩu</span>
+                <input
+                  type="password"
+                  autoComplete="new-password"
+                  value={regConfirm}
+                  onChange={e => setRegConfirm(e.target.value)}
+                  minLength={8}
+                  maxLength={128}
+                  required
+                />
+              </label>
+              {notice && (
+                <p className={notice.kind === 'error' ? 'form-error' : 'form-success'} role="alert">
+                  {notice.text}
+                </p>
+              )}
+              <button type="submit" disabled={busy} className="button primary w-full py-3">
+                <i className="fa-solid fa-rocket" aria-hidden="true"></i>
+                <span>{busy ? 'Đang tạo tài khoản…' : 'Hoàn tất Đăng ký'}</span>
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 

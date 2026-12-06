@@ -395,26 +395,37 @@ export function CommunityForumPage() {
 
   return (
     <>
-      <div className="section-heading">
-        <div>
-          <h1>Cộng đồng & Trợ lý AI</h1>
-          <p className="muted">
-            Chia sẻ trải nghiệm Lạng Sơn, đặt câu hỏi học kỹ năng số và góp ý. Nội dung thành viên
-            mới được kiểm duyệt để đảm bảo an toàn cho học sinh và người dùng nhỏ tuổi.
-          </p>
-        </div>
-        {user && (
-          <div className="tabs">
-            <button type="button" onClick={() => setShowNotif(!showNotif)}>
-              Thông báo {unreadCount > 0 ? `(${unreadCount})` : ''}
-            </button>
-            {user.role !== 'user' && (
-              <a className="button primary" href={route('admin')}>
-                Trang quản trị
-              </a>
-            )}
+      <div className="banner-community-bg rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-sm mb-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#157A4B] text-white text-xs font-bold mb-2">
+              <i className="fa-solid fa-users" aria-hidden="true"></i> CỘNG ĐỒNG & TRỢ LÝ XỨ LẠNG
+            </span>
+            <h1 className="font-display text-2xl sm:text-4xl font-black text-slate-800 mb-1.5">
+              Kết nối - Chia sẻ - Hỗ trợ
+            </h1>
+            <p className="text-slate-700 text-sm sm:text-base leading-relaxed m-0">
+              Cùng nhau khám phá, trao đổi kinh nghiệm học tập, du lịch và xây dựng cộng đồng văn minh, an toàn cho học sinh tại Lạng Sơn!
+            </p>
           </div>
-        )}
+          {user && (
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setShowNotif(!showNotif)}
+                className="px-4 py-2 rounded-xl bg-white border border-emerald-200 text-[#157A4B] hover:bg-emerald-50 text-xs font-bold shadow-sm transition"
+              >
+                <i className="fa-regular fa-bell mr-1.5" aria-hidden="true"></i>
+                Thông báo {unreadCount > 0 ? `(${unreadCount})` : ''}
+              </button>
+              {user.role !== 'user' && (
+                <a className="button primary" href={route('admin')}>
+                  <i className="fa-solid fa-shield-halved" aria-hidden="true"></i> Trang quản trị
+                </a>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {showNotif && user && (

@@ -16,7 +16,8 @@
           "[Tiếp tục với TikTok]",
           "[Tiếp tục với Google]",
           "[Tiếp tục với Facebook]"
-        ]
+        ],
+        "image": "/assets/lessons/capcut-1.jpg"
       },
       {
         "title": "Bước 2: Tạo dự án mới & Nhập ảnh/video từ thư viện",
@@ -27,7 +28,8 @@
           "🎵 Âm thanh",
           "🔤 Văn bản",
           "✨ Hiệu ứng"
-        ]
+        ],
+        "image": "/assets/lessons/capcut-2.jpg"
       },
       {
         "title": "Bước 3: Cắt ghép, chèn chữ thuyết minh & nhạc nền",
@@ -37,7 +39,8 @@
           "Phụ đề tự động AI",
           "Hiệu ứng chữ nổi bật",
           "Điều chỉnh âm lượng 20%"
-        ]
+        ],
+        "image": "/assets/lessons/capcut-3.jpg"
       },
       {
         "title": "Bước 4: Xuất video chất lượng cao & Đăng tải đa nền tảng",
@@ -47,7 +50,8 @@
           "✅ Đã lưu vào Album (1080P HD)",
           "🎵 Chia sẻ lên TikTok",
           "📘 Chia sẻ lên Facebook"
-        ]
+        ],
+        "image": "/assets/lessons/capcut-4.jpg"
       }
     ]
   },
@@ -68,7 +72,8 @@
           "🌐 canva.com",
           "Đăng nhập bằng Google / Facebook",
           "Chọn mục đích: Học tập / Cá nhân"
-        ]
+        ],
+        "image": "/assets/lessons/canva-1.jpg"
       },
       {
         "title": "Bước 2: Tìm kiếm mẫu thiết kế phù hợp",
@@ -78,7 +83,8 @@
           "📄 Áp phích (Poster)",
           "🎬 Video dọc (9:16)",
           "📊 Bản thuyết trình"
-        ]
+        ],
+        "image": "/assets/lessons/canva-2.jpg"
       },
       {
         "title": "Bước 3: Thay hình ảnh, chỉnh sửa chữ & màu sắc",
@@ -88,7 +94,8 @@
           "⬆️ Tải tệp lên",
           "🔤 Văn bản (Font Việt hóa)",
           "🖼️ Thành phần & Nhãn dán"
-        ]
+        ],
+        "image": "/assets/lessons/canva-3.jpg"
       },
       {
         "title": "Bước 4: Tải xuống & Đăng tải sản phẩm",
@@ -98,7 +105,8 @@
           "Định dạng: PNG / MP4 Video",
           "Chất lượng: Full HD",
           "⬇️ Tải xuống thiết bị"
-        ]
+        ],
+        "image": "/assets/lessons/canva-4.jpg"
       }
     ]
   },
@@ -119,7 +127,8 @@
           "🔗 gemini.google.com",
           "🔑 Đăng nhập bằng Gmail",
           "✅ Sẵn sàng trò chuyện"
-        ]
+        ],
+        "image": "/assets/lessons/gemini-1.jpg"
       },
       {
         "title": "Bước 2: Đặt câu hỏi (Prompt) rõ ràng theo mục tiêu",
@@ -129,7 +138,8 @@
           "Vai trò: Hướng dẫn viên du lịch",
           "Nhiệm vụ: Viết kịch bản 45s",
           "Giọng điệu: Vui tươi, lôi cuốn"
-        ]
+        ],
+        "image": "/assets/lessons/gemini-2.jpg"
       },
       {
         "title": "Bước 3: Tải hình ảnh lên để Gemini nhận diện & giải thích",
@@ -170,7 +180,8 @@
           "🌐 chatgpt.com",
           "Continue with Google",
           "Xác nhận vào giao diện chính"
-        ]
+        ],
+        "image": "/assets/lessons/chatgpt-1.jpg"
       },
       {
         "title": "Bước 2: Nhập yêu cầu học tập hoặc sáng tạo bài viết",
@@ -180,7 +191,8 @@
           "💬 Nhập câu hỏi tiếng Việt",
           "📎 Đính kèm tệp / hình ảnh",
           "⬆️ Nhấn mũi tên gửi"
-        ]
+        ],
+        "image": "/assets/lessons/chatgpt-2.jpg"
       },
       {
         "title": "Bước 3: Luyện giao tiếp & Sửa lỗi văn bản",
@@ -190,7 +202,8 @@
           "✍️ Sửa lỗi ngữ pháp",
           "🌍 Dịch thuật đa ngôn ngữ",
           "💡 Gợi ý ý tưởng sáng tạo"
-        ]
+        ],
+        "image": "/assets/lessons/chatgpt-3.jpg"
       }
     ]
   },
@@ -211,7 +224,8 @@
           "📱 Đăng nhập bằng SĐT / Google",
           "🖼️ Cập nhật Ảnh đại diện & Tiểu sử",
           "✅ Hoàn tất xác minh"
-        ]
+        ],
+        "image": "/assets/lessons/tiktok-1.png"
       },
       {
         "title": "Bước 2: Quay video mới hoặc Tải video từ CapCut lên",
@@ -221,7 +235,8 @@
           "➕ Nút Tạo video ở giữa",
           "📂 Tải lên video từ thư viện",
           "🎶 Thêm âm thanh thịnh hành"
-        ]
+        ],
+        "image": "/assets/lessons/tiktok-2.png"
       },
       {
         "title": "Bước 3: Viết mô tả hấp dẫn, gắn Hashtag & Vị trí Lạng Sơn",
@@ -231,7 +246,8 @@
           "#LangSon #DuLichVietNam #XuLang",
           "📍 Vị trí: Thành phố Lạng Sơn",
           "🔴 Nhấn nút [Đăng]"
-        ]
+        ],
+        "image": "/assets/lessons/tiktok-3.png"
       }
     ]
   },
@@ -252,7 +268,8 @@
           "📧 Số điện thoại hoặc Email",
           "🔒 Mật khẩu mạnh + Xác thực 2 lớp",
           "Đăng nhập"
-        ]
+        ],
+        "image": "/assets/lessons/facebook-1.jpg"
       },
       {
         "title": "Bước 2: Đăng bài viết kèm Ảnh hoặc Video",
@@ -262,7 +279,8 @@
           "🖼️ Ảnh/Video",
           "📍 Check-in: Đỉnh Mẫu Sơn, Lạng Sơn",
           "😊 Cảm xúc/Hoạt động"
-        ]
+        ],
+        "image": "/assets/lessons/facebook-2.jpg"
       },
       {
         "title": "Bước 3: Đăng Thước phim (Reels) & Chọn quyền riêng tư",
@@ -272,7 +290,8 @@
           "🌍 Đối tượng: Công khai / Bạn bè",
           "🎬 Đăng dưới dạng Reels",
           "🔵 Nhấn nút [Đăng]"
-        ]
+        ],
+        "image": "/assets/lessons/facebook-3.jpg"
       }
     ]
   },
@@ -293,7 +312,8 @@
           "▶️ Đăng nhập Gmail",
           "📺 Tạo kênh cá nhân / nhóm",
           "🎨 Đặt tên & Ảnh bìa kênh"
-        ]
+        ],
+        "image": "/assets/lessons/youtube-1.jpg"
       },
       {
         "title": "Bước 2: Tải video lên (Upload) & Đặt tiêu đề chuẩn",
@@ -303,7 +323,8 @@
           "⬆️ Chọn tệp video MP4",
           "📝 Tiêu đề & Mô tả chi tiết",
           "👁️ Chế độ: Công khai (Public)"
-        ]
+        ],
+        "image": "/assets/lessons/youtube-2.jpg"
       }
     ]
   }
