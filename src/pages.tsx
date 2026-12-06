@@ -75,7 +75,7 @@ function Photo({ src, alt, className = 'w-full aspect-[16/10] object-cover' }: {
   ) : (
     <div className="w-full aspect-[16/10] bg-emerald-50 text-emerald-700/80 flex flex-col items-center justify-center text-xs font-semibold gap-1.5 border-b border-emerald-100">
       <i className="fa-regular fa-image text-2xl text-emerald-400" aria-hidden="true"></i>
-      <span>Ảnh đang được nhóm bổ sung</span>
+      <span>Ảnh đang cập nhật</span>
     </div>
   );
 }

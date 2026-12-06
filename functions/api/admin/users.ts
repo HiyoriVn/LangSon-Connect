@@ -11,13 +11,15 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   const rows = await db
     .prepare(
-      `SELECT id, username, phone, phone_verified, password_hash, role, status,
-              display_name, bio, avatar_url, created_at, updated_at
-       FROM users
-       ORDER BY created_at DESC
+      `SELECT u.id, u.username, u.phone, u.phone_verified, u.password_hash, u.role, u.status,
+              u.display_name, u.bio, u.avatar_url, u.created_at, u.updated_at,
+              CASE WHEN pma.user_id IS NOT NULL THEN 1 ELSE 0 END AS has_messaging_access
+       FROM users u
+       LEFT JOIN preview_messaging_access pma ON pma.user_id = u.id
+       ORDER BY u.created_at DESC
        LIMIT 100`,
     )
-    .all<DbUser>();
+    .all<DbUser & { has_messaging_access: number }>();
 
   return json({
     ok: true,
@@ -26,6 +28,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       return {
         ...pub,
         phone: pub.phone.length >= 7 ? `${pub.phone.slice(0, 3)}****${pub.phone.slice(-3)}` : '***',
+        hasMessagingAccess: row.has_messaging_access === 1,
       };
     }),
   });

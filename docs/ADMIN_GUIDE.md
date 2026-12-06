@@ -42,12 +42,12 @@ RETURNING id, username, role;
 Mọi thay đổi trong CMS được lưu trực tiếp vào Cloudflare D1 và phản ánh ngay lập tức ra giao diện công khai (`#/explore`, `#/digital`, `#/library`, `#/games` và Trợ lý Xứ Lạng):
 
 1. **Khám phá Lạng Sơn (`cms_explore_items`)**:
-   - Thêm mới hoặc chỉnh sửa địa danh, món ăn, lễ hội.
+   - Thêm mới hoặc chỉnh sửa địa danh, món ăn, trang phục, lễ hội, lịch sử và album ảnh (`gallery`).
    - Giữ **ID ổn định** (ví dụ `mau-son`, `pho-chua`) để không làm mất liên kết đánh giá 1–5 sao của người dùng.
-   - Đảm bảo ảnh sử dụng đã có quyền hợp lệ và lưu trong `public/assets/`.
+   - Phân biệt 4 trạng thái: `published` / `draft` và `pending_verification` / `verified` (bắt buộc nhập nguồn tham khảo `verifiedSource` khi đánh dấu Đã xác minh).
 2. **Bài học Kỹ năng số (`cms_lessons`)**:
-   - Chỉnh sửa mô tả và danh sách từng bước (`steps_json`), bao gồm đường dẫn ảnh minh họa `/assets/lessons/...`.
-3. **Từ điển Tày – Nùng – Dao (`cms_dictionary_entries`)**:
+   - Chỉnh sửa mô tả, mục tiêu bài học, bài tập thực hành, danh sách từng bước (`steps_json`) và câu hỏi kiểm tra cuối bài (`quiz_json`).
+3. **Từ điển Tày – Nùng – Dao (`cms_dictionary`)**:
    - Bảo toàn chính xác dấu tiếng Việt và dấu thanh/ký âm tiếng dân tộc.
    - Chỉ cập nhật hoặc gộp từ trùng sau khi có xác nhận từ nhóm chuyên môn ngôn ngữ.
 
@@ -63,34 +63,42 @@ Mọi thay đổi trong CMS được lưu trực tiếp vào Cloudflare D1 và p
 
 ---
 
-## 5. Quản lý Người dùng & Nhật ký Kiểm toán
+## 5. Quản lý Người dùng, Phân quyền Nhóm & Quyền Thử Nhắn Tin
 
-- **Quản lý tài khoản**: Tại tab **Người dùng**, Admin có thể thay đổi vai trò (`user` / `editor` / `moderator` / `admin`) hoặc tạm khóa (`suspended`) tài khoản vi phạm nhiều lần.
-- **Nhật ký kiểm toán (`admin_audit_logs`)**: Mọi thao tác quan trọng (duyệt bài, ẩn nội dung, khóa tài khoản, sửa CMS) đều được ghi lại tự động kèm mã người thực hiện, hành động, đối tượng và thời gian. Thường xuyên kiểm tra mục này để bảo đảm tính minh bạch.
+- **Cấp quyền vai trò sau khi có Admin đầu tiên**: Tại `#/admin` → tab **Tài khoản & Vai trò**, Admin có thể đổi vai trò trực tiếp (có ghi nhận Audit log):
+  - **Chủ dự án**: `admin` (bootstrap lần đầu qua D1 Console sau khi xác nhận tài khoản chính chủ).
+  - **Như**: `moderator` (duyệt/từ chối/ẩn bài viết, bình luận, đánh giá và xử lý báo cáo).
+  - **Tú, Hà Anh**: `editor` (quản lý nội dung Khám phá, Bài học Kỹ năng số, Từ điển và xác minh nguồn).
+- **Quản lý quyền thử nhắn tin Preview (`preview_messaging_access`)**:
+  - **Cách 1 (Khuyến nghị — 1 chạm trong `#/admin`)**: Mở tab **Tài khoản & Vai trò** → cột **Thử nhắn tin** → bấm **Cấp quyền** hoặc **Thu hồi** cho từng tài khoản đang hoạt động (`PATCH /api/admin/users/:id/messaging`, tự động ghi Audit log `admin.messaging_access_grant` / `admin.messaging_access_revoke`).
+  - **Cách 2 (Dự phòng qua D1 Console Preview)**:
+    ```sql
+    INSERT INTO preview_messaging_access (user_id)
+    SELECT id FROM users WHERE id = '<UUID>' AND username = '<username>' AND status = 'active'
+    ON CONFLICT(user_id) DO NOTHING;
+    ```
+    Gỡ quyền: `DELETE FROM preview_messaging_access WHERE user_id = '<UUID>';`.
+  - Quyền thử nhắn tin độc lập với vai trò quản trị và cần có ở **cả hai tài khoản đã kết bạn**; vẫn giữ nguyên chức năng chặn, báo cáo tin nhắn và rate limit.
+- **Nhật ký kiểm toán (`admin_audit_logs`)**: Mọi thao tác quan trọng (duyệt bài, ẩn nội dung, đổi vai trò, cấp/thu hồi quyền nhắn tin, khóa tài khoản, sửa CMS) đều được ghi lại tự động.
 
 ---
 
-## 6. Kích hoạt Dịch vụ Mở rộng (Cloudflare Dashboard / Wrangler)
+## 6. Kiến trúc Dịch vụ Thực tế & Các Blocker Còn Tồn Tại
 
-Các dịch vụ sau không tự động bật trong mã nguồn để tránh phát sinh chi phí ngoài ý muốn:
-
-1. **Bật lưu trữ ảnh/video cộng đồng (Cloudflare R2)**:
-   - Đăng nhập Cloudflare Dashboard → mục **R2 Object Storage** → kích hoạt R2 (miễn phí 10 GB/tháng đầu tiên).
-   - Tạo bucket: `npx wrangler r2 bucket create langson-connect-media-preview`.
-   - Bỏ comment khối `[[r2_buckets]]` trong `wrangler.toml` (`binding = "MEDIA"`, `bucket_name = "langson-connect-media-preview"`).
-   - Không bật Public Access cho toàn bộ bucket; toàn bộ media đi qua `/api/media/*` để kiểm tra quyền và trạng thái kiểm duyệt.
-2. **Bật dịch thuật đa ngôn ngữ (`TRANSLATION_API_KEY`)**:
-   - Cài đặt biến môi trường `TRANSLATION_PROVIDER=google` (hoặc `deepl` / `libretranslate`) và secret:
+1. **Dịch thuật đa ngôn ngữ — Cloudflare Workers AI (Đang hoạt động thật trên Preview)**:
+   - Sử dụng binding `[env.preview.ai] binding = "AI"` với mô hình mở **`@cf/meta/m2m100-1.2b`** (gói Workers Free 10.000 Neurons/ngày, Zero Data Retention, không cần API key rời và không bật billing).
+   - Hỗ trợ 9 ngôn ngữ (`vi, en, zh, fr, ja, ko, th, de, es`), có Glossary bảo vệ tên riêng địa danh Lạng Sơn, giới hạn bảo vệ `WORKERS_AI_DAILY_NEURON_LIMIT = 4000` Neurons/ngày và kill-switch `WORKERS_AI_ENABLED`.
+   - Trợ lý Xứ Lạng giữ mặc định D1 Retrieval (`ASSISTANT_AI_SYNTHESIS_ENABLED = "false"`).
+2. **Lưu trữ ảnh/video cộng đồng — Cloudinary Free (Thay thế Cloudflare R2)**:
+   - Kiến trúc `MediaStorageProvider` ưu tiên **Cloudinary Free** (`MEDIA_PROVIDER = "cloudinary"`, 25 credits/tháng miễn phí, không yêu cầu thẻ thanh toán). Toàn bộ tệp tải lên dùng chữ ký Web Crypto SHA-1 phía máy chủ (`type="authenticated"`) và phát qua `/api/media/[id]` có kiểm tra quyền & kiểm duyệt (vẫn giữ `R2MediaProvider` làm dự phòng nếu sau này bật được R2).
+   - **Blocker thực tế**: Hiện Cloudflare Pages Preview đang có `0` secret Cloudinary. Chủ tài khoản cần thêm 3 secret để kích hoạt upload ảnh/video:
      ```powershell
-     npx wrangler pages secret put TRANSLATION_API_KEY --project-name langson-connect
+     npx wrangler pages secret put CLOUDINARY_CLOUD_NAME --project-name langson-connect
+     npx wrangler pages secret put CLOUDINARY_API_KEY --project-name langson-connect
+     npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name langson-connect
      ```
-   - Không bao giờ đặt API key vào biến `VITE_*` hoặc commit lên Git.
-3. **Mời tài khoản vào đợt thử nhắn tin Preview**. Sau khi xác thực chủ tài khoản thử như mục 2, dùng D1 Console Preview để ghi từng ID. Quyền thử tin nhắn độc lập với vai trò quản trị và cần có ở cả hai bên đã kết bạn.
-
-```sql
-INSERT INTO preview_messaging_access (user_id)
-SELECT id FROM users WHERE id = '<UUID>' AND username = '<username>' AND status = 'active'
-ON CONFLICT(user_id) DO NOTHING;
-```
-
-Gỡ quyền thử bằng `DELETE FROM preview_messaging_access WHERE user_id = '<UUID>';`. Kiểm thử gửi, nhận, chặn và báo cáo với nội dung giả lập. Danh sách để trống mặc định và chỉ thêm người đã được nhóm cho phép dùng thử.
+   - Không bao giờ đặt API secret vào biến `VITE_*` hoặc commit lên Git.
+3. **Các blocker khác trước khi mở Production**:
+   - Xác nhận tài khoản chính chủ của chủ dự án (để bootstrap `admin`), sau đó đăng ký tài khoản cho Tú và Hà Anh để cấp quyền `editor` / `moderator` và thử nhắn tin.
+   - Nhóm học sinh hoàn thành xác minh nội dung theo [CONTENT_VERIFICATION_CHECKLIST.md](CONTENT_VERIFICATION_CHECKLIST.md) (ảnh `vit-quay`, 2 từ trùng từ điển, luật chơi dân gian).
+   - Tạo D1 Production riêng (`langson-connect-prod`) và cấu hình GitHub Environment `production`.

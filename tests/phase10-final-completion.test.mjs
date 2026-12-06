@@ -213,6 +213,43 @@ const lesList = await req('/api/admin/content/lessons', { cookie });
 const createdLes = lesList.data.lessons.find(l => l.id === tempLes);
 assert.ok(createdLes && createdLes.quiz.length === 1 && createdLes.objectives.length === 1);
 await req(`/api/admin/content/lessons?id=${tempLes}`, { method: 'DELETE', cookie });
-console.log('PASS [5/5] Editor CMS Lesson Quiz & Objectives CRUD verified');
+
+// Verify Admin-only preview_messaging_access toggle API (PATCH /api/admin/users/:id/messaging)
+const meRes = await req('/api/auth/me', { cookie });
+const editorId = meRes.data.user.id;
+const forbiddenMsgGrant = await req(`/api/admin/users/${editorId}/messaging`, {
+  method: 'PATCH',
+  cookie,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ enabled: true }),
+});
+assert.equal(forbiddenMsgGrant.status, 403, 'Editor must not be allowed to grant preview_messaging_access');
+
+execSync(
+  `npx wrangler d1 execute langson-connect-preview --local --command "UPDATE users SET role = 'admin' WHERE username = '${editorUser}';"`,
+  { stdio: 'ignore' },
+);
+const grantRes = await req(`/api/admin/users/${editorId}/messaging`, {
+  method: 'PATCH',
+  cookie,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ enabled: true }),
+});
+assert.equal(grantRes.status, 200);
+assert.equal(grantRes.data.hasMessagingAccess, true);
+
+const usersAfterGrant = await req('/api/admin/users', { cookie });
+const selfRow = usersAfterGrant.data.users.find(u => u.id === editorId);
+assert.equal(selfRow?.hasMessagingAccess, true, 'GET /api/admin/users must reflect hasMessagingAccess=true');
+
+const revokeRes = await req(`/api/admin/users/${editorId}/messaging`, {
+  method: 'PATCH',
+  cookie,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ enabled: false }),
+});
+assert.equal(revokeRes.status, 200);
+assert.equal(revokeRes.data.hasMessagingAccess, false);
+console.log('PASS [5/5] Editor CMS Lesson Quiz CRUD & Admin preview_messaging_access toggle verified');
 
 console.log('\nALL 5/5 PHASE 10 FINAL COMPLETION TESTS PASSED.');
