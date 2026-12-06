@@ -10,6 +10,11 @@ Ngày kiểm kê: **06/12/2026** — Quét trực tiếp toàn bộ thư mục `
 - **Toàn bộ 61/61 ảnh địa phương có tên rõ ràng** trong `Ảnh và nội dung địa phương/` (15 Địa điểm + 17 Món ăn + 13 Trang phục + 13 Lễ hội + 3 Lịch sử) đều đã được tích hợp 100% vào `public/assets/` và `public/assets/explore/` (54 mục Khám phá + 5 album cùng chủ thể).
 - **Toàn bộ 47/47 ảnh bài học kỹ năng số duy nhất** (`49/49` tệp gốc đã đối chiếu tại [docs/LESSON_ASSET_MAPPING.md](LESSON_ASSET_MAPPING.md)) đều đã được tích hợp vào `public/assets/lessons/` (đã che thông tin tên/email mẫu trong `youtube-4.jpg`).
 
+- **Ảnh bổ sung ngoài gói ZIP gốc (có giấy phép hợp lệ)**:
+  - `public/assets/explore/food/vit-quay.jpg`: *Vịt quay Thất Khê* (`550×350`), tác giả **Hoangvanjidan**, nguồn Wikimedia Commons (`https://commons.wikimedia.org/wiki/File:V%E1%BB%8Bt_quay_th%E1%BA%A5t_kh%C3%AA.jpg`), giấy phép **CC BY-SA 4.0** → gắn cho mục `vit-quay`.
+  - `public/assets/explore/festivals/dan-tinh-lang-son.jpg`: ảnh đàn tính Lạng Sơn → gắn cho mục `hat-then`.
+- **Toàn bộ 54/54 mục Khám phá hiện đã có ảnh thật (`0` mục `image: null`)**.
+
 ## Bảng kiểm kê chi tiết (131 tệp)
 
 | Tên tệp gốc | Đường dẫn gốc | Loại | Chủ thể | Danh mục | Nguồn xác định | Trạng thái | Mục tương ứng | Lý do chưa sử dụng | Xác minh |

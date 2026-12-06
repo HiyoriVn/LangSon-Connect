@@ -26,12 +26,12 @@ Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại 
   - Đã rà soát toàn bộ 47 ảnh chụp màn hình bài học về thông tin cá nhân (PII): phát hiện tên tài khoản/email mẫu trong `public/assets/lessons/youtube-4.jpg` và đã che hoàn toàn bằng nhãn mẫu trung lập (`Kenh YouTube cua ban / email@example.com`). Các ảnh Facebook, TikTok, ChatGPT, Gemini, Canva, CapCut còn lại không lộ thông tin cá nhân học sinh.
 - **Tài nguyên chưa đưa lên công khai (`11` tệp có lý do cụ thể)**: 2 tệp ảnh bài học trùng nhị phân MD5 (`Capcut/II/B1.jpg`, `Capcut/II/B2.jpg`), 5 ảnh UI mockup thiết kế nội bộ và 4 ảnh mã UUID không có chú thích địa danh (`IMG_1eb1df4f`, `IMG_2e31fa8f`, `IMG_bddc8ae7`, `IMG_f2ff44be`).
 
-### Mục Khám phá đang thiếu ảnh (`image: null`)
+### Ảnh bổ sung có giấy phép mở (`54/54` mục Khám phá đã đủ ảnh — `0` mục thiếu ảnh)
 
-| Chuyên mục | Mã mục (`id`) | Tiêu đề | Tình trạng |
+| Chuyên mục | Mã mục (`id`) | Tiêu đề | Tệp ảnh & Nguồn bản quyền |
 | --- | --- | --- | --- |
-| Ẩm thực (`food`) | `vit-quay` | Vịt quay Lạng Sơn | Đã kiểm tra trực quan toàn bộ thư mục `Ảnh và nội dung địa phương/Món ăn/` (kể cả `IMG_1796479258245_1796479350785.jpg` thực chất là ảnh **Hồng Bảo Lâm**, không phải vịt quay). Không có ảnh vịt quay nguyên con trong tài liệu gốc; giữ `image: null` và chờ nhóm cung cấp ảnh thật đúng món. |
-| Lễ hội (`festival`) | `hat-then` | Hát Then – Đàn Tính | Không có ảnh Hát Then trong bộ tài nguyên gốc; giữ `image: null` và chờ nhóm bổ sung ảnh có nguồn và quyền sử dụng. |
+| Ẩm thực (`food`) | `vit-quay` | Vịt quay Lạng Sơn | `/assets/explore/food/vit-quay.jpg` — Tác giả: **Hoangvanjidan**, Wikimedia Commons (`File:Vịt_quay_thất_khê.jpg`), giấy phép **CC BY-SA 4.0** (`https://creativecommons.org/licenses/by-sa/4.0`). |
+| Lễ hội (`festival`) | `hat-then` | Hát Then – Đàn Tính | `/assets/explore/festivals/dan-tinh-lang-son.jpg` — Ảnh đàn tính chụp tại Lạng Sơn (đã bổ sung ở `cdd30bb`), nguồn nội dung UNESCO. |
 
 ## 3. Kiểm kê bài học Kỹ năng số (`src/data/guides.json`)
 

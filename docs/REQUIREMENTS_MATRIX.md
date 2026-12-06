@@ -6,12 +6,12 @@
 
 | Trạng thái đáp ứng | Số lượng | Danh sách mã (không trùng, không sót) |
 | --- | --- | --- |
-| **Đầy đủ** | **17** | `H01`, `H02`, `H03`, `H04`, `K01`, `K03`, `K05`, `K06`, `N01`, `N04`, `N05`, `C06`, `T01`, `T02`, `T03`, `T04`, `T05` |
-| **Một phần** | **9** | `K02`, `K04`, `N02`, `N03`, `C01`, `C02`, `C03`, `C04`, `G01` |
+| **Đầy đủ** | **18** | `H01`, `H02`, `H03`, `H04`, `K01`, `K02`, `K03`, `K05`, `K06`, `N01`, `N04`, `N05`, `C06`, `T01`, `T02`, `T03`, `T04`, `T05` |
+| **Một phần** | **8** | `K04`, `N02`, `N03`, `C01`, `C02`, `C03`, `C04`, `G01` |
 | **Chờ cấu hình** | **0** | *(không có)* |
 | **Chờ xác nhận** | **1** | `C05` |
 | **Chưa làm** | **0** | *(không có)* |
-| **Tổng cộng** | **27** | `17 + 9 + 0 + 1 + 0 = 27` |
+| **Tổng cộng** | **27** | `18 + 8 + 0 + 1 + 0 = 27` |
 
 > [!NOTE]
 > Cột **Nghiệm thu nhóm** hiện ghi `Chờ nghiệm thu` cho toàn bộ 27 mã vì bản Release Candidate chưa được nhóm (Như, Tú, Hà Anh) ký nghiệm thu chính thức trên URL Preview. Không đánh đồng “đã lập trình / kiểm thử kỹ thuật” với “đã nghiệm thu”.
@@ -25,7 +25,7 @@
 | 3 | **H03** | Dạy bảo mật tài khoản, nhận diện link giả mạo, phòng lừa đảo | `#/digital?section=safety`, `/api/assistant/chat` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ 4 chủ đề An toàn số + tích hợp Trợ lý Xứ Lạng. |
 | 4 | **H04** | Bài học theo bước, mục tiêu, thực hành, câu hỏi ngắn, logo & ảnh bước | `#/digital`, `/api/admin/content/lessons` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ mục tiêu bài học, 40 bước tuần tự (47 ảnh + 7 logo), bài tập thực hành, 21 câu hỏi kiểm tra kèm giải thích, trạng thái hoàn thành thực tế và quản lý quiz trong `#/admin`. |
 | 5 | **K01** | Địa điểm du lịch có ảnh, mô tả, vị trí, trải nghiệm, đánh giá 1–5 sao | `#/explore?category=places`, `/api/reviews` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng từ 8 → **15 địa điểm** từ ZIP gốc kèm album ảnh & Lightbox, bản đồ, đánh giá 1–5 sao D1. |
-| 6 | **K02** | Món ăn truyền thống có ảnh thực tế, đánh giá 1–5 sao theo món | `#/explore?category=food`, `/api/reviews` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng từ 6 → **18 món ăn/đặc sản** (đã tách riêng `banh-coong-phu` & `hong-bao-lam`, 17/18 đủ ảnh); riêng `vit-quay` vẫn chờ ảnh vịt quay nguyên con. |
+| 6 | **K02** | Món ăn truyền thống có ảnh thực tế, đánh giá 1–5 sao theo món | `#/explore?category=food`, `/api/reviews` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng từ 6 → **18 món ăn/đặc sản** (**18/18 đủ ảnh**, gồm `vit-quay` dùng ảnh Vịt quay Thất Khê của tác giả Hoangvanjidan, Wikimedia Commons, CC BY-SA 4.0). |
 | 7 | **K03** | Trang phục dân tộc có ảnh minh họa & thông tin đặc trưng | `#/explore?category=costume` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng 3 → **4 dân tộc** (Tày 2 ảnh, Nùng 6 ảnh, Dao 3 ảnh, Mông 2 ảnh — đủ 13/13 ảnh ZIP theo album). |
 | 8 | **K04** | Lễ hội có hình, tên, ý nghĩa, địa điểm, thời gian kiểm chứng | `#/explore?category=festival` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng 4 → **14 lễ hội** (14/14 đã có ảnh, gồm `hat-then` dùng `/assets/explore/festivals/dan-tinh-lang-son.jpg` + nguồn UNESCO); chờ nhóm xác minh biên tập trong CMS. |
 | 9 | **K05** | Lịch sử, văn hóa, phong tục, di sản có ảnh minh họa | `#/explore?category=history` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng 2 → **3 chuyên đề** (thêm Khởi nghĩa Bắc Sơn & Kháng chiến chống Pháp). |

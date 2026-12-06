@@ -271,7 +271,7 @@
       "id": "vit-quay",
       "title": "Vịt quay Lạng Sơn (Quay lá mắc mật)",
       "subtitle": "Tinh hoa ẩm thực trứ danh số 1 Xứ Lạng",
-      "image": null,
+      "image": "/assets/explore/food/vit-quay.jpg",
       "summary": "Đặc sản gắn với vịt bầu Thất Khê. Lá mắc mật trong phần tẩm ướp tạo mùi thơm đặc trưng khi quay.",
       "meaning": "Thể hiện sự khéo léo trong nghệ thuật tẩm ướp của người Tày, Nùng với hương thơm nồng nàn đặc trưng của lá mắc mật – loại cây gia vị quý chỉ vùng núi đá vôi Lạng Sơn mới cho hương vị đậm đà nhất.",
       "highlights": [
@@ -280,8 +280,11 @@
         "Món ăn không thể thiếu trong dịp lễ Tết, đãi khách quý"
       ],
       "status": "pending_review",
-      "gallery": [],
-      "source": "https://nntm.langson.gov.vn/dn-thienphu/tin-tuc-nong-nghiep-thong-minh%2Fgioi-thieu-vit-quay-lang-son-250135.html"
+      "imageSource": "Hoangvanjidan / Wikimedia Commons (File:Vịt_quay_thất_khê.jpg, CC BY-SA 4.0)",
+      "gallery": [
+        "/assets/explore/food/vit-quay.jpg"
+      ],
+      "source": "Ảnh: Hoangvanjidan / Wikimedia Commons (CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:V%E1%BB%8Bt_quay_th%E1%BA%A5t_kh%C3%AA.jpg) • Nội dung: https://nntm.langson.gov.vn/dn-thienphu/tin-tuc-nong-nghiep-thong-minh%2Fgioi-thieu-vit-quay-lang-son-250135.html"
     },
     {
       "id": "pho-chua",

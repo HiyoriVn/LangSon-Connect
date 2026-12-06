@@ -24,7 +24,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
 | **K01** | Danh mục Du lịch, Ẩm thực, Trang phục, Lễ hội, Lịch sử | Vào `#/explore`, lọc theo từng tab Địa điểm / Ẩm thực / Trang phục / Lễ hội / Lịch sử | Hiển thị đủ **54 mục** nội dung từ D1 (`15 + 18 + 4 + 14 + 3`) kèm **5 album cùng chủ thể**, lọc nhanh và chính xác | `[ ]` | |
-| **K02** | Chi tiết nội dung & ảnh minh họa | Mở từng thẻ trong `#/explore` | Nội dung tiếng Việt chuẩn dấu; `53/54` mục đã có ảnh (riêng `vit-quay` hiển thị `"Ảnh đang cập nhật"` chờ ảnh có bản quyền phù hợp) | `[ ]` | Xác nhận ảnh còn thiếu |
+| **K02** | Chi tiết nội dung & ảnh minh họa | Mở từng thẻ trong `#/explore` | Nội dung tiếng Việt chuẩn dấu; **54/54 mục đã đủ ảnh thật** (gồm `vit-quay` với ghi công tác giả Hoangvanjidan, CC BY-SA 4.0) | `[ ]` | Đã bổ sung đủ 54/54 ảnh |
 | **K03** | Đánh giá 1–5 sao và bình luận địa điểm/món ăn | Đăng nhập, mở 1 địa điểm (VD: Đỉnh Mẫu Sơn), gửi đánh giá 5 sao kèm nhận xét | Lưu vào D1, cập nhật điểm trung bình và số lượt đánh giá; không đăng nhập chỉ xem được | `[ ]` | |
 | **K04** | Chức năng tìm kiếm tổng hợp | Nhập từ khóa (VD: `"Mẫu Sơn"`, `"CapCut"`, `"Slíp"`) tại thanh tìm kiếm toàn trang | Trả về kết quả gộp từ Khám phá, Kỹ năng số và Từ điển; bấm vào mở đúng trang chi tiết | `[ ]` | |
 | **K05** | Gợi ý khám phá & liên kết nhanh | Kiểm tra trang chủ `#/` và các nút điều hướng nhanh sang Khám phá / Thư viện / Trò chơi | Điều hướng mượt, không có đường dẫn hỏng (404) | `[ ]` | |
