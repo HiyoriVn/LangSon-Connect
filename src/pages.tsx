@@ -294,27 +294,46 @@ export function Digital({ params }: { params: URLSearchParams }) {
                       <span>{step.title.startsWith('Bước ') ? step.title : `Bước ${index + 1}: ${step.title}`}</span>
                     </h3>
                     <p className="text-sm text-slate-700 leading-relaxed m-0">{step.detail}</p>
-                    {'image' in step && typeof step.image === 'string' && step.image && (
-                      <div className="pt-1 space-y-1">
-                        <button
-                          type="button"
-                          onClick={() => setZoomImg({ src: step.image as string, alt: `Minh họa ${step.title}` })}
-                          className="block p-0 border-0 bg-transparent text-left"
-                          aria-label={`Phóng to ảnh minh họa ${step.title}`}
-                        >
-                          <img
-                            className="lesson-step-img"
-                            src={step.image}
-                            alt={`Minh họa ${step.title}`}
-                            loading="lazy"
-                          />
-                        </button>
-                        <div className="text-[11px] text-slate-500">
-                          <i className="fa-solid fa-magnifying-glass-plus mr-1 text-[#157A4B]" aria-hidden="true"></i>
-                          Chạm vào ảnh để phóng to
+                    {(() => {
+                      const stepImgs: string[] =
+                        'images' in step && Array.isArray(step.images) && step.images.length > 0
+                          ? step.images.filter((x): x is string => typeof x === 'string' && Boolean(x))
+                          : 'image' in step && typeof step.image === 'string' && step.image
+                            ? [step.image]
+                            : [];
+                      if (stepImgs.length === 0) return null;
+                      return (
+                        <div className="pt-1 space-y-1.5">
+                          <div className={stepImgs.length > 1 ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : ''}>
+                            {stepImgs.map((imgSrc, imgIdx) => (
+                              <button
+                                key={imgSrc}
+                                type="button"
+                                onClick={() =>
+                                  setZoomImg({
+                                    src: imgSrc,
+                                    alt: `Minh họa ${step.title}${stepImgs.length > 1 ? ` (${imgIdx + 1}/${stepImgs.length})` : ''}`,
+                                  })
+                                }
+                                className="block p-0 border-0 bg-transparent text-left"
+                                aria-label={`Phóng to ảnh minh họa ${step.title}`}
+                              >
+                                <img
+                                  className="lesson-step-img"
+                                  src={imgSrc}
+                                  alt={`Minh họa ${step.title}${stepImgs.length > 1 ? ` (${imgIdx + 1})` : ''}`}
+                                  loading="lazy"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                          <div className="text-[11px] text-slate-500">
+                            <i className="fa-solid fa-magnifying-glass-plus mr-1 text-[#157A4B]" aria-hidden="true"></i>
+                            Chạm vào ảnh để phóng to{stepImgs.length > 1 ? ` (${stepImgs.length} ảnh minh họa)` : ''}
+                          </div>
                         </div>
-                      </div>
-                    )}
+                      );
+                    })()}
                     {'mockupItems' in step && Array.isArray(step.mockupItems) && step.mockupItems.length > 0 && (
                       <div className="flex flex-wrap gap-2 pt-1">
                         {step.mockupItems.map((item: string) => (

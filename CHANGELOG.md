@@ -1,5 +1,12 @@
 # Lịch sử thay đổi
 
+## v1.0.1-content-accuracy — 06/12/2026 (nhánh `feat/final-integration`)
+
+- Sửa triệt để phân loại nội dung Khám phá Lạng Sơn (**52 → 54 mục**: `15` Địa điểm, `18` Ẩm thực, `4` Trang phục, `14` Lễ hội, `3` Lịch sử): tách riêng `banh-coong-phu` (*Bánh coóng phù Lạng Sơn*) và `hong-bao-lam` (*Hồng không hạt Bảo Lâm*); loại bỏ ảnh khác chủ thể khỏi `banh-cuon-trung`, `na-chi-lang`, `ky-cung-ky-lua` (*Đền Kỳ Cùng*) và `tam-thanh`, giữ **5 album cùng chủ thể** (`tam-thanh`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`).
+- Tích hợp **100% ảnh bài học Kỹ năng số duy nhất** (**47/47 ảnh**, đối chiếu đủ `49/49` tệp gốc trong [docs/LESSON_ASSET_MAPPING.md](docs/LESSON_ASSET_MAPPING.md), bỏ 2 tệp trùng MD5), mở rộng thành **40 bước tuần tự** (`CapCut 13`, `Canva 5`, `Gemini 4`, `ChatGPT 3`, `TikTok 8`, `Facebook 3`, `YouTube 4`) với lưới nhiều ảnh trong cùng bước và Lightbox phóng to (`src/contentStore.tsx`, `src/pages.tsx`, `src/data/guides.json`).
+- Bổ sung migration không phá hủy `migrations/0009_fix_explore_classification_and_lessons.sql` (áp dụng cả D1 local và D1 Preview từ xa), cập nhật `tests/phase08-explore-media-provider.test.mjs` (**55/55 kiểm thử tích hợp đạt**) và xác minh thực tế trên Preview Desktop & Mobile.
+- Xác nhận trạng thái secret Cloudflare Pages Preview (`wrangler pages secret list --env preview` trả về `0` secret): tiếp tục ghi nhận blocker cấu hình 3 biến **Cloudinary Free** chờ nhóm cung cấp credentials.
+
 ## v1.0.0-final-integration — 06/12/2026 (nhánh `feat/final-integration`)
 
 - Kiểm kê toàn bộ **131 tệp** trong `reference/original/` thành [docs/FULL_ASSET_INVENTORY.md](docs/FULL_ASSET_INVENTORY.md) và tích hợp **100% (61/61)** ảnh địa phương có tên rõ ràng vào `public/assets/explore/{tourism,food,costumes,festivals,heritage}/`.

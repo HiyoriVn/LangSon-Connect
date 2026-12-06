@@ -32,6 +32,7 @@ export interface LessonStep {
   title: string;
   detail: string;
   image?: string;
+  images?: string[];
   mockupItems?: string[];
 }
 

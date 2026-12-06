@@ -33,22 +33,39 @@ function extractCookie(headers) {
   return raw.split(';')[0];
 }
 
-// 1. Verify /api/content returns >= 52 published Explore items with multi-photo gallery arrays & sources
+// 1. Verify /api/content returns >= 54 published Explore items, accurate classification, 5 true albums & complete lesson steps
 const contentRes = await req('/api/content');
 assert.equal(contentRes.status, 200);
 assert.equal(contentRes.data.ok, true);
-assert.ok(contentRes.data.explore.length >= 52, `Expected >= 52 explore items, got ${contentRes.data.explore.length}`);
+assert.ok(contentRes.data.explore.length >= 54, `Expected >= 54 explore items, got ${contentRes.data.explore.length}`);
+
+// Verify separated foods (Bánh coóng phù & Hồng Bảo Lâm) and cleaned single-subject galleries
+const coongPhu = contentRes.data.explore.find(i => i.id === 'banh-coong-phu');
+const hongBaoLam = contentRes.data.explore.find(i => i.id === 'hong-bao-lam');
+const banhCuon = contentRes.data.explore.find(i => i.id === 'banh-cuon-trung');
+const naChiLang = contentRes.data.explore.find(i => i.id === 'na-chi-lang');
+const kyCung = contentRes.data.explore.find(i => i.id === 'ky-cung-ky-lua');
+const tamThanh = contentRes.data.explore.find(i => i.id === 'tam-thanh');
+assert.ok(coongPhu && coongPhu.category === 'food', 'banh-coong-phu must be its own food item');
+assert.ok(hongBaoLam && hongBaoLam.category === 'food', 'hong-bao-lam must be its own food item');
+assert.deepEqual(banhCuon.gallery, ['/assets/banh-cuon-trung.jpg'], 'banh-cuon-trung must not contain banh-coong-phu');
+assert.deepEqual(naChiLang.gallery, ['/assets/na-chi-lang.jpg'], 'na-chi-lang must not contain hong-bao-lam');
+assert.deepEqual(kyCung.gallery, ['/assets/ky-cung-ky-lua.jpg'], 'ky-cung-ky-lua must not contain chua-thanh or pho-di-bo');
+assert.equal(tamThanh.gallery.length, 2, 'tam-thanh must contain only Dong/Chua Tam Thanh (2 photos)');
 
 const nung = contentRes.data.explore.find(i => i.id === 'trang-phuc-nung');
-assert.ok(nung, 'trang-phuc-nung must exist');
-assert.ok(Array.isArray(nung.gallery) && nung.gallery.length === 6, `Expected 6-photo Nung album, got ${nung.gallery?.length}`);
+assert.ok(nung && Array.isArray(nung.gallery) && nung.gallery.length === 6, `Expected 6-photo Nung album, got ${nung?.gallery?.length}`);
 
 const mong = contentRes.data.explore.find(i => i.id === 'trang-phuc-mong');
 assert.ok(mong && Array.isArray(mong.gallery) && mong.gallery.length === 2, 'New trang-phuc-mong must have 2-photo album');
 
-const bacLe = contentRes.data.explore.find(i => i.id === 'hoi-den-bac-le');
-assert.ok(bacLe && bacLe.image === '/assets/explore/festivals/hoi-den-bac-le.jpg', 'New festival hoi-den-bac-le must be published');
-console.log('PASS [1/5] Expanded Explore (52 items) & multi-photo albums verified in /api/content');
+const capcut = contentRes.data.lessons.find(l => l.id === 'capcut');
+const tiktok = contentRes.data.lessons.find(l => l.id === 'tiktok');
+const youtube = contentRes.data.lessons.find(l => l.id === 'youtube');
+assert.ok(capcut && capcut.steps.length === 13, `Expected 13 CapCut steps, got ${capcut?.steps?.length}`);
+assert.ok(tiktok && tiktok.steps.length === 8, `Expected 8 TikTok steps, got ${tiktok?.steps?.length}`);
+assert.ok(youtube && youtube.steps.length === 4, `Expected 4 YouTube steps, got ${youtube?.steps?.length}`);
+console.log('PASS [1/5] Expanded Explore (54 items, 5 true albums) & complete Digital Lessons (47 unique images) verified');
 
 // 2. Verify Assistant retrieves newly added Explore items (e.g. Đền Bắc Lệ / Lợn quay)
 const assistRes = await req('/api/assistant/chat', {

@@ -9,48 +9,72 @@
     "desc": "Ứng dụng biên tập video chuyên nghiệp, miễn phí, dễ sử dụng trên điện thoại & máy tính để tạo video quảng bá du lịch Lạng Sơn.",
     "steps": [
       {
-        "title": "Bước 1: Tải ứng dụng & Đăng nhập tài khoản CapCut",
-        "detail": "Mở App Store (iPhone) hoặc CH Play (Android) tìm \"CapCut\" và cài đặt. Mở ứng dụng → Chọn mục \"Tôi\" (góc dưới bên phải) → Đăng nhập nhanh bằng tài khoản TikTok, Google hoặc Facebook để đồng bộ kho mẫu và lưu trữ đám mây.",
-        "mockupTitle": "Giao diện Đăng nhập CapCut",
-        "mockupItems": [
-          "[Tiếp tục với TikTok]",
-          "[Tiếp tục với Google]",
-          "[Tiếp tục với Facebook]"
-        ],
+        "title": "Bước 1: Mở CapCut & Tạo dự án mới",
+        "detail": "Mở ứng dụng CapCut trên điện thoại, đăng nhập tài khoản nếu cần đồng bộ, sau đó nhấn \"+ Dự án mới\" để bắt đầu biên tập video Lạng Sơn.",
         "image": "/assets/lessons/capcut-1.jpg"
       },
       {
-        "title": "Bước 2: Tạo dự án mới & Nhập ảnh/video từ thư viện",
-        "detail": "Tại màn hình chính, nhấn nút dấu cộng lớn \"+ Dự án mới\" → Chọn các video/hình ảnh quay cảnh Đỉnh Mẫu Sơn, Động Tam Thanh hoặc món Vịt quay Lạng Sơn → Nhấn \"Thêm\" ở góc dưới.",
-        "mockupTitle": "Thanh công cụ Biên tập CapCut",
-        "mockupItems": [
-          "✂️ Chỉnh sửa (Tách/Xóa)",
-          "🎵 Âm thanh",
-          "🔤 Văn bản",
-          "✨ Hiệu ứng"
-        ],
+        "title": "Bước 2: Chọn ảnh và video từ thư viện thiết bị",
+        "detail": "Chọn các đoạn video hoặc hình ảnh cảnh đẹp, món ngon, lễ hội Lạng Sơn trong album máy và nhấn \"Thêm\" để đưa vào thanh thời gian.",
         "image": "/assets/lessons/capcut-2.jpg"
       },
       {
-        "title": "Bước 3: Cắt ghép, chèn chữ thuyết minh & nhạc nền",
-        "detail": "Kéo thanh thời gian đến đoạn thừa → Chọn \"Chỉnh sửa\" → \"Tách\" → Xóa đoạn không cần thiết. Chọn \"Văn bản\" → \"Thêm chữ\" để viết tiêu đề (VD: \"Khám phá Động Tam Thanh - Lạng Sơn\"). Chọn \"Âm thanh\" để chèn nhạc dân ca hoặc nhạc nền xu hướng.",
-        "mockupTitle": "Thêm phụ đề & Nhạc nền",
-        "mockupItems": [
-          "Phụ đề tự động AI",
-          "Hiệu ứng chữ nổi bật",
-          "Điều chỉnh âm lượng 20%"
-        ],
+        "title": "Bước 3: Cắt ghép & chỉnh độ dài từng đoạn clip",
+        "detail": "Chạm vào đoạn video trên thanh timeline để tách (Split), rút ngắn hoặc xóa các đoạn thừa cho nhịp video gọn gàng.",
+        "image": "/assets/lessons/capcut-i-3.jpg"
+      },
+      {
+        "title": "Bước 4: Chèn chữ thuyết minh & tiêu đề tiếng Việt",
+        "detail": "Chọn mục \"Văn bản\" → \"Thêm chữ\" để viết tiêu đề địa danh, món ăn và chọn phông chữ tiếng Việt dễ đọc.",
+        "image": "/assets/lessons/capcut-i-4.jpg"
+      },
+      {
+        "title": "Bước 5: Thêm âm thanh, nhạc nền & cân chỉnh âm lượng",
+        "detail": "Chọn mục \"Âm thanh\" để chèn nhạc nền phù hợp với nội dung du lịch/văn hóa và điều chỉnh âm lượng cân đối với lời thoại.",
+        "image": "/assets/lessons/capcut-i-5a.jpg",
+        "images": [
+          "/assets/lessons/capcut-i-5a.jpg",
+          "/assets/lessons/capcut-i-5b.jpg"
+        ]
+      },
+      {
+        "title": "Bước 6: Thêm hiệu ứng chuyển cảnh giữa các đoạn",
+        "detail": "Nhấn vào biểu tượng nối giữa hai clip để chọn hiệu ứng chuyển cảnh mượt mà, không gây rối mắt.",
+        "image": "/assets/lessons/capcut-i-6.jpg"
+      },
+      {
+        "title": "Bước 7: Tinh chỉnh bộ lọc màu & ánh sáng",
+        "detail": "Sử dụng mục \"Bộ lọc\" hoặc \"Tùy chỉnh\" để làm sáng khung hình và giữ màu sắc tự nhiên cho cảnh quan Lạng Sơn.",
+        "image": "/assets/lessons/capcut-i-7.jpg"
+      },
+      {
+        "title": "Bước 8: Kiểm tra phụ đề & định dạng khung hình",
+        "detail": "Bật phụ đề tự động hoặc rà soát lại chữ hiển thị và chọn tỷ lệ khung hình 9:16 (TikTok/Reels) hoặc 16:9 (YouTube).",
+        "image": "/assets/lessons/capcut-i-8.jpg"
+      },
+      {
+        "title": "Bước 9: Xem lại toàn bộ video trước khi xuất",
+        "detail": "Phát thử từ đầu đến cuối để kiểm tra chính tả, âm thanh và bố cục khung hình.",
+        "image": "/assets/lessons/capcut-i-9.jpg"
+      },
+      {
+        "title": "Bước 10: Chọn độ phân giải & xuất video (Phần I)",
+        "detail": "Chọn độ phân giải 1080P và nhấn nút mũi tên \"Xuất\" ở góc trên bên phải để lưu video vào thiết bị.",
+        "image": "/assets/lessons/capcut-i-10.jpg"
+      },
+      {
+        "title": "Bước 11: Hoàn thiện biên tập mở rộng (Phần II – B3)",
+        "detail": "Áp dụng các tùy chọn chỉnh sửa nâng cao theo hướng dẫn Phần II để tối ưu nhịp điệu và nhãn dán minh họa.",
         "image": "/assets/lessons/capcut-3.jpg"
       },
       {
-        "title": "Bước 4: Xuất video chất lượng cao & Đăng tải đa nền tảng",
-        "detail": "Nhấn chọn độ phân giải \"1080P\" (60fps) ở góc trên cùng bên phải → Nhấn nút mũi tên \"Xuất\" (Export). Sau khi xuất xong, CapCut hiển thị ngay nút chia sẻ trực tiếp lên TikTok, Facebook Reels, YouTube hoặc lưu về máy để đăng lên LANGSON CONNECT.",
-        "mockupTitle": "Xuất bản & Chia sẻ ngay",
-        "mockupItems": [
-          "✅ Đã lưu vào Album (1080P HD)",
-          "🎵 Chia sẻ lên TikTok",
-          "📘 Chia sẻ lên Facebook"
-        ],
+        "title": "Bước 12: Kiểm tra cài đặt trước khi chia sẻ (Phần II – B4)",
+        "detail": "Rà soát lại độ phân giải, tốc độ khung hình và dung lượng tệp video trước khi đăng tải đa nền tảng.",
+        "image": "/assets/lessons/capcut-ii-4.jpg"
+      },
+      {
+        "title": "Bước 13: Kết quả xuất video & Chia sẻ đa nền tảng",
+        "detail": "Sau khi xuất xong, video được lưu trong thư viện ảnh và sẵn sàng chia sẻ lên TikTok, Facebook, YouTube hoặc LANGSON CONNECT.",
         "image": "/assets/lessons/capcut-4.jpg"
       }
     ]
@@ -65,47 +89,38 @@
     "desc": "Nền tảng thiết kế đồ họa trực tuyến với hàng nghìn mẫu poster quảng bá du lịch, bài thuyết trình và video ngắn.",
     "steps": [
       {
-        "title": "Bước 1: Truy cập Canva & Đăng nhập",
-        "detail": "Vào trang web canva.com hoặc mở ứng dụng Canva → Nhấn \"Đăng ký\" hoặc \"Đăng nhập\" → Chọn \"Tiếp tục với Google\" hoặc \"Tiếp tục với Facebook\" chỉ với 1 chạm.",
-        "mockupTitle": "Màn hình Chào mừng Canva",
-        "mockupItems": [
-          "🌐 canva.com",
-          "Đăng nhập bằng Google / Facebook",
-          "Chọn mục đích: Học tập / Cá nhân"
-        ],
-        "image": "/assets/lessons/canva-1.jpg"
+        "title": "Bước 1: Chọn mẫu thiết kế & Khởi tạo trang (Phần I – B2)",
+        "detail": "Truy cập canva.com hoặc mở ứng dụng Canva, tìm mẫu áp phích/thuyết trình phù hợp với chủ đề Lạng Sơn và mở khung thiết kế.",
+        "image": "/assets/lessons/canva-1.jpg",
+        "images": [
+          "/assets/lessons/canva-1.jpg",
+          "/assets/lessons/canva-i-2a.jpg",
+          "/assets/lessons/canva-i-2b.jpg",
+          "/assets/lessons/canva-i-2c.jpg"
+        ]
       },
       {
-        "title": "Bước 2: Tìm kiếm mẫu thiết kế phù hợp",
-        "detail": "Tại thanh tìm kiếm trang chủ Canva, gõ từ khóa như \"Poster du lịch\", \"Video TikTok\" hoặc \"Thuyết trình văn hóa\" → Chọn một mẫu ưng ý để bắt đầu chỉnh sửa.",
-        "mockupTitle": "Kho mẫu Canva đa dạng",
-        "mockupItems": [
-          "📄 Áp phích (Poster)",
-          "🎬 Video dọc (9:16)",
-          "📊 Bản thuyết trình"
-        ],
+        "title": "Bước 2: Tải ảnh lên & Chỉnh sửa văn bản (Phần I – B3)",
+        "detail": "Tải hình ảnh địa danh/ẩm thực Lạng Sơn vào mục Tải lên, kéo thả vào khung mẫu và chỉnh sửa chữ tiếng Việt rõ nét.",
+        "image": "/assets/lessons/canva-i-3a.jpg",
+        "images": [
+          "/assets/lessons/canva-i-3a.jpg",
+          "/assets/lessons/canva-i-3b.jpg"
+        ]
+      },
+      {
+        "title": "Bước 3: Bắt đầu dự án thiết kế nâng cao (Phần II – B1)",
+        "detail": "Mở không gian thiết kế theo bố cục Phần II để sắp xếp hình ảnh, thành phần trang trí và màu sắc đồng bộ.",
         "image": "/assets/lessons/canva-2.jpg"
       },
       {
-        "title": "Bước 3: Thay hình ảnh, chỉnh sửa chữ & màu sắc",
-        "detail": "Nhấn vào mục \"Tải lên\" (Uploads) ở cột bên trái để tải ảnh cảnh đẹp Lạng Sơn từ máy lên → Kéo thả ảnh vào khung mẫu. Nhấp đúp vào dòng chữ để sửa nội dung và đổi phông chữ tiếng Việt.",
-        "mockupTitle": "Không gian thiết kế kéo-thả",
-        "mockupItems": [
-          "⬆️ Tải tệp lên",
-          "🔤 Văn bản (Font Việt hóa)",
-          "🖼️ Thành phần & Nhãn dán"
-        ],
+        "title": "Bước 4: Bổ sung thành phần đồ họa & Căn chỉnh (Phần II – B2)",
+        "detail": "Dùng thanh công cụ Thành phần (Elements) và căn lề đều nhau để poster hoặc slide thuyết trình trông chuyên nghiệp.",
         "image": "/assets/lessons/canva-3.jpg"
       },
       {
-        "title": "Bước 4: Tải xuống & Đăng tải sản phẩm",
-        "detail": "Nhấn nút \"Chia sẻ\" (Share) góc trên bên phải → Chọn \"Tải xuống\" (Download) → Chọn định dạng PNG/JPG (cho ảnh) hoặc Video MP4 (cho video) → Nhấn Tải xuống và đăng tải lên mạng xã hội.",
-        "mockupTitle": "Xuất file chất lượng cao",
-        "mockupItems": [
-          "Định dạng: PNG / MP4 Video",
-          "Chất lượng: Full HD",
-          "⬇️ Tải xuống thiết bị"
-        ],
+        "title": "Bước 5: Tải xuống & Xuất tệp chất lượng cao (Phần II – B3)",
+        "detail": "Nhấn nút Chia sẻ (Share) → Tải xuống (Download) → chọn định dạng PNG/JPG hoặc MP4 để lưu về máy và đăng tải.",
         "image": "/assets/lessons/canva-4.jpg"
       }
     ]
@@ -217,36 +232,53 @@
     "desc": "Kênh lan tỏa video ngắn mạnh mẽ giúp giới thiệu cảnh đẹp, ẩm thực và bản sắc văn hóa Lạng Sơn tới hàng triệu người xem.",
     "steps": [
       {
-        "title": "Bước 1: Đăng ký / Đăng nhập tài khoản TikTok",
-        "detail": "Mở ứng dụng TikTok → Chọn \"Hồ sơ\" (góc dưới bên phải) → Nhấn \"Đăng ký\" bằng Số điện thoại, Email, Google hoặc Facebook → Đặt tên kênh (VD: @KhamPhaLangSon).",
-        "mockupTitle": "Thiết lập Hồ sơ TikTok",
-        "mockupItems": [
-          "📱 Đăng nhập bằng SĐT / Google",
-          "🖼️ Cập nhật Ảnh đại diện & Tiểu sử",
-          "✅ Hoàn tất xác minh"
-        ],
+        "title": "Bước 1: Mở TikTok & Thiết lập tài khoản",
+        "detail": "Mở ứng dụng TikTok, đăng nhập hoặc đăng ký tài khoản cá nhân để bắt đầu tạo kênh chia sẻ nội dung học tập và du lịch Lạng Sơn.",
         "image": "/assets/lessons/tiktok-1.png"
       },
       {
-        "title": "Bước 2: Quay video mới hoặc Tải video từ CapCut lên",
-        "detail": "Nhấn nút dấu cộng \"+\" ở chính giữa thanh dưới cùng → Chọn \"Tải lên\" (Upload) ở góc phải để chọn video đã dựng sẵn từ CapCut/Canva, hoặc nhấn nút tròn đỏ để quay trực tiếp.",
-        "mockupTitle": "Trình tạo Video TikTok",
-        "mockupItems": [
-          "➕ Nút Tạo video ở giữa",
-          "📂 Tải lên video từ thư viện",
-          "🎶 Thêm âm thanh thịnh hành"
-        ],
+        "title": "Bước 2: Làm quen giao diện trang chủ & hồ sơ",
+        "detail": "Kiểm tra trang hồ sơ, cập nhật ảnh đại diện và tiểu sử rõ ràng, lịch sự.",
         "image": "/assets/lessons/tiktok-2.png"
       },
       {
-        "title": "Bước 3: Viết mô tả hấp dẫn, gắn Hashtag & Vị trí Lạng Sơn",
-        "detail": "Nhấn \"Tiếp\" → Viết dòng mô tả thu hút người xem, gắn các thẻ hashtag: #LangSon #LangSonConnect #DuLichLangSon #XuLang → Chọn mục \"Vị trí\" gắn thẻ \"Lạng Sơn\" → Nhấn nút đỏ \"Đăng\" (Post).",
-        "mockupTitle": "Màn hình Đăng tải TikTok",
-        "mockupItems": [
-          "#LangSon #DuLichVietNam #XuLang",
-          "📍 Vị trí: Thành phố Lạng Sơn",
-          "🔴 Nhấn nút [Đăng]"
-        ],
+        "title": "Bước 3: Nhấn nút tạo video (+) để quay hoặc tải lên",
+        "detail": "Nhấn dấu cộng (+) ở giữa thanh dưới cùng để quay trực tiếp hoặc tải lên video đã dựng từ CapCut/Canva.",
+        "image": "/assets/lessons/tiktok-b3.png"
+      },
+      {
+        "title": "Bước 4: Chọn video, cắt ghép & thêm âm thanh (3 thao tác)",
+        "detail": "Chọn video từ thư viện, điều chỉnh độ dài và thêm nhạc nền thịnh hành hoặc nhạc dân ca phù hợp.",
+        "image": "/assets/lessons/tiktok-b4a.png",
+        "images": [
+          "/assets/lessons/tiktok-b4a.png",
+          "/assets/lessons/tiktok-b4b.png",
+          "/assets/lessons/tiktok-b4c.png"
+        ]
+      },
+      {
+        "title": "Bước 5: Chèn chữ, hiệu ứng & bộ lọc",
+        "detail": "Thêm dòng chữ giới thiệu ngắn gọn (tên địa danh, món ăn) và kiểm tra để chữ không bị che bởi nút giao diện.",
+        "image": "/assets/lessons/tiktok-b5.jpg"
+      },
+      {
+        "title": "Bước 6: Xem trước & Chuyển sang màn hình đăng tải",
+        "detail": "Nhấn \"Tiếp\" để chuyển sang trang nhập mô tả và thiết lập hiển thị trước khi đăng.",
+        "image": "/assets/lessons/tiktok-b6.png"
+      },
+      {
+        "title": "Bước 7: Viết mô tả, gắn hashtag & chọn quyền riêng tư (3 thao tác)",
+        "detail": "Nhập mô tả hấp dẫn, gắn hashtag #LangSon #LangSonConnect #XuLang, chọn ảnh bìa và chế độ hiển thị phù hợp.",
+        "image": "/assets/lessons/tiktok-b7a.png",
+        "images": [
+          "/assets/lessons/tiktok-b7a.png",
+          "/assets/lessons/tiktok-b7b.png",
+          "/assets/lessons/tiktok-b7c.png"
+        ]
+      },
+      {
+        "title": "Bước 8: Hoàn tất đăng video lên TikTok",
+        "detail": "Kiểm tra lại toàn bộ thông tin rồi nhấn nút \"Đăng\" (Post) để chia sẻ video tới cộng đồng.",
         "image": "/assets/lessons/tiktok-3.png"
       }
     ]
@@ -305,26 +337,24 @@
     "desc": "Kho lưu trữ video học tập, phóng sự du lịch và hướng dẫn kỹ năng chất lượng cao bền vững theo thời gian.",
     "steps": [
       {
-        "title": "Bước 1: Đăng nhập YouTube bằng Gmail & Tạo kênh",
-        "detail": "Mở youtube.com hoặc app YouTube → Đăng nhập bằng tài khoản Google → Nhấn vào ảnh đại diện góc trên → Chọn \"Tạo kênh\" (Create a channel) để sở hữu kênh video cá nhân.",
-        "mockupTitle": "Khởi tạo Kênh YouTube",
-        "mockupItems": [
-          "▶️ Đăng nhập Gmail",
-          "📺 Tạo kênh cá nhân / nhóm",
-          "🎨 Đặt tên & Ảnh bìa kênh"
-        ],
+        "title": "Bước 1: Đăng nhập YouTube bằng tài khoản Google",
+        "detail": "Mở youtube.com hoặc ứng dụng YouTube, đăng nhập bằng Gmail và tạo kênh cá nhân hoặc kênh nhóm học tập.",
         "image": "/assets/lessons/youtube-1.jpg"
       },
       {
-        "title": "Bước 2: Tải video lên (Upload) & Đặt tiêu đề chuẩn",
-        "detail": "Nhấn biểu tượng dấu cộng \"+\" (trên điện thoại) hoặc biểu tượng Máy quay có dấu \"+\" (trên máy tính) → Chọn \"Tải video lên\" → Chọn tệp video → Nhập Tiêu đề rõ ràng và Mô tả chi tiết.",
-        "mockupTitle": "Tải video lên YouTube",
-        "mockupItems": [
-          "⬆️ Chọn tệp video MP4",
-          "📝 Tiêu đề & Mô tả chi tiết",
-          "👁️ Chế độ: Công khai (Public)"
-        ],
+        "title": "Bước 2: Chọn nút Tải video lên (Upload)",
+        "detail": "Nhấn biểu tượng dấu cộng (+) hoặc máy quay ở góc màn hình → chọn \"Tải video lên\" và chọn tệp video MP4 từ thiết bị.",
         "image": "/assets/lessons/youtube-2.jpg"
+      },
+      {
+        "title": "Bước 3: Nhập tiêu đề, mô tả & chọn đối tượng người xem",
+        "detail": "Đặt tiêu đề tiếng Việt rõ ràng (VD: Khám phá Động Tam Thanh – Lạng Sơn), viết mô tả ngắn và chọn đúng mục đối tượng người xem.",
+        "image": "/assets/lessons/youtube-3.jpg"
+      },
+      {
+        "title": "Bước 4: Chọn chế độ hiển thị & Xuất bản video",
+        "detail": "Chọn Công khai (Public) hoặc Không công khai (Unlisted) khi cần nộp bài cho giáo viên, sau đó nhấn \"Xuất bản\" (Publish).",
+        "image": "/assets/lessons/youtube-4.jpg"
       }
     ]
   }

@@ -14,14 +14,16 @@ Báo cáo kiểm kê thực tế ngày 06/12/2026 trên repository `LangSon-Conn
 
 Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại [docs/FULL_ASSET_INVENTORY.md](FULL_ASSET_INVENTORY.md).
 
-- **Tổng số tệp ảnh tĩnh trong `public/assets/` đang sử dụng**: `98` tệp (`0` tệp thừa, `0` liên kết lỗi):
+- **Tổng số tệp ảnh tĩnh trong `public/assets/` đang sử dụng**: `124` tệp (`0` tệp thừa, `0` liên kết lỗi):
   - `23` ảnh cốt lõi ban đầu (`21` ảnh Khám phá + `langson-connect-logo.jpg` + `langson-hero.jpg`).
   - `41` ảnh Khám phá mở rộng mới tích hợp từ ZIP gốc vào `public/assets/explore/{tourism,food,costumes,festivals,heritage}/` (đạt **100% — 61/61 ảnh địa phương có tên rõ ràng** trong ZIP).
-  - `21` ảnh chụp màn hình hướng dẫn từng bước cho 7 ứng dụng (`public/assets/lessons/`).
+  - `47` ảnh chụp màn hình hướng dẫn từng bước duy nhất cho 7 ứng dụng (`public/assets/lessons/`, đạt **100% ảnh duy nhất — 49/49 tệp gốc đã đối chiếu** trong [docs/LESSON_ASSET_MAPPING.md](LESSON_ASSET_MAPPING.md), gồm 2 tệp trùng lặp nhị phân MD5 là `Capcut/II/B1.jpg` và `Capcut/II/B2.jpg`).
   - `7` logo vector SVG chuẩn nhận diện tự lưu nội bộ (`public/assets/logos/`).
   - `6` ảnh đại diện mẫu Việt Nam (`public/assets/avatars/`).
-- **Mở rộng nội dung Khám phá Lạng Sơn**: tăng từ **23 → 52 mục** (`15` Địa điểm, `16` Ẩm thực, `4` Trang phục dân tộc, `14` Lễ hội, `3` Lịch sử & Di sản) với **8 album nhiều ảnh** (`tam-thanh`, `ky-cung-ky-lua`, `banh-cuon-trung`, `na-chi-lang`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`) đồng bộ vào D1 qua `migrations/0006_explore_content_expansion.sql`.
-- **Tài nguyên chưa đưa lên công khai (`37` tệp có lý do cụ thể)**: 28 khung hình phụ trùng bước trong thư mục bài học, 5 ảnh UI mockup thiết kế nội bộ và 4 ảnh mã UUID không có chú thích địa danh (`IMG_1eb1df4f`, `IMG_2e31fa8f`, `IMG_bddc8ae7`, `IMG_f2ff44be`).
+- **Mở rộng và chuẩn hóa phân loại Khám phá Lạng Sơn**: tăng từ **23 → 54 mục** (`15` Địa điểm, `18` Ẩm thực, `4` Trang phục dân tộc, `14` Lễ hội, `3` Lịch sử & Di sản) với **5 album cùng chủ thể** (`tam-thanh`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`) đồng bộ vào D1 qua các migration bổ sung `0006`–`0009`:
+  - Đã tách riêng `banh-coong-phu` (*Bánh coóng phù Lạng Sơn*) khỏi `banh-cuon-trung` (*Bánh cuốn trứng Lạng Sơn*) và tách riêng `hong-bao-lam` (*Hồng không hạt Bảo Lâm*) khỏi `na-chi-lang` (*Na Chi Lăng*).
+  - Đã gỡ ảnh khác chủ thể khỏi `ky-cung-ky-lua` (*Đền Kỳ Cùng* — bỏ ảnh Chùa Thành và Phố đi bộ Kỳ Lừa, vốn đã là 2 mục riêng `chua-thanh` và `pho-di-bo-ky-lua`) và `tam-thanh` (giữ riêng ảnh Động & Chùa Tam Thanh, bỏ ảnh Núi Tô Thị vốn đã có mục riêng `nang-to-thi`).
+- **Tài nguyên chưa đưa lên công khai (`11` tệp có lý do cụ thể)**: 2 tệp ảnh bài học trùng nhị phân MD5 (`Capcut/II/B1.jpg`, `Capcut/II/B2.jpg`), 5 ảnh UI mockup thiết kế nội bộ và 4 ảnh mã UUID không có chú thích địa danh (`IMG_1eb1df4f`, `IMG_2e31fa8f`, `IMG_bddc8ae7`, `IMG_f2ff44be`).
 
 ### Mục Khám phá đang thiếu ảnh (`image: null`)
 
@@ -33,7 +35,7 @@ Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại 
 ## 3. Kiểm kê bài học Kỹ năng số (`src/data/guides.json`)
 
 - Đủ 7 công cụ theo yêu cầu (`capcut`, `canva`, `gemini`, `chatgpt`, `tiktok`, `facebook`, `youtube`) + 1 bài `viet-bai-gioi-thieu` + 4 chủ đề An toàn số (`security.json`).
-- **Đã hoàn thiện ở RC.2**: tích hợp đủ 7 logo ứng dụng và 21 ảnh chụp màn hình hướng dẫn từng bước thật (đồng bộ cả `src/data/guides.json` lẫn bảng `cms_lessons` trong D1).
+- **Đã hoàn thiện 100% ảnh gốc (`feat/final-integration`)**: tích hợp đủ 7 logo ứng dụng và toàn bộ **47 ảnh hướng dẫn duy nhất** (`49/49` tệp gốc đã đối chiếu, 40 bước tuần tự: `CapCut 13`, `Canva 5`, `Gemini 4`, `ChatGPT 3`, `TikTok 8`, `Facebook 3`, `YouTube 4`, hỗ trợ nhiều ảnh trong cùng một bước và Lightbox phóng to), đồng bộ cả `src/data/guides.json` lẫn bảng `cms_lessons` trong D1 qua `migrations/0009_fix_explore_classification_and_lessons.sql`. Xem chi tiết tại [docs/LESSON_ASSET_MAPPING.md](LESSON_ASSET_MAPPING.md).
 - **Còn thiếu (tùy chọn bổ sung sau UAT)**: phần mục tiêu bài học và câu hỏi ôn tập ngắn cuối mỗi bài.
 
 ## 4. Kiểm kê Từ điển Tày – Nùng – Dao (`src/data/dictionary.json`)
