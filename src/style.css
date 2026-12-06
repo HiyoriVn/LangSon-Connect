@@ -265,3 +265,6 @@ button:disabled { opacity: .67; }
 .skip-link:focus { left: .75rem; }
 .site-search input { width: 13.5rem; font-size: .83rem; }
 @media (max-width: 600px) { .site-search input { width: auto; flex: 1; } }
+.app-logo { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; flex-shrink: 0; }
+.lesson-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .5rem; }
+.lesson-step-img { display: block; max-width: 100%; max-height: 460px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); margin: .65rem 0; background: #fafdfb; }

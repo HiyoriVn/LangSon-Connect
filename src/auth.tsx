@@ -525,7 +525,31 @@ export function AccountPage() {
                 />
               </label>
               <div className="field">
-                <span>Ảnh đại diện (JPG, PNG, WebP)</span>
+                <span>Ảnh đại diện (chọn mẫu có sẵn hoặc tải ảnh JPG/PNG/WebP)</span>
+                <div className="tabs" style={{ margin: '.35rem 0' }}>
+                  {[
+                    { label: 'Nón lá', url: '/assets/avatars/non-la.jpg' },
+                    { label: 'Áo dài xanh', url: '/assets/avatars/ao-dai-xanh.jpg' },
+                    { label: 'Áo dài đỏ', url: '/assets/avatars/ao-dai-do.jpg' },
+                    { label: 'Áo dài hồng', url: '/assets/avatars/ao-dai-hong.jpg' },
+                    { label: 'Áo dài sen', url: '/assets/avatars/ao-dai-sen.jpg' },
+                    { label: 'Cờ Việt Nam', url: '/assets/avatars/co-viet-nam.jpg' },
+                  ].map(preset => (
+                    <button
+                      key={preset.url}
+                      type="button"
+                      className="btn-compact"
+                      aria-pressed={editAvatar === preset.url}
+                      onClick={() => {
+                        setEditAvatar(preset.url);
+                        setProfileNotice({ kind: 'ok', text: `Đã chọn mẫu “${preset.label}”. Nhấn “Lưu hồ sơ” để áp dụng.` });
+                      }}
+                    >
+                      <img src={preset.url} alt="" width="22" height="22" className="avatar" />
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
                 <div className="tabs">
                   <label className="button">
                     Chọn ảnh từ máy

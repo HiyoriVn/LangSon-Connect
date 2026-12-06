@@ -29,6 +29,16 @@ function Photo({ src, alt }: { src: string | null; alt: string }) {
     : <div className="empty-photo">Ảnh đang được bổ sung</div>;
 }
 
+const APP_LOGOS: Record<string, string> = {
+  capcut: '/assets/logos/capcut.svg',
+  canva: '/assets/logos/canva.svg',
+  gemini: '/assets/logos/gemini.svg',
+  chatgpt: '/assets/logos/chatgpt.svg',
+  tiktok: '/assets/logos/tiktok.svg',
+  facebook: '/assets/logos/facebook.svg',
+  youtube: '/assets/logos/youtube.svg',
+};
+
 export function Digital({ params }: { params: URLSearchParams }) {
   const { guides, source } = useContent();
   const [query, setQuery] = useState('');
@@ -57,15 +67,33 @@ export function Digital({ params }: { params: URLSearchParams }) {
       </article>)}</div> : <Empty />
     ) : !filtered.length ? <Empty /> : selected ? (
       <article className="body reading">
-        <span className="eyebrow">{filtered[0].badge}</span><h2>{filtered[0].icon} {filtered[0].name}</h2><p>{filtered[0].desc}</p>
+        <div className="lesson-header">
+          {APP_LOGOS[filtered[0].id] ? (
+            <img className="app-logo" src={APP_LOGOS[filtered[0].id]} alt={`Logo ${filtered[0].name}`} width="44" height="44" />
+          ) : (
+            <span className="lesson-icon" aria-hidden="true">{filtered[0].icon}</span>
+          )}
+          <div>
+            <span className="eyebrow">{filtered[0].badge}</span>
+            <h2 style={{ margin: '.15rem 0 0' }}>{filtered[0].name}</h2>
+          </div>
+        </div>
+        <p>{filtered[0].desc}</p>
         {filtered[0].steps.map((step, index) => <section className="lesson-step" key={step.title}>
           <h3>{step.title.startsWith('Bước ') ? step.title : `Bước ${index + 1}: ${step.title}`}</h3>
           <p>{step.detail}</p>
+          {'image' in step && typeof step.image === 'string' && step.image && (
+            <img className="lesson-step-img" src={step.image} alt={`Minh họa ${step.title} (${filtered[0].name})`} loading="lazy" />
+          )}
           {'mockupItems' in step && Array.isArray(step.mockupItems) && step.mockupItems.length > 0 && <ul className="step-hints">{step.mockupItems.map((item: string) => <li key={item}>{item}</li>)}</ul>}
         </section>)}
       </article>
     ) : <div className="cards">{filtered.map(lesson => <article className="body lesson-card" key={lesson.id}>
-      <span className="lesson-icon" aria-hidden="true">{lesson.icon}</span>
+      {APP_LOGOS[lesson.id] ? (
+        <img className="app-logo" src={APP_LOGOS[lesson.id]} alt={`Logo ${lesson.name}`} width="42" height="42" />
+      ) : (
+        <span className="lesson-icon" aria-hidden="true">{lesson.icon}</span>
+      )}
       <h2>{lesson.name}</h2><p>{lesson.desc}</p>
       <a className="button" href={route('digital', { item: lesson.id })} aria-label={'Mở bài học ' + lesson.name}>Mở bài học →</a>
     </article>)}</div>}

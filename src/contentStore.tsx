@@ -30,6 +30,7 @@ export interface LessonStep {
   title: string;
   detail: string;
   mockupItems?: string[];
+  image?: string;
 }
 
 export interface LessonRecord {
