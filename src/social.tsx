@@ -227,7 +227,7 @@ export function FriendsPage() {
             </div>
             <h2 className="font-display font-extrabold text-slate-800 text-base m-0">Tìm bạn theo tên định danh</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
-              Tìm kiếm bằng tên đăng nhập hoặc tên hiển thị. Không cho phép tra cứu bằng số điện thoại để bảo vệ quyền riêng tư học sinh.
+              Tìm kiếm bạn bè nhanh chóng theo tên đăng nhập hoặc tên hiển thị để kết nối học tập.
             </p>
           </div>
           <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-2.5">
@@ -245,7 +245,7 @@ export function FriendsPage() {
             </div>
             <h2 className="font-display font-extrabold text-slate-800 text-base m-0">Chủ động chặn & bảo vệ an toàn</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
-              Dễ dàng hủy kết bạn, chặn tài khoản làm phiền hoặc báo cáo vi phạm. Tính năng nhắn tin trực tiếp chỉ mở khi có quy trình an toàn phù hợp.
+              Dễ dàng hủy kết bạn, chặn tài khoản làm phiền hoặc báo cáo vi phạm để giữ môi trường trao đổi an toàn.
             </p>
           </div>
         </section>
@@ -259,7 +259,7 @@ export function FriendsPage() {
         <div>
           <h1>Bạn bè & Kết nối</h1>
           <p className="muted">
-            Tìm theo username hoặc tên hiển thị (không hỗ trợ tìm bằng số điện thoại để bảo vệ quyền riêng tư).
+            Tìm kiếm theo tên đăng nhập hoặc tên hiển thị để kết bạn và nhắn tin.
           </p>
         </div>
         <a className="button" href={route('messages')}>

@@ -51,7 +51,7 @@ export function AdminDashboardPage() {
   const [msgReports, setMsgReports] = useState<Array<Record<string, unknown>>>([]);
 
   // Users
-  const [users, setUsers] = useState<Array<AuthUser & { hasMessagingAccess?: boolean }>>([]);
+  const [users, setUsers] = useState<AuthUser[]>([]);
 
   // CMS Explore
   const [exploreItems, setExploreItems] = useState<Array<Record<string, unknown>>>([]);
@@ -308,29 +308,6 @@ export function AdminDashboardPage() {
       await loadUsers();
     } else {
       setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể cập nhật trạng thái.' });
-    }
-  }
-
-  async function toggleMessagingAccess(target: AuthUser & { hasMessagingAccess?: boolean }) {
-    setNotice(null);
-    const nextEnabled = !target.hasMessagingAccess;
-    const res = await fetch(`/api/admin/users/${encodeURIComponent(target.id)}/messaging`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'same-origin',
-      body: JSON.stringify({ enabled: nextEnabled }),
-    });
-    const data = await res.json().catch(() => null);
-    if (res.ok && data?.ok) {
-      setNotice({
-        kind: 'ok',
-        text: nextEnabled
-          ? `Đã cấp quyền thử nhắn tin cho @${target.username}.`
-          : `Đã thu hồi quyền thử nhắn tin của @${target.username}.`,
-      });
-      await loadUsers();
-    } else {
-      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể cập nhật quyền nhắn tin.' });
     }
   }
 
@@ -845,7 +822,6 @@ export function AdminDashboardPage() {
                   <th>Tên hiển thị</th>
                   <th>Vai trò</th>
                   <th>Trạng thái</th>
-                  <th>Thử nhắn tin</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
@@ -867,16 +843,6 @@ export function AdminDashboardPage() {
                       </select>
                     </td>
                     <td>{u.status === 'active' ? 'Hoạt động' : 'Tạm khóa'}</td>
-                    <td>
-                      <button
-                        type="button"
-                        className="btn-compact"
-                        disabled={u.status !== 'active' && !u.hasMessagingAccess}
-                        onClick={() => void toggleMessagingAccess(u)}
-                      >
-                        {u.hasMessagingAccess ? 'Thu hồi' : 'Cấp quyền'}
-                      </button>
-                    </td>
                     <td>
                       <button
                         type="button"

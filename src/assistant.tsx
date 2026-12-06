@@ -23,11 +23,11 @@ const MAX_STORED = 20;
 const MAX_INPUT = 500;
 
 const STARTER_PROMPTS = [
-  'Gợi ý lịch trình khám phá Lạng Sơn 1 ngày',
-  'Đặc sản nổi tiếng ở Lạng Sơn có gì?',
-  'Hướng dẫn dựng video bằng CapCut',
-  'Từ điển tiếng Tày có những từ nào?',
-  'Cẩm nang an toàn khi đi du lịch và dùng mạng',
+  'Lịch trình Lạng Sơn 1 ngày',
+  'Đặc sản nổi tiếng Lạng Sơn',
+  'Hướng dẫn dựng video CapCut',
+  'Từ điển tiếng Tày, Nùng, Dao',
+  'An toàn khi đi du lịch và dùng mạng',
 ];
 
 function loadHistory(): ChatMessage[] {
@@ -85,7 +85,7 @@ export function LangSonAssistant() {
   const [busy, setBusy] = useState(false);
   const [lastQuestion, setLastQuestion] = useState('');
   const [disclaimer, setDisclaimer] = useState(
-    'Trợ lý Xứ Lạng tra cứu trực tiếp từ thông tin đã được công bố trên LANGSON CONNECT kèm nguồn tham khảo (chưa bật AI tạo sinh).',
+    'Tra cứu từ thông tin đã công bố trên LANGSON CONNECT kèm nguồn tham khảo.',
   );
 
   useEffect(() => {
@@ -198,19 +198,19 @@ export function LangSonAssistant() {
       </div>
 
       <div className="p-3.5 sm:p-4 space-y-3">
-        <p className="text-[11px] text-slate-500 leading-snug m-0">
-          Tra cứu dữ liệu đã công bố trên nền tảng (chưa bật AI tạo sinh). Không nhập số điện thoại hay thông tin cá nhân.
+        <p className="text-xs text-slate-500 leading-relaxed m-0">
+          Hỏi nhanh về địa điểm, ẩm thực, kỹ năng số và từ điển Lạng Sơn. Không nhập số điện thoại hay thông tin cá nhân.
         </p>
 
-        {/* Gợi ý câu hỏi gọn 2 cột / chip ngắn */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5" role="group" aria-label="Câu hỏi gợi ý">
+        {/* Gợi ý câu hỏi tự xuống dòng đầy đủ, không cắt chữ */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2" role="group" aria-label="Câu hỏi gợi ý">
           {STARTER_PROMPTS.slice(0, 4).map(prompt => (
             <button
               key={prompt}
               type="button"
               disabled={busy}
               onClick={() => void ask(prompt)}
-              className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-[#157A4B] text-[#0F5C38] hover:text-white border border-emerald-200 text-[11px] font-bold transition text-left line-clamp-1"
+              className="w-full h-auto px-3 py-2 rounded-xl bg-emerald-50 hover:bg-[#157A4B] text-[#0F5C38] hover:text-white border border-emerald-200 text-xs font-semibold leading-snug text-left whitespace-normal break-words transition"
             >
               {prompt}
             </button>
@@ -288,9 +288,9 @@ export function LangSonAssistant() {
             {busy ? 'Tìm…' : 'Gửi'}
           </button>
         </form>
-        <div className="flex items-center justify-between text-[10px] text-slate-400">
-          <span className="truncate">{disclaimer}</span>
-          <span className="shrink-0 ml-2">{input.length}/{MAX_INPUT}</span>
+        <div className="flex items-start justify-between gap-2 text-[11px] text-slate-400 leading-snug">
+          <span>{disclaimer}</span>
+          <span className="shrink-0 tabular-nums">{input.length}/{MAX_INPUT}</span>
         </div>
       </div>
     </section>

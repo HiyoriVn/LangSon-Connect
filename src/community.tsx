@@ -800,12 +800,15 @@ export function CommunityForumPage() {
                 <strong>An toàn cho học sinh</strong>: Không chia sẻ số điện thoại, địa chỉ nhà hoặc mật khẩu công khai; dùng nút <em>Báo cáo</em> nếu gặp nội dung không phù hợp.
               </li>
             </ul>
-            <p className="text-[11px] text-slate-500 m-0 pt-2 border-t border-slate-100">
-              Danh bạ hỗ trợ cấp xã/huyện đang chờ nguồn xác minh chính thức từ nhóm.{' '}
-              <a href={route('digital', { section: 'safety' })} className="text-[#157A4B] font-bold no-underline hover:underline">
-                Xem thêm 4 bài An toàn số →
+            <div className="pt-2.5 border-t border-slate-100">
+              <a
+                href={route('digital', { section: 'safety' })}
+                className="inline-flex items-center gap-1.5 text-xs text-[#157A4B] hover:text-[#0F5C38] font-bold no-underline hover:underline"
+              >
+                <span>Xem thêm 4 bài An toàn số</span>
+                <span aria-hidden="true">→</span>
               </a>
-            </p>
+            </div>
           </section>
         </aside>
       </div>

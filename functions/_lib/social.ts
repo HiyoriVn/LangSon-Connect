@@ -9,10 +9,10 @@ export function isMessagingEnabled(env: Env): boolean {
 }
 
 export async function canUseMessaging(db: D1Database, userId: string): Promise<boolean> {
-  const row = await db.prepare(
-    `SELECT 1 FROM preview_messaging_access a JOIN users u ON u.id = a.user_id
-     WHERE a.user_id = ? AND u.status = 'active'`,
-  ).bind(userId).first();
+  const row = await db
+    .prepare("SELECT 1 FROM users WHERE id = ? AND status = 'active' LIMIT 1")
+    .bind(userId)
+    .first();
   return Boolean(row);
 }
 

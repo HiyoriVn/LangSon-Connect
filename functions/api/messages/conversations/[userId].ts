@@ -7,11 +7,7 @@ import type { Env } from '../../../_lib/types';
 
 export const onRequestGet: PagesFunction<Env> = async context => {
   if (!isMessagingEnabled(context.env)) {
-    return errorResponse(
-      403,
-      'MESSAGING_DISABLED',
-      'Tính năng nhắn tin riêng hiện đang tắt theo mặc định để bảo vệ người dùng nhỏ tuổi.',
-    );
+    return errorResponse(403, 'MESSAGING_DISABLED', 'Tính năng nhắn tin riêng hiện đang tạm bảo trì.');
   }
 
   const db = requireDb(context.env);
@@ -20,7 +16,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
   if (!(await canUseMessaging(db, auth.user.id))) {
-    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+    return errorResponse(403, 'ACCOUNT_INACTIVE', 'Tài khoản của bạn hiện không thể sử dụng tính năng nhắn tin.');
   }
 
   const peerId = typeof context.params.userId === 'string' ? context.params.userId.trim() : '';
@@ -37,7 +33,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   }
 
   if (!(await canUseMessaging(db, peerId))) {
-    return errorResponse(403, 'PEER_NOT_INVITED', 'Bạn bè này chưa có quyền dùng thử tin nhắn.');
+    return errorResponse(403, 'PEER_INACTIVE', 'Tài khoản người nhận hiện không hoạt động.');
   }
 
   const pairKey = makePairKey(auth.user.id, peerId);
@@ -110,11 +106,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
 export const onRequestPost: PagesFunction<Env> = async context => {
   if (!isMessagingEnabled(context.env)) {
-    return errorResponse(
-      403,
-      'MESSAGING_DISABLED',
-      'Tính năng nhắn tin riêng hiện đang tắt theo mặc định để bảo vệ người dùng nhỏ tuổi.',
-    );
+    return errorResponse(403, 'MESSAGING_DISABLED', 'Tính năng nhắn tin riêng hiện đang tạm bảo trì.');
   }
 
   const db = requireDb(context.env);
@@ -123,7 +115,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
   if (!(await canUseMessaging(db, auth.user.id))) {
-    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+    return errorResponse(403, 'ACCOUNT_INACTIVE', 'Tài khoản của bạn hiện không thể sử dụng tính năng nhắn tin.');
   }
 
   const rate = await consumeRateLimit(db, `dm:send:${auth.user.id}`, 40, 15 * 60, 5 * 60);
@@ -155,7 +147,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   }
 
   if (!(await canUseMessaging(db, peerId))) {
-    return errorResponse(403, 'PEER_NOT_INVITED', 'Bạn bè này chưa có quyền dùng thử tin nhắn.');
+    return errorResponse(403, 'PEER_INACTIVE', 'Tài khoản người nhận hiện không hoạt động.');
   }
 
   const pairKey = makePairKey(auth.user.id, peerId);
@@ -173,8 +165,6 @@ export const onRequestPost: PagesFunction<Env> = async context => {
          (id, conversation_id, sender_id, recipient_id, content, is_read, moderation_status, created_at)
        SELECT ?, c.id, ?, ?, ?, 0, 'active', ? FROM conversations c
        JOIN friendships f ON f.pair_key = c.pair_key AND f.status = 'accepted'
-       JOIN preview_messaging_access a ON a.user_id = c.user_a
-       JOIN preview_messaging_access b ON b.user_id = c.user_b
        JOIN users ua ON ua.id = c.user_a AND ua.status = 'active'
        JOIN users ub ON ub.id = c.user_b AND ub.status = 'active'
        WHERE c.pair_key = ?

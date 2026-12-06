@@ -109,7 +109,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(
       429,
       'MONTHLY_CHAR_QUOTA_EXCEEDED',
-      'Hệ thống dịch đã đạt hạn mức ký tự miễn phí trong tháng này để tránh phát sinh chi phí ngoài dự kiến.',
+      'Hệ thống dịch đã đạt hạn mức ký tự trong tháng này. Vui lòng thử lại sau.',
     );
   }
 
@@ -164,7 +164,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
       return errorResponse(
         429,
         'WORKERS_AI_DAILY_NEURON_LIMIT_EXCEEDED',
-        'Hệ thống đã đạt hạn mức Neurons miễn phí trong ngày dành cho LANGSON CONNECT để bảo vệ gói Workers Free. Vui lòng quay lại vào ngày mai.',
+        'Hệ thống dịch đã đạt hạn mức sử dụng trong ngày. Vui lòng quay lại vào ngày mai.',
       );
     }
   }

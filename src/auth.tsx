@@ -443,8 +443,7 @@ export function AccountPage() {
         <section className="placeholder reading">
           <h2>Dịch vụ tài khoản chưa sẵn sàng</h2>
           <p>
-            Trang hiện chạy ở chế độ giao diện tĩnh hoặc chưa kết nối Cloudflare Pages Functions /
-            D1. Bạn vẫn có thể xem toàn bộ nội dung công khai trên LANGSON CONNECT.
+            Hệ thống tài khoản hiện đang tạm gián đoạn kết nối. Bạn vẫn có thể xem toàn bộ nội dung công khai trên LANGSON CONNECT.
           </p>
           <div className="tabs">
             <button type="button" onClick={() => void refresh()}>

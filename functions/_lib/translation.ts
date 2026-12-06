@@ -249,19 +249,15 @@ export function getTranslationConfig(env: Env): TranslationConfigInfo {
   let notice = '';
   if (!enabled || provider === 'unconfigured') {
     notice =
-      'Dịch vụ dịch máy chủ chưa được kích hoạt (chưa cấu hình credential nhà cung cấp). Trình duyệt Chrome hỗ trợ gói ngôn ngữ vẫn có thể dùng dịch tại chỗ Việt–Anh, hoặc dùng Hội thoại Việt–Anh và Từ điển dân tộc.';
+      'Dịch vụ dịch trực tuyến hiện tạm chưa kích hoạt. Bạn có thể dùng Hội thoại Việt–Anh hoặc Từ điển dân tộc.';
   } else if (provider === 'workers-ai' && !workersAiAllowed) {
-    notice =
-      'Cloudflare Workers AI đang tạm tắt qua cờ cấu hình (WORKERS_AI_ENABLED=false) để bảo vệ hạn mức miễn phí.';
+    notice = 'Dịch vụ dịch trực tuyến hiện đang tạm bảo trì. Vui lòng thử lại sau.';
   } else if (!hasCredentials) {
-    notice =
-      provider === 'workers-ai'
-        ? 'Nhà cung cấp Cloudflare Workers AI đã được chọn nhưng thiếu binding env.AI trên Cloudflare Pages.'
-        : 'Nhà cung cấp dịch đã được chọn nhưng thiếu khóa cấu hình (Secret) trên máy chủ. Vui lòng thiết lập Cloudflare Secret trước khi sử dụng.';
+    notice = 'Dịch vụ dịch trực tuyến hiện tạm chưa sẵn sàng. Vui lòng thử lại sau.';
   } else if (provider === 'workers-ai') {
-    notice = `Đang sử dụng Cloudflare Workers AI (${model}, gói miễn phí, Zero Data Retention). Vui lòng chọn rõ ngôn ngữ nguồn và ngôn ngữ đích.`;
+    notice = 'Chọn ngôn ngữ nguồn và ngôn ngữ đích để dịch văn bản.';
   } else {
-    notice = `Đang sử dụng dịch vụ dịch phía máy chủ (${provider}) với danh sách ngôn ngữ đã kiểm chứng.`;
+    notice = 'Chọn ngôn ngữ nguồn và ngôn ngữ đích để dịch văn bản.';
   }
 
   return {
@@ -317,7 +313,7 @@ export async function translateWithProvider(
         throw new ProviderError(
           400,
           'AUTO_DETECT_UNSUPPORTED',
-          'Mô hình dịch Cloudflare Workers AI không hỗ trợ tự động nhận diện ngôn ngữ. Vui lòng chọn rõ ngôn ngữ nguồn.',
+          'Vui lòng chọn rõ ngôn ngữ nguồn trước khi dịch.',
         );
       }
       const model = cfg.model ?? DEFAULT_WORKERS_AI_TRANSLATION_MODEL;
@@ -362,15 +358,15 @@ export async function translateWithProvider(
               throw new ProviderError(
                 429,
                 'WORKERS_AI_QUOTA_EXCEEDED',
-                'Cloudflare Workers AI đã chạm hạn mức miễn phí trong ngày (10.000 Neurons). Hệ thống không tự chuyển sang dịch vụ trả phí — vui lòng thử lại vào ngày mai.',
+                'Dịch vụ dịch đã chạm hạn mức sử dụng trong ngày. Vui lòng thử lại vào ngày mai.',
               );
             }
-            throw new ProviderError(503, 'UPSTREAM_ERROR', 'Dịch vụ Cloudflare Workers AI tạm thời gặp lỗi. Vui lòng thử lại sau.');
+            throw new ProviderError(503, 'UPSTREAM_ERROR', 'Dịch vụ dịch thuật tạm thời gặp lỗi. Vui lòng thử lại sau.');
           }
           const parsed = raw as { translated_text?: string } | null;
           const piece = typeof parsed?.translated_text === 'string' ? parsed.translated_text.trim() : '';
           if (!piece) {
-            throw new ProviderError(503, 'UPSTREAM_EMPTY', 'Cloudflare Workers AI không trả về bản dịch hợp lệ.');
+            throw new ProviderError(503, 'UPSTREAM_EMPTY', 'Hệ thống chưa trả về bản dịch hợp lệ. Vui lòng thử lại.');
           }
           return piece;
         };

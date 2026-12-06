@@ -107,7 +107,7 @@ export async function answerFromPublishedD1(
   const normalized = normalizeQuery(rawQuestion);
   const tokens = extractTokens(normalized);
   const disclaimer =
-    'Trợ lý Xứ Lạng hoạt động theo chế độ tra cứu trực tiếp dữ liệu đã công bố trong hệ thống LANGSON CONNECT (chưa kích hoạt AI tạo sinh nhằm đảm bảo an toàn cho học sinh và người dùng nhỏ tuổi).';
+    'Trợ lý Xứ Lạng tra cứu trực tiếp từ thông tin đã công bố trên LANGSON CONNECT kèm nguồn tham khảo.';
 
   // Fetch ONLY published public records from D1 (never users, pending posts, or admin data)
   const [exploreRes, lessonRes, dictRes] = await Promise.all([
@@ -265,8 +265,8 @@ export async function answerFromPublishedD1(
         `Tìm thấy ${dictMatches.length} mục từ phù hợp trong từ điển đã công bố:`,
         '',
         ...dictMatches.map(({ item }) => {
-          const ver = item.verified === 1 ? 'Đã kiểm chứng' : 'Đang chờ nhóm kiểm chứng';
-          return `- **[Tiếng ${item.language}] ${item.term}**: ${item.meaning}${item.example ? ` — Ví dụ: ${item.example}` : ''} _(${ver})_`;
+          const ver = item.verified === 1 ? ' _(Đã kiểm chứng)_' : '';
+          return `- **[Tiếng ${item.language}] ${item.term}**: ${item.meaning}${item.example ? ` — Ví dụ: ${item.example}` : ''}${ver}`;
         }),
       ];
       return {
@@ -508,7 +508,7 @@ export async function synthesizeGroundedAnswerWithWorkersAI(
       mode: 'd1-workers-ai',
       provider: `workers-ai:${DEFAULT_ASSISTANT_SYNTHESIS_MODEL}`,
       disclaimer:
-        'Câu trả lời được tổng hợp bởi Cloudflare Workers AI dựa trên dữ liệu đã công bố của LANGSON CONNECT (Zero Data Retention). Luôn đối chiếu liên kết nguồn bên dưới.',
+        'Câu trả lời được tổng hợp từ thông tin đã công bố trên LANGSON CONNECT. Luôn đối chiếu liên kết nguồn bên dưới.',
       reply: text,
     };
   } catch {

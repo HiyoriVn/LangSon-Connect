@@ -15,6 +15,6 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   return json({
     ok: true,
     enabled,
-    notice: enabled ? '' : 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.',
+    notice: enabled ? '' : 'Tính năng nhắn tin riêng hiện đang tạm bảo trì. Vui lòng thử lại sau.',
   });
 };

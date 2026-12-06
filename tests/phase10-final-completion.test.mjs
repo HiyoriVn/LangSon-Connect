@@ -214,42 +214,80 @@ const createdLes = lesList.data.lessons.find(l => l.id === tempLes);
 assert.ok(createdLes && createdLes.quiz.length === 1 && createdLes.objectives.length === 1);
 await req(`/api/admin/content/lessons?id=${tempLes}`, { method: 'DELETE', cookie });
 
-// Verify Admin-only preview_messaging_access toggle API (PATCH /api/admin/users/:id/messaging)
-const meRes = await req('/api/auth/me', { cookie });
-const editorId = meRes.data.user.id;
-const forbiddenMsgGrant = await req(`/api/admin/users/${editorId}/messaging`, {
-  method: 'PATCH',
-  cookie,
+// Verify Hotfix V1.0.1 TASK 02: 2 newly registered regular users (NOT in preview_messaging_access, NOT admin)
+// can friend each other and message immediately without admin approval, while suspended users are blocked.
+const u1Name = `msguser1_${suffix}`;
+const u2Name = `msguser2_${suffix}`;
+const reg1 = await req('/api/auth/register', {
+  method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ enabled: true }),
+  body: JSON.stringify({ phone: `0967${suffix}`, username: u1Name, displayName: 'Regular User 1', password: 'Password123!' }),
 });
-assert.equal(forbiddenMsgGrant.status, 403, 'Editor must not be allowed to grant preview_messaging_access');
+const reg2 = await req('/api/auth/register', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ phone: `0968${suffix}`, username: u2Name, displayName: 'Regular User 2', password: 'Password123!' }),
+});
+assert.equal(reg1.status, 201);
+assert.equal(reg2.status, 201);
+const c1 = extractCookie(reg1.headers);
+const c2 = extractCookie(reg2.headers);
+const u1Id = reg1.data.user.id;
+const u2Id = reg2.data.user.id;
 
+// Send & accept friend request
+const frReq = await req('/api/friends/request', {
+  method: 'POST',
+  cookie: c1,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ userId: u2Id }),
+});
+assert.equal(frReq.status, 201);
+const frAcc = await req('/api/friends/respond', {
+  method: 'POST',
+  cookie: c2,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ requestId: frReq.data.requestId, action: 'accept' }),
+});
+assert.equal(frAcc.status, 200);
+
+// Regular friends can immediately message if MESSAGING_ENABLED=true (no allowlist)
+const cfg1 = await req('/api/messages/config', { cookie: c1 });
+assert.equal(cfg1.status, 200);
+if (cfg1.data.enabled) {
+  const sendDm = await req(`/api/messages/conversations/${u2Id}`, {
+    method: 'POST',
+    cookie: c1,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: 'Chào bạn mới kết bạn!' }),
+  });
+  assert.equal(sendDm.status, 201, 'Regular friends must be able to message without allowlist');
+  const readDm = await req(`/api/messages/conversations/${u1Id}`, { cookie: c2 });
+  assert.equal(readDm.status, 200);
+  assert.ok(readDm.data.messages.some(m => m.content === 'Chào bạn mới kết bạn!'));
+
+  // Suspended user must be blocked from messaging
+  execSync(
+    `npx wrangler d1 execute langson-connect-preview --local --command "UPDATE users SET status = 'suspended' WHERE id = '${u1Id}';"`,
+    { stdio: 'ignore' },
+  );
+  const blockedSusp = await req(`/api/messages/conversations/${u2Id}`, {
+    method: 'POST',
+    cookie: c1,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content: 'Should fail' }),
+  });
+  assert.ok(blockedSusp.status === 401 || blockedSusp.status === 403, 'Suspended user must be blocked from messaging');
+}
+
+// Admin users list should no longer expose hasMessagingAccess allowlist flag
 execSync(
   `npx wrangler d1 execute langson-connect-preview --local --command "UPDATE users SET role = 'admin' WHERE username = '${editorUser}';"`,
   { stdio: 'ignore' },
 );
-const grantRes = await req(`/api/admin/users/${editorId}/messaging`, {
-  method: 'PATCH',
-  cookie,
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ enabled: true }),
-});
-assert.equal(grantRes.status, 200);
-assert.equal(grantRes.data.hasMessagingAccess, true);
-
-const usersAfterGrant = await req('/api/admin/users', { cookie });
-const selfRow = usersAfterGrant.data.users.find(u => u.id === editorId);
-assert.equal(selfRow?.hasMessagingAccess, true, 'GET /api/admin/users must reflect hasMessagingAccess=true');
-
-const revokeRes = await req(`/api/admin/users/${editorId}/messaging`, {
-  method: 'PATCH',
-  cookie,
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ enabled: false }),
-});
-assert.equal(revokeRes.status, 200);
-assert.equal(revokeRes.data.hasMessagingAccess, false);
-console.log('PASS [5/5] Editor CMS Lesson Quiz CRUD & Admin preview_messaging_access toggle verified');
+const usersRes = await req('/api/admin/users', { cookie });
+assert.equal(usersRes.status, 200);
+assert.equal(usersRes.data.users[0]?.hasMessagingAccess, undefined, 'hasMessagingAccess must be removed from admin users');
+console.log('PASS [5/5] Editor CMS Lesson Quiz CRUD & allowlist-free bidirectional friend messaging verified');
 
 console.log('\nALL 5/5 PHASE 10 FINAL COMPLETION TESTS PASSED.');

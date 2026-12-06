@@ -22,7 +22,6 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       `SELECT COUNT(*) AS count FROM direct_messages m
        JOIN conversations c ON c.id = m.conversation_id
        JOIN friendships f ON f.pair_key = c.pair_key AND f.status = 'accepted'
-       JOIN preview_messaging_access a ON a.user_id = m.sender_id
        JOIN users u ON u.id = m.sender_id AND u.status = 'active'
        WHERE m.recipient_id = ? AND m.is_read = 0 AND m.moderation_status = 'active'
          AND NOT EXISTS (SELECT 1 FROM user_blocks b

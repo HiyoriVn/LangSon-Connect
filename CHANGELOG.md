@@ -6,6 +6,14 @@
 
 # Lịch sử thay đổi
 
+## v1.0.1-hotfix — 06/12/2026 (Production Hotfix — https://langson-connect.pages.dev)
+
+- **Loại bỏ thông điệp kỹ thuật & nội bộ khỏi giao diện người dùng**: dọn sạch các ghi chú phát triển/Preview (`"được mời dùng thử"`, `"không hỗ trợ tìm bằng số điện thoại..."`, `"chờ nguồn xác minh chính thức"`, `"chưa bật AI tạo sinh"`, tên model AI, `Workers AI`, `Zero Data Retention`, `gói miễn phí`, `credential`, `D1`) trên giao diện công khai; giữ liên kết `"Xem thêm 4 bài An toàn số"` dạng CTA độc lập (`src/social.tsx`, `src/community.tsx`, `src/assistant.tsx`, `src/auth.tsx`, `functions/_lib/assistant.ts`, `functions/_lib/translation.ts`, `functions/api/translation/text.ts`).
+- **Mở nhắn tin riêng mặc định cho mọi thành viên hoạt động sau khi kết bạn hai chiều**: gỡ bỏ giới hạn `preview_messaging_access` và cột/nút `"Thử nhắn tin"` trong Admin Dashboard; vẫn giữ bảng `preview_messaging_access` trong D1, công tắc hệ thống `MESSAGING_ENABLED` và đầy đủ cơ chế bảo mật (chỉ bạn bè hai chiều, chặn, báo cáo, giới hạn tốc độ, khóa tài khoản bị đình chỉ, chặn người ngoài hội thoại) (`functions/_lib/social.ts`, `functions/api/messages/*`, `functions/api/admin/users.ts`, `src/admin.tsx`).
+- **Cải tiến giao diện Dịch thuật đa ngôn ngữ phong cách Google Translate** (`src/translation.tsx`): tiêu đề `"Dịch thuật đa ngôn ngữ"`, 3 tab `Văn bản` / `Hình ảnh` / `Tài liệu`, thanh chọn ngôn ngữ + nút đảo chiều 1 hàng, 2 khung đối xứng desktop / xếp dọc mobile, sửa triệt để lỗi hiển thị `null`, giữ nguyên 9 ngôn ngữ + Glossary bảo vệ tên riêng Lạng Sơn, OCR, PDF/DOCX/TXT, TTS/STT, sao chép và lưu ý quyền riêng tư thu gọn (`<details>`).
+- **Sửa lỗi cắt chữ/chồng lấn nút gợi ý Trợ lý Xứ Lạng** (`src/assistant.tsx`): rút gọn câu hỏi gợi ý, bỏ `line-clamp-1`, cho phép xuống dòng đầy đủ trên mọi kích thước màn hình (`360px`, `390px`, `768px`, `1280px`, `1440px`, `0` tràn ngang).
+- **Kiểm thử & phát hành**: đạt **65/65 kiểm thử tích hợp (`9/9` suite)** gồm kịch bản 2 tài khoản `user` mới đăng ký kết bạn & nhắn tin ngay không cần allowlist/duyệt admin; kiểm thử trực tiếp trên Preview đa màn hình trước khi phát hành Production `https://langson-connect.pages.dev`.
+
 ## v1.0.0-public-beta — 06/12/2026 (Production Release — https://langson-connect.pages.dev)
 
 - **Phát hành Public Beta chính thức** tại https://langson-connect.pages.dev (`APP_ENV = "production"`).

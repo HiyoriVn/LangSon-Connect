@@ -5,11 +5,7 @@ import type { Env, UserRole } from '../../_lib/types';
 
 export const onRequestGet: PagesFunction<Env> = async context => {
   if (!isMessagingEnabled(context.env)) {
-    return errorResponse(
-      403,
-      'MESSAGING_DISABLED',
-      'Tính năng nhắn tin riêng hiện đang tắt theo mặc định để bảo vệ người dùng nhỏ tuổi.',
-    );
+    return errorResponse(403, 'MESSAGING_DISABLED', 'Tính năng nhắn tin riêng hiện đang tạm bảo trì.');
   }
 
   const db = requireDb(context.env);
@@ -18,7 +14,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
   if (!(await canUseMessaging(db, auth.user.id))) {
-    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+    return errorResponse(403, 'ACCOUNT_INACTIVE', 'Tài khoản của bạn hiện không thể sử dụng tính năng nhắn tin.');
   }
 
   const uid = auth.user.id;
@@ -35,7 +31,6 @@ export const onRequestGet: PagesFunction<Env> = async context => {
        WHERE (c.user_a = ? OR c.user_b = ?)
          AND u.status = 'active'
          AND EXISTS (SELECT 1 FROM direct_messages m WHERE m.conversation_id = c.id)
-         AND EXISTS (SELECT 1 FROM preview_messaging_access a WHERE a.user_id = u.id)
          AND EXISTS (SELECT 1 FROM friendships f WHERE f.pair_key = c.pair_key AND f.status = 'accepted')
          AND NOT EXISTS (
            SELECT 1 FROM user_blocks b
