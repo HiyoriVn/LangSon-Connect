@@ -10,13 +10,18 @@ Báo cáo kiểm kê thực tế ngày 06/12/2026 trên repository `LangSon-Conn
 - `Tài liệu không có tiêu đề.docx` — tài liệu từ vựng Tày – Nùng – Dao gốc (khớp với `src/data/dictionary.json`, xác nhận 2 mục trùng `Nùng: mỏ` và `Dao: mài` xuất phát từ chính tài liệu nguồn).
 - `Lạng sơn connect/` (`128` tệp) — bộ tài nguyên ảnh địa phương, ảnh hướng dẫn 7 ứng dụng kỹ năng số, logo chính thức và 6 ảnh đại diện mẫu Việt Nam.
 
-## 2. Kiểm kê hình ảnh & Khôi phục tài nguyên gốc (RC.2)
+## 2. Kiểm kê hình ảnh & Khôi phục Toàn bộ Tài nguyên Gốc (`feat/final-integration`)
 
-- **Tổng số tệp trong `public/assets/` đang sử dụng**: `57` tệp (`0` tệp thừa, `0` liên kết lỗi):
+Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại [docs/FULL_ASSET_INVENTORY.md](FULL_ASSET_INVENTORY.md).
+
+- **Tổng số tệp ảnh tĩnh trong `public/assets/` đang sử dụng**: `98` tệp (`0` tệp thừa, `0` liên kết lỗi):
   - `23` ảnh cốt lõi ban đầu (`21` ảnh Khám phá + `langson-connect-logo.jpg` + `langson-hero.jpg`).
-  - `21` ảnh chụp màn hình hướng dẫn từng bước cho 7 ứng dụng (`public/assets/lessons/`: CapCut 4, Canva 4, Gemini 2, ChatGPT 3, TikTok 3, Facebook 3, YouTube 2) — khôi phục từ `reference/original/Lạng sơn connect/Nội dung bài học/` và đồng bộ D1 qua `migrations/0005_lesson_step_images.sql`.
-  - `7` logo vector SVG cho 7 ứng dụng (`public/assets/logos/{capcut,canva,gemini,chatgpt,tiktok,facebook,youtube}.svg`) vì thư mục `Mã nguồn và bản mẫu/Ảnh_logo/` không chứa tệp logo ứng dụng bên thứ ba.
-  - `6` ảnh đại diện mẫu Việt Nam (`public/assets/avatars/`: `non-la.jpg`, `ao-dai-xanh.jpg`, `ao-dai-do.jpg`, `ao-dai-hong.jpg`, `ao-dai-sen.jpg`, `co-viet-nam.jpg`) — khôi phục từ `Mã nguồn và bản mẫu/Ảnh_logo/IMG_20261204_*.jpg` và tích hợp bộ chọn nhanh 1 chạm tại `#/account`.
+  - `41` ảnh Khám phá mở rộng mới tích hợp từ ZIP gốc vào `public/assets/explore/{tourism,food,costumes,festivals,heritage}/` (đạt **100% — 61/61 ảnh địa phương có tên rõ ràng** trong ZIP).
+  - `21` ảnh chụp màn hình hướng dẫn từng bước cho 7 ứng dụng (`public/assets/lessons/`).
+  - `7` logo vector SVG chuẩn nhận diện tự lưu nội bộ (`public/assets/logos/`).
+  - `6` ảnh đại diện mẫu Việt Nam (`public/assets/avatars/`).
+- **Mở rộng nội dung Khám phá Lạng Sơn**: tăng từ **23 → 52 mục** (`15` Địa điểm, `16` Ẩm thực, `4` Trang phục dân tộc, `14` Lễ hội, `3` Lịch sử & Di sản) với **8 album nhiều ảnh** (`tam-thanh`, `ky-cung-ky-lua`, `banh-cuon-trung`, `na-chi-lang`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`) đồng bộ vào D1 qua `migrations/0006_explore_content_expansion.sql`.
+- **Tài nguyên chưa đưa lên công khai (`37` tệp có lý do cụ thể)**: 28 khung hình phụ trùng bước trong thư mục bài học, 5 ảnh UI mockup thiết kế nội bộ và 4 ảnh mã UUID không có chú thích địa danh (`IMG_1eb1df4f`, `IMG_2e31fa8f`, `IMG_bddc8ae7`, `IMG_f2ff44be`).
 
 ### Mục Khám phá đang thiếu ảnh (`image: null`)
 

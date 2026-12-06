@@ -63,6 +63,9 @@ export function AdminDashboardPage() {
   const [exSummary, setExSummary] = useState('');
   const [exArea, setExArea] = useState('');
   const [exImage, setExImage] = useState('');
+  const [exGallery, setExGallery] = useState('');
+  const [exSource, setExSource] = useState('');
+  const [exStatus, setExStatus] = useState<'published' | 'draft'>('published');
 
   // CMS Lessons
   const [lessons, setLessons] = useState<Array<Record<string, unknown>>>([]);
@@ -318,6 +321,12 @@ export function AdminDashboardPage() {
         summary: exSummary.trim(),
         area: exArea.trim(),
         image: exImage.trim() || null,
+        gallery: exGallery
+          .split(/\r?\n/)
+          .map(s => s.trim())
+          .filter(Boolean),
+        source: exSource.trim(),
+        status: exStatus,
       }),
     });
     const data = await res.json().catch(() => null);
@@ -329,6 +338,9 @@ export function AdminDashboardPage() {
       setExSummary('');
       setExArea('');
       setExImage('');
+      setExGallery('');
+      setExSource('');
+      setExStatus('published');
       setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật mục khám phá.' : 'Đã thêm mục khám phá mới vào D1.' });
       await Promise.all([loadExplore(), refreshContent()]);
     } else {
@@ -854,8 +866,28 @@ export function AdminDashboardPage() {
                 <input value={exArea} onChange={e => setExArea(e.target.value)} />
               </label>
               <label className="field">
-                <span>Đường dẫn ảnh (/assets/… tùy chọn)</span>
+                <span>Đường dẫn ảnh đại diện (/assets/… tùy chọn)</span>
                 <input value={exImage} onChange={e => setExImage(e.target.value)} placeholder="/assets/mau-son.jpg" />
+              </label>
+              <label className="field">
+                <span>Album ảnh (mỗi dòng 1 đường dẫn /assets/…, giữ đúng thứ tự hiển thị)</span>
+                <textarea
+                  rows={3}
+                  value={exGallery}
+                  onChange={e => setExGallery(e.target.value)}
+                  placeholder="/assets/explore/tourism/chua-tam-thanh.jpg"
+                />
+              </label>
+              <label className="field">
+                <span>Nguồn nội dung / ảnh</span>
+                <input value={exSource} onChange={e => setExSource(e.target.value)} placeholder="Tài nguyên gốc nhóm học sinh…" />
+              </label>
+              <label className="field">
+                <span>Trạng thái xuất bản</span>
+                <select value={exStatus} onChange={e => setExStatus(e.target.value as 'published' | 'draft')}>
+                  <option value="published">Công bố (published)</option>
+                  <option value="draft">Bản nháp chờ xác minh (draft)</option>
+                </select>
               </label>
               <label className="field">
                 <span>Tóm tắt</span>
@@ -874,6 +906,9 @@ export function AdminDashboardPage() {
                       setExSummary('');
                       setExArea('');
                       setExImage('');
+                      setExGallery('');
+                      setExSource('');
+                      setExStatus('published');
                     }}
                   >
                     Hủy sửa
@@ -904,6 +939,9 @@ export function AdminDashboardPage() {
                       setExSummary(String(item.summary ?? ''));
                       setExArea(String(item.area ?? ''));
                       setExImage(String(item.image ?? ''));
+                      setExGallery(Array.isArray(item.gallery) ? item.gallery.join('\n') : '');
+                      setExSource(String(item.source ?? ''));
+                      setExStatus(item.status === 'draft' ? 'draft' : 'published');
                     }}
                   >
                     Sửa

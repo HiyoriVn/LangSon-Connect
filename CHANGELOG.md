@@ -1,5 +1,13 @@
 # Lịch sử thay đổi
 
+## v1.0.0-final-integration — 06/12/2026 (nhánh `feat/final-integration`)
+
+- Kiểm kê toàn bộ **131 tệp** trong `reference/original/` thành [docs/FULL_ASSET_INVENTORY.md](docs/FULL_ASSET_INVENTORY.md) và tích hợp **100% (61/61)** ảnh địa phương có tên rõ ràng vào `public/assets/explore/{tourism,food,costumes,festivals,heritage}/`.
+- Mở rộng Khám phá Lạng Sơn từ **23 → 52 mục** (+29 mục mới, **8 album nhiều ảnh**) qua `src/data/explore.json` và migration không phá hủy `migrations/0006_explore_content_expansion.sql` (đã sao lưu D1 preview trước khi chạy).
+- Nâng cấp trang chi tiết Khám phá với **Album ảnh, Lightbox phóng to có nút Trước/Sau, hiển thị nguồn thông tin** và hỗ trợ quản lý album ảnh/trạng thái draft trong CMS (`#/admin`, `/api/admin/content/explore`).
+- Xây dựng lớp trừu tượng `MediaStorageProvider` (`functions/_lib/mediaStorage.ts`) tích hợp **Cloudinary Free** (chữ ký Web Crypto SHA-1 phía máy chủ, `type="authenticated"`, stream qua `/api/media/[id]` có kiểm tra quyền `GET/HEAD/Range` & `private, no-store`) thay thế yêu cầu bắt buộc kích hoạt R2, đồng thời giữ nguyên `R2MediaProvider`.
+- Bổ sung bộ kiểm thử `tests/phase08-explore-media-provider.test.mjs`, nâng tổng kiểm thử tích hợp lên **55/55 kịch bản đạt** (7/7 suite).
+
 ## v1.0.0-rc.2 — 06/12/2026 (nhánh `feat/release-candidate`)
 
 - Khôi phục và tích hợp tài nguyên thật từ `reference/original/` (loại trừ `reference/original/` khỏi Git qua `.gitignore`):

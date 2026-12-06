@@ -449,16 +449,85 @@ function ExploreCard({
 }) {
   const mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.title + ' Lạng Sơn');
   const rateable = category === 'places' || category === 'food';
+  const album = (
+    item.gallery && item.gallery.length > 0 ? item.gallery : item.image ? [item.image] : []
+  ).filter(Boolean);
+  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   if (expanded) {
+    const safeIdx = album.length ? activePhotoIdx % album.length : 0;
+    const currentPhoto = album[safeIdx] ?? item.image;
+    const stepPhoto = (delta: number) => {
+      if (album.length <= 1) return;
+      setActivePhotoIdx((safeIdx + delta + album.length) % album.length);
+    };
+
     return (
       <article className="bg-white rounded-3xl border border-emerald-100 shadow-md overflow-hidden">
-        <div className="relative">
-          <Photo src={item.image} alt={item.title} className="w-full max-h-[420px] object-cover" />
+        <div className="relative bg-slate-900/5">
+          {currentPhoto ? (
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              className="block w-full p-0 border-0 bg-transparent cursor-zoom-in"
+              aria-label={`Phóng to ảnh ${item.title}`}
+            >
+              <Photo src={currentPhoto} alt={item.title} className="w-full max-h-[440px] object-cover" />
+            </button>
+          ) : (
+            <Photo src={null} alt={item.title} className="w-full max-h-[440px] object-cover" />
+          )}
           <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#157A4B]/90 text-white text-xs font-bold backdrop-blur-sm">
             {categories[category]}
           </span>
+          {album.length > 1 && (
+            <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-900/75 text-white text-xs font-bold backdrop-blur-sm">
+              <i className="fa-regular fa-images mr-1" aria-hidden="true"></i>
+              {safeIdx + 1} / {album.length}
+            </span>
+          )}
+          {album.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={() => stepPhoto(-1)}
+                aria-label="Ảnh trước"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white flex items-center justify-center transition"
+              >
+                <i className="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                onClick={() => stepPhoto(1)}
+                aria-label="Ảnh tiếp theo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/85 text-white flex items-center justify-center transition"
+              >
+                <i className="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+              </button>
+            </>
+          )}
         </div>
+
+        {/* Album thumbnail strip khi mục có nhiều ảnh */}
+        {album.length > 1 && (
+          <div className="px-5 pt-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {album.map((imgUrl, idx) => (
+              <button
+                key={imgUrl}
+                type="button"
+                onClick={() => setActivePhotoIdx(idx)}
+                aria-label={`Xem ảnh ${idx + 1} của ${item.title}`}
+                className={`shrink-0 rounded-xl overflow-hidden border-2 p-0 bg-transparent transition ${
+                  idx === safeIdx ? 'border-[#157A4B] ring-2 ring-emerald-200' : 'border-transparent opacity-75 hover:opacity-100'
+                }`}
+              >
+                <img src={imgUrl} alt="" loading="lazy" className="w-20 h-14 object-cover block" />
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className="p-5 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -498,12 +567,72 @@ function ExploreCard({
               </ul>
             </div>
           )}
+          {item.source && (
+            <div className="text-xs text-slate-500 pt-1">
+              <i className="fa-solid fa-book-bookmark mr-1.5 text-[#157A4B]" aria-hidden="true"></i>
+              <strong>Nguồn:</strong> {item.source}
+            </div>
+          )}
           {rateable && (
             <div className="pt-4 border-t border-emerald-100">
               <ItemReviews itemType={category} itemId={item.id} />
             </div>
           )}
         </div>
+
+        {/* Lightbox phóng to album ảnh */}
+        {lightboxOpen && currentPhoto && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Ảnh phóng to ${item.title}`}
+            onClick={() => setLightboxOpen(false)}
+            className="fixed inset-0 z-50 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <div className="relative max-w-4xl w-full flex flex-col items-center gap-3" onClick={(e) => e.stopPropagation()}>
+              <div className="w-full flex items-center justify-between text-white text-xs font-bold">
+                <span>
+                  {item.title} {album.length > 1 ? `(${safeIdx + 1}/${album.length})` : ''}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(false)}
+                  aria-label="Đóng ảnh phóng to"
+                  className="px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow"
+                >
+                  <i className="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Đóng
+                </button>
+              </div>
+              <div className="relative flex items-center justify-center w-full">
+                {album.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(-1)}
+                    aria-label="Ảnh trước"
+                    className="absolute left-2 w-10 h-10 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow"
+                  >
+                    <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                  </button>
+                )}
+                <img
+                  src={currentPhoto}
+                  alt={item.title}
+                  className="max-w-full max-h-[80vh] rounded-2xl shadow-2xl object-contain bg-black"
+                />
+                {album.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(1)}
+                    aria-label="Ảnh tiếp theo"
+                    className="absolute right-2 w-10 h-10 rounded-full bg-white/90 text-slate-900 flex items-center justify-center shadow"
+                  >
+                    <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </article>
     );
   }
@@ -516,6 +645,12 @@ function ExploreCard({
           alt={item.title}
           className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
         />
+        {album.length > 1 && (
+          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold backdrop-blur-sm">
+            <i className="fa-regular fa-images mr-1" aria-hidden="true"></i>
+            {album.length} ảnh
+          </span>
+        )}
         {item.area && (
           <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
             <i className="fa-solid fa-location-dot text-rose-400 mr-1" aria-hidden="true"></i>

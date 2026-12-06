@@ -18,8 +18,12 @@ export interface Env {
   TRANSLATION_DAILY_CHAR_LIMIT?: string;
   TRANSLATION_MONTHLY_CHAR_LIMIT?: string;
   MESSAGING_ENABLED?: string;
+  MEDIA_PROVIDER?: string;
   MEDIA_USER_QUOTA_BYTES?: string;
   MEDIA_GLOBAL_QUOTA_BYTES?: string;
+  CLOUDINARY_CLOUD_NAME?: string;
+  CLOUDINARY_API_KEY?: string;
+  CLOUDINARY_API_SECRET?: string;
 }
 
 export interface DbUser {

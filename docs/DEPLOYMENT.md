@@ -6,13 +6,12 @@ Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON
 
 - **Cloudflare Pages Project**: `langson-connect`
 - **Production domain mặc định**: `https://langson-connect.pages.dev`
-- **Preview URL mới nhất (Release Candidate)**: `https://feat-release-candidate.langson-connect.pages.dev`
+- **Preview URL mới nhất (`feat/final-integration`)**: `https://feat-final-integration.langson-connect.pages.dev`
 - **D1 Database (Preview/Test)**: `langson-connect-preview` (Region: `APAC`, ID: `08307b18-5113-4f07-b422-b86a0107df46`)
 - **D1 Binding**: `DB` (cấu hình trong `wrangler.toml`)
-- **Migrations đã áp dụng**:
-  - `0001_backend_foundation.sql`
-  - `0002_community_admin.sql`
-  - `0003_seed_initial_content.sql` (seed lặp lại an toàn bằng `INSERT OR IGNORE`)
+- **Migrations đã áp dụng (`0001`–`0006`)**:
+  - `0001_backend_foundation.sql` .. `0005_lesson_step_images.sql`
+  - `0006_explore_content_expansion.sql` (thêm `gallery_json`, `source`, 8 album ảnh và 29 mục Khám phá mới bằng `INSERT OR IGNORE`)
 
 > [!IMPORTANT]
 > Không sử dụng `langson-connect-preview` cho dữ liệu người dùng Production thật. Khi phát hành Production, hãy tạo database riêng `langson-connect-prod` (`npx wrangler d1 create langson-connect-prod`), áp dụng migrations `0001–0003` và gắn binding `DB` cho môi trường Production trên Cloudflare Pages.
@@ -35,14 +34,20 @@ Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload
   - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_DAILY_QUOTA = "2000"`
   - `TRANSLATION_ENABLED = "false"`, `TRANSLATION_PROVIDER = "unconfigured"`, `TRANSLATION_DAILY_QUOTA = "1000"`, `TRANSLATION_DAILY_CHAR_LIMIT = "15000"`, `TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"`
   - `MESSAGING_ENABLED = "false"` (tắt mặc định vì an toàn người dùng nhỏ tuổi; chỉ bật khi nhóm xác nhận quy trình an toàn)
-- **Kích hoạt Cloudflare R2 (khi người dùng đồng ý bật trên Cloudflare Dashboard)**:
-  1. Mở Cloudflare Dashboard → **R2 Object Storage** → bật R2 cho tài khoản (gói Free có 10 GB/tháng, cần xác nhận phương thức thanh toán trên Dashboard).
-  2. Tạo bucket riêng cho preview: `npx wrangler r2 bucket create langson-connect-media-preview` (không bật Public Access cho bucket).
-  3. Bỏ chú thích khối `[[r2_buckets]]` (`binding = "MEDIA"`) trong `wrangler.toml` và deploy lại.
-  4. Khi kiểm thử cục bộ không cần bật R2 từ xa: chạy `npx wrangler pages dev dist --r2=MEDIA=langson-connect-media-preview`.
-- Khi nhóm có tài khoản dịch vụ dịch thuật hợp lệ (ví dụ Google Cloud Translation v2 hoặc LibreTranslate tự vận hành):
-  1. Đặt secret `TRANSLATION_API_KEY` (và `TRANSLATION_API_URL` nếu dùng LibreTranslate) trong Cloudflare Pages Settings → Environment variables (Secret).
-  2. Đổi `TRANSLATION_ENABLED = "true"` và `TRANSLATION_PROVIDER = "google-cloud-v2"` (hoặc `"libretranslate"`).
+- **Kích hoạt lưu trữ media bằng Cloudinary Free (Ưu tiên — không yêu cầu thẻ thanh toán)**:
+  - Gói Cloudinary Free cung cấp **25 credits/tháng** (tương đương ~25 GB lưu trữ hoặc 25 GB băng thông), không yêu cầu thẻ khi đăng ký và không tự động nâng cấp trả phí.
+  - Cách bật trên Cloudflare Pages Preview (tuyệt đối không gửi API secret qua chat và không commit lên Git):
+    1. Tạo tài khoản Cloudinary Free → lấy `Cloud Name`, `API Key`, `API Secret` trong Dashboard.
+    2. Cài đặt 3 secret trên Cloudflare Pages (hoặc `.dev.vars` khi chạy local):
+       ```powershell
+       npx wrangler pages secret put CLOUDINARY_CLOUD_NAME --project-name langson-connect
+       npx wrangler pages secret put CLOUDINARY_API_KEY --project-name langson-connect
+       npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name langson-connect
+       ```
+    3. Biến `MEDIA_PROVIDER = "cloudinary"` đã được cấu hình sẵn trong `wrangler.toml` (`[env.preview.vars]`).
+  - **Phương án dự phòng Cloudflare R2**: vẫn giữ nguyên `R2MediaProvider` trong mã nguồn nếu sau này kích hoạt được R2 (khi chạy local không cần thẻ: `npx wrangler pages dev dist --r2=MEDIA=langson-connect-media-preview`).
+- **Dịch thuật không yêu cầu checkout**:
+  - Nếu không muốn gắn thẻ Google Cloud Translation v2, có thể triển khai một instance **LibreTranslate** miễn phí (mã nguồn mở) và cấu hình `TRANSLATION_PROVIDER = "libretranslate"` + `TRANSLATION_API_URL` (cùng quota 450.000 ký tự/tháng sẵn có). Khi chưa cấu hình, giao diện vẫn báo trạng thái chưa cấu hình trung thực (OCR ảnh & đọc PDF/DOCX/TXT hoạt động bình thường trên trình duyệt).
 - **Không kích hoạt Gemini Developer API** cho website có người dùng dưới 18 tuổi.
 
 ## 3. Triển khai thủ công qua Wrangler CLI

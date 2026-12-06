@@ -15,7 +15,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   const rows = await db
     .prepare(
-      `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, area, status, updated_at
+      `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, gallery_json, source, area, status, updated_at
        FROM cms_explore_items
        ${validCat ? 'WHERE category = ?' : ''}
        ORDER BY category ASC, title ASC`,
@@ -30,6 +30,8 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       meaning: string;
       highlights_json: string;
       image: string | null;
+      gallery_json: string;
+      source: string;
       area: string;
       status: string;
       updated_at: string;
@@ -40,6 +42,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     items: (rows.results ?? []).map(item => ({
       ...item,
       highlights: safeStringArray(item.highlights_json),
+      gallery: safeStringArray(item.gallery_json),
     })),
   });
 };
@@ -77,6 +80,11 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   const image = validateAssetImage(body.image);
   if (image.error) return errorResponse(400, 'INVALID_IMAGE', image.error);
 
+  const galleryCheck = normalizeGallery(body.gallery);
+  if (galleryCheck.error) return errorResponse(400, 'INVALID_GALLERY', galleryCheck.error);
+  const sourceCheck = sanitizeText(body.source ?? '', 0, 240, 'Nguồn thông tin');
+  if (sourceCheck.error) return errorResponse(400, 'INVALID_SOURCE', sourceCheck.error);
+
   const highlights = normalizeHighlights(body.highlights);
   const status = body.status === 'draft' ? 'draft' : 'published';
   const nowIso = new Date().toISOString();
@@ -87,8 +95,8 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   await db
     .prepare(
       `INSERT INTO cms_explore_items
-       (id, category, title, subtitle, summary, meaning, highlights_json, image, area, status, updated_by, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+       (id, category, title, subtitle, summary, meaning, highlights_json, image, gallery_json, source, area, status, updated_by, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       id,
@@ -99,6 +107,8 @@ export const onRequestPost: PagesFunction<Env> = async context => {
       meaning.value ?? '',
       JSON.stringify(highlights),
       image.value ?? null,
+      JSON.stringify(galleryCheck.value),
+      sourceCheck.value ?? '',
       area.value ?? '',
       status,
       auth.user.id,
@@ -137,6 +147,8 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
       meaning: string;
       highlights_json: string;
       image: string | null;
+      gallery_json: string;
+      source: string;
       area: string;
       status: string;
     }>();
@@ -160,6 +172,15 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
     nextImage = imgCheck.value ?? null;
   }
 
+  let nextGallery = existing.gallery_json ?? '[]';
+  if (body.gallery !== undefined) {
+    const galCheck = normalizeGallery(body.gallery);
+    if (galCheck.error) return errorResponse(400, 'INVALID_GALLERY', galCheck.error);
+    nextGallery = JSON.stringify(galCheck.value);
+  }
+  const sourceVal = body.source !== undefined ? sanitizeText(body.source, 0, 240, 'Nguồn thông tin') : { value: existing.source ?? '' };
+  if (sourceVal.error) return errorResponse(400, 'INVALID_SOURCE', sourceVal.error);
+
   const nextHighlights = body.highlights !== undefined ? JSON.stringify(normalizeHighlights(body.highlights)) : existing.highlights_json;
   const nextStatus = body.status === 'draft' || body.status === 'published' ? body.status : existing.status;
   const nowIso = new Date().toISOString();
@@ -167,7 +188,7 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
   await db
     .prepare(
       `UPDATE cms_explore_items
-       SET title = ?, subtitle = ?, summary = ?, meaning = ?, highlights_json = ?, image = ?, area = ?, status = ?, updated_by = ?, updated_at = ?
+       SET title = ?, subtitle = ?, summary = ?, meaning = ?, highlights_json = ?, image = ?, gallery_json = ?, source = ?, area = ?, status = ?, updated_by = ?, updated_at = ?
        WHERE id = ?`,
     )
     .bind(
@@ -177,6 +198,8 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
       meaning.value ?? '',
       nextHighlights,
       nextImage,
+      nextGallery,
+      sourceVal.value ?? '',
       area.value ?? '',
       nextStatus,
       auth.user.id,
@@ -226,6 +249,18 @@ function validateAssetImage(raw: unknown): { value?: string | null; error?: stri
   if (raw === undefined || raw === null || raw === '') return { value: null };
   if (typeof raw !== 'string') return { error: 'Đường dẫn ảnh không hợp lệ.' };
   const trimmed = raw.trim();
-  if (/^\/assets\/[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(trimmed)) return { value: trimmed };
+  if (/^\/assets\/(?:explore\/[a-z0-9-]+\/)?[a-z0-9._-]+\.(?:jpg|jpeg|png|webp)$/i.test(trimmed)) return { value: trimmed };
   return { error: 'Đường dẫn ảnh phải nằm trong /assets/ (jpg, png, webp).' };
+}
+
+function normalizeGallery(raw: unknown): { value: string[]; error?: string } {
+  if (raw === undefined || raw === null) return { value: [] };
+  if (!Array.isArray(raw)) return { value: [], error: 'Album ảnh phải là danh sách đường dẫn.' };
+  const out: string[] = [];
+  for (const entry of raw.slice(0, 12)) {
+    const check = validateAssetImage(entry);
+    if (check.error) return { value: [], error: check.error };
+    if (check.value && !out.includes(check.value)) out.push(check.value);
+  }
+  return { value: out };
 }

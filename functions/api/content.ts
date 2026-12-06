@@ -8,7 +8,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   const [exploreRows, lessonRows, dictRows] = await Promise.all([
     db
       .prepare(
-        `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, area
+        `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, gallery_json, source, area
          FROM cms_explore_items
          WHERE status = 'published'
          ORDER BY created_at ASC`,
@@ -22,6 +22,8 @@ export const onRequestGet: PagesFunction<Env> = async context => {
         meaning: string;
         highlights_json: string;
         image: string | null;
+        gallery_json: string;
+        source: string;
         area: string;
       }>(),
     db
@@ -60,10 +62,22 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   return json({
     ok: true,
-    explore: (exploreRows.results ?? []).map(item => ({
-      ...item,
-      highlights: safeParseArray(item.highlights_json),
-    })),
+    explore: (exploreRows.results ?? []).map(item => {
+      const gallery = safeParseArray(item.gallery_json).filter((x): x is string => typeof x === 'string');
+      return {
+        id: item.id,
+        category: item.category,
+        title: item.title,
+        subtitle: item.subtitle,
+        summary: item.summary,
+        meaning: item.meaning,
+        highlights: safeParseArray(item.highlights_json),
+        image: item.image,
+        gallery: gallery.length > 0 ? gallery : item.image ? [item.image] : [],
+        source: item.source ?? '',
+        area: item.area,
+      };
+    }),
     lessons: (lessonRows.results ?? []).map(lesson => ({
       id: lesson.id,
       cat: lesson.cat,

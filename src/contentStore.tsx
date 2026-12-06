@@ -21,6 +21,8 @@ export interface ExploreRecord {
   meaning: string;
   highlights: string[];
   image: string | null;
+  gallery?: string[];
+  source?: string;
   area?: string;
 }
 
@@ -93,12 +95,23 @@ const EMPTY_EXPLORE: ExploreByCategory = {
 };
 
 function staticExploreCopy(): ExploreByCategory {
+  const mapList = (list: typeof staticExplore.places, withDefaultArea = false): ExploreRecord[] =>
+    list.map(i => {
+      const rec = i as unknown as ExploreRecord;
+      return {
+        ...rec,
+        highlights: Array.isArray(rec.highlights) ? [...rec.highlights] : [],
+        gallery: Array.isArray(rec.gallery) ? [...rec.gallery] : rec.image ? [rec.image] : [],
+        source: rec.source ?? '',
+        area: rec.area || (withDefaultArea ? DEFAULT_AREAS[rec.id] ?? '' : ''),
+      };
+    });
   return {
-    places: staticExplore.places.map(i => ({ ...i, highlights: [...i.highlights], area: DEFAULT_AREAS[i.id] ?? '' })),
-    food: staticExplore.food.map(i => ({ ...i, highlights: [...i.highlights] })),
-    costume: staticExplore.costume.map(i => ({ ...i, highlights: [...i.highlights] })),
-    festival: staticExplore.festival.map(i => ({ ...i, highlights: [...i.highlights] })),
-    history: staticExplore.history.map(i => ({ ...i, highlights: [...i.highlights] })),
+    places: mapList(staticExplore.places, true),
+    food: mapList(staticExplore.food as unknown as typeof staticExplore.places),
+    costume: mapList(staticExplore.costume as unknown as typeof staticExplore.places),
+    festival: mapList(staticExplore.festival as unknown as typeof staticExplore.places),
+    history: mapList(staticExplore.history as unknown as typeof staticExplore.places),
   };
 }
 
@@ -221,6 +234,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
             meaning: item.meaning ?? '',
             highlights: Array.isArray(item.highlights) ? item.highlights : [],
             image: item.image ?? null,
+            gallery: Array.isArray(item.gallery) && item.gallery.length > 0 ? item.gallery : item.image ? [item.image] : [],
+            source: item.source ?? '',
             area: item.area ?? '',
           });
           if (item.area) nextAreas[item.id] = item.area;

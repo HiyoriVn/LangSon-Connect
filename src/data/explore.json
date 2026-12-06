@@ -13,7 +13,11 @@
         "Thưởng thức rượu Mẫu Sơn & gà sáu cựa"
       ],
       "status": "pending_review",
-      "imageSource": "Mã nguồn và bản mẫu/Ảnh_logo/du-lich-mau-son-ivivu-1.jpg"
+      "imageSource": "Mã nguồn và bản mẫu/Ảnh_logo/du-lich-mau-son-ivivu-1.jpg",
+      "gallery": [
+        "/assets/mau-son.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Mã nguồn và bản mẫu/Ảnh_logo/du-lich-mau-son-ivivu-1.jpg)"
     },
     {
       "id": "tam-thanh",
@@ -28,7 +32,13 @@
         "Khám phá động Nhị Thanh & suối Ngọc Tuyền"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/động Tam Thanh.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/động Tam Thanh.jpg",
+      "gallery": [
+        "/assets/tam-thanh.jpg",
+        "/assets/explore/tourism/chua-tam-thanh.jpg",
+        "/assets/explore/tourism/nui-to-thi.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/động Tam Thanh.jpg)"
     },
     {
       "id": "thanh-nha-mac",
@@ -43,7 +53,11 @@
         "Tìm hiểu lịch sử triều Mạc tại biên ải"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Thành nhà Mạc.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Thành nhà Mạc.jpg",
+      "gallery": [
+        "/assets/thanh-nha-mac.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Thành nhà Mạc.jpg)"
     },
     {
       "id": "bac-son",
@@ -58,7 +72,11 @@
         "Tham quan Bảo tàng Khởi nghĩa Bắc Sơn"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/núi Nà Lay.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/núi Nà Lay.jpg",
+      "gallery": [
+        "/assets/bac-son.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/núi Nà Lay.jpg)"
     },
     {
       "id": "huu-nghi",
@@ -73,7 +91,11 @@
         "Trải nghiệm giao thương biên mậu sôi động"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/cửa khẩu Quốc tế Hữu Nghị.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/cửa khẩu Quốc tế Hữu Nghị.jpg",
+      "gallery": [
+        "/assets/huu-nghi.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/cửa khẩu Quốc tế Hữu Nghị.jpg)"
     },
     {
       "id": "chi-lang",
@@ -88,7 +110,11 @@
         "Thưởng thức đặc sản Na Chi Lăng nổi tiếng"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Ải Chi Lăng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Ải Chi Lăng.jpg",
+      "gallery": [
+        "/assets/chi-lang.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Ải Chi Lăng.jpg)"
     },
     {
       "id": "ky-cung-ky-lua",
@@ -103,7 +129,13 @@
         "Chiêm bái ngôi chùa có hệ thống tượng đồng lớn nhất Việt Nam"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/đền Kỳ Cùng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/đền Kỳ Cùng.jpg",
+      "gallery": [
+        "/assets/ky-cung-ky-lua.jpg",
+        "/assets/explore/tourism/chua-thanh.jpg",
+        "/assets/explore/tourism/pho-di-bo-ky-lua.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/đền Kỳ Cùng.jpg)"
     },
     {
       "id": "dang-mo",
@@ -118,7 +150,123 @@
         "Thưởng thức cá suối nướng và xôi cẩm"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/thác Đăng Mò.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/thác Đăng Mò.jpg",
+      "gallery": [
+        "/assets/dang-mo.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/thác Đăng Mò.jpg)"
+    },
+    {
+      "id": "chua-thanh",
+      "title": "Chùa Thành (Diên Khánh Tự)",
+      "subtitle": "Di tích lịch sử – văn hóa • TP. Lạng Sơn",
+      "image": "/assets/explore/tourism/chua-thanh.jpg",
+      "gallery": [
+        "/assets/explore/tourism/chua-thanh.jpg"
+      ],
+      "summary": "Ngôi chùa cổ nổi tiếng bên bờ sông Kỳ Cùng, điểm sinh hoạt văn hóa tâm linh quen thuộc của người dân Lạng Sơn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "TP. Lạng Sơn",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/chùa Thành.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/chùa Thành.jpg)"
+    },
+    {
+      "id": "chua-tien-gieng-tien",
+      "title": "Chùa Tiên – Giếng Tiên",
+      "subtitle": "Danh thắng tâm linh • TP. Lạng Sơn",
+      "image": "/assets/explore/tourism/chua-tien-gieng-tien.jpg",
+      "gallery": [
+        "/assets/explore/tourism/chua-tien-gieng-tien.jpg"
+      ],
+      "summary": "Quần thể hang động, chùa cổ và giếng nước tự nhiên trên núi Đại Tượng, gắn với nhiều truyền thuyết dân gian Xứ Lạng.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "TP. Lạng Sơn",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Chùa Tiên giếng Tiên.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Chùa Tiên giếng Tiên.jpg)"
+    },
+    {
+      "id": "den-mau-dong-dang",
+      "title": "Đền Mẫu Đồng Đăng",
+      "subtitle": "Di tích tín ngưỡng • Thị trấn Đồng Đăng, Cao Lộc",
+      "image": "/assets/explore/tourism/den-mau-dong-dang.jpg",
+      "gallery": [
+        "/assets/explore/tourism/den-mau-dong-dang.jpg"
+      ],
+      "summary": "Ngôi đền thờ Mẫu nổi tiếng vùng biên giới Lạng Sơn, thu hút đông đảo du khách hành hương dịp đầu xuân.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "Cao Lộc",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/đền mẫu Đồng Đăng.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/đền mẫu Đồng Đăng.jpg)"
+    },
+    {
+      "id": "ga-dong-dang",
+      "title": "Ga Đồng Đăng",
+      "subtitle": "Nhà ga liên vận quốc tế • Huyện Cao Lộc",
+      "image": "/assets/explore/tourism/ga-dong-dang.jpg",
+      "gallery": [
+        "/assets/explore/tourism/ga-dong-dang.jpg"
+      ],
+      "summary": "Nhà ga đường sắt liên vận quốc tế quan trọng tại thị trấn Đồng Đăng, kết nối giao thương vùng biên cương Lạng Sơn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "Cao Lộc",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Ga Đồng Đăng.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Ga Đồng Đăng.jpg)"
+    },
+    {
+      "id": "nui-to-thi",
+      "title": "Núi Tô Thị (Nàng Tô Thị)",
+      "subtitle": "Biểu tượng văn hóa Xứ Lạng • TP. Lạng Sơn",
+      "image": "/assets/explore/tourism/nui-to-thi.jpg",
+      "gallery": [
+        "/assets/explore/tourism/nui-to-thi.jpg"
+      ],
+      "summary": "Ngọn núi gắn liền với hình tượng Nàng Tô Thị bồng con chờ chồng, nằm trong quần thể danh thắng Tam Thanh – Nhị Thanh.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "TP. Lạng Sơn",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Núi Tô Thị.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Núi Tô Thị.jpg)"
+    },
+    {
+      "id": "pho-di-bo-ky-lua",
+      "title": "Phố đi bộ Kỳ Lừa",
+      "subtitle": "Không gian văn hóa & ẩm thực đêm • TP. Lạng Sơn",
+      "image": "/assets/explore/tourism/pho-di-bo-ky-lua.jpg",
+      "gallery": [
+        "/assets/explore/tourism/pho-di-bo-ky-lua.jpg"
+      ],
+      "summary": "Không gian sinh hoạt cộng đồng, biểu diễn văn nghệ và thưởng thức ẩm thực đặc sản Lạng Sơn vào các buổi tối cuối tuần.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "TP. Lạng Sơn",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Phố đi bộ kì lừa.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Phố đi bộ kì lừa.jpg)"
+    },
+    {
+      "id": "thanh-co-lang-son",
+      "title": "Thành cổ Lạng Sơn (Đoàn Thành)",
+      "subtitle": "Di tích lịch sử kiến trúc • TP. Lạng Sơn",
+      "image": "/assets/explore/tourism/thanh-co-lang-son.jpg",
+      "gallery": [
+        "/assets/explore/tourism/thanh-co-lang-son.jpg"
+      ],
+      "summary": "Dấu tích trung tâm hành chính – quân sự cổ của trấn Lạng Sơn xưa, ghi dấu nhiều giai đoạn lịch sử vùng biên ải.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "TP. Lạng Sơn",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Địa điểm du lịch/Thành cổ Lạng Sơn.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Địa điểm du lịch/Thành cổ Lạng Sơn.jpg)"
     }
   ],
   "food": [
@@ -134,7 +282,9 @@
         "Chấm cùng nước xì dầu mắc mật pha tỏi ớt",
         "Món ăn không thể thiếu trong dịp lễ Tết, đãi khách quý"
       ],
-      "status": "pending_review"
+      "status": "pending_review",
+      "gallery": [],
+      "source": "Nội dung gốc nhóm học sinh (file chốt.html)"
     },
     {
       "id": "pho-chua",
@@ -149,7 +299,11 @@
         "Ăn kèm lạp xưởng Lạng Sơn và rau thơm"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Món ăn/phở chua.png"
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/phở chua.png",
+      "gallery": [
+        "/assets/pho-chua.png"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/phở chua.png)"
     },
     {
       "id": "khau-nhuc",
@@ -164,7 +318,11 @@
         "Ăn kèm cơm nóng hoặc bánh mì đều tuyệt hảo"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Món ăn/khâu nhục.png"
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/khâu nhục.png",
+      "gallery": [
+        "/assets/khau-nhuc.png"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/khâu nhục.png)"
     },
     {
       "id": "banh-ngai",
@@ -179,7 +337,11 @@
         "Biểu tượng văn hóa ẩm thực ngày Thanh Minh"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh ngải.png"
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh ngải.png",
+      "gallery": [
+        "/assets/banh-ngai.png"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/bánh ngải.png)"
     },
     {
       "id": "banh-cuon-trung",
@@ -194,7 +356,12 @@
         "Bánh coóng phù gừng ấm áp vào mùa đông"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh cuốn trứng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh cuốn trứng.jpg",
+      "gallery": [
+        "/assets/banh-cuon-trung.jpg",
+        "/assets/explore/food/banh-coong-phu.png"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/bánh cuốn trứng.jpg)"
     },
     {
       "id": "na-chi-lang",
@@ -209,7 +376,172 @@
         "Quà biếu ý nghĩa khi đến thăm Lạng Sơn"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Món ăn/na chi lăng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/na chi lăng.jpg",
+      "gallery": [
+        "/assets/na-chi-lang.jpg",
+        "/assets/explore/food/hong-bao-lam.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/na chi lăng.jpg)"
+    },
+    {
+      "id": "lon-quay",
+      "title": "Lợn quay Lạng Sơn",
+      "subtitle": "Đặc sản quay lá mắc mật trứ danh Xứ Lạng",
+      "image": "/assets/explore/food/lon-quay.png",
+      "gallery": [
+        "/assets/explore/food/lon-quay.png"
+      ],
+      "summary": "Món lợn quay nguyên con tẩm ướp lá mắc mật và gia vị truyền thống, da vàng giòn, thường xuất hiện trong dịp lễ hội và cưới hỏi.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/lợn quay.png",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/lợn quay.png)"
+    },
+    {
+      "id": "pho-vit-quay",
+      "title": "Phở vịt quay Lạng Sơn",
+      "subtitle": "Biến tấu phở đặc trưng kết hợp vịt quay lá mắc mật",
+      "image": "/assets/explore/food/pho-vit-quay.png",
+      "gallery": [
+        "/assets/explore/food/pho-vit-quay.png"
+      ],
+      "summary": "Bát phở nước dùng đậm đà ăn kèm thịt vịt quay thơm lá mắc mật, măng ớt ngâm và rau thơm tươi.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/phở vịt quay.png",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/phở vịt quay.png)"
+    },
+    {
+      "id": "banh-ap-chao",
+      "title": "Bánh áp chao (Bánh vịt)",
+      "subtitle": "Món ăn vặt nóng hổi mùa lạnh Lạng Sơn",
+      "image": "/assets/explore/food/banh-ap-chao.png",
+      "gallery": [
+        "/assets/explore/food/banh-ap-chao.png"
+      ],
+      "summary": "Bánh làm từ bột gạo nếp – tẻ trộn khoai môn, nhân thịt vịt tẩm ướp rán vàng giòn, ăn kèm nước mắm chua ngọt và đu đủ.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh áp chao.png",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/bánh áp chao.png)"
+    },
+    {
+      "id": "banh-phong",
+      "title": "Bánh phồng Lạng Sơn",
+      "subtitle": "Bánh truyền thống giòn xốp dịp Tết và lễ hội",
+      "image": "/assets/explore/food/banh-phong.png",
+      "gallery": [
+        "/assets/explore/food/banh-phong.png"
+      ],
+      "summary": "Món bánh dân dã từ gạo nếp được làm thủ công, khi rán nở phồng giòn rụm, thơm mùi nếp mới.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh phồng.png",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/bánh phồng.png)"
+    },
+    {
+      "id": "banh-te-mai-pha",
+      "title": "Bánh tẻ Mai Pha",
+      "subtitle": "Đặc sản bánh lá xã Mai Pha, TP. Lạng Sơn",
+      "image": "/assets/explore/food/banh-te-mai-pha.jpg",
+      "gallery": [
+        "/assets/explore/food/banh-te-mai-pha.jpg"
+      ],
+      "summary": "Bánh gạo tẻ gói lá dong với nhân thịt băm mộc nhĩ thơm ngậy, đặc sản truyền thống của vùng Mai Pha.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/bánh tẻ mai pha.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/bánh tẻ mai pha.jpg)"
+    },
+    {
+      "id": "mang-ot-ngam",
+      "title": "Măng ớt ngâm mắc mật",
+      "subtitle": "Gia vị đặc trưng không thể thiếu trên mâm cơm Xứ Lạng",
+      "image": "/assets/explore/food/mang-ot-ngam.png",
+      "gallery": [
+        "/assets/explore/food/mang-ot-ngam.png"
+      ],
+      "summary": "Măng tre tươi thái lát ngâm cùng ớt, tỏi và quả mắc mật, tạo vị chua cay thơm nồng dùng kèm phở, bánh cuốn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/măng ớt ngâm.png",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/măng ớt ngâm.png)"
+    },
+    {
+      "id": "hoa-hoi-lang-son",
+      "title": "Hoa hồi Lạng Sơn",
+      "subtitle": "Nông sản quý đặc trưng vùng núi Lạng Sơn",
+      "image": "/assets/explore/food/hoa-hoi-lang-son.jpg",
+      "gallery": [
+        "/assets/explore/food/hoa-hoi-lang-son.jpg"
+      ],
+      "summary": "Cây gia vị – dược liệu nổi tiếng của Lạng Sơn với hương thơm nồng ấm, dùng trong ẩm thực và chế biến tinh dầu.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/hồi.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/hồi.jpg)"
+    },
+    {
+      "id": "mat-ong-rung",
+      "title": "Mật ong rừng Lạng Sơn",
+      "subtitle": "Đặc sản tự nhiên vùng núi rừng Xứ Lạng",
+      "image": "/assets/explore/food/mat-ong-rung.jpg",
+      "gallery": [
+        "/assets/explore/food/mat-ong-rung.jpg"
+      ],
+      "summary": "Mật ong khai thác từ hoa rừng tự nhiên tại các huyện miền núi Lạng Sơn, vị ngọt thanh và hương thơm dịu.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/mật ong rừng.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/mật ong rừng.jpg)"
+    },
+    {
+      "id": "quyt-bac-son",
+      "title": "Quýt Bắc Sơn",
+      "subtitle": "Đặc sản trái cây vàng óng thung lũng Bắc Sơn",
+      "image": "/assets/explore/food/quyt-bac-son.jpg",
+      "gallery": [
+        "/assets/explore/food/quyt-bac-son.jpg"
+      ],
+      "summary": "Giống quýt bản địa trồng trên các thung lũng đá vôi huyện Bắc Sơn, vỏ mỏng vàng tươi, múi mọng nước và vị ngọt đậm.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/quýt Bắc Sơn.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/quýt Bắc Sơn.jpg)"
+    },
+    {
+      "id": "dao-mau-son",
+      "title": "Đào Mẫu Sơn",
+      "subtitle": "Đặc sản quả mùa hè vùng núi cao Mẫu Sơn",
+      "image": "/assets/explore/food/dao-mau-son.jpg",
+      "gallery": [
+        "/assets/explore/food/dao-mau-son.jpg"
+      ],
+      "summary": "Giống đào trồng trên vùng núi cao Mẫu Sơn nhờ khí hậu mát mẻ quanh năm, quả giòn, thơm nhẹ và ngọt thanh.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Món ăn/đào Mẫu Sơn.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Món ăn/đào Mẫu Sơn.jpg)"
     }
   ],
   "costume": [
@@ -226,7 +558,12 @@
         "Thường mặc trong lễ hội Lồng Tồng, hát Then"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Tày /trang-phuc-nguoi-tay-lang-son-ivivu-3-768x576.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Tày /trang-phuc-nguoi-tay-lang-son-ivivu-3-768x576.jpg",
+      "gallery": [
+        "/assets/ao-cham-tay.jpg",
+        "/assets/explore/costumes/tay-2.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Trang phục dân tộc/Tày /trang-phuc-nguoi-tay-lang-son-ivivu-3-768x576.jpg)"
     },
     {
       "id": "trang-phuc-nung",
@@ -241,7 +578,16 @@
         "Túi vải chàm thêu hoa văn tinh xảo"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Nùng/Nùng Phàn Slình.webp"
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Nùng/Nùng Phàn Slình.webp",
+      "gallery": [
+        "/assets/trang-phuc-nung.webp",
+        "/assets/explore/costumes/nung-an.webp",
+        "/assets/explore/costumes/nung-chao.webp",
+        "/assets/explore/costumes/nung-din.webp",
+        "/assets/explore/costumes/nung-inh.webp",
+        "/assets/explore/costumes/nung-khen-lai.webp"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Trang phục dân tộc/Nùng/Nùng Phàn Slình.webp)"
     },
     {
       "id": "trang-phuc-dao",
@@ -256,7 +602,30 @@
         "Di sản văn hóa phi vật thể độc đáo"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Dao/Dao Đỏ.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Dao/Dao Đỏ.jpg",
+      "gallery": [
+        "/assets/trang-phuc-dao.jpg",
+        "/assets/explore/costumes/dao-thanh-y.jpg",
+        "/assets/explore/costumes/dao-lu-gang.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Trang phục dân tộc/Dao/Dao Đỏ.jpg)"
+    },
+    {
+      "id": "trang-phuc-mong",
+      "title": "Trang phục Dân tộc Mông (Mông Trắng & Mông Đen)",
+      "subtitle": "Váy xòe xếp ly, thổ cẩm rực rỡ vùng cao Lạng Sơn",
+      "image": "/assets/explore/costumes/mong-trang.jpg",
+      "gallery": [
+        "/assets/explore/costumes/mong-trang.jpg",
+        "/assets/explore/costumes/mong-den.jpg"
+      ],
+      "summary": "Trang phục truyền thống của đồng bào Mông Trắng và Mông Đen nổi bật với váy xếp ly thủ công, hoa văn sáp ong và thổ cẩm nhiều màu sắc.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Trang phục dân tộc/Mông/",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Trang phục dân tộc/Mông/)"
     }
   ],
   "festival": [
@@ -273,7 +642,11 @@
         "Mâm cỗ tế lễ với xôi ngũ sắc, lợn quay, bánh khảo"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Lồng Tồng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Lồng Tồng.jpg",
+      "gallery": [
+        "/assets/long-tong.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Lồng Tồng.jpg)"
     },
     {
       "id": "ky-cung-ta-phu",
@@ -288,7 +661,11 @@
         "Kết hợp hội Chợ Kỳ Lừa nhộn nhịp suốt 6 ngày đêm"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội đền Kỳ Cùng Tả Phủ.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội đền Kỳ Cùng Tả Phủ.jpg",
+      "gallery": [
+        "/assets/ky-cung-ta-phu.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội đền Kỳ Cùng Tả Phủ.jpg)"
     },
     {
       "id": "na-nhem",
@@ -303,7 +680,11 @@
         "Bảo tồn nguyên vẹn nghi thức cổ truyền"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Ná Nhèm.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Ná Nhèm.jpg",
+      "gallery": [
+        "/assets/na-nhem.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Ná Nhèm.jpg)"
     },
     {
       "id": "hat-then",
@@ -317,7 +698,169 @@
         "Tiếng đàn Tính 2–3 dây trầm ấm, vang vọng",
         "Gắn bó mật thiết với đời sống tinh thần xứ Lạng"
       ],
-      "status": "pending_review"
+      "status": "pending_review",
+      "gallery": [],
+      "source": "Nội dung gốc nhóm học sinh (file chốt.html)"
+    },
+    {
+      "id": "hoi-den-bac-le",
+      "title": "Lễ hội Đền Bắc Lệ",
+      "subtitle": "Lễ hội tín ngưỡng thờ Mẫu • Huyện Hữu Lũng",
+      "image": "/assets/explore/festivals/hoi-den-bac-le.jpg",
+      "gallery": [
+        "/assets/explore/festivals/hoi-den-bac-le.jpg"
+      ],
+      "summary": "Lễ hội truyền thống tại Đền Bắc Lệ (xã Tân Thành, Hữu Lũng), bảo tồn các nghi lễ hầu đồng và sinh hoạt văn hóa tâm linh.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/hội đền Bắc Lệ.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/hội đền Bắc Lệ.jpg)"
+    },
+    {
+      "id": "le-hoi-bung-kham",
+      "title": "Lễ hội Bủng Kham",
+      "subtitle": "Lễ hội đầu xuân truyền thống • Huyện Tràng Định",
+      "image": "/assets/explore/festivals/le-hoi-bung-kham.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-bung-kham.jpg"
+      ],
+      "summary": "Lễ hội dân gian đầu xuân đặc sắc của đồng bào các dân tộc huyện Tràng Định với nghi thức cầu mùa và trò chơi dân gian.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Bủng Kham.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Bủng Kham.jpg)"
+    },
+    {
+      "id": "le-hoi-chua-bac-nga",
+      "title": "Lễ hội Chùa Bắc Nga",
+      "subtitle": "Lễ hội truyền thống đầu xuân • Huyện Cao Lộc",
+      "image": "/assets/explore/festivals/le-hoi-chua-bac-nga.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-chua-bac-nga.jpg"
+      ],
+      "summary": "Lễ hội truyền thống tại Chùa Bắc Nga với các hoạt động tế lễ, múa sư tử và giao lưu hát Sli, hát Lượn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Bắc Nga.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Bắc Nga.jpg)"
+    },
+    {
+      "id": "le-hoi-chua-tam-thanh",
+      "title": "Lễ hội Chùa Tam Thanh",
+      "subtitle": "Lễ hội danh thắng • TP. Lạng Sơn",
+      "image": "/assets/explore/festivals/le-hoi-chua-tam-thanh.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-chua-tam-thanh.jpg"
+      ],
+      "summary": "Lễ hội đầu xuân gắn với quần thể động – chùa Tam Thanh, nơi người dân và du khách dâng hương cầu bình an.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Tam Thanh.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Tam Thanh.jpg)"
+    },
+    {
+      "id": "le-hoi-chua-tien",
+      "title": "Lễ hội Chùa Tiên",
+      "subtitle": "Lễ hội truyền thống • TP. Lạng Sơn",
+      "image": "/assets/explore/festivals/le-hoi-chua-tien.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-chua-tien.jpg"
+      ],
+      "summary": "Lễ hội truyền thống tổ chức tại khu di tích Chùa Tiên – Giếng Tiên, kết hợp nghi lễ tâm linh và văn nghệ dân gian.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Tiên.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội chùa Tiên.jpg)"
+    },
+    {
+      "id": "le-hoi-phai-lua",
+      "title": "Lễ hội Phài Lừa",
+      "subtitle": "Lễ hội đua bè mảng truyền thống • Huyện Bình Gia",
+      "image": "/assets/explore/festivals/le-hoi-phai-lua.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-phai-lua.jpg"
+      ],
+      "summary": "Lễ hội truyền thống độc đáo của người Tày, Nùng huyện Bình Gia với hội đua bè mảng trên sông đầy sôi động.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Phài Lừa.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Phài Lừa.jpg)"
+    },
+    {
+      "id": "le-hoi-quynh-son-bac-son",
+      "title": "Lễ hội Quỳnh Sơn – Bắc Sơn",
+      "subtitle": "Lễ hội văn hóa cộng đồng • Huyện Bắc Sơn",
+      "image": "/assets/explore/festivals/le-hoi-quynh-son-bac-son.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-quynh-son-bac-son.jpg"
+      ],
+      "summary": "Lễ hội đầu xuân tại làng văn hóa du lịch cộng đồng Quỳnh Sơn, giới thiệu bản sắc nhà sàn, ẩm thực và dân ca người Tày.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Quỳnh Sơn-Bắc Sơn.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Quỳnh Sơn-Bắc Sơn.jpg)"
+    },
+    {
+      "id": "le-hoi-dau-phao",
+      "title": "Lễ hội Đầu Pháo",
+      "subtitle": "Nghi thức lễ hội truyền thống Xứ Lạng",
+      "image": "/assets/explore/festivals/le-hoi-dau-phao.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-dau-phao.jpg"
+      ],
+      "summary": "Nghi lễ rước và tranh đầu pháo cầu tài lộc, may mắn — nét sinh hoạt văn hóa cộng đồng sôi nổi dịp đầu năm tại Lạng Sơn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội đầu pháo.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội đầu pháo.jpg)"
+    },
+    {
+      "id": "le-hoi-den-mau",
+      "title": "Lễ hội Đền Mẫu Đồng Đăng",
+      "subtitle": "Lễ hội đầu xuân biên giới • Huyện Cao Lộc",
+      "image": "/assets/explore/festivals/le-hoi-den-mau.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-den-mau.jpg"
+      ],
+      "summary": "Lễ hội truyền thống lớn tại Đền Mẫu Đồng Đăng với nghi thức tế lễ, múa sư tử và các hoạt động văn hóa dân tộc.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội Đền Mẫu.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội Đền Mẫu.jpg)"
+    },
+    {
+      "id": "le-hoi-den-vua-le",
+      "title": "Lễ hội Đền Vua Lê",
+      "subtitle": "Lễ hội tri ân tiền nhân • TP. Lạng Sơn",
+      "image": "/assets/explore/festivals/le-hoi-den-vua-le.jpg",
+      "gallery": [
+        "/assets/explore/festivals/le-hoi-den-vua-le.jpg"
+      ],
+      "summary": "Lễ hội truyền thống tưởng nhớ công đức Vua Lê Thái Tổ và các vị anh hùng dân tộc tại Lạng Sơn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lễ hội/lễ hội đền vua Lê.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lễ hội/lễ hội đền vua Lê.jpg)"
     }
   ],
   "history": [
@@ -334,7 +877,11 @@
         "Gốm hoa văn tinh xảo thời Văn hóa Mai Pha"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/văn hóa Bắc Sơn.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/văn hóa Bắc Sơn.jpg",
+      "gallery": [
+        "/assets/van-hoa-bac-son.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lịch sử/văn hóa Bắc Sơn.jpg)"
     },
     {
       "id": "phen-dau-to-quoc",
@@ -349,7 +896,27 @@
         "Chiến dịch Biên giới Thu – Đông 1950"
       ],
       "status": "pending_review",
-      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/chiến thắng Chi Lăng.jpg"
+      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/chiến thắng Chi Lăng.jpg",
+      "gallery": [
+        "/assets/phen-dau-to-quoc.jpg"
+      ],
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lịch sử/chiến thắng Chi Lăng.jpg)"
+    },
+    {
+      "id": "khoi-nghia-bac-son",
+      "title": "Khởi nghĩa Bắc Sơn & Kháng chiến chống Pháp",
+      "subtitle": "Dấu mốc lịch sử cách mạng • Huyện Bắc Sơn",
+      "image": "/assets/explore/heritage/khoi-nghia-bac-son.jpg",
+      "gallery": [
+        "/assets/explore/heritage/khoi-nghia-bac-son.jpg"
+      ],
+      "summary": "Cuộc khởi nghĩa Bắc Sơn là dấu son chói lọi trong lịch sử đấu tranh cách mạng của nhân dân các dân tộc tỉnh Lạng Sơn.",
+      "meaning": "Thông tin chi tiết (địa chỉ cụ thể, thời gian tổ chức, tư liệu lịch sử mở rộng) đang được nhóm học sinh tiếp tục bổ sung và xác minh.",
+      "highlights": [],
+      "area": "",
+      "status": "pending_review",
+      "imageSource": "Ảnh và nội dung địa phương/Lịch sử/khởi nghĩa Bắc Sơn & kháng chiến chống Pháp.jpg",
+      "source": "Tài nguyên gốc nhóm học sinh (Ảnh và nội dung địa phương/Lịch sử/khởi nghĩa Bắc Sơn & kháng chiến chống Pháp.jpg)"
     }
   ]
 }

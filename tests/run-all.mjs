@@ -7,6 +7,7 @@ const suites = [
   'tests/phase04-ai-translation.test.mjs',
   'tests/phase05-media-social.test.mjs',
   'tests/phase07-security-weather.test.mjs',
+  'tests/phase08-explore-media-provider.test.mjs',
 ];
 
 console.log('Resetting local rate-limit counters...');
@@ -19,4 +20,4 @@ for (const suite of suites) {
   execSync(`node ${suite}`, { stdio: 'inherit' });
 }
 
-console.log('\nALL 6 INTEGRATION TEST SUITES (50/50 CHECKS) PASSED.');
+console.log('\nALL 7 INTEGRATION TEST SUITES (55/55 CHECKS) PASSED.');

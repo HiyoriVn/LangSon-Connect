@@ -8,6 +8,7 @@ import {
 import type { PostCategory } from '../../../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../../../_lib/http';
 import { getMediaByTargets } from '../../../_lib/media';
+import { resolveMediaStorage } from '../../../_lib/mediaStorage';
 import type { Env, UserRole } from '../../../_lib/types';
 
 interface PostDetailRow {
@@ -203,15 +204,16 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
   }
 
   const attached = await db
-    .prepare("SELECT id, r2_key FROM media_objects WHERE target_type = 'post' AND target_id = ?")
+    .prepare("SELECT id, r2_key, media_kind FROM media_objects WHERE target_type = 'post' AND target_id = ?")
     .bind(postId)
-    .all<{ id: string; r2_key: string }>();
+    .all<{ id: string; r2_key: string; media_kind: string }>();
 
   await db.prepare('DELETE FROM community_posts WHERE id = ?').bind(postId).run();
   await db.prepare("DELETE FROM media_objects WHERE target_type = 'post' AND target_id = ?").bind(postId).run();
-  if (context.env.MEDIA) {
-    for (const item of attached.results ?? []) {
-      await context.env.MEDIA.delete(item.r2_key).catch(() => {});
+  for (const item of attached.results ?? []) {
+    const storage = resolveMediaStorage(context.env, item.r2_key);
+    if (storage.isConfigured()) {
+      await storage.delete(item.r2_key, item.media_kind === 'video' ? 'video' : 'image').catch(() => {});
     }
   }
   await logAudit(db, auth.user.id, 'community.post_delete', 'post', postId);

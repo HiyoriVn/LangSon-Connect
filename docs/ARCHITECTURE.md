@@ -23,7 +23,7 @@
 | `public/assets/` | Ảnh được giao diện sử dụng. Bộ ảnh tham chiếu gốc nằm ngoài Git. |
 | `functions/api/` | Cloudflare Pages Functions: `/api/health`, `/api/auth/*`, `/api/profile/*`, `/api/community/*`, `/api/reviews/*`, `/api/media/*`, `/api/friends/*`, `/api/messages/*`, `/api/reports`, `/api/notifications`, `/api/content`, `/api/assistant/chat`, `/api/translation/*`, `/api/admin/*`. |
 | `functions/_lib/` | Tiện ích máy chủ: `crypto.ts`, `http.ts`, `validation.ts`, `rateLimit.ts`, `quota.ts` (quota ký tự nguyên tử), `media.ts` (kiểm tra magic bytes R2), `social.ts`, `assistant.ts`, `translation.ts`. |
-| `migrations/` | Migration SQL có đánh phiên bản cho Cloudflare D1 (`0001`–`0005`). |
+| `migrations/` | Migration SQL có đánh phiên bản cho Cloudflare D1 (`0001`–`0006`, bổ sung `gallery_json`, `source` và 29 mục Khám phá mới). |
 
 Điều hướng hash phục vụ được từ một `index.html`. Đánh giá 1–5 sao đã chuyển hoàn toàn từ `localStorage` sang D1 (`/api/reviews`), mỗi tài khoản chỉ giữ 1 đánh giá/mục (có thể cập nhật). Nội dung cộng đồng của thành viên mới mặc định ở trạng thái `pending` để kiểm duyệt viên phê duyệt trước khi hiển thị công khai nhằm bảo vệ người dùng nhỏ tuổi. Xác thực sử dụng cookie `ls_session` (`HttpOnly`, `SameSite=Lax`, tự bật `Secure` trên HTTPS) kết hợp bảng `sessions` lưu hash SHA-256 của token.
 
@@ -42,7 +42,7 @@ npx wrangler d1 execute langson-connect-db --remote --command "UPDATE users SET 
 1. **Pages** Phục vụ nội dung tĩnh từ `dist/`. Dùng môi trường preview cho kiểm thử với dữ liệu riêng trước khi kết nối production.
 2. **Pages Functions** Đặt API trong `functions/api/` tại gốc dự án. Xử lý xác thực, phân quyền, đọc/ghi nội dung, báo cáo và kiểm duyệt phía máy chủ. Đặt API key của dịch và chatbot trong secrets của môi trường tương ứng.
 3. **D1** Lưu tài khoản và phiên, nội dung có nguồn, bài đăng, bình luận, sao, báo cáo và nhật ký kiểm duyệt. Dùng migration được version hóa, chỉ mục và ràng buộc duy nhất cho định danh, cùng truy vấn tham số hóa. Xác định chính sách phiên và kiểm tra quyền trên từng endpoint ghi.
-4. **R2** Lưu ảnh/video. D1 giữ tham chiếu đối tượng, chủ sở hữu và trạng thái kiểm duyệt. Giới hạn loại và dung lượng tệp, cách ly nội dung mới tải lên và cấp quyền đọc theo trạng thái nội dung.
+4. **Media Storage (`MediaStorageProvider`)**: Lớp trừu tượng `functions/_lib/mediaStorage.ts` hỗ trợ **Cloudinary Free** (`CloudinaryMediaProvider`, ưu tiên khi không bật được R2 vì không cần thẻ thanh toán), **Cloudflare R2** (`R2MediaProvider`, giữ nguyên để chuyển đổi về sau) và `DisabledMediaProvider`. Với Cloudinary, mọi tệp tải lên dùng chữ ký Web Crypto SHA-1 phía máy chủ (`type = "authenticated"`), **không** dùng unsigned upload preset và **không** trả URL Cloudinary trực tiếp về trình duyệt; mọi truy cập `GET/HEAD/Range` đều đi qua `/api/media/[id]` sau khi kiểm tra quyền & trạng thái kiểm duyệt trong D1 (`Cache-Control: private, no-store` cho tệp chưa duyệt). Tài nguyên tĩnh công khai (ảnh du lịch, ẩm thực, lễ hội, bài học) phục vụ 100% dưới dạng static assets trên Cloudflare Pages (`public/assets/`).
 5. **Dịch và AI** Functions gọi nhà cung cấp qua cấu hình phía máy chủ. Thống nhất ngôn ngữ, định dạng, giới hạn sử dụng, nguồn trả lời và quy tắc xử lý dữ liệu trước khi cho người dùng gửi nội dung.
 
 Tham khảo [Pages Functions](https://developers.cloudflare.com/pages/functions/get-started/) và [bindings D1, R2 cho Pages](https://developers.cloudflare.com/pages/functions/bindings/).

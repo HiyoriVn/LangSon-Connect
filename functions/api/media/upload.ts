@@ -9,14 +9,16 @@ import {
   MAX_VIDEO_BYTES,
 } from '../../_lib/media';
 import { consumeRateLimit } from '../../_lib/rateLimit';
+import { resolveMediaStorage } from '../../_lib/mediaStorage';
 import type { Env } from '../../_lib/types';
 
 export const onRequestPost: PagesFunction<Env> = async context => {
-  if (!context.env.MEDIA) {
+  const storage = resolveMediaStorage(context.env);
+  if (!storage.isConfigured()) {
     return errorResponse(
       503,
       'MEDIA_NOT_CONFIGURED',
-      'Lưu trữ ảnh/video Cloudflare R2 chưa được kích hoạt trên môi trường này.',
+      'Dịch vụ lưu trữ ảnh/video (Cloudinary / R2) chưa được cấu hình trên môi trường này.',
     );
   }
 
@@ -107,20 +109,19 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   }
 
   const id = crypto.randomUUID();
-  const r2Key = `uploads/${auth.user.id}/${id}.${detected.ext}`;
+  const initialKey = `uploads/${auth.user.id}/${id}.${detected.ext}`;
   const status = initialModerationStatus(auth.user.role);
   const nowIso = new Date().toISOString();
 
-  await context.env.MEDIA.put(r2Key, buffer, {
-    httpMetadata: {
-      contentType: detected.mime,
-      cacheControl: 'private, max-age=3600',
-    },
-    customMetadata: {
-      ownerId: auth.user.id,
-      mediaId: id,
-    },
+  const uploaded = await storage.upload({
+    key: initialKey,
+    bytes,
+    mimeType: detected.mime,
+    mediaKind: detected.kind,
+    ownerId: auth.user.id,
+    mediaId: id,
   });
+  const storageKey = uploaded.storageKey;
 
   try {
     await db
@@ -129,15 +130,16 @@ export const onRequestPost: PagesFunction<Env> = async context => {
          (id, owner_id, r2_key, mime_type, media_kind, size_bytes, target_type, target_id, moderation_status, created_at, updated_at)
          VALUES (?, ?, ?, ?, ?, ?, 'unattached', NULL, ?, ?, ?)`,
       )
-      .bind(id, auth.user.id, r2Key, detected.mime, detected.kind, bytes.byteLength, status, nowIso, nowIso)
+      .bind(id, auth.user.id, storageKey, detected.mime, detected.kind, bytes.byteLength, status, nowIso, nowIso)
       .run();
   } catch (err) {
-    // Roll back R2 object if D1 metadata insert fails to maintain consistency
-    await context.env.MEDIA.delete(r2Key).catch(() => {});
+    // Roll back stored object if D1 metadata insert fails to maintain consistency
+    await storage.delete(storageKey, detected.kind).catch(() => {});
     throw err;
   }
 
   await logAudit(db, auth.user.id, 'media.upload', 'media', id, {
+    provider: storage.name,
     mime: detected.mime,
     sizeBytes: bytes.byteLength,
     status,
