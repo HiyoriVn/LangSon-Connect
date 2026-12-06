@@ -77,6 +77,47 @@
         "detail": "Sau khi xuất xong, video được lưu trong thư viện ảnh và sẵn sàng chia sẻ lên TikTok, Facebook, YouTube hoặc LANGSON CONNECT.",
         "image": "/assets/lessons/capcut-4.jpg"
       }
+    ],
+    "objectives": [
+      "Tạo dự án mới, thêm ảnh/video từ thư viện và cắt ghép nhịp nhàng trên thanh timeline.",
+      "Chèn chữ thuyết minh tiếng Việt, nhạc nền cân đối và hiệu ứng chuyển cảnh mượt mà.",
+      "Chọn đúng tỷ lệ khung hình (9:16 hoặc 16:9) và xuất video 1080P sẵn sàng chia sẻ."
+    ],
+    "practice": "Thực hành dựng một video ngắn 30–45 giây giới thiệu 1 địa danh hoặc món ăn Lạng Sơn (ví dụ: Động Tam Thanh hoặc Phở chua) gồm ít nhất 3 cảnh quay, tiêu đề tiếng Việt và nhạc nền cân đối.",
+    "quiz": [
+      {
+        "question": "Để bắt đầu dựng video mới trên ứng dụng CapCut, bạn nhấn vào nút nào?",
+        "options": [
+          "+ Dự án mới",
+          "Bộ lọc màu",
+          "Xuất 1080P",
+          "Âm thanh"
+        ],
+        "correctIndex": 0,
+        "explanation": "Ở Bước 1, bạn mở ứng dụng CapCut và nhấn \"+ Dự án mới\" để chọn ảnh/video từ thư viện đưa vào timeline."
+      },
+      {
+        "question": "Khi muốn đăng video lên TikTok hoặc Reels theo màn hình dọc, nên chọn tỷ lệ khung hình nào?",
+        "options": [
+          "4:3",
+          "16:9",
+          "9:16",
+          "21:9"
+        ],
+        "correctIndex": 2,
+        "explanation": "Theo Bước 8, tỷ lệ 9:16 phù hợp với video dọc (TikTok/Reels), còn 16:9 phù hợp với video ngang (YouTube)."
+      },
+      {
+        "question": "Trước khi nhấn nút Xuất (Export) video độ phân giải 1080P, việc quan trọng cần làm ở Bước 9 là gì?",
+        "options": [
+          "Xóa toàn bộ chữ tiêu đề",
+          "Phát thử từ đầu đến cuối để kiểm tra chính tả, âm thanh và bố cục",
+          "Tăng âm lượng nhạc nền lên mức tối đa",
+          "Tắt toàn bộ hiệu ứng chuyển cảnh"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bước 9 hướng dẫn phát thử toàn bộ video để soát lỗi chính tả, cân bằng âm thanh và bố cục khung hình trước khi xuất."
+      }
     ]
   },
   {
@@ -122,6 +163,47 @@
         "title": "Bước 5: Tải xuống & Xuất tệp chất lượng cao (Phần II – B3)",
         "detail": "Nhấn nút Chia sẻ (Share) → Tải xuống (Download) → chọn định dạng PNG/JPG hoặc MP4 để lưu về máy và đăng tải.",
         "image": "/assets/lessons/canva-4.jpg"
+      }
+    ],
+    "objectives": [
+      "Tìm và chọn mẫu thiết kế (poster, slide thuyết trình) phù hợp với chủ đề Lạng Sơn.",
+      "Tải ảnh địa phương lên Canva, thay thế hình ảnh và chỉnh sửa chữ tiếng Việt rõ nét.",
+      "Căn chỉnh bố cục bằng Thành phần (Elements) và xuất tệp PNG/JPG hoặc MP4 chất lượng cao."
+    ],
+    "practice": "Tạo một poster quảng bá du lịch Lạng Sơn trên Canva (khổ dọc hoặc ngang) có tiêu đề rõ ràng, 1–2 ảnh địa danh và ghi rõ nguồn ảnh.",
+    "quiz": [
+      {
+        "question": "Trong Canva, để đưa ảnh chụp địa danh Lạng Sơn từ máy tính/điện thoại vào thiết kế, bạn vào mục nào?",
+        "options": [
+          "Tải lên (Uploads)",
+          "Âm thanh (Audio)",
+          "Ghi chú (Notes)",
+          "Thùng rác"
+        ],
+        "correctIndex": 0,
+        "explanation": "Theo Bước 2, bạn tải ảnh địa danh/ẩm thực vào mục Tải lên (Uploads) rồi kéo thả vào khung mẫu."
+      },
+      {
+        "question": "Thanh công cụ nào giúp thêm biểu tượng, khung ảnh và chi tiết trang trí trong Canva?",
+        "options": [
+          "Thành phần (Elements)",
+          "Bình luận (Comments)",
+          "Lịch sử phiên bản",
+          "Đổi mật khẩu"
+        ],
+        "correctIndex": 0,
+        "explanation": "Theo Bước 4, mục Thành phần (Elements) cung cấp biểu tượng, hình khối và khung ảnh giúp poster cân đối, chuyên nghiệp."
+      },
+      {
+        "question": "Để lưu poster Canva về máy dưới dạng ảnh PNG hoặc JPG, bạn thực hiện thao tác nào?",
+        "options": [
+          "Nhấn Chia sẻ (Share) → Tải xuống (Download) → chọn PNG/JPG",
+          "Chụp màn hình rồi cắt nhỏ",
+          "Nhấn Xóa dự án",
+          "Chỉ lưu trong trình duyệt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 5 hướng dẫn nhấn Chia sẻ (Share) → Tải xuống (Download) → chọn định dạng PNG/JPG hoặc MP4."
       }
     ]
   },
@@ -176,6 +258,47 @@
           "📄 Xuất sang Google Docs"
         ]
       }
+    ],
+    "objectives": [
+      "Truy cập Google Gemini đúng địa chỉ chính thức và đăng nhập an toàn.",
+      "Viết câu lệnh (Prompt) rõ vai trò, nhiệm vụ và giọng điệu để nhận kết quả hữu ích.",
+      "Biết tải hình ảnh để AI phân tích và luôn kiểm chứng lại thông tin trước khi sử dụng."
+    ],
+    "practice": "Đặt 1 câu lệnh (Prompt) cho Gemini đóng vai hướng dẫn viên du lịch viết kịch bản 45 giây giới thiệu một món ăn Lạng Sơn, sau đó tự kiểm tra lại độ chính xác của thông tin.",
+    "quiz": [
+      {
+        "question": "Một câu lệnh (Prompt) hiệu quả cho Google Gemini nên nêu rõ những yếu tố nào?",
+        "options": [
+          "Chỉ gõ 1 từ duy nhất",
+          "Vai trò, nhiệm vụ cụ thể và giọng điệu mong muốn",
+          "Chia sẻ mật khẩu Gmail",
+          "Gửi liên kết không rõ nguồn gốc"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bước 2 hướng dẫn nêu rõ vai trò (VD: hướng dẫn viên du lịch), nhiệm vụ (kịch bản 45s) và giọng điệu để AI trả lời sát nhu cầu."
+      },
+      {
+        "question": "Để nhờ Google Gemini nhận diện và giải thích một bức ảnh di tích hoặc trang phục, bạn nhấn biểu tượng nào?",
+        "options": [
+          "Biểu tượng dấu cộng (+) hoặc biểu tượng hình ảnh cạnh khung chat",
+          "Nút đăng xuất tài khoản",
+          "Nút tắt loa",
+          "Nút làm mới trình duyệt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Theo Bước 3, nhấn dấu cộng (+) hoặc biểu tượng hình ảnh để tải ảnh từ thiết bị lên khung trò chuyện."
+      },
+      {
+        "question": "Khi nhận được câu trả lời dài từ Gemini, bạn có thể tinh chỉnh kết quả bằng cách nào?",
+        "options": [
+          "Nhắn tiếp yêu cầu rút gọn (VD: rút gọn thành 3 gạch đầu dòng) và đối chiếu nguồn",
+          "Tin tưởng tuyệt đối không cần kiểm tra",
+          "Xóa tài khoản Google",
+          "Sao chép nguyên văn cả phần sai"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 4 hướng dẫn tinh chỉnh câu trả lời qua hội thoại tiếp theo và luôn kiểm chứng thông tin trước khi dùng trong học tập."
+      }
     ]
   },
   {
@@ -219,6 +342,47 @@
           "💡 Gợi ý ý tưởng sáng tạo"
         ],
         "image": "/assets/lessons/chatgpt-3.jpg"
+      }
+    ],
+    "objectives": [
+      "Biết cách dùng ChatGPT hỗ trợ làm nét ảnh, chỉnh sửa chi tiết và thay đổi phông nền bằng câu lệnh mô tả rõ ràng.",
+      "Viết yêu cầu giữ nguyên ánh sáng tự nhiên và không làm biến dạng chủ thể.",
+      "Kiểm tra kỹ hình ảnh kết quả và không tải lên ảnh chứa thông tin cá nhân nhạy cảm."
+    ],
+    "practice": "Viết 1 câu lệnh mô tả rõ ràng yêu cầu chỉnh sáng hoặc thay phông nền cho một ảnh phong cảnh mẫu mà vẫn giữ ánh sáng tự nhiên.",
+    "quiz": [
+      {
+        "question": "Khi nhờ ChatGPT làm nét bức ảnh ở Bước 1, câu lệnh nên lưu ý điều gì?",
+        "options": [
+          "Yêu cầu giữ nguyên màu sắc, ánh sáng tự nhiên và không tạo hiệu ứng nhựa giả",
+          "Xóa toàn bộ nhân vật chính",
+          "Không cần mô tả gì cả",
+          "Gửi ảnh căn cước công dân để thử"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 1 nhấn mạnh yêu cầu tăng độ sắc nét vừa phải, giữ màu sắc và ánh sáng tự nhiên, tránh hiệu ứng nhựa giả."
+      },
+      {
+        "question": "Khi muốn xóa một vật thể thừa khỏi bức ảnh (Bước 2), nên mô tả thêm điều gì để ảnh tự nhiên?",
+        "options": [
+          "Khớp ánh sáng hiện tại và giữ nguyên khung cảnh phía sau vật thể",
+          "Đổi sang ảnh trắng đen hoàn toàn",
+          "Cắt bỏ 80% bức ảnh",
+          "Không cần giữ bối cảnh phía sau"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 2 hướng dẫn nêu rõ yêu cầu khớp ánh sáng hiện tại và giữ nguyên nền (như hàng cây) phía sau vật thể cần xóa."
+      },
+      {
+        "question": "Khi thay đổi phông nền ảnh bằng AI (Bước 3), cần chú ý nguyên tắc an toàn nào?",
+        "options": [
+          "Giữ nguyên chủ thể, đồng bộ ánh sáng và tránh tải lên ảnh chứa dữ liệu cá nhân nhạy cảm",
+          "Tải lên mọi giấy tờ cá nhân lên AI",
+          "Đăng ảnh ghép sai sự thật về di tích lịch sử",
+          "Không cần xem lại ảnh kết quả"
+        ],
+        "correctIndex": 0,
+        "explanation": "Cần giữ chủ thể hài hòa với ánh sáng nền mới và tuân thủ nguyên tắc an toàn số: không tải giấy tờ hay dữ liệu cá nhân nhạy cảm."
       }
     ]
   },
@@ -281,6 +445,47 @@
         "detail": "Kiểm tra lại toàn bộ thông tin rồi nhấn nút \"Đăng\" (Post) để chia sẻ video tới cộng đồng.",
         "image": "/assets/lessons/tiktok-3.png"
       }
+    ],
+    "objectives": [
+      "Nắm đủ 8 bước tạo và đăng video TikTok từ chọn video, cắt ghép, thêm âm thanh/chữ đến đăng tải.",
+      "Biết viết mô tả ngắn gọn kèm hashtag phù hợp và chọn ảnh bìa thu hút.",
+      "Kiểm soát quyền riêng tư video (Ai có thể xem, cho phép bình luận/Duet/Stitch) an toàn cho học sinh."
+    ],
+    "practice": "Chuẩn bị mô tả, 3 hashtag về du lịch Lạng Sơn và cấu hình quyền riêng tư phù hợp cho một video giới thiệu món ăn địa phương (có thể lưu ở chế độ Bản nháp).",
+    "quiz": [
+      {
+        "question": "Trên giao diện chính của TikTok, để bắt đầu quay hoặc tải video lên từ máy, bạn nhấn nút nào?",
+        "options": [
+          "Nút dấu cộng (+) ở giữa thanh điều hướng dưới cùng",
+          "Nút Hộp thư",
+          "Nút Đăng xuất",
+          "Nút Báo cáo"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 1 hướng dẫn nhấn nút dấu cộng (+) ở thanh dưới cùng, sau đó chọn Tải lên ở Bước 2."
+      },
+      {
+        "question": "Trước khi bấm Đăng ở Bước 7, bạn nên kiểm tra những thiết lập quyền riêng tư nào?",
+        "options": [
+          "Ai có thể xem video này, Cho phép bình luận, Duet/Stitch và lưu thiết bị",
+          "Chỉ cần chọn nhạc nền thật to",
+          "Chia sẻ số điện thoại vào phần mô tả",
+          "Bỏ qua mọi thiết lập quyền riêng tư"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 7 minh họa rõ các tùy chọn quyền riêng tư (Ai có thể xem, Bình luận, Duet, Stitch) giúp người dùng kiểm soát an toàn."
+      },
+      {
+        "question": "Nếu chưa muốn công khai video ngay lập tức mà muốn xem lại sau, bạn chọn nút nào ở bước cuối?",
+        "options": [
+          "Bản nháp (Drafts)",
+          "Xóa ứng dụng",
+          "Phát trực tiếp",
+          "Tắt điện thoại"
+        ],
+        "correctIndex": 0,
+        "explanation": "Trên màn hình Đăng (Bước 7–8), nút Bản nháp cho phép lưu lại video để kiểm tra thêm trước khi công khai."
+      }
     ]
   },
   {
@@ -325,6 +530,47 @@
         ],
         "image": "/assets/lessons/facebook-3.jpg"
       }
+    ],
+    "objectives": [
+      "Biết cách truy cập trang cá nhân và kiểm tra thông tin hiển thị của bản thân trên Facebook.",
+      "Sử dụng Messenger để gửi tin nhắn trao đổi bài học và làm việc nhóm đúng cách.",
+      "Tạo bài viết (status) giới thiệu văn hóa/địa danh kèm ảnh và chọn đúng đối tượng xem bài."
+    ],
+    "practice": "Soạn thử một bài đăng ngắn (3–4 câu) giới thiệu 1 lễ hội hoặc món ngon Lạng Sơn ở chế độ \"Chỉ mình tôi\" để kiểm tra chính tả và bố cục ảnh trước khi công khai.",
+    "quiz": [
+      {
+        "question": "Theo Bước 1, để mở trang cá nhân của bạn trên ứng dụng Facebook, bạn thực hiện cách nào?",
+        "options": [
+          "Nhấn biểu tượng Menu (3 gạch ngang) rồi chọn \"Xem trang cá nhân của bạn\"",
+          "Gỡ cài đặt ứng dụng",
+          "Mở mục Chơi game",
+          "Nhấn nút Đăng xuất"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 1 minh họa nhấn biểu tượng Menu (1) ở góc dưới phải rồi chạm vào tên tài khoản / Xem trang cá nhân của bạn (2)."
+      },
+      {
+        "question": "Để tạo bài viết mới kèm hình ảnh trên Facebook (Bước 3), bạn chạm vào ô nào?",
+        "options": [
+          "Ô \"Bạn đang nghĩ gì?\" → chọn Ảnh/Video và đối tượng hiển thị",
+          "Mục Đã lưu",
+          "Mục Kỷ niệm",
+          "Mục Việc làm"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 3 hướng dẫn chạm ô \"Bạn đang nghĩ gì?\", chọn quyền riêng tư phù hợp, thêm Ảnh/Video rồi nhấn Đăng."
+      },
+      {
+        "question": "Khi thử nghiệm viết bài trước khi công khai cho mọi người xem, bạn nên chọn chế độ đối tượng nào?",
+        "options": [
+          "Chỉ mình tôi",
+          "Công khai ngay khi chưa soát lỗi",
+          "Gửi mật khẩu vào bài viết",
+          "Gắn thẻ người lạ"
+        ],
+        "correctIndex": 0,
+        "explanation": "Chọn chế độ \"Chỉ mình tôi\" (như minh họa ở Bước 3) giúp bạn xem trước và soát lỗi chính tả an toàn."
+      }
     ]
   },
   {
@@ -355,6 +601,47 @@
         "title": "Bước 4: Chọn chế độ hiển thị & Xuất bản video",
         "detail": "Chọn Công khai (Public) hoặc Không công khai (Unlisted) khi cần nộp bài cho giáo viên, sau đó nhấn \"Xuất bản\" (Publish).",
         "image": "/assets/lessons/youtube-4.jpg"
+      }
+    ],
+    "objectives": [
+      "Tìm được mục Thư viện → Video của bạn để quản lý và bắt đầu tải video lên YouTube.",
+      "Chọn video từ thiết bị, điền tiêu đề và mô tả rõ ràng, ngắn gọn cho người xem.",
+      "Hiểu lưu ý về quyền riêng tư (Công khai / Không công khai / Riêng tư) và quy định bảo vệ trẻ em (COPPA)."
+    ],
+    "practice": "Viết nháp tiêu đề (< 70 ký tự) và phần mô tả ngắn (3 dòng) cho một video giới thiệu danh thắng Lạng Sơn, chọn chế độ \"Không công khai\" để gửi thầy cô góp ý trước.",
+    "quiz": [
+      {
+        "question": "Theo Bước 1–2, để mở giao diện tải video lên từ mục Thư viện trên YouTube, bạn chọn gì?",
+        "options": [
+          "Thư viện → Video của bạn → biểu tượng máy quay ở góc trên",
+          "Lịch sử xem → Xóa lịch sử",
+          "Video tải xuống → Tắt mạng",
+          "Đăng xuất tài khoản"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 1 mở Thư viện → Video của bạn; Bước 2 nhấn biểu tượng máy quay để chọn video tải lên."
+      },
+      {
+        "question": "Ở bước Thêm chi tiết (Bước 4) trước khi bấm TẢI LÊN, bạn cần điền những thông tin cơ bản nào?",
+        "options": [
+          "Tiêu đề, Mô tả và chọn chế độ Quyền riêng tư phù hợp",
+          "Số điện thoại cá nhân và địa chỉ nhà riêng",
+          "Mật khẩu email",
+          "Không cần nhập tiêu đề"
+        ],
+        "correctIndex": 0,
+        "explanation": "Bước 4 yêu cầu nhập Tiêu đề, Mô tả rõ ràng và chọn Quyền riêng tư (Công khai, Không công khai hoặc Riêng tư)."
+      },
+      {
+        "question": "Lưu ý pháp lý nào hiển thị ngay phía trên màn hình Thêm chi tiết khi tải video lên YouTube?",
+        "options": [
+          "Tuân thủ Đạo luật bảo vệ quyền riêng tư của trẻ em trên mạng (COPPA)",
+          "Bắt buộc bật quảng cáo ngay lập tức",
+          "Không được đặt tiêu đề tiếng Việt",
+          "Chỉ tải được video dài trên 2 tiếng"
+        ],
+        "correctIndex": 0,
+        "explanation": "Màn hình Bước 4 hiển thị thông báo yêu cầu người đăng xác nhận tuân thủ quy định bảo vệ quyền riêng tư trẻ em (COPPA)."
       }
     ]
   }

@@ -512,6 +512,9 @@ export function Translation() {
       </div>
 
       {notice && <p role="status">{notice}</p>}
+      <p className="muted" style={{ fontSize: '.82rem', marginTop: '.5rem' }}>
+        <strong>Lưu ý độ chính xác & quyền riêng tư:</strong> Bản dịch tự động có thể chưa hoàn toàn chính xác với mọi ngữ cảnh (hệ thống đã tích hợp bộ bảo vệ tên riêng địa danh Lạng Sơn). Quá trình nhận diện chữ từ ảnh (OCR) và đọc tệp PDF/DOCX/TXT được thực hiện hoàn toàn trên trình duyệt của bạn — tệp gốc không tải lên máy chủ; vui lòng kiểm tra và xóa thông tin cá nhân nhạy cảm trước khi bấm Dịch.
+      </p>
     </section>
   );
 }

@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { categories, guideCategories, languages, matches, phrases, route, security, writingLesson } from './content';
 import type { Category } from './content';
 import { useContent } from './contentStore';
-import type { ExploreRecord } from './contentStore';
+import type { ExploreRecord, LessonQuizQuestion, LessonRecord } from './contentStore';
 import { ItemReviews, ReviewSummaryBadge, useReviewSummaries } from './reviews';
 import type { ReviewSummary } from './reviews';
 import { Translation } from './translation';
@@ -254,6 +254,21 @@ export function Digital({ params }: { params: URLSearchParams }) {
 
             <p className="text-sm text-slate-600 leading-relaxed m-0">{filtered[0].desc}</p>
 
+            {/* Mục tiêu bài học (H04) */}
+            {'objectives' in filtered[0] && Array.isArray(filtered[0].objectives) && filtered[0].objectives.length > 0 && (
+              <div className="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <h3 className="font-display font-extrabold text-[#157A4B] text-sm m-0 flex items-center gap-2">
+                  <i className="fa-solid fa-bullseye" aria-hidden="true"></i>
+                  Mục tiêu bài học
+                </h3>
+                <ul className="space-y-1.5 m-0 pl-5 text-xs sm:text-sm text-slate-700">
+                  {filtered[0].objectives.map((obj: string) => (
+                    <li key={obj}>{obj}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Điều hướng nhanh từng bước */}
             <div className="flex flex-wrap gap-2">
               <button
@@ -350,6 +365,9 @@ export function Digital({ params }: { params: URLSearchParams }) {
                 );
               })}
             </div>
+
+            {/* Bài tập thực hành & Câu hỏi kiểm tra cuối bài (H04) */}
+            <LessonCompletionSection lesson={filtered[0] as LessonRecord} />
           </article>
         ) : (
           <div className="space-y-3">
@@ -447,6 +465,171 @@ export function Digital({ params }: { params: URLSearchParams }) {
             />
           </div>
         </div>
+      )}
+    </div>
+  );
+}
+
+const LESSON_PROGRESS_KEY = 'ls_lesson_completion_v1';
+
+function readLessonProgress(): Record<string, { score: number; total: number; completedAt: string }> {
+  try {
+    const raw = localStorage.getItem(LESSON_PROGRESS_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, { score: number; total: number; completedAt: string }>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function LessonCompletionSection({ lesson }: { lesson: LessonRecord }) {
+  const quiz: LessonQuizQuestion[] = Array.isArray(lesson.quiz) ? lesson.quiz : [];
+  const practice = typeof lesson.practice === 'string' ? lesson.practice : '';
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [savedRecord, setSavedRecord] = useState<{ score: number; total: number; completedAt: string } | null>(() => {
+    const map = readLessonProgress();
+    return map[lesson.id] ?? null;
+  });
+
+  useEffect(() => {
+    setAnswers({});
+    setSubmitted(false);
+    const map = readLessonProgress();
+    setSavedRecord(map[lesson.id] ?? null);
+  }, [lesson.id]);
+
+  if (!practice && quiz.length === 0) return null;
+
+  const answeredCount = Object.keys(answers).length;
+  const correctCount = quiz.reduce((acc, q, idx) => acc + (answers[idx] === q.correctIndex ? 1 : 0), 0);
+
+  function submitQuiz() {
+    setSubmitted(true);
+    if (quiz.length > 0 && correctCount === quiz.length) {
+      const next = readLessonProgress();
+      const rec = { score: correctCount, total: quiz.length, completedAt: new Date().toISOString() };
+      next[lesson.id] = rec;
+      try {
+        localStorage.setItem(LESSON_PROGRESS_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage errors in private browsing
+      }
+      setSavedRecord(rec);
+    }
+  }
+
+  return (
+    <div className="space-y-4 pt-2 border-t border-emerald-100">
+      {practice && (
+        <section className="rounded-2xl p-4 sm:p-5 bg-amber-50/70 border border-amber-200 space-y-1.5">
+          <h3 className="font-display font-extrabold text-amber-900 text-sm sm:text-base m-0 flex items-center gap-2">
+            <i className="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            Bài tập thực hành
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed m-0">{practice}</p>
+        </section>
+      )}
+
+      {quiz.length > 0 && (
+        <section className="rounded-2xl p-4 sm:p-5 bg-white border border-emerald-200 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-base m-0 flex items-center gap-2">
+              <i className="fa-solid fa-circle-question text-[#157A4B]" aria-hidden="true"></i>
+              Câu hỏi kiểm tra cuối bài ({quiz.length} câu)
+            </h3>
+            {savedRecord ? (
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#157A4B] text-xs font-extrabold">
+                <i className="fa-solid fa-circle-check mr-1" aria-hidden="true"></i>
+                Đã hoàn thành ({savedRecord.score}/{savedRecord.total})
+              </span>
+            ) : (
+              <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                Chưa hoàn thành
+              </span>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            {quiz.map((q, qIdx) => {
+              const picked = answers[qIdx];
+              const isCorrect = picked === q.correctIndex;
+              return (
+                <div key={q.question} className="rounded-xl p-3.5 bg-[#F8FCF9] border border-emerald-100 space-y-2.5">
+                  <p className="font-bold text-slate-800 text-xs sm:text-sm m-0">
+                    Câu {qIdx + 1}: {q.question}
+                  </p>
+                  <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label={`Câu ${qIdx + 1}`}>
+                    {q.options.map((opt, oIdx) => {
+                      const selected = picked === oIdx;
+                      let cls = 'bg-white hover:bg-emerald-50 border-slate-200 text-slate-700';
+                      if (submitted) {
+                        if (oIdx === q.correctIndex) cls = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold';
+                        else if (selected) cls = 'bg-rose-100 border-rose-400 text-rose-900';
+                      } else if (selected) {
+                        cls = 'bg-emerald-50 border-[#157A4B] text-[#157A4B] font-bold';
+                      }
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={submitted}
+                          aria-pressed={selected}
+                          onClick={() => setAnswers((prev) => ({ ...prev, [qIdx]: oIdx }))}
+                          className={`text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {submitted && (
+                    <p
+                      role="status"
+                      className={`text-xs rounded-lg p-2.5 m-0 ${
+                        isCorrect ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
+                      }`}
+                    >
+                      <strong>{isCorrect ? '✅ Chính xác: ' : '❌ Chưa đúng: '}</strong>
+                      {q.explanation || `Đáp án đúng là: ${q.options[q.correctIndex]}.`}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {!submitted ? (
+              <button
+                type="button"
+                disabled={answeredCount < quiz.length}
+                onClick={submitQuiz}
+                className="px-5 py-2.5 rounded-xl bg-[#157A4B] hover:bg-[#0F5C38] disabled:opacity-50 text-white text-xs sm:text-sm font-bold transition"
+              >
+                Kiểm tra đáp án ({answeredCount}/{quiz.length})
+              </button>
+            ) : (
+              <div className="flex flex-wrap items-center gap-3 w-full justify-between">
+                <p role="status" className="text-xs sm:text-sm font-bold text-slate-800 m-0">
+                  Kết quả: <span className="text-[#157A4B]">{correctCount}/{quiz.length}</span> câu đúng
+                  {correctCount === quiz.length
+                    ? ' — Chúc mừng, bạn đã hoàn thành bài học này!'
+                    : ' — Hãy xem lại giải thích và thử làm lại để đạt 100%.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnswers({});
+                    setSubmitted(false);
+                  }}
+                  className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 text-xs font-bold transition"
+                >
+                  <i className="fa-solid fa-rotate-right mr-1" aria-hidden="true"></i>Làm lại
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
       )}
     </div>
   );
@@ -1535,13 +1718,192 @@ function CultureQuiz() {
   );
 }
 
+function FolkGamesHub() {
+  const MAX_THROWS = 8;
+  const [power, setPower] = useState(50);
+  const [running, setRunning] = useState(true);
+  const [throwsLeft, setThrowsLeft] = useState(MAX_THROWS);
+  const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState<number>(() => {
+    try {
+      return Number(localStorage.getItem('ls_nemcon_best_v1') || '0') || 0;
+    } catch {
+      return 0;
+    }
+  });
+  const [lastResult, setLastResult] = useState<string>('Chạm nút "Ném quả còn" đúng khi thanh lực đi qua vùng xanh (42%–58%) để ghi điểm tối đa!');
+
+  useEffect(() => {
+    if (!running || throwsLeft <= 0) return;
+    let dir = 1;
+    let val = 50;
+    const timer = window.setInterval(() => {
+      val += dir * 4;
+      if (val >= 100) {
+        val = 100;
+        dir = -1;
+      } else if (val <= 0) {
+        val = 0;
+        dir = 1;
+      }
+      setPower(val);
+    }, 35);
+    return () => window.clearInterval(timer);
+  }, [running, throwsLeft]);
+
+  function handleThrow() {
+    if (throwsLeft <= 0) return;
+    const dist = Math.abs(power - 50);
+    let pts = 0;
+    let msg = '';
+    if (dist <= 6) {
+      pts = 20;
+      msg = '🎯 Xuyên hồng tâm! +20 điểm';
+    } else if (dist <= 15) {
+      pts = 10;
+      msg = '✨ Chạm vành vòng còn! +10 điểm';
+    } else {
+      pts = 0;
+      msg = '💨 Quả còn bay lệch vòng — thử căn nhịp lại nhé!';
+    }
+    const nextScore = score + pts;
+    const nextLeft = throwsLeft - 1;
+    setScore(nextScore);
+    setThrowsLeft(nextLeft);
+    setLastResult(msg);
+    if (nextLeft === 0) {
+      setRunning(false);
+      if (nextScore > bestScore) {
+        setBestScore(nextScore);
+        try {
+          localStorage.setItem('ls_nemcon_best_v1', String(nextScore));
+        } catch {
+          // Ignore storage error
+        }
+      }
+    }
+  }
+
+  function resetGame() {
+    setScore(0);
+    setThrowsLeft(MAX_THROWS);
+    setRunning(true);
+    setLastResult('Bắt đầu lượt mới! Chạm "Ném quả còn" đúng nhịp vùng xanh ở giữa.');
+  }
+
+  const folkCatalog = [
+    {
+      name: 'Ném còn',
+      emoji: '🎯',
+      summary: 'Trò chơi dân gian quen thuộc trong lễ hội Lồng Tồng đầu xuân vùng đồng bào Tày, Nùng.',
+      status: 'Động cơ thử nghiệm tương tác sẵn sàng • Luật chơi truyền thống chi tiết đang chờ nhóm xác minh nguồn',
+    },
+    {
+      name: 'Lày cỏ',
+      emoji: '✋',
+      summary: 'Trò chơi dân gian giao lưu cộng đồng truyền thống của đồng bào Xứ Lạng.',
+      status: 'Chờ nhóm học sinh (Như, Tú, Hà Anh) xác minh luật chơi và tư liệu văn hóa trước khi xuất bản',
+    },
+    {
+      name: 'Đánh yến',
+      emoji: '🪶',
+      summary: 'Trò chơi vận động dân gian dịp lễ hội xuân của thanh thiếu niên Lạng Sơn.',
+      status: 'Chờ nhóm học sinh (Như, Tú, Hà Anh) xác minh luật chơi và tư liệu văn hóa trước khi xuất bản',
+    },
+  ];
+
+  return (
+    <div className="space-y-5">
+      <section className="bg-white rounded-3xl p-4 sm:p-6 border border-amber-200 shadow-sm space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold mb-1">
+              ĐỘNG CƠ TRÒ CHƠI DÂN GIAN • TỐI ƯU MOBILE
+            </span>
+            <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
+              🎯 Thử tài Ném Còn (Mô phỏng căn nhịp)
+            </h2>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#157A4B] text-xs font-extrabold">
+              Điểm: {score}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+              Kỷ lục: {bestScore}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+              Còn {throwsLeft}/{MAX_THROWS} lượt
+            </span>
+          </div>
+        </div>
+
+        <div className="rounded-2xl p-4 bg-gradient-to-b from-sky-50 to-emerald-50 border border-emerald-100 space-y-3">
+          <div className="relative h-8 rounded-full bg-slate-200 overflow-hidden border border-slate-300" aria-label="Thanh căn nhịp ném còn">
+            <div className="absolute inset-y-0 left-[35%] w-[30%] bg-amber-200/80" />
+            <div className="absolute inset-y-0 left-[44%] w-[12%] bg-emerald-500/85" />
+            <div
+              className="absolute top-0 bottom-0 w-2.5 -ml-1.5 rounded-full bg-rose-600 shadow"
+              style={{ left: `${power}%` }}
+            />
+          </div>
+          <p role="status" className="text-xs sm:text-sm font-bold text-slate-700 text-center m-0">
+            {lastResult}
+          </p>
+          <div className="flex justify-center gap-3">
+            {throwsLeft > 0 ? (
+              <button
+                type="button"
+                onClick={handleThrow}
+                className="px-6 py-3 rounded-2xl bg-[#157A4B] hover:bg-[#0F5C38] active:scale-95 text-white font-extrabold text-sm shadow transition"
+              >
+                🎯 Ném quả còn!
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={resetGame}
+                className="px-6 py-3 rounded-2xl bg-[#157A4B] hover:bg-[#0F5C38] text-white font-extrabold text-sm shadow transition"
+              >
+                <i className="fa-solid fa-rotate-right mr-1.5" aria-hidden="true"></i>Chơi lượt mới ({score} điểm)
+              </button>
+            )}
+          </div>
+        </div>
+
+        <p className="text-xs text-slate-500 m-0">
+          <i className="fa-solid fa-circle-info mr-1 text-amber-600" aria-hidden="true"></i>
+          Đây là động cơ trò chơi tương tác và cơ chế tính điểm. Luật chơi dân gian chi tiết và tư liệu văn hóa của Lày cỏ, Đánh yến, Ném còn chỉ được xuất bản sau khi nhóm học sinh xác minh nguồn đáng tin cậy (không tự bịa luật chơi).
+        </p>
+      </section>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        {folkCatalog.map((item) => (
+          <article key={item.name} className="bg-white rounded-2xl p-4 border border-emerald-100 shadow-sm space-y-2">
+            <div className="flex items-center gap-2.5">
+              <span className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                {item.emoji}
+              </span>
+              <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-base m-0">{item.name}</h3>
+            </div>
+            <p className="text-xs text-slate-600 leading-relaxed m-0">{item.summary}</p>
+            <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2 m-0">
+              {item.status}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Games() {
-  const [game, setGame] = useState<'flashcard' | 'places' | 'costume' | 'culture'>('flashcard');
+  const [game, setGame] = useState<'flashcard' | 'places' | 'costume' | 'culture' | 'folk'>('flashcard');
   const gameCards: Array<{ id: typeof game; emoji: string; title: string; desc: string; tint: string }> = [
     { id: 'flashcard', emoji: '🗂️', title: 'Flashcard 3D', desc: 'Lật thẻ tiếng Tày, Nùng, Dao', tint: 'from-[#E8F6EF] to-[#D1FAE5]' },
     { id: 'places', emoji: '🏞️', title: 'Đoán Địa Danh', desc: 'Nhìn ảnh đoán thắng cảnh', tint: 'from-[#E5F0FF] to-[#DBEAFE]' },
     { id: 'culture', emoji: '🏆', title: 'Đố Vui Văn Hóa', desc: 'Lịch sử, lễ hội & ẩm thực', tint: 'from-[#FEF3C7] to-[#FDE68A]' },
     { id: 'costume', emoji: '👘', title: 'Đoán Trang Phục', desc: 'Bản sắc Tày, Nùng, Dao', tint: 'from-[#FCE7F3] to-[#FBCFE8]' },
+    { id: 'folk', emoji: '🎯', title: 'Trò Chơi Dân Gian', desc: 'Ném còn, Lày cỏ & Đánh yến', tint: 'from-[#FFEDD5] to-[#FED7AA]' },
   ];
 
   function pickGame(id: typeof game) {
@@ -1567,8 +1929,8 @@ export function Games() {
         </p>
       </div>
 
-      {/* 2x2 Grid trên Mobile, 4 cột trên Desktop */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" role="group" aria-label="Chọn trò chơi">
+      {/* 2 cột trên Mobile, 5 cột trên Desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" role="group" aria-label="Chọn trò chơi">
         {gameCards.map((c) => {
           const active = game === c.id;
           return (
@@ -1598,6 +1960,7 @@ export function Games() {
         {game === 'places' && <PhotoQuiz key="places" mode="places" />}
         {game === 'costume' && <PhotoQuiz key="costume" mode="costume" />}
         {game === 'culture' && <CultureQuiz />}
+        {game === 'folk' && <FolkGamesHub />}
       </div>
     </div>
   );

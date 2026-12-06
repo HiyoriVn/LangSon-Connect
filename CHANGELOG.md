@@ -1,5 +1,13 @@
 # Lịch sử thay đổi
 
+## v1.2.0-final-completion — 06/12/2026 (nhánh `feat/final-integration`)
+
+- **Hoàn thiện bài học Kỹ năng số (`H04` → Đầy đủ)**: bổ sung mục tiêu bài học, bài tập thực hành, **21 câu hỏi kiểm tra cuối bài kèm giải thích đáp án** (3 câu/ứng dụng × 7 ứng dụng), trạng thái hoàn thành thực tế và quản lý câu hỏi qua CMS (`src/data/guides.json`, `src/pages.tsx`, `src/admin.tsx`, `functions/api/admin/content/lessons.ts`, `migrations/0011_lesson_quiz_and_verification.sql`).
+- **Nâng cấp chất lượng dịch Workers AI**: bổ sung bộ **Glossary bảo vệ tên riêng địa danh & văn hóa Lạng Sơn** (từ 54 mục Khám phá) kèm cơ chế kiểm tra & fallback an toàn khi dịch `@cf/meta/m2m100-1.2b` (đã kiểm chứng thực tế trên cả 9 ngôn ngữ: `0` rò placeholder, giữ đúng `Lạng Sơn`, `Đỉnh Mẫu Sơn`, `Động Tam Thanh`, `Ải Chi Lăng`, `Phố đi bộ Kỳ Lừa`) và hiển thị lưu ý độ chính xác & quyền riêng tư OCR/tài liệu.
+- **Động cơ Trò chơi dân gian (`G01`)**: tích hợp tab thứ 5 **Trò Chơi Dân Gian** vào `#/games` với trò chơi căn nhịp **Ném còn** tối ưu mobile & cơ chế tính điểm + 3 thẻ Lày cỏ/Đánh yến/Ném còn ghi rõ trạng thái chờ nhóm xác minh luật chơi.
+- **Quy trình xác minh nội dung (4 trạng thái)**: bổ sung `verification_status` (`pending_verification` mặc định cho toàn bộ 54 mục Khám phá, `verified` bắt buộc `verified_source`), bộ lọc xác minh trong `#/admin` và [docs/CONTENT_VERIFICATION_CHECKLIST.md](docs/CONTENT_VERIFICATION_CHECKLIST.md) cho Như, Tú, Hà Anh.
+- **Đánh giá Trợ lý 11 hạng mục & Kiểm thử**: bổ sung `tests/phase10-final-completion.test.mjs`, nâng tổng kiểm thử tích hợp lên **65/65 kịch bản đạt (`9/9` suite)** và nâng tổng yêu cầu đạt đầy đủ lên **17/27**.
+
 ## v1.1.0-workers-ai — 06/12/2026 (nhánh `feat/final-integration`)
 
 - Cấu hình binding **Cloudflare Workers AI** (`[env.preview.ai] binding = "AI"`) cho môi trường Preview trên gói Workers Free (không bật billing, không bật Production).

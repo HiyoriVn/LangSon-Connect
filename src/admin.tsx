@@ -66,6 +66,9 @@ export function AdminDashboardPage() {
   const [exGallery, setExGallery] = useState('');
   const [exSource, setExSource] = useState('');
   const [exStatus, setExStatus] = useState<'published' | 'draft'>('published');
+  const [exVerification, setExVerification] = useState<'pending_verification' | 'verified'>('pending_verification');
+  const [exVerifiedSource, setExVerifiedSource] = useState('');
+  const [exListFilter, setExListFilter] = useState<'all' | 'published' | 'draft' | 'pending_verification' | 'verified'>('all');
 
   // CMS Lessons
   const [lessons, setLessons] = useState<Array<Record<string, unknown>>>([]);
@@ -74,6 +77,9 @@ export function AdminDashboardPage() {
   const [lesCat, setLesCat] = useState('video');
   const [lesName, setLesName] = useState('');
   const [lesDesc, setLesDesc] = useState('');
+  const [lesObjectives, setLesObjectives] = useState('');
+  const [lesPractice, setLesPractice] = useState('');
+  const [lesQuizJson, setLesQuizJson] = useState('');
 
   // CMS Dictionary
   const [words, setWords] = useState<Array<Record<string, unknown>>>([]);
@@ -327,6 +333,8 @@ export function AdminDashboardPage() {
           .filter(Boolean),
         source: exSource.trim(),
         status: exStatus,
+        verificationStatus: exVerification,
+        verifiedSource: exVerifiedSource.trim(),
       }),
     });
     const data = await res.json().catch(() => null);
@@ -341,6 +349,8 @@ export function AdminDashboardPage() {
       setExGallery('');
       setExSource('');
       setExStatus('published');
+      setExVerification('pending_verification');
+      setExVerifiedSource('');
       setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật mục khám phá.' : 'Đã thêm mục khám phá mới vào D1.' });
       await Promise.all([loadExplore(), refreshContent()]);
     } else {
@@ -364,6 +374,22 @@ export function AdminDashboardPage() {
     event.preventDefault();
     setNotice(null);
     const isEdit = Boolean(editingLessonId);
+    let parsedQuiz: unknown = undefined;
+    if (lesQuizJson.trim()) {
+      try {
+        const q = JSON.parse(lesQuizJson);
+        if (!Array.isArray(q)) throw new Error('not array');
+        parsedQuiz = q;
+      } catch {
+        setNotice({ kind: 'error', text: 'Danh sách câu hỏi quiz phải là mảng JSON hợp lệ.' });
+        return;
+      }
+    }
+    const objectivesList = lesObjectives
+      .split(/\r?\n/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
     const res = await fetch('/api/admin/content/lessons', {
       method: isEdit ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -373,6 +399,9 @@ export function AdminDashboardPage() {
         cat: lesCat,
         name: lesName.trim(),
         desc: lesDesc.trim(),
+        objectives: objectivesList,
+        practice: lesPractice.trim(),
+        ...(parsedQuiz !== undefined ? { quiz: parsedQuiz } : {}),
         ...(isEdit ? {} : { steps: [] }),
       }),
     });
@@ -382,6 +411,9 @@ export function AdminDashboardPage() {
       setLesId('');
       setLesName('');
       setLesDesc('');
+      setLesObjectives('');
+      setLesPractice('');
+      setLesQuizJson('');
       setNotice({ kind: 'ok', text: isEdit ? 'Đã cập nhật bài học.' : 'Đã thêm bài học kỹ năng số vào D1.' });
       await Promise.all([loadLessons(), refreshContent()]);
     } else {
@@ -885,9 +917,27 @@ export function AdminDashboardPage() {
               <label className="field">
                 <span>Trạng thái xuất bản</span>
                 <select value={exStatus} onChange={e => setExStatus(e.target.value as 'published' | 'draft')}>
-                  <option value="published">Công bố (published)</option>
-                  <option value="draft">Bản nháp chờ xác minh (draft)</option>
+                  <option value="published">Đã xuất bản (published)</option>
+                  <option value="draft">Bản nháp (draft)</option>
                 </select>
+              </label>
+              <label className="field">
+                <span>Trạng thái xác minh nội dung</span>
+                <select
+                  value={exVerification}
+                  onChange={e => setExVerification(e.target.value as 'pending_verification' | 'verified')}
+                >
+                  <option value="pending_verification">Chờ xác minh (pending_verification)</option>
+                  <option value="verified">Đã xác minh (verified — yêu cầu nguồn tham khảo)</option>
+                </select>
+              </label>
+              <label className="field">
+                <span>Nguồn tham khảo xác minh (bắt buộc khi đánh dấu Đã xác minh)</span>
+                <input
+                  value={exVerifiedSource}
+                  onChange={e => setExVerifiedSource(e.target.value)}
+                  placeholder="VD: Cổng TTĐT tỉnh Lạng Sơn / Hồ sơ di tích..."
+                />
               </label>
               <label className="field">
                 <span>Tóm tắt</span>
@@ -909,6 +959,8 @@ export function AdminDashboardPage() {
                       setExGallery('');
                       setExSource('');
                       setExStatus('published');
+                      setExVerification('pending_verification');
+                      setExVerifiedSource('');
                     }}
                   >
                     Hủy sửa
@@ -919,12 +971,36 @@ export function AdminDashboardPage() {
           </article>
           <article className="body">
             <h2>Danh sách nội dung Khám phá trong D1 ({exploreItems.length})</h2>
-            {exploreItems.map(item => (
+            <div className="tabs" style={{ marginBottom: '.75rem' }}>
+              {(
+                [
+                  ['all', 'Tất cả'],
+                  ['published', 'Đã xuất bản'],
+                  ['draft', 'Bản nháp'],
+                  ['pending_verification', 'Chờ xác minh'],
+                  ['verified', 'Đã xác minh'],
+                ] as const
+              ).map(([key, label]) => (
+                <button key={key} type="button" aria-pressed={exListFilter === key} onClick={() => setExListFilter(key)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            {exploreItems
+              .filter(item => {
+                if (exListFilter === 'published' || exListFilter === 'draft') return item.status === exListFilter;
+                if (exListFilter === 'pending_verification' || exListFilter === 'verified') {
+                  return (item.verificationStatus ?? 'pending_verification') === exListFilter;
+                }
+                return true;
+              })
+              .map(item => (
               <div key={String(item.id)} className="admin-row">
                 <div>
                   <strong>{String(item.title)}</strong>{' '}
                   <small className="muted">
-                    ({String(item.category)} · {String(item.id)})
+                    ({String(item.category)} · {String(item.status)} ·{' '}
+                    {item.verificationStatus === 'verified' ? 'Đã xác minh' : 'Chờ xác minh'})
                   </small>
                 </div>
                 <div className="tabs">
@@ -942,6 +1018,8 @@ export function AdminDashboardPage() {
                       setExGallery(Array.isArray(item.gallery) ? item.gallery.join('\n') : '');
                       setExSource(String(item.source ?? ''));
                       setExStatus(item.status === 'draft' ? 'draft' : 'published');
+                      setExVerification(item.verificationStatus === 'verified' ? 'verified' : 'pending_verification');
+                      setExVerifiedSource(String(item.verifiedSource ?? ''));
                     }}
                   >
                     Sửa
@@ -987,6 +1065,18 @@ export function AdminDashboardPage() {
                 <span>Mô tả</span>
                 <textarea rows={2} value={lesDesc} onChange={e => setLesDesc(e.target.value)} />
               </label>
+              <label className="field">
+                <span>Mục tiêu bài học (mỗi dòng 1 mục tiêu)</span>
+                <textarea rows={3} value={lesObjectives} onChange={e => setLesObjectives(e.target.value)} />
+              </label>
+              <label className="field">
+                <span>Bài tập thực hành</span>
+                <textarea rows={2} value={lesPractice} onChange={e => setLesPractice(e.target.value)} />
+              </label>
+              <label className="field">
+                <span>Câu hỏi kiểm tra cuối bài (JSON: [&#123;question, options, correctIndex, explanation&#125;])</span>
+                <textarea rows={5} value={lesQuizJson} onChange={e => setLesQuizJson(e.target.value)} />
+              </label>
               <div className="tabs">
                 <button type="submit">{editingLessonId ? 'Lưu cập nhật' : 'Thêm bài học'}</button>
                 {editingLessonId && (
@@ -997,6 +1087,9 @@ export function AdminDashboardPage() {
                       setLesId('');
                       setLesName('');
                       setLesDesc('');
+                      setLesObjectives('');
+                      setLesPractice('');
+                      setLesQuizJson('');
                     }}
                   >
                     Hủy sửa
@@ -1012,7 +1105,7 @@ export function AdminDashboardPage() {
                 <div>
                   <strong>{String(l.name)}</strong>{' '}
                   <small className="muted">
-                    ({String(l.cat)} · {String(l.id)})
+                    ({String(l.cat)} · {Array.isArray(l.quiz) ? `${l.quiz.length} câu quiz` : '0 quiz'})
                   </small>
                 </div>
                 <div className="tabs">
@@ -1024,6 +1117,9 @@ export function AdminDashboardPage() {
                       setLesCat(String(l.cat));
                       setLesName(String(l.name ?? ''));
                       setLesDesc(String(l.desc ?? ''));
+                      setLesObjectives(Array.isArray(l.objectives) ? l.objectives.join('\n') : '');
+                      setLesPractice(String(l.practice ?? ''));
+                      setLesQuizJson(Array.isArray(l.quiz) && l.quiz.length > 0 ? JSON.stringify(l.quiz, null, 2) : '');
                     }}
                   >
                     Sửa

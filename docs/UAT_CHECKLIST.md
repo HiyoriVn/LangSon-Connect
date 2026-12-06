@@ -12,7 +12,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| **H01** | Hướng dẫn 7 ứng dụng (CapCut, Canva, Gemini, ChatGPT, TikTok, Facebook, YouTube) | Vào `#/digital`, kiểm tra 7 thẻ ứng dụng có logo rõ nét; mở từng ứng dụng (VD: `#/digital?item=capcut`, `#/digital?item=tiktok`) và xem từng bước | Đủ 7 công cụ, hiển thị 7 logo + **47 ảnh minh họa duy nhất (40 bước tuần tự)** kèm Lightbox phóng to, không vỡ ảnh | `[ ]` | |
+| **H01** | Hướng dẫn 7 ứng dụng (CapCut, Canva, Gemini, ChatGPT, TikTok, Facebook, YouTube) | Vào `#/digital`, mở từng ứng dụng (VD: `#/digital?item=capcut`) và hoàn thành 3 câu hỏi kiểm tra cuối bài | Đủ 7 công cụ, 7 logo, **47 ảnh minh họa (40 bước)**, mục tiêu bài học, bài tập thực hành, 3 câu hỏi kiểm tra kèm giải thích và badge **Đã hoàn thành** | `[ ]` | Đã hoàn thiện H04 |
 | **H02** | Nâng cao năng lực số & an toàn mạng | Vào `#/digital`, mở phần **Cẩm nang An toàn số** (tránh lừa đảo, bảo mật 2 lớp, ứng xử văn minh) | Hiển thị đầy đủ nội dung an toàn số, dễ đọc trên cả desktop và mobile | `[ ]` | |
 | **H03** | Trò chơi ôn luyện tương tác (Trắc nghiệm, Ghép cặp, Lật thẻ) | Vào `#/games`, chơi thử Quiz văn hóa/ngôn ngữ, ghép cặp từ vựng Tày–Nùng–Dao, lật thẻ ghi nhớ | Chấm điểm chính xác, có phản hồi đúng/sai ngay, chạy mượt không cần đăng nhập | `[ ]` | |
 | **H04** | Trợ lý Xứ Lạng (hỏi đáp & gợi ý lịch trình) | Mở nút **Trợ lý Xứ Lạng**, hỏi `"Gợi ý lịch trình 1 ngày ở Lạng Sơn"` và `"Phở chua là gì?"` | Trả lời dựa trên dữ liệu đã công bố trong D1 kèm trích dẫn nguồn, không bịa đặt | `[ ]` | |
@@ -61,7 +61,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| **G01** | Kho trò chơi văn hóa & dân gian | Vào `#/games`, kiểm tra danh sách trò chơi tương tác hiện có | Chơi được 3 trò chơi tương tác (Quiz, Ghép cặp, Lật thẻ); phần luật chơi dân gian (Lày cỏ, Đánh yến, Ném còn) cần nhóm duyệt nội dung bổ sung | `[ ]` | Bổ sung luật chơi dân gian |
+| **G01** | Kho trò chơi văn hóa & dân gian | Vào `#/games`, chơi thử Flashcard, Đoán địa danh, Đố vui văn hóa, Đoán trang phục và tab **Trò Chơi Dân Gian** (thử tài Ném còn) | Cả 5 phân hệ chạy mượt trên mobile & desktop; 3 thẻ Lày cỏ/Đánh yến/Ném còn hiển thị rõ trạng thái chờ nhóm xác minh luật chơi (xem [CONTENT_VERIFICATION_CHECKLIST.md](CONTENT_VERIFICATION_CHECKLIST.md)) | `[ ]` | Chờ xác minh luật chơi dân gian |
 
 ---
 

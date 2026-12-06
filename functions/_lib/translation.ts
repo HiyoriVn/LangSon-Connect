@@ -24,6 +24,121 @@ export const DEFAULT_WORKERS_AI_TRANSLATION_MODEL = '@cf/meta/m2m100-1.2b';
 export const DEFAULT_WORKERS_AI_DAILY_NEURON_LIMIT = 4_000; // 40% of Workers Free 10,000 Neurons/day
 const WORKERS_AI_CHUNK_MAX_CHARS = 420;
 
+/**
+ * Proper-noun glossary built from the 54 Explore items to prevent M2M100-1.2B
+ * from literally translating local place/cultural names (e.g. "Lạng Sơn" -> "paint", "Mẫu Sơn" -> "monastery").
+ * Ordered longest-first to avoid partial sub-matches.
+ */
+export const LANG_SON_GLOSSARY: readonly string[] = [
+  'Cửa khẩu Quốc tế Hữu Nghị',
+  'Thung lũng Bắc Sơn',
+  'Đền Mẫu Đồng Đăng',
+  'Phố đi bộ Kỳ Lừa',
+  'Động Tam Thanh',
+  'Chùa Tam Thanh',
+  'Thành Nhà Mạc',
+  'Đỉnh Mẫu Sơn',
+  'Đỉnh Nà Lay',
+  'Ải Chi Lăng',
+  'Đền Kỳ Cùng',
+  'Thác Đăng Mò',
+  'Ga Đồng Đăng',
+  'Bánh coóng phù',
+  'Bánh áp chao',
+  'Bánh ngải',
+  'Đoàn Thành',
+  'Chùa Thành',
+  'Chùa Tiên',
+  'Giếng Tiên',
+  'Nàng Tô Thị',
+  'Núi Tô Thị',
+  'Quỳnh Sơn',
+  'Lạng Sơn',
+  'Mẫu Sơn',
+  'Chi Lăng',
+  'Bắc Sơn',
+  'Tam Thanh',
+  'Nhị Thanh',
+  'Đồng Đăng',
+  'Hữu Nghị',
+  'Kỳ Lừa',
+  'Kỳ Cùng',
+  'Đăng Mò',
+  'Nà Lay',
+  'Xứ Lạng',
+  'Bảo Lâm',
+  'Mai Pha',
+  'Thất Khê',
+  'Bình Gia',
+  'Lộc Bình',
+  'Cao Lộc',
+  'Tràng Định',
+  'Hữu Lũng',
+  'Văn Lãng',
+  'Bắc Lệ',
+  'Bắc Nga',
+  'Bủng Kham',
+  'Phài Lừa',
+  'Ná Nhèm',
+  'Lồng Tồng',
+  'Tả Phủ',
+  'Khâu nhục',
+  'Phở chua',
+  'Hát Then',
+  'Đàn Tính',
+] as const;
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+export function protectGlossaryTerms(text: string): {
+  protectedText: string;
+  replacements: Array<{ token: string; original: string }>;
+} {
+  let result = text;
+  const replacements: Array<{ token: string; original: string }> = [];
+  let seed = 79101;
+
+  for (const term of LANG_SON_GLOSSARY) {
+    const regex = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegex(term)}(?![\\p{L}\\p{N}])`, 'giu');
+    if (!regex.test(result)) continue;
+    regex.lastIndex = 0;
+    result = result.replace(regex, match => {
+      while (result.includes(String(seed))) seed += 1;
+      const token = String(seed++);
+      replacements.push({ token, original: match });
+      return token;
+    });
+  }
+
+  return { protectedText: result, replacements };
+}
+
+export function restoreGlossaryTerms(
+  translated: string,
+  replacements: Array<{ token: string; original: string }>,
+): { text: string; allRestored: boolean } {
+  if (replacements.length === 0) return { text: translated, allRestored: true };
+  let out = translated;
+  let allRestored = true;
+
+  for (const { token, original } of replacements) {
+    if (!out.includes(token)) {
+      allRestored = false;
+      continue;
+    }
+    out = out.split(token).join(original);
+  }
+
+  // Ensure no leftover sentinel tokens remain
+  if (replacements.some(r => out.includes(r.token))) {
+    allRestored = false;
+  }
+
+  return { text: out, allRestored };
+}
+
 export type TranslationProviderName = 'unconfigured' | 'workers-ai' | 'google-cloud-v2' | 'libretranslate';
 
 export interface TranslationConfigInfo {
@@ -224,33 +339,51 @@ export async function translateWithProvider(
       };
 
       for (const chunk of chunks) {
-        let raw: unknown;
-        try {
-          raw = await runWithTimeout(
-            env.AI.run(model, {
-              text: chunk,
-              source_lang: input.source,
-              target_lang: input.target,
-            }),
-            15_000,
-          );
-        } catch (aiErr) {
-          if (aiErr instanceof ProviderError) throw aiErr;
-          const msg = aiErr instanceof Error ? aiErr.message.toLowerCase() : String(aiErr).toLowerCase();
-          if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('neurons')) {
-            throw new ProviderError(
-              429,
-              'WORKERS_AI_QUOTA_EXCEEDED',
-              'Cloudflare Workers AI đã chạm hạn mức miễn phí trong ngày (10.000 Neurons). Hệ thống không tự chuyển sang dịch vụ trả phí — vui lòng thử lại vào ngày mai.',
-            );
-          }
-          throw new ProviderError(503, 'UPSTREAM_ERROR', 'Dịch vụ Cloudflare Workers AI tạm thời gặp lỗi. Vui lòng thử lại sau.');
-        }
+        const useGlossary = input.source === 'vi';
+        const { protectedText, replacements } = useGlossary
+          ? protectGlossaryTerms(chunk)
+          : { protectedText: chunk, replacements: [] };
 
-        const parsed = raw as { translated_text?: string } | null;
-        const piece = typeof parsed?.translated_text === 'string' ? parsed.translated_text.trim() : '';
-        if (!piece) {
-          throw new ProviderError(503, 'UPSTREAM_EMPTY', 'Cloudflare Workers AI không trả về bản dịch hợp lệ.');
+        const invokeChunk = async (payloadText: string): Promise<string> => {
+          let raw: unknown;
+          try {
+            raw = await runWithTimeout(
+              env.AI!.run(model, {
+                text: payloadText,
+                source_lang: input.source,
+                target_lang: input.target,
+              }),
+              15_000,
+            );
+          } catch (aiErr) {
+            if (aiErr instanceof ProviderError) throw aiErr;
+            const msg = aiErr instanceof Error ? aiErr.message.toLowerCase() : String(aiErr).toLowerCase();
+            if (msg.includes('429') || msg.includes('quota') || msg.includes('limit') || msg.includes('neurons')) {
+              throw new ProviderError(
+                429,
+                'WORKERS_AI_QUOTA_EXCEEDED',
+                'Cloudflare Workers AI đã chạm hạn mức miễn phí trong ngày (10.000 Neurons). Hệ thống không tự chuyển sang dịch vụ trả phí — vui lòng thử lại vào ngày mai.',
+              );
+            }
+            throw new ProviderError(503, 'UPSTREAM_ERROR', 'Dịch vụ Cloudflare Workers AI tạm thời gặp lỗi. Vui lòng thử lại sau.');
+          }
+          const parsed = raw as { translated_text?: string } | null;
+          const piece = typeof parsed?.translated_text === 'string' ? parsed.translated_text.trim() : '';
+          if (!piece) {
+            throw new ProviderError(503, 'UPSTREAM_EMPTY', 'Cloudflare Workers AI không trả về bản dịch hợp lệ.');
+          }
+          return piece;
+        };
+
+        let piece = await invokeChunk(protectedText);
+        if (replacements.length > 0) {
+          const restored = restoreGlossaryTerms(piece, replacements);
+          if (restored.allRestored) {
+            piece = restored.text;
+          } else {
+            // Safe fallback: re-translate raw chunk without placeholders so no broken placeholder ever leaks
+            piece = await invokeChunk(chunk);
+          }
         }
         translatedChunks.push(piece);
       }

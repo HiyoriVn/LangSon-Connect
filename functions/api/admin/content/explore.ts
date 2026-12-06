@@ -10,17 +10,34 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   const auth = await requireRole(db, context.request, ['admin', 'editor']);
   if (auth instanceof Response) return auth;
 
-  const category = new URL(context.request.url).searchParams.get('category');
-  const validCat = category && EXPLORE_CATEGORIES.includes(category as (typeof EXPLORE_CATEGORIES)[number]);
+  const url = new URL(context.request.url);
+  const category = url.searchParams.get('category');
+  const statusFilter = url.searchParams.get('status');
+  const verificationFilter = url.searchParams.get('verification');
+
+  const where: string[] = [];
+  const binds: unknown[] = [];
+  if (category && EXPLORE_CATEGORIES.includes(category as (typeof EXPLORE_CATEGORIES)[number])) {
+    where.push('category = ?');
+    binds.push(category);
+  }
+  if (statusFilter === 'published' || statusFilter === 'draft') {
+    where.push('status = ?');
+    binds.push(statusFilter);
+  }
+  if (verificationFilter === 'pending_verification' || verificationFilter === 'verified') {
+    where.push('verification_status = ?');
+    binds.push(verificationFilter);
+  }
 
   const rows = await db
     .prepare(
-      `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, gallery_json, source, area, status, updated_at
+      `SELECT id, category, title, subtitle, summary, meaning, highlights_json, image, gallery_json, source, area, status, verification_status, verified_source, verified_by, verified_at, updated_at
        FROM cms_explore_items
-       ${validCat ? 'WHERE category = ?' : ''}
+       ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
        ORDER BY category ASC, title ASC`,
     )
-    .bind(...(validCat ? [category] : []))
+    .bind(...binds)
     .all<{
       id: string;
       category: string;
@@ -34,6 +51,10 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       source: string;
       area: string;
       status: string;
+      verification_status: string;
+      verified_source: string;
+      verified_by: string | null;
+      verified_at: string | null;
       updated_at: string;
     }>();
 
@@ -43,6 +64,10 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       ...item,
       highlights: safeStringArray(item.highlights_json),
       gallery: safeStringArray(item.gallery_json),
+      verificationStatus: item.verification_status === 'verified' ? 'verified' : 'pending_verification',
+      verifiedSource: item.verified_source ?? '',
+      verifiedBy: item.verified_by ?? null,
+      verifiedAt: item.verified_at ?? null,
     })),
   });
 };
@@ -151,6 +176,10 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
       source: string;
       area: string;
       status: string;
+      verification_status: string;
+      verified_source: string;
+      verified_by: string | null;
+      verified_at: string | null;
     }>();
   if (!existing) return errorResponse(404, 'ITEM_NOT_FOUND', 'Không tìm thấy mục cần sửa.');
 
@@ -183,12 +212,41 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
 
   const nextHighlights = body.highlights !== undefined ? JSON.stringify(normalizeHighlights(body.highlights)) : existing.highlights_json;
   const nextStatus = body.status === 'draft' || body.status === 'published' ? body.status : existing.status;
+
+  let nextVerificationStatus = existing.verification_status === 'verified' ? 'verified' : 'pending_verification';
+  let nextVerifiedSource = existing.verified_source ?? '';
+  let nextVerifiedBy = existing.verified_by ?? null;
+  let nextVerifiedAt = existing.verified_at ?? null;
   const nowIso = new Date().toISOString();
+
+  if (body.verifiedSource !== undefined) {
+    const vsCheck = sanitizeText(body.verifiedSource, 0, 300, 'Nguồn xác minh');
+    if (vsCheck.error) return errorResponse(400, 'INVALID_VERIFIED_SOURCE', vsCheck.error);
+    nextVerifiedSource = vsCheck.value ?? '';
+  }
+  if (body.verificationStatus === 'verified') {
+    const effectiveSource = nextVerifiedSource.trim() || (sourceVal.value ?? '').trim();
+    if (effectiveSource.length < 3) {
+      return errorResponse(
+        400,
+        'VERIFIED_SOURCE_REQUIRED',
+        'Vui lòng nhập nguồn tham khảo xác minh (ít nhất 3 ký tự) trước khi đánh dấu Đã xác minh.',
+      );
+    }
+    nextVerificationStatus = 'verified';
+    nextVerifiedSource = effectiveSource;
+    nextVerifiedBy = auth.user.id;
+    nextVerifiedAt = nowIso;
+  } else if (body.verificationStatus === 'pending_verification') {
+    nextVerificationStatus = 'pending_verification';
+    nextVerifiedBy = null;
+    nextVerifiedAt = null;
+  }
 
   await db
     .prepare(
       `UPDATE cms_explore_items
-       SET title = ?, subtitle = ?, summary = ?, meaning = ?, highlights_json = ?, image = ?, gallery_json = ?, source = ?, area = ?, status = ?, updated_by = ?, updated_at = ?
+       SET title = ?, subtitle = ?, summary = ?, meaning = ?, highlights_json = ?, image = ?, gallery_json = ?, source = ?, area = ?, status = ?, verification_status = ?, verified_source = ?, verified_by = ?, verified_at = ?, updated_by = ?, updated_at = ?
        WHERE id = ?`,
     )
     .bind(
@@ -202,14 +260,21 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
       sourceVal.value ?? '',
       area.value ?? '',
       nextStatus,
+      nextVerificationStatus,
+      nextVerifiedSource,
+      nextVerifiedBy,
+      nextVerifiedAt,
       auth.user.id,
       nowIso,
       id,
     )
     .run();
 
-  await logAudit(db, auth.user.id, 'cms.explore_update', 'explore', id);
-  return json({ ok: true, id });
+  await logAudit(db, auth.user.id, 'cms.explore_update', 'explore', id, {
+    status: nextStatus,
+    verificationStatus: nextVerificationStatus,
+  });
+  return json({ ok: true, id, status: nextStatus, verificationStatus: nextVerificationStatus });
 };
 
 export const onRequestDelete: PagesFunction<Env> = async context => {

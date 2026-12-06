@@ -24,6 +24,8 @@ export interface ExploreRecord {
   gallery?: string[];
   source?: string;
   area?: string;
+  verificationStatus?: 'pending_verification' | 'verified';
+  verifiedSource?: string;
 }
 
 export type ExploreByCategory = Record<Category, ExploreRecord[]>;
@@ -36,6 +38,13 @@ export interface LessonStep {
   mockupItems?: string[];
 }
 
+export interface LessonQuizQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 export interface LessonRecord {
   id: string;
   cat: string;
@@ -44,6 +53,9 @@ export interface LessonRecord {
   name: string;
   desc: string;
   steps: LessonStep[];
+  objectives?: string[];
+  practice?: string;
+  quiz?: LessonQuizQuestion[];
 }
 
 export interface DictionaryRecord {
@@ -238,6 +250,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
             gallery: Array.isArray(item.gallery) && item.gallery.length > 0 ? item.gallery : item.image ? [item.image] : [],
             source: item.source ?? '',
             area: item.area ?? '',
+            verificationStatus: item.verificationStatus === 'verified' ? 'verified' : 'pending_verification',
+            verifiedSource: item.verifiedSource ?? '',
           });
           if (item.area) nextAreas[item.id] = item.area;
         }
@@ -251,6 +265,9 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         name: lesson.name,
         desc: lesson.desc || '',
         steps: Array.isArray(lesson.steps) ? lesson.steps : [],
+        objectives: Array.isArray(lesson.objectives) ? lesson.objectives : [],
+        practice: typeof lesson.practice === 'string' ? lesson.practice : '',
+        quiz: Array.isArray(lesson.quiz) ? lesson.quiz : [],
       }));
 
       const nextDictionary: DictionaryRecord[] = data.dictionary
