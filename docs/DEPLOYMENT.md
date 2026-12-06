@@ -40,7 +40,7 @@ Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload
     - `TRANSLATION_ENABLED = "true"`, `TRANSLATION_PROVIDER = "workers-ai"`, `TRANSLATION_MODEL = "@cf/meta/m2m100-1.2b"`
     - `ASSISTANT_ENABLED = "true"`, `AI_PROVIDER = "d1-retrieval"`, `ASSISTANT_AI_SYNTHESIS_ENABLED = "false"`
     - `TRANSLATION_DAILY_QUOTA = "1000"`, `TRANSLATION_DAILY_CHAR_LIMIT = "15000"`, `TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"`
-    - `MESSAGING_ENABLED = "false"` (tắt mặc định vì an toàn người dùng nhỏ tuổi; chỉ bật khi nhóm xác nhận quy trình an toàn)
+    - `MESSAGING_ENABLED = "true"` chỉ trong cấu hình Preview. Máy chủ kiểm tra hai tài khoản được mời, đang hoạt động và đã kết bạn. Migration 0012 tạo danh sách rỗng.
 - **Lưu ý dọn deployment Preview cũ**: Các URL Preview cũ theo mã hash (như `c6bbc3d4.langson-connect.pages.dev`) vẫn lưu ảnh tĩnh bất biến trước khi che PII trên `youtube-4.jpg`. Sau khi kết thúc UAT, chủ tài khoản nên xóa các deployment Preview cũ trong Cloudflare Dashboard (`Workers & Pages → langson-connect → Deployments`).
 - **Kích hoạt lưu trữ media bằng Cloudinary Free (Ưu tiên — không yêu cầu thẻ thanh toán)**:
   - Gói Cloudinary Free cung cấp **25 credits/tháng** (tương đương ~25 GB lưu trữ hoặc 25 GB băng thông), không yêu cầu thẻ khi đăng ký và không tự động nâng cấp trả phí.
@@ -74,21 +74,12 @@ npm run pages:dev
 ```sh
 npx wrangler d1 migrations apply langson-connect-preview --remote
 npm run build
-npx wrangler pages deploy dist --project-name langson-connect --branch feat/cloudflare-deployment
+npx wrangler pages deploy dist --project-name langson-connect --branch feat/final-integration
 ```
 
 ## 4. Cấp quyền Quản trị viên đầu tiên (Admin Bootstrap)
 
-Mã nguồn **không chứa** tài khoản quản trị hoặc mật khẩu mặc định. Để cấp quyền `admin`:
-
-1. Đăng ký một tài khoản bình thường tại `#/account` trên giao diện web.
-2. Chạy lệnh Wrangler CLI phía máy chủ để nâng quyền:
-
-```sh
-npx wrangler d1 execute langson-connect-preview --remote --command "UPDATE users SET role = 'admin' WHERE username = '<username>';"
-```
-
-3. Sau khi có tài khoản `admin`, có thể phân quyền `editor`, `moderator` hoặc khóa tài khoản trực tiếp trong trang `#/admin`.
+Thực hiện đối chiếu ID tài khoản và cấp quyền trên đúng D1 Preview theo [Hướng dẫn quản trị](ADMIN_GUIDE.md).
 
 ## 5. Lưu ý bảo mật & giới hạn Cloudflare
 

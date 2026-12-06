@@ -1,6 +1,6 @@
 import { requireAuth } from '../../_lib/auth';
 import { errorResponse, json, requireDb } from '../../_lib/http';
-import { isMessagingEnabled } from '../../_lib/social';
+import { canUseMessaging, isMessagingEnabled } from '../../_lib/social';
 import type { Env, UserRole } from '../../_lib/types';
 
 export const onRequestGet: PagesFunction<Env> = async context => {
@@ -17,6 +17,9 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
+  if (!(await canUseMessaging(db, auth.user.id))) {
+    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+  }
 
   const uid = auth.user.id;
   const rows = await db
@@ -31,6 +34,9 @@ export const onRequestGet: PagesFunction<Env> = async context => {
        INNER JOIN users u ON u.id = CASE WHEN c.user_a = ? THEN c.user_b ELSE c.user_a END
        WHERE (c.user_a = ? OR c.user_b = ?)
          AND u.status = 'active'
+         AND EXISTS (SELECT 1 FROM direct_messages m WHERE m.conversation_id = c.id)
+         AND EXISTS (SELECT 1 FROM preview_messaging_access a WHERE a.user_id = u.id)
+         AND EXISTS (SELECT 1 FROM friendships f WHERE f.pair_key = c.pair_key AND f.status = 'accepted')
          AND NOT EXISTS (
            SELECT 1 FROM user_blocks b
            WHERE (b.blocker_id = ? AND b.blocked_id = u.id) OR (b.blocker_id = u.id AND b.blocked_id = ?)

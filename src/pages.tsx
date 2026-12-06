@@ -203,6 +203,22 @@ export function Digital({ params }: { params: URLSearchParams }) {
         ) : active === 'safety' ? (
           safety.length ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <article className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-3">
+                <h2 className="font-display font-extrabold text-slate-800 text-base">Cần trợ giúp khi đi lại</h2>
+                <p className="text-sm">Khi đi lạc, dừng ở nơi an toàn và báo cho người đi cùng, ban tổ chức hoặc lực lượng tại chỗ. Gửi vị trí và mô tả mốc dễ nhận biết. Trước khi đi đường núi, kiểm tra thời tiết và báo lịch trình cho người đi cùng.</p>
+                <ul className="text-sm space-y-1">
+                  <li><a href="tel:112">112</a> · Sự cố, thiên tai và cứu nạn</li>
+                  <li><a href="tel:113">113</a> · Công an</li>
+                  <li><a href="tel:114">114</a> · Chữa cháy và cứu hộ</li>
+                  <li><a href="tel:115">115</a> · Cấp cứu y tế</li>
+                  <li><a href="tel:111">111</a> · Tổng đài quốc gia bảo vệ trẻ em</li>
+                </ul>
+                <p className="text-xs">
+                  <a href="https://lspa.langson.gov.vn/ho-tro-du-khach">Hỗ trợ du khách Lạng Sơn</a>
+                  {' · '}<a href="https://xaydungchinhsach.chinhphu.vn/nhung-dieu-can-biet-ve-tong-dai-112-so-dien-thoai-tiep-nhan-thong-tin-va-noi-dung-thong-tin-ve-su-co-tham-hoa-119250714134442873.htm">Thông tin tổng đài khẩn cấp</a>
+                  {' · '}<a href="https://tiengchuong.chinhphu.vn/khai-truong-tong-dai-quoc-gia-bao-ve-tre-em-11320902.htm">Thông tin về 111</a>
+                </p>
+              </article>
               {safety.map((topic) => (
                 <article key={topic.title} className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-3">
                   <h2 className="font-display font-extrabold text-slate-800 text-base flex items-center gap-2">
@@ -772,8 +788,20 @@ function ExploreCard({
           {item.source && (
             <div className="text-xs text-slate-500 pt-1">
               <i className="fa-solid fa-book-bookmark mr-1.5 text-[#157A4B]" aria-hidden="true"></i>
-              <strong>Nguồn:</strong> {item.source}
+              <strong>Nguồn:</strong>{' '}
+              {item.source.startsWith('https://')
+                ? <a href={item.source} target="_blank" rel="noreferrer">Xem tài liệu tham khảo</a>
+                : item.source}
             </div>
+          )}
+          {item.id === 'hat-then' && album.includes('/assets/explore/festivals/dan-tinh-lang-son.jpg') && (
+            <p className="text-xs text-slate-500">
+              Ảnh đàn tính tại Lạng Sơn: <a href="https://commons.wikimedia.org/wiki/File:Dan_Tinh_lute_from_Vietnam.jpg">DTH-BD-NVT, Wikimedia Commons</a>
+              {' · '}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            </p>
+          )}
+          {item.id === 'vit-quay' && !album.length && (
+            <p className="text-xs text-slate-500">Ảnh đang cập nhật. Có thể xem ảnh món ăn tại nguồn tham khảo.</p>
           )}
           {rateable && (
             <div className="pt-4 border-t border-emerald-100">
@@ -1198,7 +1226,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                   📕 Từ điển Tiếng Dân tộc Lạng Sơn
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 mb-0">
-                  Bảo toàn dấu tiếng Việt và ký âm bản địa Tày – Nùng – Dao ({words.length} mục từ)
+                  {words.length} mục từ · Phát âm tiếng {language}: Đang cập nhật
                 </p>
               </div>
               <nav aria-label="Ngôn ngữ từ điển" className="flex flex-wrap gap-1.5">
@@ -1508,7 +1536,7 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
     <section className="bg-white rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-sm space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
-          {mode === 'places' ? '🏞️ Nhìn Ảnh Đoán Địa Danh Lạng Sơn' : '👘 Nhận Diện Trang Phục Dân Tộc'}
+          {mode === 'places' ? '🏞️ Nhìn Ảnh Đoán Địa Danh Lạng Sơn' : <><i className="fa-solid fa-shirt mr-2" aria-hidden="true" />Nhận Diện Trang Phục Dân Tộc</>}
         </h2>
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Điểm: {score}</span>
@@ -1795,20 +1823,23 @@ function FolkGamesHub() {
     {
       name: 'Ném còn',
       emoji: '🎯',
-      summary: 'Trò chơi dân gian quen thuộc trong lễ hội Lồng Tồng đầu xuân vùng đồng bào Tày, Nùng.',
-      status: 'Động cơ thử nghiệm tương tác sẵn sàng • Luật chơi truyền thống chi tiết đang chờ nhóm xác minh nguồn',
+      summary: 'Dùng quả còn và cột có vòng đích. Người chơi đứng sau vạch, lần lượt tung quả còn qua vòng. Mỗi lần lọt vòng là một lượt hợp lệ. Số lượt và cách xếp hạng theo thể lệ của từng hội.',
+      source: 'https://hoatham.langson.gov.vn/upload/105802/20260107/KH_To_chuc_Le_hoi_thon_Ban_Chu_nam_2026_f3736.pdf#page=10',
+      label: 'Thể lệ hội Bản Chu, xã Hoa Thám',
     },
     {
       name: 'Lày cỏ',
       emoji: '✋',
-      summary: 'Trò chơi dân gian giao lưu cộng đồng truyền thống của đồng bào Xứ Lạng.',
-      status: 'Chờ nhóm học sinh (Như, Tú, Hà Anh) xác minh luật chơi và tư liệu văn hóa trước khi xuất bản',
+      summary: 'Hai người cùng xòe ngón tay và hô số mình đoán. Cộng số ngón của cả hai. Người đoán đúng tổng thắng lượt khi đối phương đoán sai. Hô và xòe tay cùng lúc.',
+      source: 'https://baolangson.vn/net-dep-van-hoa-cua-dong-bao-tay-nung-xu-lang-1263983.html',
+      label: 'Báo và Phát thanh, Truyền hình Lạng Sơn',
     },
     {
       name: 'Đánh yến',
       emoji: '🪶',
-      summary: 'Trò chơi vận động dân gian dịp lễ hội xuân của thanh thiếu niên Lạng Sơn.',
-      status: 'Chờ nhóm học sinh (Như, Tú, Hà Anh) xác minh luật chơi và tư liệu văn hóa trước khi xuất bản',
+      summary: 'Hai bên đánh quả yến qua lại và cố giữ quả yến trên không. Một cách chơi trong tài liệu hướng dẫn học sinh dùng vợt gỗ, bên để cầu rơi ở sân mình thua lượt. Trò đánh yến có mặt ở hội Bủng Kham và có nhiều biến thể.',
+      source: 'https://truongptdtntvinhthanh.edu.vn/vi/news/chuyen-mon/tai-lieu-huong-dan-to-chuc-tap-luyen-cac-mon-the-thao-cua-dong-bao-dan-toc-thieu-so-cho-hoc-sinh-cac-truong-pho-thong-dan-toc-noi-tru-pho-thong-dan-toc-ban-tru-va-truong-pho-thong-co-hoc-sinh-ban-tru-365.html?download=1&id=2#page=56',
+      label: 'Tài liệu hướng dẫn tổ chức tập luyện',
     },
   ];
 
@@ -1817,9 +1848,6 @@ function FolkGamesHub() {
       <section className="bg-white rounded-3xl p-4 sm:p-6 border border-amber-200 shadow-sm space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold mb-1">
-              ĐỘNG CƠ TRÒ CHƠI DÂN GIAN • TỐI ƯU MOBILE
-            </span>
             <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
               🎯 Thử tài Ném Còn (Mô phỏng căn nhịp)
             </h2>
@@ -1870,10 +1898,6 @@ function FolkGamesHub() {
           </div>
         </div>
 
-        <p className="text-xs text-slate-500 m-0">
-          <i className="fa-solid fa-circle-info mr-1 text-amber-600" aria-hidden="true"></i>
-          Đây là động cơ trò chơi tương tác và cơ chế tính điểm. Luật chơi dân gian chi tiết và tư liệu văn hóa của Lày cỏ, Đánh yến, Ném còn chỉ được xuất bản sau khi nhóm học sinh xác minh nguồn đáng tin cậy (không tự bịa luật chơi).
-        </p>
       </section>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
@@ -1886,9 +1910,7 @@ function FolkGamesHub() {
               <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-base m-0">{item.name}</h3>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed m-0">{item.summary}</p>
-            <p className="text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2 m-0">
-              {item.status}
-            </p>
+            <a className="text-xs font-semibold text-[#157A4B]" href={item.source} target="_blank" rel="noreferrer">{item.label}</a>
           </article>
         ))}
       </div>
@@ -1902,7 +1924,7 @@ export function Games() {
     { id: 'flashcard', emoji: '🗂️', title: 'Flashcard 3D', desc: 'Lật thẻ tiếng Tày, Nùng, Dao', tint: 'from-[#E8F6EF] to-[#D1FAE5]' },
     { id: 'places', emoji: '🏞️', title: 'Đoán Địa Danh', desc: 'Nhìn ảnh đoán thắng cảnh', tint: 'from-[#E5F0FF] to-[#DBEAFE]' },
     { id: 'culture', emoji: '🏆', title: 'Đố Vui Văn Hóa', desc: 'Lịch sử, lễ hội & ẩm thực', tint: 'from-[#FEF3C7] to-[#FDE68A]' },
-    { id: 'costume', emoji: '👘', title: 'Đoán Trang Phục', desc: 'Bản sắc Tày, Nùng, Dao', tint: 'from-[#FCE7F3] to-[#FBCFE8]' },
+    { id: 'costume', emoji: '', title: 'Đoán Trang Phục', desc: 'Bản sắc Tày, Nùng, Dao', tint: 'from-[#FCE7F3] to-[#FBCFE8]' },
     { id: 'folk', emoji: '🎯', title: 'Trò Chơi Dân Gian', desc: 'Ném còn, Lày cỏ & Đánh yến', tint: 'from-[#FFEDD5] to-[#FED7AA]' },
   ];
 
@@ -1946,7 +1968,7 @@ export function Games() {
               }`}
             >
               <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-2xl mb-2" aria-hidden="true">
-                {c.emoji}
+                {c.id === 'costume' ? <i className="fa-solid fa-shirt text-indigo-600" /> : c.emoji}
               </div>
               <div className="font-display font-extrabold text-slate-800 text-xs sm:text-sm leading-snug">{c.title}</div>
               <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">{c.desc}</div>

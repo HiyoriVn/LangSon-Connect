@@ -148,8 +148,17 @@ async function run() {
   console.log('PASS [4/10] Friend requests enforce no-self, no-duplicates, accept, and reject');
 
   // 5. Messaging feature flag check
-  const msgCfg = await req('/api/messages/config');
+  const guestConfig = await req('/api/messages/config');
+  assert(guestConfig.status === 200 && !guestConfig.json.enabled, 'guest must be denied');
+  const uninvited = await req('/api/messages/config', { cookie: charlie.cookie });
+  assert(uninvited.status === 200 && !uninvited.json.enabled, 'uninvited account must be denied');
+  execSync(
+    `npx wrangler d1 execute langson-connect-preview --local --command "INSERT INTO preview_messaging_access (user_id) VALUES ('${alice.user.id}'), ('${bob.user.id}');"`,
+    { stdio: 'pipe' },
+  );
+  const msgCfg = await req('/api/messages/config', { cookie: alice.cookie });
   assert(msgCfg.status === 200, 'msg config failed');
+  if (process.env.REQUIRE_MESSAGING === '1') assert(msgCfg.json.enabled, 'messaging must be enabled for invited accounts');
   if (!msgCfg.json.enabled) {
     const blockedSend = await req(`/api/messages/conversations/${bob.user.id}`, {
       method: 'POST',
@@ -161,6 +170,8 @@ async function run() {
     console.log('PASS [6/10] (Messaging enabled checks run in dedicated enabled-flag pass)');
     console.log('PASS [7/10] (Message reporting & moderator privacy-scoped audit run in enabled-flag pass)');
   } else {
+    const denied = await req('/api/messages/conversations', { cookie: charlie.cookie });
+    assert(denied.status === 403 && denied.json?.error?.code === 'MESSAGING_NOT_INVITED', 'uninvited account must be denied by API');
     // 5b. Non-friends blocked, friends can message, unread count works
     assert(
       (await req(`/api/messages/conversations/${charlie.user.id}`, {

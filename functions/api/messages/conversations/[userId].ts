@@ -2,7 +2,7 @@ import { requireAuth } from '../../../_lib/auth';
 import { parsePagination, sanitizeText } from '../../../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../../../_lib/http';
 import { consumeRateLimit } from '../../../_lib/rateLimit';
-import { areFriends, isBlockedEitherWay, isMessagingEnabled, makePairKey } from '../../../_lib/social';
+import { areFriends, canUseMessaging, isBlockedEitherWay, isMessagingEnabled, makePairKey } from '../../../_lib/social';
 import type { Env } from '../../../_lib/types';
 
 export const onRequestGet: PagesFunction<Env> = async context => {
@@ -19,6 +19,9 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
+  if (!(await canUseMessaging(db, auth.user.id))) {
+    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+  }
 
   const peerId = typeof context.params.userId === 'string' ? context.params.userId.trim() : '';
   if (!peerId || peerId === auth.user.id) {
@@ -31,6 +34,10 @@ export const onRequestGet: PagesFunction<Env> = async context => {
 
   if (!(await areFriends(db, auth.user.id, peerId))) {
     return errorResponse(403, 'FRIENDS_ONLY', 'Chỉ có thể nhắn tin giữa các tài khoản đã kết bạn hai chiều.');
+  }
+
+  if (!(await canUseMessaging(db, peerId))) {
+    return errorResponse(403, 'PEER_NOT_INVITED', 'Bạn bè này chưa có quyền dùng thử tin nhắn.');
   }
 
   const pairKey = makePairKey(auth.user.id, peerId);
@@ -115,6 +122,9 @@ export const onRequestPost: PagesFunction<Env> = async context => {
 
   const auth = await requireAuth(db, context.request);
   if (auth instanceof Response) return auth;
+  if (!(await canUseMessaging(db, auth.user.id))) {
+    return errorResponse(403, 'MESSAGING_NOT_INVITED', 'Tin nhắn riêng hiện dành cho tài khoản được mời dùng thử.');
+  }
 
   const rate = await consumeRateLimit(db, `dm:send:${auth.user.id}`, 40, 15 * 60, 5 * 60);
   if (!rate.allowed) {
@@ -144,40 +154,44 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(400, 'INVALID_MESSAGE', check.error ?? 'Nội dung tin nhắn không hợp lệ.');
   }
 
+  if (!(await canUseMessaging(db, peerId))) {
+    return errorResponse(403, 'PEER_NOT_INVITED', 'Bạn bè này chưa có quyền dùng thử tin nhắn.');
+  }
+
   const pairKey = makePairKey(auth.user.id, peerId);
   const nowIso = new Date().toISOString();
 
-  let conv = await db
-    .prepare('SELECT id FROM conversations WHERE pair_key = ? LIMIT 1')
-    .bind(pairKey)
-    .first<{ id: string }>();
-
-  const convId = conv?.id ?? crypto.randomUUID();
-  if (!conv) {
-    const [userA, userB] = auth.user.id < peerId ? [auth.user.id, peerId] : [peerId, auth.user.id];
-    await db
-      .prepare(
-        `INSERT INTO conversations (id, pair_key, user_a, user_b, last_message_at, created_at)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(convId, pairKey, userA, userB, nowIso, nowIso)
-      .run();
-  } else {
-    await db
-      .prepare('UPDATE conversations SET last_message_at = ? WHERE id = ?')
-      .bind(nowIso, convId)
-      .run();
-  }
-
   const msgId = crypto.randomUUID();
-  await db
-    .prepare(
+  const [userA, userB] = auth.user.id < peerId ? [auth.user.id, peerId] : [peerId, auth.user.id];
+  const [, inserted] = await db.batch<{ conversation_id?: string }>([
+    db.prepare(
+      `INSERT INTO conversations (id, pair_key, user_a, user_b, last_message_at, created_at)
+       VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(pair_key) DO NOTHING`,
+    ).bind(crypto.randomUUID(), pairKey, userA, userB, nowIso, nowIso),
+    db.prepare(
       `INSERT INTO direct_messages
-       (id, conversation_id, sender_id, recipient_id, content, is_read, moderation_status, created_at)
-       VALUES (?, ?, ?, ?, ?, 0, 'active', ?)`,
-    )
-    .bind(msgId, convId, auth.user.id, peerId, check.value, nowIso)
-    .run();
+         (id, conversation_id, sender_id, recipient_id, content, is_read, moderation_status, created_at)
+       SELECT ?, c.id, ?, ?, ?, 0, 'active', ? FROM conversations c
+       JOIN friendships f ON f.pair_key = c.pair_key AND f.status = 'accepted'
+       JOIN preview_messaging_access a ON a.user_id = c.user_a
+       JOIN preview_messaging_access b ON b.user_id = c.user_b
+       JOIN users ua ON ua.id = c.user_a AND ua.status = 'active'
+       JOIN users ub ON ub.id = c.user_b AND ub.status = 'active'
+       WHERE c.pair_key = ?
+         AND NOT EXISTS (SELECT 1 FROM user_blocks x
+           WHERE (x.blocker_id = c.user_a AND x.blocked_id = c.user_b)
+              OR (x.blocker_id = c.user_b AND x.blocked_id = c.user_a))
+       RETURNING conversation_id`,
+    ).bind(msgId, auth.user.id, peerId, check.value, nowIso, pairKey),
+    db.prepare(
+      `UPDATE conversations SET last_message_at = max(last_message_at, ?)
+       WHERE pair_key = ? AND EXISTS (SELECT 1 FROM direct_messages WHERE id = ?)`,
+    ).bind(nowIso, pairKey, msgId),
+  ]);
+  const convId = inserted.results[0]?.conversation_id;
+  if (typeof convId !== 'string') {
+    return errorResponse(403, 'MESSAGE_ACCESS_CHANGED', 'Quyền gửi tin nhắn đã thay đổi.');
+  }
 
   return json(
     {

@@ -436,7 +436,8 @@ export function MessagesPage({ params }: { params: URLSearchParams }) {
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [friends, setFriends] = useState<SocialUser[]>([]);
   const [activePeer, setActivePeer] = useState<SocialUser | null>(null);
-  const [messages, setMessages] = useState<DirectMessage[]>([]);
+  const [thread, setThread] = useState<{ peerId: string; messages: DirectMessage[] } | null>(null);
+  const messages = thread?.peerId === activePeer?.userId ? thread?.messages ?? [] : [];
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -475,14 +476,23 @@ export function MessagesPage({ params }: { params: URLSearchParams }) {
     }
   }, [user, requestedPeerId, activePeer]);
 
-  const loadThread = useCallback(async () => {
+  const loadThread = useCallback(async (signal?: AbortSignal) => {
     if (!config?.enabled || !user || !activePeer) return;
-    const res = await fetch(`/api/messages/conversations/${encodeURIComponent(activePeer.userId)}`, {
-      credentials: 'same-origin',
-    });
-    const data = await res.json().catch(() => null);
-    if (res.ok && data?.ok) {
-      setMessages(data.messages ?? []);
+    try {
+      const res = await fetch(`/api/messages/conversations/${encodeURIComponent(activePeer.userId)}`, {
+        credentials: 'same-origin',
+        signal,
+      });
+      const data = await res.json().catch(() => null);
+      if (signal?.aborted) return;
+      if (res.ok && data?.ok) {
+        setThread({ peerId: activePeer.userId, messages: data.messages ?? [] });
+      } else {
+        setThread(null);
+        setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể tải hội thoại.' });
+      }
+    } catch {
+      if (!signal?.aborted) setNotice({ kind: 'error', text: 'Không thể tải hội thoại.' });
     }
   }, [config?.enabled, user, activePeer]);
 
@@ -491,17 +501,24 @@ export function MessagesPage({ params }: { params: URLSearchParams }) {
   }, [loadConfigAndLists]);
 
   useEffect(() => {
-    void loadThread();
+    const controller = new AbortController();
+    setNotice(null);
+    void loadThread(controller.signal);
+    return () => controller.abort();
   }, [loadThread]);
 
   // Poll every 8s ONLY while page is visible and messaging is enabled
   useEffect(() => {
     if (!config?.enabled || !user) return;
+    const controller = new AbortController();
     const timer = window.setInterval(() => {
       if (document.hidden) return;
-      void loadThread();
+      void loadThread(controller.signal);
     }, 8000);
-    return () => window.clearInterval(timer);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+    };
   }, [config?.enabled, user, loadThread]);
 
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
@@ -562,12 +579,7 @@ export function MessagesPage({ params }: { params: URLSearchParams }) {
       <>
         <h1>Tin nhắn riêng</h1>
         <section className="placeholder reading">
-          <h2>Tính năng đang tạm tắt để bảo vệ an toàn</h2>
           <p>{config.notice}</p>
-          <p className="muted">
-            Khi được nhóm xác nhận mở lại, nhắn tin chỉ hỗ trợ văn bản giữa các tài khoản đã kết bạn
-            hai chiều, có báo cáo vi phạm và chặn người dùng.
-          </p>
           <div className="tabs">
             <a className="button" href={route('friends')}>
               Quản lý Bạn bè

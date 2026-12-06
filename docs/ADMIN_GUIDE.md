@@ -22,18 +22,18 @@ Mọi quyền đều được kiểm tra nghiêm ngặt ở phía máy chủ (`f
 
 ## 2. Khởi tạo tài khoản Admin đầu tiên
 
-1. Người quản trị đăng ký một tài khoản bình thường trên trang `#/account` (ví dụ tên đăng nhập: `admin_ls`).
-2. Chạy lệnh nâng quyền trên Cloudflare D1 (thay `admin_ls` bằng tên đăng nhập thực tế):
+1. Chủ tài khoản thử đăng ký và đăng nhập trực tiếp trên Preview bằng mật khẩu riêng. Lấy ID của chính mình từ phản hồi `/api/auth/me` trong phiên đăng nhập. Chỉ chuyển ID và tên đăng nhập cho người vận hành qua kênh riêng. Phiên đăng nhập, cookie, mật khẩu và số điện thoại không cần chia sẻ.
+2. Người vận hành xác nhận quyền sở hữu qua buổi đăng nhập trực tiếp với chủ tài khoản, đối chiếu ID, tên và trạng thái trên D1 Preview. Trường `phone_verified` không chứng minh quyền sở hữu vì đăng ký hiện chưa có OTP.
+3. Sau khi đối chiếu, chạy SQL dưới đây trong D1 Console của **langson-connect-preview**. Thay cả hai giá trị mẫu. Kiểm tra kết quả UPDATE đúng một hàng. Khi đã có admin, cấp vai trò moderator qua trang Quản trị để có nhật ký kiểm toán.
 
-```powershell
-# Trên môi trường local:
-npx wrangler d1 execute langson-connect-preview --local --command "UPDATE users SET role = 'admin', updated_at = datetime('now') WHERE username = 'admin_ls';"
-
-# Trên môi trường Preview trực tuyến:
-npx wrangler d1 execute langson-connect-preview --remote --command "UPDATE users SET role = 'admin', updated_at = datetime('now') WHERE username = 'admin_ls';"
+```sql
+SELECT id, username, role, status FROM users WHERE id = '<UUID>' AND username = '<username>';
+UPDATE users SET role = 'admin', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+WHERE id = '<UUID>' AND username = '<username>' AND status = 'active' AND role = 'user'
+RETURNING id, username, role;
 ```
 
-3. Đăng xuất và đăng nhập lại trên giao diện web → Nút **Quản trị** (`#/admin`) sẽ xuất hiện trên thanh điều hướng.
+4. Ghi người phê duyệt, thời gian, ID và lý do bootstrap trong nhật ký vận hành riêng. Đăng nhập lại và mở **Quản trị** trên thanh điều hướng, menu di động hoặc trong hồ sơ (`#/admin`). Kiểm tra moderator vào được Kiểm duyệt và Báo cáo, admin vào được Người dùng. Tài khoản thường phải nhận 403 từ API quản trị.
 
 ---
 
@@ -85,5 +85,12 @@ Các dịch vụ sau không tự động bật trong mã nguồn để tránh ph
      npx wrangler pages secret put TRANSLATION_API_KEY --project-name langson-connect
      ```
    - Không bao giờ đặt API key vào biến `VITE_*` hoặc commit lên Git.
-3. **Bật nhắn tin trực tiếp (`MESSAGING_ENABLED`)**:
-   - Mặc định `MESSAGING_ENABLED=false` để bảo vệ người dùng nhỏ tuổi. Chỉ chuyển sang `true` trong cấu hình Cloudflare Pages sau khi nhà trường/nhóm thống nhất quy trình giám sát an toàn.
+3. **Mời tài khoản vào đợt thử nhắn tin Preview**. Sau khi xác thực chủ tài khoản thử như mục 2, dùng D1 Console Preview để ghi từng ID. Quyền thử tin nhắn độc lập với vai trò quản trị và cần có ở cả hai bên đã kết bạn.
+
+```sql
+INSERT INTO preview_messaging_access (user_id)
+SELECT id FROM users WHERE id = '<UUID>' AND username = '<username>' AND status = 'active'
+ON CONFLICT(user_id) DO NOTHING;
+```
+
+Gỡ quyền thử bằng `DELETE FROM preview_messaging_access WHERE user_id = '<UUID>';`. Kiểm thử gửi, nhận, chặn và báo cáo với nội dung giả lập. Danh sách để trống mặc định và chỉ thêm người đã được nhóm cho phép dùng thử.

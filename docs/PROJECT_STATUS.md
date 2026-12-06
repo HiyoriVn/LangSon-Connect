@@ -7,6 +7,14 @@ Mốc đánh giá: **Final Feature Completion (`feat/final-integration`)** — n
 - Kiến trúc `MediaStorageProvider` hỗ trợ **Cloudinary Free** (không cần thẻ thanh toán) + giữ nguyên **R2**: [docs/ARCHITECTURE.md](ARCHITECTURE.md).
 - Tài liệu bàn giao & nghiệm thu: [docs/UAT_CHECKLIST.md](UAT_CHECKLIST.md), [docs/USER_GUIDE.md](USER_GUIDE.md), [docs/ADMIN_GUIDE.md](ADMIN_GUIDE.md), [docs/DEPLOYMENT.md](DEPLOYMENT.md).
 
+## Rà soát Preview V3.1 sau af8dc37
+
+- Bổ sung nguồn và lịch âm cho các lễ hội có thông tin đủ rõ. Metadata kiểm chứng vẫn trong CMS. Ảnh đàn tính của DTH-BD-NVT lưu nguyên tệp CC BY-SA 4.0. Bản Preview liên kết tới ảnh Vịt quay trên nguồn vì chưa có giấy phép sao chép.
+- Từ điển có 20 bản ghi mỗi tiếng, với 20/19/19 mục từ khác nhau theo thứ tự Tày/Nùng/Dao. Nùng `mỏ` và Dao `mài` có hai ví dụ mỗi mục. Chờ nhóm xác nhận cách gộp và phương ngữ. Audio dân tộc hiện **Đang cập nhật**.
+- Đã rà thứ tự 40 bước của 7 ứng dụng theo [bảng tài nguyên gốc](LESSON_ASSET_MAPPING.md). Thêm đăng nhập vào lời dẫn Canva và làm rõ CapCut Phần II. TODO đối chiếu nhãn nút trên phiên bản ứng dụng dùng khi nghiệm thu.
+- Ảnh UUID đã được mở trực tiếp. Bốn ảnh đều thiếu GPS EXIF và được giữ ngoài giao diện. `1eb1df4f` chụp đường đèo uốn khúc, `2e31fa8f` chụp khối đá dáng người bồng trẻ, `bddc8ae7` chụp suối đá và thác thấp, `f2ff44be` chụp cột cờ trên đồi nhìn ra đô thị và có dấu chìm. Chờ xác minh địa danh và quyền sử dụng trước khi gắn nhãn.
+- Nhắn tin Preview giới hạn theo lời mời D1. Xem [hướng dẫn cấp quyền](ADMIN_GUIDE.md).
+
 ## Kết quả kiểm thử (`feat/final-integration`)
 
 - **Cloudflare Preview URL**: https://feat-final-integration.langson-connect.pages.dev

@@ -1,3 +1,9 @@
+## Preview V3.1 · Rà soát nội dung và nhắn tin theo lời mời
+
+- Bổ sung nguồn Khám phá, ảnh đàn tính có giấy phép, hướng dẫn trò chơi và cẩm nang trợ giúp.
+- Hiện trạng thái audio dân tộc, dùng biểu tượng áo cho trò chơi trang phục và giữ trạng thái rà soát trong CMS.
+- Giới hạn nhắn tin Preview theo danh sách tài khoản được mời; bổ sung hướng dẫn cấp quyền quản trị trên D1.
+
 # Lịch sử thay đổi
 
 ## v1.2.0-final-completion — 06/12/2026 (nhánh `feat/final-integration`)

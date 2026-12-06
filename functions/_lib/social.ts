@@ -5,7 +5,15 @@ export function makePairKey(userA: string, userB: string): string {
 }
 
 export function isMessagingEnabled(env: Env): boolean {
-  return env.MESSAGING_ENABLED === 'true';
+  return env.APP_ENV === 'preview' && env.MESSAGING_ENABLED === 'true';
+}
+
+export async function canUseMessaging(db: D1Database, userId: string): Promise<boolean> {
+  const row = await db.prepare(
+    `SELECT 1 FROM preview_messaging_access a JOIN users u ON u.id = a.user_id
+     WHERE a.user_id = ? AND u.status = 'active'`,
+  ).bind(userId).first();
+  return Boolean(row);
 }
 
 export async function isBlockedEitherWay(
