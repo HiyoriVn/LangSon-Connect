@@ -48,5 +48,24 @@ Nguồn thiết kế đối chiếu trực tiếp: `reference/original/file ch�
   - `before-rc-digital-1440.png` — Trang Kỹ năng số React RC cũ (không có sidebar & banner bản mẫu).
   - `before-rc-explore-1440.png` — Trang Khám phá React RC cũ.
   - `original-html-prototype-1440.png` — Bản mẫu HTML gốc (`file chốt.html`).
-- **Sau khi khôi phục (After)**:
+- **Sau khi khôi phục (V2 – `feat/frontend-restoration`)**:
   - `after-restored-home-1440.png`, `after-restored-digital-1440.png`, `after-restored-explore-1440.png`, `after-restored-library-1440.png`, `after-restored-games-1440.png`, `after-restored-account-1440.png`, `after-restored-home-390.png` (mobile).
+
+---
+
+## 5. Nâng cấp UI/UX Polish V3 (`feat/ui-polish-v3`)
+
+Sau khi đánh giá bộ 16 ảnh Desktop + Mobile của V2 (`ui-review-v2/`), nhánh `feat/ui-polish-v3` tập trung giải quyết triệt để **Mobile-First Responsive (P0)** và độ hoàn thiện sản phẩm trên tất cả phân hệ mà vẫn giữ nguyên bản sắc bản mẫu học sinh, logo, tên cuộc thi `"Cuộc thi Lạng Sơn Học tập suốt đời"` và toàn bộ backend:
+
+- **Mobile-First P0 (Digital, Explore, Library)**: Ẩn sidebar & card trang trí trên `< lg`; đưa banner + tiêu đề lên đầu, ngay dưới là **horizontal scrollable category tabs / segmented tabs** để nội dung thực tế xuất hiện ngay trong viewport đầu tiên (kiểm thử ở `360px`, `390px`, `768px`, `1280px`, `1440px`, 0 tràn ngang).
+- **Design System & Accessibility**: Thêm hỗ trợ `@media (prefers-reduced-motion: reduce)`, chuẩn hóa spacing/hover/focus-visible, tinh chỉnh overlay Hero để ảnh phong cảnh Lạng Sơn rõ nét hơn.
+- **Header & Footer**: Bổ sung nút mở nhanh **tìm kiếm toàn trang trên mobile** ngay trên thanh header; nâng cấp Footer 3 cột có điều hướng nhanh, mô tả nền tảng và liên kết chính sách (không bịa địa chỉ/email/SĐT).
+- **Trang chủ**: Thu gọn Hero mobile, chuyển widget thời tiết Open-Meteo thành **thanh thông tin ngang gọn** trên mobile, bố trí 6 thẻ chuyên mục pastel theo lưới **2 cột trên mobile** (`2×3`) / **6 cột trên desktop** (bổ sung lối vào nhanh **Kết nối**).
+- **Kỹ năng số**: Thống nhất tiêu đề `"Kỹ năng số"`, bỏ 4 thẻ tổng quan lặp lại, hiển thị lưới **2 cột trên mobile**, phân biệt rõ `7 ứng dụng • 8 bài hướng dẫn`, bổ sung **Lightbox phóng to ảnh** cho toàn bộ 21 ảnh chụp hướng dẫn từng bước.
+- **Khám phá & Thư viện số**: Chuẩn hóa tỷ lệ ảnh `16:10` và chiều cao card; loại bỏ 3 thẻ trùng lặp ở Thư viện số; chuyển bảng từ điển thành **card dọc dễ đọc trên mobile** và ghi rõ nút đọc TTS chỉ đọc nghĩa tiếng Việt (`Đọc (VI)`).
+- **Trò chơi**: Lưới pastel **2×2 trên mobile**, tự động cuộn mượt tới khu vực chơi khi chọn trò chơi, tối ưu kích thước thẻ lật 3D trên mobile.
+- **Cộng đồng & Trợ lý Xứ Lạng**: Bố cục **2 cột 65/35 trên desktop** (bảng tin bên trái, Trợ lý Xứ Lạng + Cẩm nang an toàn bên phải); trên mobile dùng **3 tab (`Bảng tin`, `Trợ lý`, `An toàn`)** để mở Trợ lý trong 1 chạm; bổ sung empty state có minh họa & CTA; thay thuật ngữ kỹ thuật `D1` bằng `"Tra cứu thông tin đã được công bố trên nền tảng"`.
+- **Kết nối & Bạn bè**: Thiết kế trang giới thiệu đầy đủ cho khách (banner + 3 thẻ lợi ích + 2 CTA đăng nhập/đăng ký, không dùng người dùng giả).
+- **Tài khoản & Đăng nhập**: Trên mobile đưa **form đăng nhập lên ngay viewport đầu tiên** dưới thanh thương hiệu gọn, đẩy phần giới thiệu chi tiết xuống dưới form (không xóa nội dung cuộc thi); bổ sung nút **hiện/ẩn mật khẩu** và thay thuật ngữ `PBKDF2/HttpOnly` bằng ngôn ngữ thân thiện.
+- **Ảnh đối chiếu V3 (`docs/visual-review/`)**:
+  - `v3-home-1440.png`, `v3-digital-1440.png`, `v3-community-1440.png`, `v3-friends-1440.png`, `v3-home-390-viewport.png`, `v3-digital-390-viewport.png`, `v3-community-390-assistant.png`, `v3-account-390-viewport.png`.

@@ -73,41 +73,49 @@ const HOME_TILES = [
     cardClass: 'bg-gradient-to-b from-[#FCE7F3] to-[#FBCFE8] border-pink-200',
     arrowClass: 'bg-pink-600/15 text-pink-700',
   },
+  {
+    page: 'friends' as Page,
+    emoji: '🤝',
+    title: 'Kết nối',
+    desc: 'Tìm bạn học tập Xứ Lạng',
+    cardClass: 'bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] border-purple-200',
+    arrowClass: 'bg-purple-600/15 text-purple-700',
+  },
 ];
 
 function Home() {
   const { explore, dictionary, guides, source } = useContent();
   return (
-    <div className="space-y-7">
-      {/* Hero Banner Xứ Lạng */}
-      <section className="hero-ls-bg rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-        <div className="max-w-2xl space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold">
-            <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" aria-hidden="true"></span>
-            <span>Nền tảng Học tập Suốt đời • Xứ Lạng</span>
+    <div className="space-y-6 sm:space-y-7">
+      {/* Hero Banner Xứ Lạng — thu gọn hợp lý trên mobile */}
+      <section className="hero-ls-bg rounded-3xl p-5 sm:p-8 lg:p-11 text-white shadow-xl relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 lg:gap-8">
+        <div className="max-w-2xl space-y-2.5 sm:space-y-3.5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-[11px] sm:text-xs font-semibold">
+            <span className="w-2 h-2 rounded-full bg-emerald-300" aria-hidden="true"></span>
+            <span>Cuộc thi Lạng Sơn Học tập suốt đời • Xứ Lạng</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-black leading-tight tracking-tight uppercase">
+          <h1 className="font-display text-2xl sm:text-4xl lg:text-[42px] font-black leading-[1.15] tracking-tight uppercase">
             LẠNG SƠN
             <br />
             HỌC TẬP SUỐT ĐỜI
           </h1>
-          <p className="text-lg sm:text-xl font-bold text-amber-200">
+          <p className="text-base sm:text-xl font-bold text-amber-200">
             Khơi nguồn sáng kiến • Kiến tạo tương lai
           </p>
-          <p className="text-sm sm:text-base text-emerald-50/95 leading-relaxed max-w-xl">
+          <p className="text-xs sm:text-base text-emerald-50/95 leading-relaxed max-w-xl">
             Nền tảng học tập cộng đồng, phát triển kỹ năng số, du lịch sinh thái, dịch thuật đa ngôn ngữ và bảo tồn văn hóa bản địa xứ Lạng.
           </p>
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
               href={route('digital')}
-              className="px-6 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm shadow-lg shadow-amber-900/25 transition inline-flex items-center gap-2 no-underline"
+              className="px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-amber-900/25 transition inline-flex items-center gap-2 no-underline"
             >
               <span>Bắt đầu học ngay</span>
               <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
             <a
               href={route('explore')}
-              className="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition no-underline"
+              className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-xs sm:text-sm transition no-underline"
             >
               Khám phá Lạng Sơn
             </a>
@@ -118,10 +126,10 @@ function Home() {
         <WeatherWidget variant="hero" />
       </section>
 
-      {/* Các Chuyên Mục Chính */}
+      {/* Các Chuyên Mục Chính — 2 cột mobile, 3 cột tablet, 6 cột desktop */}
       <section aria-labelledby="sections-title">
-        <div className="flex items-center justify-between mb-4">
-          <h2 id="sections-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+        <div className="flex items-center justify-between mb-3.5">
+          <h2 id="sections-title" className="font-display text-base sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <i className="fa-solid fa-graduation-cap text-[#157A4B]" aria-hidden="true"></i>
             <span>CÁC CHUYÊN MỤC CHÍNH</span>
           </h2>
@@ -130,21 +138,21 @@ function Home() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {HOME_TILES.map((tile) => (
             <a
               key={tile.page}
               href={route(tile.page)}
-              className={`card-hover rounded-3xl p-5 border flex flex-col items-center text-center justify-between min-h-[195px] no-underline ${tile.cardClass}`}
+              className={`card-hover rounded-2xl sm:rounded-3xl p-4 sm:p-5 border flex flex-col items-center text-center justify-between min-h-[152px] sm:min-h-[188px] no-underline ${tile.cardClass}`}
             >
-              <div className="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl mb-3" aria-hidden="true">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-2xl sm:text-3xl mb-2.5" aria-hidden="true">
                 {tile.emoji}
               </div>
               <div>
-                <h3 className="font-display font-extrabold text-slate-800 text-base">{tile.title}</h3>
-                <p className="text-xs text-slate-600 mt-1">{tile.desc}</p>
+                <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-[15px] leading-snug">{tile.title}</h3>
+                <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-snug">{tile.desc}</p>
               </div>
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs mt-3 ${tile.arrowClass}`} aria-hidden="true">
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs mt-2.5 ${tile.arrowClass}`} aria-hidden="true">
                 <i className="fa-solid fa-arrow-right"></i>
               </div>
             </a>
@@ -315,6 +323,7 @@ function App() {
   const [{ page, params }, setRoute] = useState(readRoute);
   const [search, setSearch] = useState(params.get('q') ?? '');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [unreadDm, setUnreadDm] = useState(0);
 
   const isStaff = status === 'authenticated' && user && ['admin', 'moderator', 'editor'].includes(user.role);
@@ -433,7 +442,7 @@ function App() {
           </nav>
 
           {/* Tìm kiếm toàn cục + Tin nhắn + Tài khoản + Mobile Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <form role="search" onSubmit={submitSearch} className="relative hidden md:block w-48 lg:w-56">
               <i
                 className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"
@@ -450,6 +459,19 @@ function App() {
                 className="w-full pl-9 pr-3 py-1.5 rounded-full bg-slate-100/90 border border-slate-200 focus:bg-white focus:border-[#157A4B] outline-none text-xs text-slate-700"
               />
             </form>
+
+            <button
+              type="button"
+              aria-label="Mở tìm kiếm"
+              aria-expanded={mobileSearchOpen}
+              onClick={() => {
+                setMobileSearchOpen(!mobileSearchOpen);
+                setMenuOpen(false);
+              }}
+              className="md:hidden w-9 h-9 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-[#157A4B] flex items-center justify-center transition"
+            >
+              <i className="fa-solid fa-magnifying-glass text-xs" aria-hidden="true"></i>
+            </button>
 
             {status === 'authenticated' && user && (
               <a
@@ -501,6 +523,44 @@ function App() {
             </button>
           </div>
         </div>
+
+        {/* Thanh tìm kiếm nhanh trên Mobile */}
+        {mobileSearchOpen && (
+          <div className="md:hidden bg-white border-t border-emerald-100 px-3 py-2.5 shadow-sm">
+            <form
+              role="search"
+              onSubmit={(e) => {
+                submitSearch(e);
+                setMobileSearchOpen(false);
+              }}
+              className="flex items-center gap-2"
+            >
+              <div className="relative flex-1">
+                <i
+                  className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"
+                  aria-hidden="true"
+                ></i>
+                <input
+                  type="search"
+                  aria-label="Tìm kiếm toàn trang"
+                  placeholder="Tìm bài học, địa điểm, từ vựng..."
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  required
+                  maxLength={120}
+                  autoFocus
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 border border-slate-200 focus:bg-white focus:border-[#157A4B] outline-none text-xs"
+                />
+              </div>
+              <button
+                type="submit"
+                className="px-3.5 py-2 rounded-xl bg-[#157A4B] text-white text-xs font-bold shrink-0"
+              >
+                Tìm
+              </button>
+            </form>
+          </div>
+        )}
 
         {/* Menu Mobile / Tablet */}
         {menuOpen && (
@@ -576,18 +636,67 @@ function App() {
         {page === 'admin' && <AdminDashboardPage />}
       </main>
 
-      {/* ==================== FOOTER BẢN MẪU ==================== */}
-      <footer className="bg-white border-t border-emerald-100 mt-10 py-6 px-4 text-xs text-slate-500">
-        <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-          <div className="font-bold text-[#157A4B]">
-            LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời
+      {/* ==================== FOOTER BẢN MẪU NÂNG CẤP ==================== */}
+      <footer className="bg-white border-t border-emerald-100 mt-10 py-8 px-4 text-xs text-slate-600">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 border-b border-emerald-100">
+          <div className="md:col-span-5 space-y-2">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/assets/langson-connect-logo.jpg"
+                width={36}
+                height={36}
+                alt=""
+                className="w-9 h-9 rounded-xl object-contain"
+              />
+              <div>
+                <div className="font-display font-black text-sm text-[#157A4B]">
+                  LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời
+                </div>
+                <div className="text-[11px] text-slate-500 font-semibold">
+                  Học để tự tin • Lan tỏa quê hương
+                </div>
+              </div>
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed max-w-md m-0">
+              Nền tảng học kỹ năng số, khám phá văn hóa – du lịch Lạng Sơn, tra cứu ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <span>Khơi nguồn sáng kiến • Kiến tạo tương lai</span>
-            <a href={route('community')} className="text-[#157A4B] font-semibold hover:underline">
-              Quy tắc cộng đồng & Quyền riêng tư
-            </a>
+
+          <div className="md:col-span-4 space-y-2">
+            <div className="font-display font-extrabold text-slate-800 text-xs uppercase tracking-wide">
+              Điều hướng nhanh
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {NAV_ITEMS.filter((i) => i.id !== 'home').map((item) => (
+                <a
+                  key={item.id}
+                  href={route(item.id)}
+                  className="text-slate-600 hover:text-[#157A4B] font-semibold no-underline transition"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
+
+          <div className="md:col-span-3 space-y-2">
+            <div className="font-display font-extrabold text-slate-800 text-xs uppercase tracking-wide">
+              An toàn & Chính sách
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <a href={route('digital', { section: 'safety' })} className="text-slate-600 hover:text-[#157A4B] font-semibold no-underline">
+                Cẩm nang An toàn số
+              </a>
+              <a href={route('community')} className="text-slate-600 hover:text-[#157A4B] font-semibold no-underline">
+                Quy tắc cộng đồng & Quyền riêng tư
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-[1400px] mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 text-center sm:text-left">
+          <div className="font-bold text-[#157A4B]">LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời</div>
+          <div>Khơi nguồn sáng kiến • Kiến tạo tương lai</div>
         </div>
       </footer>
     </div>

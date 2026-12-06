@@ -18,58 +18,27 @@ const APP_LOGOS: Record<string, string> = {
   youtube: '/assets/logos/youtube.svg',
 };
 
-const DIGITAL_SIDEBAR: Array<{ id: string; label: string; icon: string; color: string }> = [
-  { id: 'all', label: 'Kỹ thuật số (Tổng quan)', icon: 'fa-solid fa-microchip', color: 'text-[#157A4B]' },
-  { id: 'ai', label: 'Làm chủ AI (Gemini, ChatGPT)', icon: 'fa-solid fa-robot', color: 'text-blue-600' },
-  { id: 'video', label: 'Dựng phim & Ảnh (CapCut, Canva)', icon: 'fa-solid fa-film', color: 'text-amber-600' },
-  { id: 'social', label: 'Sáng tạo & Đăng bài (TikTok, FB, YT)', icon: 'fa-solid fa-share-nodes', color: 'text-pink-600' },
-  { id: 'safety', label: 'Bảo mật & An toàn mạng', icon: 'fa-solid fa-shield-halved', color: 'text-emerald-600' },
+const DIGITAL_SIDEBAR: Array<{ id: string; label: string; shortLabel: string; icon: string; color: string }> = [
+  { id: 'all', label: 'Tất cả bài học', shortLabel: 'Tất cả', icon: 'fa-solid fa-microchip', color: 'text-[#157A4B]' },
+  { id: 'video', label: 'Dựng phim & Ảnh (CapCut, Canva)', shortLabel: 'Video & Ảnh', icon: 'fa-solid fa-film', color: 'text-amber-600' },
+  { id: 'ai', label: 'Làm chủ AI (Gemini, ChatGPT)', shortLabel: 'Công cụ AI', icon: 'fa-solid fa-robot', color: 'text-blue-600' },
+  { id: 'social', label: 'Sáng tạo & Đăng bài (TikTok, FB, YT)', shortLabel: 'Mạng xã hội', icon: 'fa-solid fa-share-nodes', color: 'text-pink-600' },
+  { id: 'safety', label: 'Bảo mật & An toàn mạng', shortLabel: 'An toàn mạng', icon: 'fa-solid fa-shield-halved', color: 'text-emerald-600' },
 ];
 
-const DIGITAL_OVERVIEW_CARDS = [
-  {
-    id: 'ai',
-    emoji: '🤖',
-    title: 'Làm chủ AI',
-    desc: 'Hướng dẫn chi tiết Gemini & ChatGPT trong học tập, viết kịch bản du lịch.',
-    bg: 'bg-[#E6F2FF] border-blue-100',
-  },
-  {
-    id: 'video',
-    emoji: '🎬',
-    title: 'Dựng phim & Hình ảnh',
-    desc: 'Hướng dẫn từng bước CapCut & Canva: cắt ghép, chèn nhạc, xuất video HD.',
-    bg: 'bg-[#FEF3C7] border-amber-200',
-  },
-  {
-    id: 'social',
-    emoji: '📱',
-    title: 'Sáng tạo & Đăng bài',
-    desc: 'Cách đăng nhập & đăng video lên TikTok, Facebook Reels, YouTube chuẩn xu hướng.',
-    bg: 'bg-[#DCFCE7] border-emerald-200',
-  },
-  {
-    id: 'safety',
-    emoji: '🛡️',
-    title: 'Bảo mật & An toàn',
-    desc: 'Phòng chống lừa đảo trực tuyến, bảo mật 2 lớp & bảo vệ thông tin cá nhân.',
-    bg: 'bg-[#EDE9FE] border-purple-200',
-  },
-];
-
-const EXPLORE_SIDEBAR: Array<{ id: Category; label: string; icon: string; color: string }> = [
-  { id: 'places', label: 'Gợi ý địa điểm', icon: 'fa-solid fa-location-dot', color: 'text-[#157A4B]' },
-  { id: 'food', label: 'Món ăn truyền thống', icon: 'fa-solid fa-utensils', color: 'text-amber-600' },
-  { id: 'costume', label: 'Trang phục truyền thống', icon: 'fa-solid fa-shirt', color: 'text-indigo-600' },
-  { id: 'festival', label: 'Các ngày lễ hội & Ý nghĩa', icon: 'fa-solid fa-drum', color: 'text-rose-600' },
-  { id: 'history', label: 'Lịch sử & Di sản Xứ Lạng', icon: 'fa-solid fa-landmark', color: 'text-emerald-700' },
+const EXPLORE_SIDEBAR: Array<{ id: Category; label: string; shortLabel: string; icon: string; color: string }> = [
+  { id: 'places', label: 'Gợi ý địa điểm', shortLabel: 'Địa điểm', icon: 'fa-solid fa-location-dot', color: 'text-[#157A4B]' },
+  { id: 'food', label: 'Món ăn truyền thống', shortLabel: 'Ẩm thực', icon: 'fa-solid fa-utensils', color: 'text-amber-600' },
+  { id: 'costume', label: 'Trang phục truyền thống', shortLabel: 'Trang phục', icon: 'fa-solid fa-shirt', color: 'text-indigo-600' },
+  { id: 'festival', label: 'Các ngày lễ hội & Ý nghĩa', shortLabel: 'Lễ hội', icon: 'fa-solid fa-drum', color: 'text-rose-600' },
+  { id: 'history', label: 'Lịch sử & Di sản Xứ Lạng', shortLabel: 'Lịch sử', icon: 'fa-solid fa-landmark', color: 'text-emerald-700' },
 ];
 
 function Empty({ text }: { text?: string }) {
   return (
     <div className="empty" role="status">
       <div className="text-2xl mb-1" aria-hidden="true">🔍</div>
-      <p>{text ?? 'Không có kết quả phù hợp. Thử từ khóa hoặc bộ lọc khác.'}</p>
+      <p className="m-0">{text ?? 'Không có kết quả phù hợp. Thử từ khóa hoặc bộ lọc khác.'}</p>
     </div>
   );
 }
@@ -78,8 +47,8 @@ function LoadingSkeleton() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="status" aria-label="Đang tải dữ liệu">
       {[1, 2, 3].map((n) => (
-        <div key={n} className="bg-white rounded-3xl p-5 border border-emerald-100 animate-pulse space-y-3">
-          <div className="h-32 bg-emerald-100/70 rounded-2xl"></div>
+        <div key={n} className="bg-white rounded-3xl p-4 border border-emerald-100 animate-pulse space-y-3">
+          <div className="aspect-[16/10] bg-emerald-100/70 rounded-2xl"></div>
           <div className="h-4 bg-emerald-100 rounded w-2/3"></div>
           <div className="h-3 bg-slate-100 rounded w-full"></div>
         </div>
@@ -88,12 +57,12 @@ function LoadingSkeleton() {
   );
 }
 
-function Photo({ src, alt, className = 'w-full h-48 object-cover' }: { src: string | null; alt: string; className?: string }) {
+function Photo({ src, alt, className = 'w-full aspect-[16/10] object-cover' }: { src: string | null; alt: string; className?: string }) {
   const [failed, setFailed] = useState(false);
   return src && !failed ? (
     <img className={className} src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
   ) : (
-    <div className="w-full h-48 bg-emerald-50 text-emerald-700/80 flex flex-col items-center justify-center text-xs font-semibold gap-1.5 border-b border-emerald-100">
+    <div className="w-full aspect-[16/10] bg-emerald-50 text-emerald-700/80 flex flex-col items-center justify-center text-xs font-semibold gap-1.5 border-b border-emerald-100">
       <i className="fa-regular fa-image text-2xl text-emerald-400" aria-hidden="true"></i>
       <span>Ảnh đang được nhóm bổ sung</span>
     </div>
@@ -109,12 +78,13 @@ function speakWord(text: string) {
 }
 
 /* ========================================================================= */
-/* 1. KỸ NĂNG SỐ (RESTORED PROTOTYPE SIDEBAR + BANNER + STEP SCREENSHOTS)    */
+/* 1. KỸ NĂNG SỐ (P0 MOBILE-FIRST TABS + DESKTOP SIDEBAR + IMAGE LIGHTBOX)   */
 /* ========================================================================= */
 export function Digital({ params }: { params: URLSearchParams }) {
   const { guides, source } = useContent();
   const [query, setQuery] = useState('');
   const [activeStepIdx, setActiveStepIdx] = useState<number | null>(null);
+  const [zoomImg, setZoomImg] = useState<{ src: string; alt: string } | null>(null);
   const active = params.get('section') ?? 'all';
   const selected = params.get('item');
   const lessons = [...guides, { ...writingLesson, cat: 'social', icon: '✍️', badge: 'Viết & chia sẻ' }];
@@ -131,9 +101,9 @@ export function Digital({ params }: { params: URLSearchParams }) {
       : [];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Sidebar bản mẫu */}
-      <aside className="lg:col-span-3 space-y-4">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+      {/* Sidebar chỉ hiển thị trên Desktop (lg+) */}
+      <aside className="hidden lg:block lg:col-span-3 space-y-4">
         <nav aria-label="Chủ đề kỹ năng số" className="bg-white rounded-3xl p-3.5 border border-emerald-100 shadow-sm space-y-1.5">
           {DIGITAL_SIDEBAR.map((item) => {
             const isActive = !selected && active === item.id;
@@ -166,49 +136,40 @@ export function Digital({ params }: { params: URLSearchParams }) {
         </div>
       </aside>
 
-      {/* Nội dung chính */}
-      <div className="lg:col-span-9 space-y-6">
-        <div className="banner-digital-bg rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-4xl font-black text-[#157A4B] mb-2">Kỹ thuật số</h1>
-          <p className="text-slate-700 font-medium text-sm sm:text-base max-w-xl mb-4 leading-relaxed">
-            Học công nghệ, làm chủ kỹ năng số, đăng tải video sáng tạo và bảo vệ an toàn thông tin ngay tại Lạng Sơn!
+      {/* Nội dung chính — xuất hiện ngay đầu trang trên mobile */}
+      <div className="lg:col-span-9 space-y-4 sm:space-y-5">
+        <div className="banner-digital-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Kỹ năng số</h1>
+          <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
+            Hướng dẫn từng bước kèm ảnh chụp thực tế cho <strong>{guides.length} ứng dụng phổ biến</strong>, kỹ năng viết bài và bảo mật an toàn mạng.
           </p>
-          {!selected && (
-            <a
-              href={route('digital', { section: 'video' })}
-              className="px-5 py-2.5 rounded-full bg-[#157A4B] hover:bg-[#0F5C38] text-white text-xs sm:text-sm font-bold shadow transition inline-flex items-center gap-2 no-underline"
-            >
-              <i className="fa-solid fa-circle-play" aria-hidden="true"></i>
-              <span>Bắt đầu học ngay</span>
-            </a>
-          )}
         </div>
 
-        {/* 4 Card tổng quan pastel như bản mẫu khi đang ở tab Tất cả */}
-        {!selected && active === 'all' && !query && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {DIGITAL_OVERVIEW_CARDS.map((card) => (
+        {/* Mobile Horizontal Scrollable Category Tabs (< lg) */}
+        <nav
+          aria-label="Chọn nhóm kỹ năng số"
+          className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"
+        >
+          {DIGITAL_SIDEBAR.map((item) => {
+            const isActive = !selected && active === item.id;
+            const href = item.id === 'all' ? route('digital') : route('digital', { section: item.id });
+            return (
               <a
-                key={card.id}
-                href={route('digital', { section: card.id })}
-                className={`card-hover rounded-3xl p-5 border flex items-center justify-between gap-4 no-underline ${card.bg}`}
+                key={item.id}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition no-underline ${
+                  isActive
+                    ? 'bg-[#157A4B] text-white shadow-sm'
+                    : 'bg-white border border-emerald-200 text-slate-700 hover:bg-emerald-50'
+                }`}
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-white shadow-sm flex items-center justify-center text-3xl shrink-0" aria-hidden="true">
-                    {card.emoji}
-                  </div>
-                  <div>
-                    <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg">{card.title}</h2>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{card.desc}</p>
-                  </div>
-                </div>
-                <span className="w-9 h-9 rounded-full bg-[#157A4B] text-white flex items-center justify-center shrink-0" aria-hidden="true">
-                  <i className="fa-solid fa-arrow-right text-xs"></i>
-                </span>
+                <i className={`${item.icon} ${isActive ? 'text-white' : item.color}`} aria-hidden="true"></i>
+                <span>{item.shortLabel}</span>
               </a>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </nav>
 
         {/* Thanh tìm kiếm nhanh */}
         {!selected && (
@@ -251,17 +212,17 @@ export function Digital({ params }: { params: URLSearchParams }) {
         ) : !filtered.length ? (
           <Empty />
         ) : selected ? (
-          <article className="bg-white rounded-3xl p-5 sm:p-8 border border-emerald-100 shadow-sm space-y-6">
+          <article className="bg-white rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-4">
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3.5">
                 {APP_LOGOS[filtered[0].id] ? (
                   <img
                     src={APP_LOGOS[filtered[0].id]}
                     alt={`Logo ${filtered[0].name}`}
-                    className="w-14 h-14 rounded-2xl shadow-sm object-contain"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-sm object-contain"
                   />
                 ) : (
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl" aria-hidden="true">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-3xl" aria-hidden="true">
                     {filtered[0].icon}
                   </div>
                 )}
@@ -269,18 +230,18 @@ export function Digital({ params }: { params: URLSearchParams }) {
                   <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#157A4B] text-[11px] font-bold mb-1">
                     {filtered[0].badge}
                   </span>
-                  <h2 className="font-display text-xl sm:text-2xl font-black text-slate-800">{filtered[0].name}</h2>
+                  <h2 className="font-display text-xl sm:text-2xl font-black text-slate-800 m-0">{filtered[0].name}</h2>
                 </div>
               </div>
               <a
                 href={route('digital')}
-                className="px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#157A4B] text-xs font-bold transition no-underline"
+                className="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#157A4B] text-xs font-bold transition no-underline"
               >
                 <i className="fa-solid fa-arrow-left mr-1.5" aria-hidden="true"></i>Tất cả bài học
               </a>
             </div>
 
-            <p className="text-sm text-slate-600 leading-relaxed">{filtered[0].desc}</p>
+            <p className="text-sm text-slate-600 leading-relaxed m-0">{filtered[0].desc}</p>
 
             {/* Điều hướng nhanh từng bước */}
             <div className="flex flex-wrap gap-2">
@@ -307,29 +268,40 @@ export function Digital({ params }: { params: URLSearchParams }) {
               ))}
             </div>
 
-            <div className="space-y-5">
+            <div className="space-y-4">
               {filtered[0].steps.map((step, index) => {
                 if (activeStepIdx !== null && activeStepIdx !== index) return null;
                 return (
                   <section
                     key={step.title}
-                    className="rounded-2xl p-5 bg-[#F8FCF9] border border-emerald-100 space-y-3"
+                    className="rounded-2xl p-4 sm:p-5 bg-[#F8FCF9] border border-emerald-100 space-y-3"
                   >
-                    <h3 className="font-display font-extrabold text-slate-800 text-base flex items-center gap-2.5">
+                    <h3 className="font-display font-extrabold text-slate-800 text-base flex items-center gap-2.5 m-0">
                       <span className="w-7 h-7 rounded-full bg-[#157A4B] text-white text-xs font-black flex items-center justify-center shrink-0">
                         {index + 1}
                       </span>
                       <span>{step.title.startsWith('Bước ') ? step.title : `Bước ${index + 1}: ${step.title}`}</span>
                     </h3>
-                    <p className="text-sm text-slate-700 leading-relaxed">{step.detail}</p>
+                    <p className="text-sm text-slate-700 leading-relaxed m-0">{step.detail}</p>
                     {'image' in step && typeof step.image === 'string' && step.image && (
-                      <div className="pt-1">
-                        <img
-                          className="lesson-step-img"
-                          src={step.image}
-                          alt={`Minh họa ${step.title}`}
-                          loading="lazy"
-                        />
+                      <div className="pt-1 space-y-1">
+                        <button
+                          type="button"
+                          onClick={() => setZoomImg({ src: step.image as string, alt: `Minh họa ${step.title}` })}
+                          className="block p-0 border-0 bg-transparent text-left"
+                          aria-label={`Phóng to ảnh minh họa ${step.title}`}
+                        >
+                          <img
+                            className="lesson-step-img"
+                            src={step.image}
+                            alt={`Minh họa ${step.title}`}
+                            loading="lazy"
+                          />
+                        </button>
+                        <div className="text-[11px] text-slate-500">
+                          <i className="fa-solid fa-magnifying-glass-plus mr-1 text-[#157A4B]" aria-hidden="true"></i>
+                          Chạm vào ảnh để phóng to
+                        </div>
                       </div>
                     )}
                     {'mockupItems' in step && Array.isArray(step.mockupItems) && step.mockupItems.length > 0 && (
@@ -350,54 +322,65 @@ export function Digital({ params }: { params: URLSearchParams }) {
             </div>
           </article>
         ) : (
-          <div>
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display font-extrabold text-slate-800 text-lg">
-                {active === 'all' ? 'Tất cả hướng dẫn ứng dụng' : guideCategories[active as keyof typeof guideCategories] ?? 'Bài học'}
+          <div className="space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
+                {active === 'all'
+                  ? 'Ứng dụng & Bài hướng dẫn'
+                  : guideCategories[active as keyof typeof guideCategories] ?? 'Bài học'}
               </h2>
-              <span className="text-xs font-bold text-[#157A4B] bg-emerald-50 px-3 py-1 rounded-full">
-                {filtered.length} bài học
+              <span className="text-[11px] sm:text-xs font-bold text-[#157A4B] bg-emerald-50 px-3 py-1 rounded-full shrink-0">
+                {active === 'all' ? `${guides.length} ứng dụng • ${filtered.length} bài` : `${filtered.length} bài`}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            {/* Mobile 2 cột gọn gàng, Desktop 3 cột */}
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {filtered.map((lesson) => (
                 <article
                   key={lesson.id}
-                  className="card-hover bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm flex flex-col justify-between gap-4"
+                  className="card-hover bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border border-emerald-100 shadow-sm flex flex-col justify-between gap-3"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
                       {APP_LOGOS[lesson.id] ? (
                         <img
                           src={APP_LOGOS[lesson.id]}
                           alt={`Logo ${lesson.name}`}
                           width={44}
                           height={44}
-                          className="w-11 h-11 rounded-2xl object-contain shadow-sm shrink-0"
+                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-contain shadow-sm shrink-0"
                         />
                       ) : (
-                        <span className="w-11 h-11 rounded-2xl bg-emerald-50 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
+                        <span
+                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50 flex items-center justify-center text-2xl shrink-0"
+                          aria-hidden="true"
+                        >
                           {lesson.icon}
                         </span>
                       )}
-                      <div>
-                        <span className="text-[11px] font-bold text-[#157A4B]">{lesson.badge}</span>
-                        <h3 className="font-display font-extrabold text-slate-800 text-base leading-snug">{lesson.name}</h3>
+                      <div className="min-w-0">
+                        <span className="text-[10px] sm:text-[11px] font-bold text-[#157A4B] block truncate">{lesson.badge}</span>
+                        <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-base leading-snug m-0">
+                          {lesson.name}
+                        </h3>
                       </div>
                     </div>
-                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">{lesson.desc}</p>
+                    <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-2 sm:line-clamp-3 m-0">
+                      {lesson.desc}
+                    </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="text-[11px] font-semibold text-slate-500">
+                  <div className="flex items-center justify-between gap-1 pt-2 border-t border-slate-100">
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
                       <i className="fa-solid fa-list-check mr-1 text-emerald-600" aria-hidden="true"></i>
                       {lesson.steps.length} bước
                     </span>
                     <a
                       href={route('digital', { item: lesson.id })}
                       aria-label={`Mở bài học ${lesson.name}`}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-[#157A4B] text-[#157A4B] hover:text-white text-xs font-bold transition no-underline"
+                      className="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-[#157A4B] text-[#157A4B] hover:text-white text-[11px] sm:text-xs font-bold transition no-underline"
                     >
-                      Học ngay →
+                      Học →
                     </a>
                   </div>
                 </article>
@@ -406,12 +389,39 @@ export function Digital({ params }: { params: URLSearchParams }) {
           </div>
         )}
       </div>
+
+      {/* Lightbox phóng to ảnh hướng dẫn */}
+      {zoomImg && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomImg.alt}
+          onClick={() => setZoomImg(null)}
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div className="relative max-w-4xl max-h-[90vh] flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={() => setZoomImg(null)}
+              aria-label="Đóng ảnh phóng to"
+              className="self-end mb-2 px-3.5 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shadow"
+            >
+              <i className="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Đóng
+            </button>
+            <img
+              src={zoomImg.src}
+              alt={zoomImg.alt}
+              className="max-w-full max-h-[82vh] rounded-2xl shadow-2xl object-contain bg-white"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 /* ========================================================================= */
-/* 2. KHÁM PHÁ LẠNG SƠN (PROTOTYPE SIDEBAR + BANNER + D1 REVIEWS)           */
+/* 2. KHÁM PHÁ LẠNG SƠN (P0 MOBILE TABS + STANDARDIZED 16:10 PHOTO CARDS)    */
 /* ========================================================================= */
 function ExploreCard({
   item,
@@ -436,11 +446,11 @@ function ExploreCard({
             {categories[category]}
           </span>
         </div>
-        <div className="p-6 sm:p-8 space-y-4">
+        <div className="p-5 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-800">{item.title}</h2>
-              {item.subtitle && <p className="text-sm font-semibold text-[#157A4B] mt-1">{item.subtitle}</p>}
+              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-800 m-0">{item.title}</h2>
+              {item.subtitle && <p className="text-sm font-semibold text-[#157A4B] mt-1 mb-0">{item.subtitle}</p>}
             </div>
             {category === 'places' && (
               <a
@@ -455,7 +465,7 @@ function ExploreCard({
             )}
           </div>
 
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{item.summary}</p>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed m-0">{item.summary}</p>
           {item.meaning && (
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 text-sm text-slate-700 leading-relaxed">
               <strong className="text-[#0F5C38]">Giá trị & Ý nghĩa: </strong>
@@ -464,8 +474,8 @@ function ExploreCard({
           )}
           {item.highlights.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-display font-extrabold text-slate-800 text-sm">Điểm nổi bật</h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <h3 className="font-display font-extrabold text-slate-800 text-sm m-0">Điểm nổi bật</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0 m-0">
                 {item.highlights.map((text) => (
                   <li key={text} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded-xl">
                     <i className="fa-solid fa-circle-check text-[#157A4B] mt-0.5 shrink-0" aria-hidden="true"></i>
@@ -486,12 +496,12 @@ function ExploreCard({
   }
 
   return (
-    <article className="card-hover group bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col">
+    <article className="card-hover group bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col h-full">
       <div className="relative overflow-hidden">
         <Photo
           src={item.image}
           alt={item.title}
-          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
         />
         {item.area && (
           <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
@@ -503,13 +513,13 @@ function ExploreCard({
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
         <div>
           <span className="text-[11px] font-bold text-[#157A4B] uppercase tracking-wide">{categories[category]}</span>
-          <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg mt-0.5 group-hover:text-[#157A4B] transition">
+          <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg mt-0.5 mb-0 group-hover:text-[#157A4B] transition">
             {item.title}
           </h2>
-          {item.subtitle && <p className="text-xs text-slate-500 mt-0.5">{item.subtitle}</p>}
-          <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">{item.summary}</p>
+          {item.subtitle && <p className="text-xs text-slate-500 mt-0.5 mb-0 line-clamp-1">{item.subtitle}</p>}
+          <p className="text-xs text-slate-600 mt-2 mb-0 line-clamp-2 leading-relaxed">{item.summary}</p>
         </div>
-        <div className="space-y-2 pt-2 border-t border-slate-100">
+        <div className="space-y-2 pt-2.5 border-t border-slate-100">
           {rateable && <ReviewSummaryBadge summary={reviewSummary} />}
           <a
             href={route('explore', { category, item: item.id })}
@@ -541,9 +551,9 @@ export function Explore({ params }: { params: URLSearchParams }) {
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Sidebar Khám phá bản mẫu */}
-      <aside className="lg:col-span-3 space-y-4">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+      {/* Sidebar chỉ hiển thị trên Desktop (lg+) */}
+      <aside className="hidden lg:block lg:col-span-3 space-y-4">
         <nav aria-label="Chủ đề khám phá" className="bg-white rounded-3xl p-3.5 border border-emerald-100 shadow-sm space-y-1.5">
           {EXPLORE_SIDEBAR.map((item) => {
             const isActive = category === item.id;
@@ -583,16 +593,44 @@ export function Explore({ params }: { params: URLSearchParams }) {
         </div>
       </aside>
 
-      {/* Nội dung Khám phá */}
-      <div className="lg:col-span-9 space-y-5">
-        <div className="banner-explore-bg rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-4xl font-black text-[#157A4B] mb-2">Khám phá Lạng Sơn 🌄</h1>
-          <p className="text-slate-700 font-medium text-sm sm:text-base max-w-2xl leading-relaxed">
-            Cùng trải nghiệm cảnh sắc kỳ vĩ, ẩm thực đặc sắc, trang phục dân tộc tinh xảo và bề dày lịch sử – lễ hội đậm đà bản sắc vùng đất xứ Lạng!
+      {/* Nội dung Khám phá — xuất hiện ngay đầu trang trên mobile */}
+      <div className="lg:col-span-9 space-y-4 sm:space-y-5">
+        <div className="banner-explore-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">
+            Khám phá Lạng Sơn 🌄
+          </h1>
+          <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-2xl leading-relaxed m-0">
+            Trải nghiệm cảnh sắc kỳ vĩ, ẩm thực đặc sắc, trang phục dân tộc và bề dày lịch sử – lễ hội vùng đất xứ Lạng.
           </p>
         </div>
 
-        {!selected && <WeatherWidget />}
+        {/* Mobile Horizontal Scrollable Category Chips (< lg) */}
+        <nav
+          aria-label="Chọn danh mục khám phá"
+          className="flex lg:hidden items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"
+        >
+          {EXPLORE_SIDEBAR.map((item) => {
+            const isActive = category === item.id;
+            return (
+              <a
+                key={item.id}
+                href={route('explore', { category: item.id })}
+                aria-current={isActive ? 'page' : undefined}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition no-underline ${
+                  isActive
+                    ? 'bg-[#157A4B] text-white shadow-sm'
+                    : 'bg-white border border-emerald-200 text-slate-700 hover:bg-emerald-50'
+                }`}
+              >
+                <i className={`${item.icon} ${isActive ? 'text-white' : item.color}`} aria-hidden="true"></i>
+                <span>{item.shortLabel}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}>
+                  {explore[item.id].length}
+                </span>
+              </a>
+            );
+          })}
+        </nav>
 
         {selected ? (
           <div>
@@ -605,7 +643,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
             </a>
           </div>
         ) : (
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
             <div className="relative flex-1">
               <i className="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs" aria-hidden="true"></i>
               <input
@@ -622,7 +660,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
                 aria-label="Lọc theo khu vực"
                 value={area}
                 onChange={(event) => setArea(event.target.value)}
-                className="px-4 py-2.5 rounded-2xl bg-white border border-emerald-200 focus:border-[#157A4B] outline-none text-sm font-semibold text-slate-700 shadow-sm sm:w-56"
+                className="px-4 py-2.5 rounded-2xl bg-white border border-emerald-200 focus:border-[#157A4B] outline-none text-sm font-semibold text-slate-700 shadow-sm sm:w-52"
               >
                 <option value="">Tất cả khu vực</option>
                 {availableAreas.map((name) => (
@@ -640,7 +678,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
         ) : !items.length ? (
           <Empty />
         ) : (
-          <div className={selected ? 'space-y-6' : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5'}>
+          <div className={selected ? 'space-y-6' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5'}>
             {items.map((item) => (
               <ExploreCard
                 key={item.id}
@@ -652,13 +690,15 @@ export function Explore({ params }: { params: URLSearchParams }) {
             ))}
           </div>
         )}
+
+        {!selected && <WeatherWidget />}
       </div>
     </div>
   );
 }
 
 /* ========================================================================= */
-/* 3. THƯ VIỆN SỐ (PROTOTYPE SIDEBAR + BANNER + 3 CARDS + DICT TABLE)        */
+/* 3. THƯ VIỆN SỐ (P0 MOBILE TABS + RESPONSIVE DICTIONARY CARDS/TABLE)       */
 /* ========================================================================= */
 export function Library({ params }: { params: URLSearchParams }) {
   const { dictionary, source } = useContent();
@@ -679,15 +719,15 @@ export function Library({ params }: { params: URLSearchParams }) {
   });
 
   const libNav = [
-    { id: 'dictionary', label: 'Từ điển tiếng dân tộc', icon: 'fa-solid fa-spell-check', color: 'text-amber-600', href: route('library') },
-    { id: 'translation', label: 'Dịch thuật đa ngôn ngữ', icon: 'fa-solid fa-language', color: 'text-blue-600', href: route('library', { mode: 'translation' }) },
-    { id: 'phrases', label: 'Giao lưu (Tiếng Anh Du lịch)', icon: 'fa-solid fa-comments', color: 'text-emerald-600', href: route('library', { mode: 'phrases' }) },
+    { id: 'dictionary', label: 'Từ điển tiếng dân tộc', shortLabel: 'Từ điển', icon: 'fa-solid fa-spell-check', color: 'text-amber-600', href: route('library') },
+    { id: 'translation', label: 'Dịch thuật đa ngôn ngữ', shortLabel: 'Dịch thuật', icon: 'fa-solid fa-language', color: 'text-blue-600', href: route('library', { mode: 'translation' }) },
+    { id: 'phrases', label: 'Giao lưu (Tiếng Anh Du lịch)', shortLabel: 'Tiếng Anh', icon: 'fa-solid fa-comments', color: 'text-emerald-600', href: route('library', { mode: 'phrases' }) },
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      {/* Sidebar Thư viện số */}
-      <aside className="lg:col-span-3 space-y-4">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6">
+      {/* Sidebar chỉ hiển thị trên Desktop (lg+) */}
+      <aside className="hidden lg:block lg:col-span-3 space-y-4">
         <nav aria-label="Nội dung thư viện" className="bg-white rounded-3xl p-3.5 border border-emerald-100 shadow-sm space-y-1.5">
           {libNav.map((item) => {
             const isActive = mode === item.id;
@@ -720,69 +760,47 @@ export function Library({ params }: { params: URLSearchParams }) {
       </aside>
 
       {/* Nội dung Thư viện số */}
-      <div className="lg:col-span-9 space-y-6">
-        <div className="banner-library-bg rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-4xl font-black text-[#157A4B] mb-2">Thư viện số</h1>
-          <p className="text-slate-700 font-medium text-sm sm:text-base max-w-xl leading-relaxed">
-            Kho tri thức đa dạng — Công cụ dịch thuật thông minh, từ điển tiếng Tày – Nùng – Dao và cẩm nang tiếng Anh du lịch đồng hành cùng bạn!
+      <div className="lg:col-span-9 space-y-4 sm:space-y-5">
+        <div className="banner-library-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Thư viện số</h1>
+          <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
+            Từ điển tiếng Tày – Nùng – Dao, công cụ dịch thuật (OCR ảnh, PDF, DOCX, TXT) và cẩm nang tiếng Anh du lịch.
           </p>
         </div>
 
-        {/* 3 Thẻ chức năng pastel bản mẫu */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <a
-            href={route('library', { mode: 'translation' })}
-            className={`card-hover rounded-3xl p-5 bg-gradient-to-b from-[#E6F2FF] to-[#DBEAFE] border text-center flex flex-col justify-between no-underline ${
-              mode === 'translation' ? 'border-blue-500 ring-2 ring-blue-300' : 'border-blue-200'
-            }`}
-          >
-            <div className="text-4xl my-1" aria-hidden="true">🌐</div>
-            <div>
-              <h2 className="font-display font-extrabold text-slate-800 text-base">Dịch thuật</h2>
-              <p className="text-xs text-slate-600 mt-1">Dịch đa ngôn ngữ, giọng nói, quét ảnh OCR & tệp tài liệu.</p>
-            </div>
-            <span className="mt-3 py-1.5 px-4 rounded-full bg-[#157A4B] text-white text-xs font-bold mx-auto">Truy cập ngay →</span>
-          </a>
-
-          <a
-            href={route('library')}
-            className={`card-hover rounded-3xl p-5 bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A] border text-center flex flex-col justify-between no-underline ${
-              mode === 'dictionary' ? 'border-amber-500 ring-2 ring-amber-300' : 'border-amber-200'
-            }`}
-          >
-            <div className="text-4xl my-1" aria-hidden="true">📕</div>
-            <div>
-              <h2 className="font-display font-extrabold text-slate-800 text-base">Từ điển dân tộc</h2>
-              <p className="text-xs text-slate-600 mt-1">Tra cứu giao tiếp hàng ngày Tiếng Tày, Nùng & Dao Lạng Sơn.</p>
-            </div>
-            <span className="mt-3 py-1.5 px-4 rounded-full bg-[#157A4B] text-white text-xs font-bold mx-auto">Tra cứu ngay →</span>
-          </a>
-
-          <a
-            href={route('library', { mode: 'phrases' })}
-            className={`card-hover rounded-3xl p-5 bg-gradient-to-b from-[#DCFCE7] to-[#BBF7D0] border text-center flex flex-col justify-between no-underline ${
-              mode === 'phrases' ? 'border-emerald-600 ring-2 ring-emerald-300' : 'border-emerald-200'
-            }`}
-          >
-            <div className="text-4xl my-1" aria-hidden="true">💬</div>
-            <div>
-              <h2 className="font-display font-extrabold text-slate-800 text-base">Giao lưu</h2>
-              <p className="text-xs text-slate-600 mt-1">Mẫu câu hỏi đáp tiếng Anh chuyên ngành du lịch Lạng Sơn.</p>
-            </div>
-            <span className="mt-3 py-1.5 px-4 rounded-full bg-[#157A4B] text-white text-xs font-bold mx-auto">Xem ngay →</span>
-          </a>
-        </div>
+        {/* Mobile Segmented Tabs (< lg) — không trùng lặp card lớn */}
+        <nav
+          aria-label="Chọn công cụ thư viện số"
+          className="grid grid-cols-3 lg:hidden gap-1.5 bg-white p-1.5 rounded-2xl border border-emerald-100 shadow-sm"
+        >
+          {libNav.map((item) => {
+            const isActive = mode === item.id;
+            return (
+              <a
+                key={item.id}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-2 px-2 rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 transition no-underline ${
+                  isActive ? 'bg-[#157A4B] text-white shadow-sm' : 'text-slate-700 hover:bg-emerald-50'
+                }`}
+              >
+                <i className={`${item.icon} ${isActive ? 'text-white' : item.color}`} aria-hidden="true"></i>
+                <span className="truncate">{item.shortLabel}</span>
+              </a>
+            );
+          })}
+        </nav>
 
         {/* Nội dung từng chế độ */}
         {mode === 'translation' ? (
           <Translation />
         ) : mode === 'phrases' ? (
-          <div className="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-100 shadow-sm space-y-4">
+          <div className="bg-white rounded-3xl p-4 sm:p-6 border border-emerald-100 shadow-sm space-y-4">
             <div>
-              <h2 className="font-display font-extrabold text-slate-800 text-lg">
-                🗣️ Giao lưu: Cẩm nang Câu Hỏi & Đáp Tiếng Anh Du lịch Lạng Sơn
+              <h2 className="font-display font-extrabold text-slate-800 text-lg m-0">
+                🗣️ Cẩm nang Tiếng Anh Du lịch Lạng Sơn
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5 mb-0">
                 Mẫu câu thực tế giúp người dân và du khách giao tiếp tự tin về đường đi, món ăn đặc sản và văn hóa Xứ Lạng.
               </p>
             </div>
@@ -800,7 +818,7 @@ export function Library({ params }: { params: URLSearchParams }) {
               <div className="space-y-4">
                 {groups.map((group) => (
                   <div key={group.cat} className="rounded-2xl border border-emerald-100 bg-[#F8FCF9] p-4 space-y-3">
-                    <h3 className="font-display font-extrabold text-[#157A4B] text-base">{group.cat}</h3>
+                    <h3 className="font-display font-extrabold text-[#157A4B] text-base m-0">{group.cat}</h3>
                     <div className="space-y-2.5">
                       {group.items.map((item) => (
                         <details key={item.q_en} className="bg-white rounded-xl p-3.5 border border-emerald-100 shadow-sm">
@@ -808,9 +826,9 @@ export function Library({ params }: { params: URLSearchParams }) {
                             {item.q_en}
                           </summary>
                           <div className="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs sm:text-sm">
-                            <p className="text-slate-600"><strong className="text-slate-800">Hỏi:</strong> {item.q_vi}</p>
-                            <p className="text-[#157A4B] font-semibold" lang="en"><strong>Answer:</strong> {item.a_en}</p>
-                            <p className="text-slate-600"><strong className="text-slate-800">Trả lời:</strong> {item.a_vi}</p>
+                            <p className="text-slate-600 m-0"><strong className="text-slate-800">Hỏi:</strong> {item.q_vi}</p>
+                            <p className="text-[#157A4B] font-semibold m-0" lang="en"><strong>Answer:</strong> {item.a_en}</p>
+                            <p className="text-slate-600 m-0"><strong className="text-slate-800">Trả lời:</strong> {item.a_vi}</p>
                           </div>
                         </details>
                       ))}
@@ -823,23 +841,23 @@ export function Library({ params }: { params: URLSearchParams }) {
             )}
           </div>
         ) : (
-          <div className="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-100 shadow-sm space-y-4">
+          <div className="bg-white rounded-3xl p-4 sm:p-6 border border-emerald-100 shadow-sm space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-extrabold text-slate-800 text-lg">
+                <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
                   📕 Từ điển Tiếng Dân tộc Lạng Sơn
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Bảo toàn dấu tiếng Việt và ký âm bản địa Tày – Nùng – Dao
+                <p className="text-xs text-slate-500 mt-0.5 mb-0">
+                  Bảo toàn dấu tiếng Việt và ký âm bản địa Tày – Nùng – Dao ({words.length} mục từ)
                 </p>
               </div>
-              <nav aria-label="Ngôn ngữ từ điển" className="flex flex-wrap gap-2">
+              <nav aria-label="Ngôn ngữ từ điển" className="flex flex-wrap gap-1.5">
                 {languages.map((name) => (
                   <a
                     key={name}
                     href={route('library', { language: name })}
                     aria-current={name === language ? 'page' : undefined}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition no-underline ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition no-underline ${
                       name === language
                         ? 'bg-[#157A4B] text-white shadow-sm'
                         : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'
@@ -874,37 +892,67 @@ export function Library({ params }: { params: URLSearchParams }) {
             ) : !words.length ? (
               <Empty />
             ) : (
-              <div className="overflow-hidden rounded-2xl border border-emerald-200">
-                <div className="grid grid-cols-12 bg-[#157A4B] text-white text-xs font-bold py-3 px-4">
-                  <div className="col-span-4 sm:col-span-3">Tiếng {language}</div>
-                  <div className="col-span-4 sm:col-span-3">Nghĩa tiếng Việt</div>
-                  <div className="col-span-3 sm:col-span-5">Ví dụ sử dụng</div>
-                  <div className="col-span-1 text-right">Nghe</div>
-                </div>
-                <div className="divide-y divide-emerald-100 max-h-[540px] overflow-y-auto bg-white">
+              <>
+                {/* Mobile Card Layout (< md) — dễ đọc, không bị bó hẹp cột */}
+                <div className="md:hidden space-y-2.5">
                   {words.map((word) => (
-                    <div
+                    <article
                       key={word.id}
-                      className="grid grid-cols-12 items-center gap-2 py-3 px-4 hover:bg-emerald-50/50 transition text-xs sm:text-sm"
+                      className="rounded-2xl p-3.5 bg-[#F8FCF9] border border-emerald-100 flex items-start justify-between gap-3"
                     >
-                      <div className="col-span-4 sm:col-span-3 font-extrabold text-[#0F5C38]">{word.term}</div>
-                      <div className="col-span-4 sm:col-span-3 font-semibold text-slate-800">{word.meaning}</div>
-                      <div className="col-span-3 sm:col-span-5 text-xs text-slate-600">{word.example}</div>
-                      <div className="col-span-1 text-right">
-                        <button
-                          type="button"
-                          onClick={() => speakWord(word.meaning)}
-                          title="Nghe nghĩa tiếng Việt"
-                          aria-label={`Nghe từ ${word.meaning}`}
-                          className="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-[#157A4B] text-[#157A4B] hover:text-white inline-flex items-center justify-center transition"
-                        >
-                          <i className="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
-                        </button>
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className="font-display font-black text-base text-[#0F5C38]">{word.term}</span>
+                          <span className="text-xs font-bold text-slate-800">— {word.meaning}</span>
+                        </div>
+                        {word.example && <p className="text-xs text-slate-600 m-0 leading-relaxed">{word.example}</p>}
                       </div>
-                    </div>
+                      <button
+                        type="button"
+                        onClick={() => speakWord(word.meaning)}
+                        title="Nghe nghĩa tiếng Việt"
+                        aria-label={`Nghe nghĩa tiếng Việt: ${word.meaning}`}
+                        className="w-9 h-9 rounded-xl bg-white border border-emerald-200 text-[#157A4B] hover:bg-[#157A4B] hover:text-white inline-flex items-center justify-center shrink-0 transition"
+                      >
+                        <i className="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
+                      </button>
+                    </article>
                   ))}
                 </div>
-              </div>
+
+                {/* Desktop Table Layout (md+) */}
+                <div className="hidden md:block overflow-hidden rounded-2xl border border-emerald-200">
+                  <div className="grid grid-cols-12 bg-[#157A4B] text-white text-xs font-bold py-3 px-4">
+                    <div className="col-span-3">Tiếng {language}</div>
+                    <div className="col-span-3">Nghĩa tiếng Việt</div>
+                    <div className="col-span-5">Ví dụ sử dụng</div>
+                    <div className="col-span-1 text-right">Đọc (VI)</div>
+                  </div>
+                  <div className="divide-y divide-emerald-100 max-h-[540px] overflow-y-auto bg-white">
+                    {words.map((word) => (
+                      <div
+                        key={word.id}
+                        className="grid grid-cols-12 items-center gap-2 py-3 px-4 hover:bg-emerald-50/50 transition text-sm"
+                      >
+                        <div className="col-span-3 font-extrabold text-[#0F5C38]">{word.term}</div>
+                        <div className="col-span-3 font-semibold text-slate-800">{word.meaning}</div>
+                        <div className="col-span-5 text-xs text-slate-600">{word.example}</div>
+                        <div className="col-span-1 text-right">
+                          <button
+                            type="button"
+                            onClick={() => speakWord(word.meaning)}
+                            title="Nghe nghĩa tiếng Việt"
+                            aria-label={`Nghe nghĩa tiếng Việt: ${word.meaning}`}
+                            className="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-[#157A4B] text-[#157A4B] hover:text-white inline-flex items-center justify-center transition"
+                          >
+                            <i className="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
             )}
           </div>
         )}
@@ -914,7 +962,7 @@ export function Library({ params }: { params: URLSearchParams }) {
 }
 
 /* ========================================================================= */
-/* 4. TIỆN ÍCH & TRÒ CHƠI (3D FLASHCARD + PHOTO QUIZ + CULTURE QUIZ)         */
+/* 4. TIỆN ÍCH & TRÒ CHƠI (2x2 MOBILE PASTEL GRID + 3D FLASHCARD + QUIZZES)  */
 /* ========================================================================= */
 function Flashcards() {
   const { dictionary, source } = useContent();
@@ -939,18 +987,18 @@ function Flashcards() {
   }
 
   return (
-    <div className="bg-white rounded-3xl p-5 sm:p-8 border border-emerald-100 shadow-sm space-y-5">
+    <div className="bg-white rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-sm space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-display font-extrabold text-slate-800 text-lg">
+          <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
             🗂️ Bộ Thẻ Flashcard 3D Tiếng Tày – Nùng – Dao
           </h2>
-          <p className="text-xs text-slate-500">
-            Chạm vào thẻ để lật 3D xem nghĩa & ví dụ. Đã đánh dấu thuộc:{' '}
+          <p className="text-xs text-slate-500 mt-0.5 mb-0">
+            Chạm vào thẻ để lật 3D. Đã đánh dấu thuộc:{' '}
             <strong className="text-[#157A4B]">{masteredIds.length}</strong> / <strong>{dictionary.length}</strong> từ
           </p>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Ngôn ngữ flashcard">
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ngôn ngữ flashcard">
           {languages.map((name) => (
             <button
               key={name}
@@ -961,7 +1009,7 @@ function Flashcards() {
                 setIndex(0);
                 setFlipped(false);
               }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                 name === language ? 'bg-[#157A4B] text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'
               }`}
             >
@@ -989,27 +1037,25 @@ function Flashcards() {
       ) : !word ? (
         <Empty />
       ) : (
-        <div className="max-w-xl mx-auto space-y-5">
+        <div className="max-w-xl mx-auto space-y-4">
           <button
             type="button"
             onClick={() => setFlipped(!flipped)}
-            className="w-full perspective-1000 h-64 sm:h-72 text-left bg-transparent border-0 p-0 cursor-pointer"
+            className="w-full perspective-1000 h-56 sm:h-72 text-left bg-transparent border-0 p-0 cursor-pointer"
             aria-label="Lật thẻ flashcard"
           >
             <div className={`transform-style-3d relative w-full h-full ${flipped ? 'rotate-y-180' : ''}`}>
-              {/* Mặt trước */}
-              <div className="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 shadow-lg p-6 flex flex-col items-center justify-center text-center">
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#157A4B] text-xs font-bold mb-3">
+              <div className="backface-hidden absolute inset-0 rounded-3xl bg-gradient-to-br from-emerald-50 via-white to-teal-50 border-2 border-emerald-200 shadow-lg p-5 flex flex-col items-center justify-center text-center">
+                <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#157A4B] text-xs font-bold mb-2.5">
                   Tiếng {language}
                 </span>
                 <div className="font-display text-2xl sm:text-4xl font-black text-slate-800">{word.term}</div>
-                <div className="mt-5 text-xs text-emerald-600 font-semibold">
-                  <i className="fa-solid fa-rotate mr-1" aria-hidden="true"></i>Chạm vào thẻ để xem nghĩa tiếng Việt
+                <div className="mt-4 text-xs text-emerald-600 font-semibold">
+                  <i className="fa-solid fa-rotate mr-1" aria-hidden="true"></i>Chạm vào thẻ để xem nghĩa
                 </div>
               </div>
-              {/* Mặt sau */}
-              <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-[#157A4B] to-[#0F5C38] text-white shadow-lg p-6 flex flex-col items-center justify-center text-center">
-                <span className="px-3 py-1 rounded-full bg-white/20 text-amber-200 text-xs font-bold mb-3">
+              <div className="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-[#157A4B] to-[#0F5C38] text-white shadow-lg p-5 flex flex-col items-center justify-center text-center">
+                <span className="px-3 py-1 rounded-full bg-white/20 text-amber-200 text-xs font-bold mb-2.5">
                   Nghĩa tiếng Việt
                 </span>
                 <div className="font-display text-2xl sm:text-4xl font-black text-white mb-2">{word.meaning}</div>
@@ -1018,35 +1064,32 @@ function Flashcards() {
             </div>
           </button>
 
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="grid grid-cols-3 sm:flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => move(-1)}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+              className="px-3 sm:px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
             >
-              <i className="fa-solid fa-chevron-left mr-1" aria-hidden="true"></i>Thẻ trước
+              <i className="fa-solid fa-chevron-left mr-1" aria-hidden="true"></i>Trước
             </button>
-            <span className="text-xs font-bold text-slate-600">
-              Thẻ {safeIndex + 1} / {words.length}
-            </span>
             <button
               type="button"
               onClick={toggleMastered}
-              className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${
+              className={`px-3 sm:px-4 py-2.5 rounded-xl text-xs font-bold transition ${
                 masteredIds.includes(word.id)
                   ? 'bg-amber-100 text-amber-800'
                   : 'bg-emerald-100 hover:bg-emerald-200 text-[#157A4B]'
               }`}
             >
               <i className="fa-solid fa-check mr-1" aria-hidden="true"></i>
-              {masteredIds.includes(word.id) ? 'Đã thuộc' : 'Đánh dấu thuộc'}
+              {masteredIds.includes(word.id) ? 'Đã thuộc' : `Thẻ ${safeIndex + 1}/${words.length}`}
             </button>
             <button
               type="button"
               onClick={() => move(1)}
-              className="px-4 py-2.5 rounded-xl bg-[#157A4B] hover:bg-[#0F5C38] text-white text-xs font-bold transition"
+              className="px-3 sm:px-4 py-2.5 rounded-xl bg-[#157A4B] hover:bg-[#0F5C38] text-white text-xs font-bold transition"
             >
-              Thẻ tiếp <i className="fa-solid fa-chevron-right ml-1" aria-hidden="true"></i>
+              Tiếp <i className="fa-solid fa-chevron-right ml-1" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -1082,10 +1125,10 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
   const question = questions[index];
   if (!question) {
     return (
-      <section className="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm text-center space-y-4">
+      <section className="bg-white rounded-3xl p-7 border border-emerald-100 shadow-sm text-center space-y-4">
         <div className="text-5xl" aria-hidden="true">🏆</div>
-        <h2 className="font-display text-2xl font-black text-[#157A4B]">Hoàn thành thử thách!</h2>
-        <p className="text-sm text-slate-700">
+        <h2 className="font-display text-2xl font-black text-[#157A4B] m-0">Hoàn thành thử thách!</h2>
+        <p className="text-sm text-slate-700 m-0">
           Bạn trả lời đúng <strong className="text-[#157A4B] text-lg">{score} / {questions.length}</strong> câu.
         </p>
         <button
@@ -1112,10 +1155,10 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
       : languages;
 
   return (
-    <section className="bg-white rounded-3xl p-5 sm:p-8 border border-emerald-100 shadow-sm space-y-5">
+    <section className="bg-white rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-sm space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display font-extrabold text-slate-800 text-lg">
-          {mode === 'places' ? '🏞️ Nhìn Hình Ảnh Đoán Địa Danh Lạng Sơn' : '👘 Nhận Diện Trang Phục Dân Tộc'}
+        <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
+          {mode === 'places' ? '🏞️ Nhìn Ảnh Đoán Địa Danh Lạng Sơn' : '👘 Nhận Diện Trang Phục Dân Tộc'}
         </h2>
         <div className="flex items-center gap-2">
           <span className="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">Điểm: {score}</span>
@@ -1125,14 +1168,14 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
         <div className="lg:col-span-6">
-          <div className="rounded-3xl overflow-hidden border-2 border-emerald-100 shadow-md">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-emerald-100 shadow-md">
             <Photo
               key={question.item.id}
               src={question.item.image}
               alt={mode === 'places' ? 'Ảnh địa danh cần đoán' : 'Ảnh trang phục cần đoán'}
-              className="w-full h-64 sm:h-72 object-cover"
+              className="w-full aspect-[16/10] object-cover"
             />
             {question.item.subtitle && (
               <div className="p-3 bg-slate-900/85 text-white text-xs">
@@ -1146,7 +1189,7 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
         </div>
 
         <div className="lg:col-span-6 space-y-3">
-          <p className="text-sm font-bold text-slate-700">
+          <p className="text-sm font-bold text-slate-700 m-0">
             {mode === 'places' ? 'Đây là địa danh nổi tiếng nào của tỉnh Lạng Sơn?' : 'Trang phục truyền thống này của dân tộc nào?'}
           </p>
           <div className="grid grid-cols-1 gap-2.5" role="group" aria-label="Đáp án">
@@ -1179,7 +1222,7 @@ function PhotoQuiz({ mode }: { mode: 'places' | 'costume' }) {
             <div className="space-y-3 pt-1">
               <p
                 role="status"
-                className={`p-3 rounded-2xl text-xs font-bold ${
+                className={`p-3 rounded-2xl text-xs font-bold m-0 ${
                   answer === question.answer ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
                 }`}
               >
@@ -1223,10 +1266,10 @@ function CultureQuiz() {
   const current = questions[index];
   if (!current) {
     return (
-      <section className="bg-white rounded-3xl p-8 border border-emerald-100 shadow-sm text-center space-y-4">
+      <section className="bg-white rounded-3xl p-7 border border-emerald-100 shadow-sm text-center space-y-4">
         <div className="text-5xl" aria-hidden="true">🎉</div>
-        <h2 className="font-display text-2xl font-black text-[#157A4B]">Kết quả Quiz văn hóa Lạng Sơn</h2>
-        <p className="text-sm text-slate-700">
+        <h2 className="font-display text-2xl font-black text-[#157A4B] m-0">Kết quả Quiz văn hóa Lạng Sơn</h2>
+        <p className="text-sm text-slate-700 m-0">
           Bạn trả lời đúng <strong className="text-[#157A4B] text-lg">{score} / {questions.length}</strong> câu.
         </p>
         <button
@@ -1251,7 +1294,7 @@ function CultureQuiz() {
   const options = [...new Set([current.item.title, ...distractors])].sort((a, b) => a.localeCompare(b, 'vi'));
 
   return (
-    <section className="bg-white rounded-3xl p-5 sm:p-8 border border-emerald-100 shadow-sm space-y-5 max-w-3xl mx-auto">
+    <section className="bg-white rounded-3xl p-4 sm:p-7 border border-emerald-100 shadow-sm space-y-4 max-w-3xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="px-3 py-1 rounded-full bg-emerald-100 text-[#157A4B] text-xs font-bold">
           {current.categoryLabel}
@@ -1264,14 +1307,14 @@ function CultureQuiz() {
         </div>
       </div>
 
-      <h2 className="font-display font-extrabold text-slate-800 text-lg">
+      <h2 className="font-display font-extrabold text-slate-800 text-base sm:text-lg m-0">
         Mô tả sau nói về địa danh, món ăn hoặc nét văn hóa nào của Lạng Sơn?
       </h2>
-      <blockquote className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-700 leading-relaxed">
+      <blockquote className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-sm text-slate-700 leading-relaxed m-0">
         “{current.item.summary}”
       </blockquote>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Đáp án quiz văn hóa">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Đáp án quiz văn hóa">
         {options.map((option) => {
           const isSelected = answer === option;
           const isCorrect = option === current.item.title;
@@ -1302,7 +1345,7 @@ function CultureQuiz() {
         <div className="space-y-3">
           <p
             role="status"
-            className={`p-3.5 rounded-2xl text-xs font-bold ${
+            className={`p-3.5 rounded-2xl text-xs font-bold m-0 ${
               answer === current.item.title ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-800'
             }`}
           >
@@ -1327,28 +1370,38 @@ function CultureQuiz() {
 
 export function Games() {
   const [game, setGame] = useState<'flashcard' | 'places' | 'costume' | 'culture'>('flashcard');
-  const gameCards: Array<{ id: typeof game; emoji: string; title: string; desc: string }> = [
-    { id: 'flashcard', emoji: '🗂️', title: '1. Flashcard Từ Dân Tộc', desc: 'Lật thẻ 3D học tiếng Tày, Nùng, Dao mỗi ngày' },
-    { id: 'places', emoji: '🏞️', title: '2. Nhìn Ảnh Đoán Địa Danh', desc: 'Thử thách nhận diện thắng cảnh Lạng Sơn' },
-    { id: 'culture', emoji: '🏆', title: '3. Đố Vui Văn Hóa & Ẩm Thực', desc: 'Trắc nghiệm kiến thức lịch sử, lễ hội, đặc sản' },
-    { id: 'costume', emoji: '👘', title: '4. Đoán Trang Phục Dân Tộc', desc: 'Nhận diện nét đẹp trang phục Tày, Nùng, Dao' },
+  const gameCards: Array<{ id: typeof game; emoji: string; title: string; desc: string; tint: string }> = [
+    { id: 'flashcard', emoji: '🗂️', title: 'Flashcard 3D', desc: 'Lật thẻ tiếng Tày, Nùng, Dao', tint: 'from-[#E8F6EF] to-[#D1FAE5]' },
+    { id: 'places', emoji: '🏞️', title: 'Đoán Địa Danh', desc: 'Nhìn ảnh đoán thắng cảnh', tint: 'from-[#E5F0FF] to-[#DBEAFE]' },
+    { id: 'culture', emoji: '🏆', title: 'Đố Vui Văn Hóa', desc: 'Lịch sử, lễ hội & ẩm thực', tint: 'from-[#FEF3C7] to-[#FDE68A]' },
+    { id: 'costume', emoji: '👘', title: 'Đoán Trang Phục', desc: 'Bản sắc Tày, Nùng, Dao', tint: 'from-[#FCE7F3] to-[#FBCFE8]' },
   ];
 
+  function pickGame(id: typeof game) {
+    setGame(id);
+    if (window.innerWidth < 1024) {
+      window.setTimeout(() => {
+        document.getElementById('game-stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }
+
   return (
-    <div className="space-y-6">
-      <div className="bg-gradient-to-r from-[#157A4B] via-[#1B8A7A] to-[#0284C7] rounded-3xl p-6 sm:p-8 text-white shadow-lg">
-        <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-2">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="bg-gradient-to-r from-[#157A4B] via-[#1B8A7A] to-[#0284C7] rounded-2xl sm:rounded-3xl p-5 sm:p-7 text-white shadow-lg">
+        <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold mb-1.5">
           🎮 HỌC MÀ CHƠI • CHƠI MÀ HIỂU XỨ LẠNG
         </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-black mb-1">
-          Kho Trò chơi Tương tác Văn hóa & Ngôn ngữ Lạng Sơn
+        <h1 className="font-display text-xl sm:text-3xl font-black mb-1">
+          Kho Trò chơi Văn hóa & Ngôn ngữ
         </h1>
-        <p className="text-emerald-50 text-xs sm:text-sm max-w-2xl leading-relaxed">
-          Luyện từ vựng tiếng Tày – Nùng – Dao bằng thẻ lật 3D, thử tài đoán địa danh Lạng Sơn qua hình ảnh thật và giải đố văn hóa – ẩm thực!
+        <p className="text-emerald-50 text-xs sm:text-sm max-w-2xl leading-relaxed m-0">
+          Luyện từ vựng tiếng dân tộc bằng thẻ lật 3D, đoán địa danh Lạng Sơn qua hình ảnh thật và giải đố văn hóa.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="group" aria-label="Chọn trò chơi">
+      {/* 2x2 Grid trên Mobile, 4 cột trên Desktop */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" role="group" aria-label="Chọn trò chơi">
         {gameCards.map((c) => {
           const active = game === c.id;
           return (
@@ -1356,25 +1409,29 @@ export function Games() {
               key={c.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setGame(c.id)}
-              className={`card-hover p-4 rounded-3xl bg-white text-left transition ${
+              onClick={() => pickGame(c.id)}
+              className={`card-hover p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-b ${c.tint} text-left transition ${
                 active
-                  ? 'border-2 border-[#157A4B] shadow-md ring-2 ring-emerald-100'
+                  ? 'border-2 border-[#157A4B] shadow-md ring-2 ring-emerald-200'
                   : 'border border-emerald-100 hover:border-emerald-400 shadow-sm'
               }`}
             >
-              <div className="text-3xl mb-2" aria-hidden="true">{c.emoji}</div>
-              <div className="font-display font-extrabold text-slate-800 text-sm">{c.title}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5">{c.desc}</div>
+              <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center text-2xl mb-2" aria-hidden="true">
+                {c.emoji}
+              </div>
+              <div className="font-display font-extrabold text-slate-800 text-xs sm:text-sm leading-snug">{c.title}</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">{c.desc}</div>
             </button>
           );
         })}
       </div>
 
-      {game === 'flashcard' && <Flashcards />}
-      {game === 'places' && <PhotoQuiz key="places" mode="places" />}
-      {game === 'costume' && <PhotoQuiz key="costume" mode="costume" />}
-      {game === 'culture' && <CultureQuiz />}
+      <div id="game-stage">
+        {game === 'flashcard' && <Flashcards />}
+        {game === 'places' && <PhotoQuiz key="places" mode="places" />}
+        {game === 'costume' && <PhotoQuiz key="costume" mode="costume" />}
+        {game === 'culture' && <CultureQuiz />}
+      </div>
     </div>
   );
 }

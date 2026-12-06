@@ -245,6 +245,7 @@ export function CommunityForumPage() {
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [showNotif, setShowNotif] = useState(false);
+  const [mobileTab, setMobileTab] = useState<'feed' | 'assistant' | 'safety'>('feed');
 
   const loadPosts = useCallback(async () => {
     setLoading(true);
@@ -453,9 +454,43 @@ export function CommunityForumPage() {
         </section>
       )}
 
+      {/* Mobile 3-tab switcher (< lg): Bảng tin | Trợ lý | An toàn */}
+      <div
+        role="tablist"
+        aria-label="Chuyển khu vực cộng đồng"
+        className="grid grid-cols-3 lg:hidden gap-1.5 bg-white p-1.5 rounded-2xl border border-emerald-100 shadow-sm mb-4"
+      >
+        {[
+          { id: 'feed' as const, label: 'Bảng tin', icon: 'fa-solid fa-newspaper' },
+          { id: 'assistant' as const, label: 'Trợ lý', icon: 'fa-solid fa-robot' },
+          { id: 'safety' as const, label: 'An toàn', icon: 'fa-solid fa-shield-heart' },
+        ].map(t => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={mobileTab === t.id}
+            onClick={() => setMobileTab(t.id)}
+            className={`py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
+              mobileTab === t.id ? 'bg-[#157A4B] text-white shadow-sm' : 'text-slate-700 hover:bg-emerald-50'
+            }`}
+          >
+            <i className={t.icon} aria-hidden="true"></i>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Desktop 65/35 two-column layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Cột chính (Bảng tin, soạn bài, lọc) */}
+        <div className={`lg:col-span-7 xl:col-span-8 space-y-5 ${mobileTab === 'feed' ? 'block' : 'hidden lg:block'}`}>
       {status === 'authenticated' && user ? (
-        <section className="body reading" style={{ marginBottom: '1rem' }}>
-          <h2>{editingId ? 'Chỉnh sửa bài viết' : 'Đăng bài viết mới'}</h2>
+        <section className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-4">
+          <h2 className="font-display font-extrabold text-slate-800 text-lg m-0">
+            <i className="fa-solid fa-pen-to-square text-[#157A4B] mr-2" aria-hidden="true"></i>
+            {editingId ? 'Chỉnh sửa bài viết' : 'Chia sẻ bài viết với cộng đồng'}
+          </h2>
           <form className="auth-form" onSubmit={handleSubmitPost}>
             <label className="field">
               <span>Chuyên mục</span>
@@ -496,9 +531,10 @@ export function CommunityForumPage() {
                 {formNotice.text}
               </p>
             )}
-            <div className="tabs">
-              <button type="submit" disabled={saving}>
-                {saving ? 'Đang gửi…' : editingId ? 'Lưu chỉnh sửa' : 'Đăng bài'}
+            <div className="tabs mb-0">
+              <button type="submit" disabled={saving} className="button primary">
+                <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span>{saving ? 'Đang gửi…' : editingId ? 'Lưu chỉnh sửa' : 'Đăng bài'}</span>
               </button>
               {editingId && (
                 <button
@@ -516,11 +552,24 @@ export function CommunityForumPage() {
           </form>
         </section>
       ) : (
-        <section className="placeholder reading" style={{ marginBottom: '1rem' }}>
-          <p>
-            Khách chưa đăng nhập có thể đọc toàn bộ bài viết đã công bố.{' '}
-            <a href={route('account')}>Đăng nhập hoặc đăng ký</a> để đăng bài, bình luận và đánh giá.
-          </p>
+        <section className="bg-white rounded-3xl p-5 border border-emerald-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-[#157A4B] flex items-center justify-center text-xl shrink-0">
+              <i className="fa-solid fa-comments" aria-hidden="true"></i>
+            </div>
+            <div>
+              <h2 className="font-display font-extrabold text-slate-800 text-sm sm:text-base m-0">
+                Tham gia chia sẻ cùng cộng đồng Xứ Lạng
+              </h2>
+              <p className="text-xs text-slate-600 mt-0.5 mb-0 leading-relaxed">
+                Bạn có thể đọc miễn phí bài viết đã công bố. Đăng nhập để đăng bài, bình luận và gửi đánh giá.
+              </p>
+            </div>
+          </div>
+          <a href={route('account')} className="button primary shrink-0 no-underline">
+            <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+            <span>Đăng nhập / Đăng ký</span>
+          </a>
         </section>
       )}
 
@@ -577,9 +626,24 @@ export function CommunityForumPage() {
           {error}
         </p>
       ) : posts.length === 0 ? (
-        <p className="empty" role="status">
-          Chưa có bài viết nào trong chuyên mục này.
-        </p>
+        <div className="bg-white rounded-3xl p-8 border border-dashed border-emerald-200 text-center space-y-3" role="status">
+          <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#157A4B] flex items-center justify-center text-3xl mx-auto" aria-hidden="true">
+            📝
+          </div>
+          <h3 className="font-display font-extrabold text-slate-800 text-base m-0">
+            Chưa có bài viết nào trong chuyên mục này
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto m-0 leading-relaxed">
+            Hãy là người đầu tiên chia sẻ kinh nghiệm du lịch Lạng Sơn, mẹo học kỹ năng số hoặc đặt câu hỏi cho cộng đồng!
+          </p>
+          {!user && (
+            <div className="pt-1">
+              <a href={route('account')} className="button primary no-underline">
+                Đăng nhập để đăng bài đầu tiên
+              </a>
+            </div>
+          )}
+        </div>
       ) : (
         <div className="result-list">
           {posts.map(post => (
@@ -706,21 +770,45 @@ export function CommunityForumPage() {
         </div>
       )}
 
-      <LangSonAssistant />
+        </div>
 
-      <section className="body reading" style={{ marginTop: '1.5rem' }} aria-labelledby="safety-handbook-title">
-        <h2 id="safety-handbook-title">Cẩm nang an toàn du lịch & trực tuyến</h2>
-        <WeatherWidget />
-        <ul>
-          <li><strong>Khẩn cấp tại Việt Nam</strong>: Công an <strong>113</strong> · Cứu hỏa / Cứu nạn <strong>114</strong> · Cấp cứu <strong>115</strong>.</li>
-          <li><strong>Di chuyển vùng núi</strong>: Khi lên Mẫu Sơn, Bắc Sơn hoặc đường đèo, hãy theo dõi thời tiết thực tế phía trên, mang áo ấm và thông báo lịch trình cho người thân.</li>
-          <li><strong>An toàn cho học sinh & người dùng nhỏ tuổi</strong>: Không chia sẻ số điện thoại, địa chỉ nhà hoặc mật khẩu công khai; sử dụng nút <em>Báo cáo</em> nếu gặp nội dung không phù hợp.</li>
-        </ul>
-        <p className="muted" style={{ fontSize: '.86rem' }}>
-          Ghi chú: Danh bạ hỗ trợ cấp xã/huyện đang chờ nguồn xác minh chính thức từ nhóm.{' '}
-          <a href={route('digital', { section: 'safety' })}>Xem thêm 4 bài An toàn số →</a>
-        </p>
-      </section>
+        {/* Cột phụ Desktop (Trợ lý Xứ Lạng + Cẩm nang an toàn) / Mobile tab tương ứng */}
+        <aside className="lg:col-span-5 xl:col-span-4 space-y-5">
+          <div className={mobileTab === 'assistant' ? 'block' : 'hidden lg:block'}>
+            <LangSonAssistant />
+          </div>
+
+          <section
+            className={`bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-3.5 ${
+              mobileTab === 'safety' ? 'block' : 'hidden lg:block'
+            }`}
+            aria-labelledby="safety-handbook-title"
+          >
+            <h2 id="safety-handbook-title" className="font-display font-extrabold text-slate-800 text-base flex items-center gap-2 m-0">
+              <i className="fa-solid fa-shield-heart text-[#157A4B]" aria-hidden="true"></i>
+              <span>Cẩm nang An toàn Du lịch & Trực tuyến</span>
+            </h2>
+            <WeatherWidget />
+            <ul className="space-y-2 text-xs text-slate-700 leading-relaxed pl-4 list-disc m-0">
+              <li>
+                <strong>Khẩn cấp tại Việt Nam</strong>: Công an <strong>113</strong> • Cứu hỏa / Cứu nạn <strong>114</strong> • Cấp cứu <strong>115</strong>.
+              </li>
+              <li>
+                <strong>Di chuyển vùng núi</strong>: Khi lên Mẫu Sơn, Bắc Sơn hoặc đường đèo, hãy theo dõi thời tiết thực tế, mang áo ấm và báo lịch trình cho người thân.
+              </li>
+              <li>
+                <strong>An toàn cho học sinh</strong>: Không chia sẻ số điện thoại, địa chỉ nhà hoặc mật khẩu công khai; dùng nút <em>Báo cáo</em> nếu gặp nội dung không phù hợp.
+              </li>
+            </ul>
+            <p className="text-[11px] text-slate-500 m-0 pt-2 border-t border-slate-100">
+              Danh bạ hỗ trợ cấp xã/huyện đang chờ nguồn xác minh chính thức từ nhóm.{' '}
+              <a href={route('digital', { section: 'safety' })} className="text-[#157A4B] font-bold no-underline hover:underline">
+                Xem thêm 4 bài An toàn số →
+              </a>
+            </p>
+          </section>
+        </aside>
+      </div>
     </>
   );
 }

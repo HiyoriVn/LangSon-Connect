@@ -308,6 +308,7 @@ export function AccountPage() {
   // Login fields
   const [identifier, setIdentifier] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   // Register fields
   const [phone, setPhone] = useState('');
@@ -639,49 +640,68 @@ export function AccountPage() {
   return (
     <div className="max-w-4xl mx-auto">
       <div className="bg-white rounded-3xl shadow-xl border border-emerald-100 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        {/* Cột trái: Thương hiệu bản mẫu gốc */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-[#0F5C38] via-[#157A4B] to-[#1D976C] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+        {/* Mobile Compact Brand Header (< lg) — giúp form xuất hiện ngay viewport đầu tiên */}
+        <div className="lg:hidden bg-gradient-to-r from-[#0F5C38] to-[#157A4B] text-white px-5 py-4 flex items-center gap-3.5">
+          <div className="bg-white rounded-2xl p-1.5 shadow shrink-0">
+            <img
+              src="/assets/langson-connect-logo.jpg"
+              alt="LANGSON CONNECT"
+              className="w-11 h-11 object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[10px] font-bold text-amber-200 uppercase tracking-wide truncate">
+              Cuộc thi Lạng Sơn Học tập suốt đời
+            </div>
+            <h1 className="font-display text-base font-black text-white m-0 leading-snug">
+              Chào mừng đến với LANGSON CONNECT
+            </h1>
+          </div>
+        </div>
+
+        {/* Cột trái Desktop (lg+) & phần giới thiệu chi tiết đặt dưới form trên mobile */}
+        <div className="order-2 lg:order-1 lg:col-span-5 bg-gradient-to-br from-[#0F5C38] via-[#157A4B] to-[#1D976C] text-white p-5 sm:p-7 flex flex-col justify-between relative overflow-hidden">
           <div className="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
           <div className="absolute -left-10 top-10 w-32 h-32 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
-          <div className="relative z-10">
-            <div className="bg-white rounded-3xl p-3 inline-flex items-center justify-center shadow-lg mb-5">
+          <div className="relative z-10 hidden lg:block">
+            <div className="bg-white rounded-3xl p-3 inline-flex items-center justify-center shadow-lg mb-4">
               <img
                 src="/assets/langson-connect-logo.jpg"
                 alt="LANGSON CONNECT"
-                className="w-24 h-24 sm:w-28 sm:h-28 object-contain"
+                className="w-24 h-24 object-contain"
               />
             </div>
-            <div className="mb-3">
+            <div className="mb-2.5">
               <span className="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold">
                 Cuộc thi Lạng Sơn Học tập suốt đời
               </span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-black leading-snug mb-3 text-white">
+            <h1 className="font-display text-2xl xl:text-3xl font-black leading-snug mb-2.5 text-white">
               Chào mừng đến với không gian số Xứ Lạng!
             </h1>
-            <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed mb-5">
+            <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed mb-4">
               Khách chưa đăng nhập vẫn xem được toàn bộ bài học, địa danh và từ điển. Đăng nhập để lưu hồ sơ, đánh giá địa điểm và tham gia cộng đồng.
             </p>
           </div>
           <div className="relative z-10 space-y-2.5 text-xs text-emerald-100 bg-white/10 p-4 rounded-2xl border border-white/15">
             <div className="flex items-center gap-2">
-              <i className="fa-solid fa-shield-halved text-amber-300" aria-hidden="true"></i>
-              <span>Xác thực an toàn phía máy chủ (PBKDF2 & cookie HttpOnly)</span>
+              <i className="fa-solid fa-shield-halved text-amber-300 shrink-0" aria-hidden="true"></i>
+              <span>Tài khoản và mật khẩu được mã hóa, bảo vệ an toàn phía máy chủ</span>
             </div>
             <div className="flex items-center gap-2">
-              <i className="fa-solid fa-star text-amber-300" aria-hidden="true"></i>
+              <i className="fa-solid fa-star text-amber-300 shrink-0" aria-hidden="true"></i>
               <span>Đánh giá 1–5 sao địa danh, ẩm thực và đăng bài cộng đồng</span>
             </div>
             <div className="flex items-center gap-2">
-              <i className="fa-solid fa-user-check text-amber-300" aria-hidden="true"></i>
+              <i className="fa-solid fa-user-check text-amber-300 shrink-0" aria-hidden="true"></i>
               <span>Hồ sơ cá nhân kèm 6 ảnh đại diện truyền thống Việt Nam</span>
             </div>
           </div>
         </div>
 
-        {/* Cột phải: Form Đăng nhập / Đăng ký */}
-        <div className="lg:col-span-7 p-6 sm:p-8">
-          <div className="flex bg-emerald-50 p-1 rounded-2xl mb-6 border border-emerald-100" role="tablist" aria-label="Chế độ tài khoản">
+        {/* Cột phải Desktop / Xuất hiện đầu tiên ngay dưới thanh logo trên Mobile */}
+        <div className="order-1 lg:order-2 lg:col-span-7 p-5 sm:p-7">
+          <div className="flex bg-emerald-50 p-1 rounded-2xl mb-5 border border-emerald-100" role="tablist" aria-label="Chế độ tài khoản">
             <button
               type="button"
               role="tab"
@@ -714,7 +734,7 @@ export function AccountPage() {
 
           {mode === 'login' ? (
             <form className="auth-form" onSubmit={handleLogin}>
-              <h2 className="font-display text-xl font-extrabold text-slate-800 m-0">Đăng nhập tài khoản</h2>
+              <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-800 m-0">Đăng nhập tài khoản</h2>
               <label className="field">
                 <span>Tên đăng nhập hoặc số điện thoại</span>
                 <input
@@ -728,13 +748,24 @@ export function AccountPage() {
               </label>
               <label className="field">
                 <span>Mật khẩu</span>
-                <input
-                  type="password"
-                  autoComplete="current-password"
-                  value={loginPassword}
-                  onChange={e => setLoginPassword(e.target.value)}
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    value={loginPassword}
+                    onChange={e => setLoginPassword(e.target.value)}
+                    required
+                    style={{ paddingRight: '2.75rem' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-500 hover:text-[#157A4B] flex items-center justify-center bg-transparent border-0"
+                  >
+                    <i className={`fa-solid ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm`} aria-hidden="true"></i>
+                  </button>
+                </div>
               </label>
               {notice && (
                 <p className={notice.kind === 'error' ? 'form-error' : 'form-success'} role="alert">
@@ -748,7 +779,7 @@ export function AccountPage() {
             </form>
           ) : (
             <form className="auth-form" onSubmit={handleRegister}>
-              <h2 className="font-display text-xl font-extrabold text-slate-800 m-0">Đăng ký bằng số điện thoại</h2>
+              <h2 className="font-display text-lg sm:text-xl font-extrabold text-slate-800 m-0">Đăng ký bằng số điện thoại</h2>
               <label className="field">
                 <span>Số điện thoại (di động Việt Nam)</span>
                 <input
@@ -787,20 +818,31 @@ export function AccountPage() {
               </label>
               <label className="field">
                 <span>Mật khẩu (tối thiểu 8 ký tự, gồm chữ cái và chữ số)</span>
-                <input
-                  type="password"
-                  autoComplete="new-password"
-                  value={regPassword}
-                  onChange={e => setRegPassword(e.target.value)}
-                  minLength={8}
-                  maxLength={128}
-                  required
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    value={regPassword}
+                    onChange={e => setRegPassword(e.target.value)}
+                    minLength={8}
+                    maxLength={128}
+                    required
+                    style={{ paddingRight: '2.75rem' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-500 hover:text-[#157A4B] flex items-center justify-center bg-transparent border-0"
+                  >
+                    <i className={`fa-solid ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm`} aria-hidden="true"></i>
+                  </button>
+                </div>
               </label>
               <label className="field">
                 <span>Xác nhận mật khẩu</span>
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   autoComplete="new-password"
                   value={regConfirm}
                   onChange={e => setRegConfirm(e.target.value)}

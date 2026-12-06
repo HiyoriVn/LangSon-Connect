@@ -159,15 +159,68 @@ export function FriendsPage() {
   if (status === 'loading') return <p role="status">Đang kiểm tra tài khoản…</p>;
   if (!user) {
     return (
-      <>
-        <h1>Bạn bè & Kết nối</h1>
-        <section className="placeholder reading">
-          <p>Bạn cần đăng nhập để tìm kiếm và kết nối bạn bè trên LANGSON CONNECT.</p>
-          <a className="button primary" href={route('account')}>
-            Đăng nhập / Đăng ký
-          </a>
+      <div className="space-y-6">
+        <section className="bg-gradient-to-br from-[#0F5C38] via-[#157A4B] to-[#1B8A7A] rounded-3xl p-6 sm:p-9 text-white shadow-lg relative overflow-hidden">
+          <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div className="relative z-10 max-w-2xl space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+              <i className="fa-solid fa-user-group" aria-hidden="true"></i> KẾT NỐI HỌC TẬP & CỘNG ĐỒNG
+            </span>
+            <h1 className="font-display text-2xl sm:text-4xl font-black text-white m-0">
+              Kết nối bạn bè Xứ Lạng
+            </h1>
+            <p className="text-emerald-50 text-sm sm:text-base leading-relaxed m-0">
+              Tìm kiếm bạn bè cùng sở thích học kỹ năng số, khám phá văn hóa – du lịch Lạng Sơn và học tiếng Tày – Nùng – Dao trong một không gian an toàn, tôn trọng quyền riêng tư.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a
+                href={route('account')}
+                className="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm shadow transition inline-flex items-center gap-2 no-underline"
+              >
+                <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                <span>Đăng nhập ngay</span>
+              </a>
+              <a
+                href={route('account')}
+                className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2 no-underline"
+              >
+                <i className="fa-solid fa-user-plus" aria-hidden="true"></i>
+                <span>Đăng ký tài khoản miễn phí</span>
+              </a>
+            </div>
+          </div>
         </section>
-      </>
+
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Lợi ích kết nối">
+          <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-2.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#E5F0FF] text-blue-600 flex items-center justify-center text-xl">
+              <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </div>
+            <h2 className="font-display font-extrabold text-slate-800 text-base m-0">Tìm bạn theo tên định danh</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+              Tìm kiếm bằng tên đăng nhập hoặc tên hiển thị. Không cho phép tra cứu bằng số điện thoại để bảo vệ quyền riêng tư học sinh.
+            </p>
+          </div>
+          <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-2.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#E8F6EF] text-[#157A4B] flex items-center justify-center text-xl">
+              <i className="fa-solid fa-handshake" aria-hidden="true"></i>
+            </div>
+            <h2 className="font-display font-extrabold text-slate-800 text-base m-0">Đồng hành học tập & khám phá</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+              Gửi và chấp nhận lời mời kết bạn, theo dõi các chia sẻ hữu ích về kỹ năng số, ẩm thực và danh thắng Lạng Sơn.
+            </p>
+          </div>
+          <div className="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-2.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#FEF3C7] text-amber-600 flex items-center justify-center text-xl">
+              <i className="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            </div>
+            <h2 className="font-display font-extrabold text-slate-800 text-base m-0">Chủ động chặn & bảo vệ an toàn</h2>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed m-0">
+              Dễ dàng hủy kết bạn, chặn tài khoản làm phiền hoặc báo cáo vi phạm. Tính năng nhắn tin trực tiếp chỉ mở khi có quy trình an toàn phù hợp.
+            </p>
+          </div>
+        </section>
+      </div>
     );
   }
 
