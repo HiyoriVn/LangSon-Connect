@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ChatGPT">
-  <rect width="64" height="64" rx="16" fill="#047857"/>
-  <circle cx="32" cy="32" r="14" fill="none" stroke="#ffffff" stroke-width="4.5"/>
-  <circle cx="32" cy="32" r="5" fill="#ffffff"/>
-  <path d="M32 14v7M32 43v7M14 32h7M43 32h7" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="#10A37F"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(32 32)">
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6"/>
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6" transform="rotate(60)"/>
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6" transform="rotate(120)"/>
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6" transform="rotate(180)"/>
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6" transform="rotate(240)"/>
+    <path d="M-2 -17a9 9 0 0 1 13.8 4.4l-9.8 5.6" transform="rotate(300)"/>
+    <polygon points="0,-6.5 5.6,-3.2 5.6,3.2 0,6.5 -5.6,3.2 -5.6,-3.2" stroke-width="2.4"/>
+  </g>
 </svg>

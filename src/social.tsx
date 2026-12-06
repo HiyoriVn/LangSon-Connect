@@ -162,31 +162,60 @@ export function FriendsPage() {
       <div className="space-y-6">
         <section className="bg-gradient-to-br from-[#0F5C38] via-[#157A4B] to-[#1B8A7A] rounded-3xl p-6 sm:p-9 text-white shadow-lg relative overflow-hidden">
           <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
-          <div className="relative z-10 max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
-              <i className="fa-solid fa-user-group" aria-hidden="true"></i> KẾT NỐI HỌC TẬP & CỘNG ĐỒNG
-            </span>
-            <h1 className="font-display text-2xl sm:text-4xl font-black text-white m-0">
-              Kết nối bạn bè Xứ Lạng
-            </h1>
-            <p className="text-emerald-50 text-sm sm:text-base leading-relaxed m-0">
-              Tìm kiếm bạn bè cùng sở thích học kỹ năng số, khám phá văn hóa – du lịch Lạng Sơn và học tiếng Tày – Nùng – Dao trong một không gian an toàn, tôn trọng quyền riêng tư.
-            </p>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <a
-                href={route('account')}
-                className="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm shadow transition inline-flex items-center gap-2 no-underline"
-              >
-                <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                <span>Đăng nhập ngay</span>
-              </a>
-              <a
-                href={route('account')}
-                className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2 no-underline"
-              >
-                <i className="fa-solid fa-user-plus" aria-hidden="true"></i>
-                <span>Đăng ký tài khoản miễn phí</span>
-              </a>
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div className="lg:col-span-7 space-y-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold">
+                <i className="fa-solid fa-user-group" aria-hidden="true"></i> KẾT NỐI HỌC TẬP & CỘNG ĐỒNG
+              </span>
+              <h1 className="font-display text-2xl sm:text-4xl font-black text-white m-0">
+                Kết nối bạn bè Xứ Lạng
+              </h1>
+              <p className="text-emerald-50 text-sm sm:text-base leading-relaxed m-0">
+                Tìm kiếm bạn bè cùng sở thích học kỹ năng số, khám phá văn hóa – du lịch Lạng Sơn và học tiếng Tày – Nùng – Dao trong một không gian an toàn, tôn trọng quyền riêng tư.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href={route('account')}
+                  className="px-5 py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-white font-bold text-sm shadow transition inline-flex items-center gap-2 no-underline"
+                >
+                  <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                  <span>Đăng nhập ngay</span>
+                </a>
+                <a
+                  href={route('account')}
+                  className="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition inline-flex items-center gap-2 no-underline"
+                >
+                  <i className="fa-solid fa-user-plus" aria-hidden="true"></i>
+                  <span>Đăng ký tài khoản miễn phí</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Minh họa vector nhẹ cân bằng bố cục desktop (ẩn trên mobile) */}
+            <div className="hidden lg:flex lg:col-span-5 justify-end" aria-hidden="true">
+              <svg viewBox="0 0 340 210" className="w-full max-w-[330px] h-auto drop-shadow-md">
+                <rect x="8" y="8" width="324" height="194" rx="24" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.24)" strokeWidth="1.5"/>
+                {/* Núi Xứ Lạng cách điệu */}
+                <path d="M26 176 L92 108 L142 152 L205 88 L272 152 L314 126 L314 176 Z" fill="rgba(255,255,255,0.14)"/>
+                <path d="M26 176 L112 126 L186 164 L252 114 L314 176 Z" fill="rgba(255,255,255,0.20)"/>
+                {/* Đường kết nối giữa 3 nút thành viên */}
+                <path d="M88 78 Q170 36 252 78" fill="none" stroke="#FDE68A" strokeWidth="2.5" strokeDasharray="6 5"/>
+                <path d="M88 78 Q170 132 252 78" fill="none" stroke="#A7F3D0" strokeWidth="2" strokeDasharray="4 4"/>
+                {/* Nút học sinh trái */}
+                <circle cx="88" cy="78" r="26" fill="#FFFFFF"/>
+                <circle cx="88" cy="71" r="9" fill="#157A4B"/>
+                <path d="M72 93c2-8 10-12 16-12s14 4 16 12" fill="#157A4B"/>
+                {/* Nút trung tâm: Học tập & Văn hóa */}
+                <circle cx="170" cy="56" r="22" fill="#F59E0B"/>
+                <text x="170" y="63" textAnchor="middle" fontSize="20">🎓</text>
+                {/* Nút học sinh phải */}
+                <circle cx="252" cy="78" r="26" fill="#FFFFFF"/>
+                <circle cx="252" cy="71" r="9" fill="#0F4C81"/>
+                <path d="M236 93c2-8 10-12 16-12s14 4 16 12" fill="#0F4C81"/>
+                {/* Nhãn nhỏ phía dưới */}
+                <rect x="86" y="144" width="168" height="28" rx="14" fill="rgba(15,92,56,0.75)" stroke="rgba(255,255,255,0.25)"/>
+                <text x="170" y="162" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontWeight="700" fontFamily="sans-serif">Học tập • Văn hóa • An toàn</text>
+              </svg>
             </div>
           </div>
         </section>

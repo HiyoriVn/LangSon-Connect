@@ -686,7 +686,7 @@ export function AccountPage() {
           <div className="relative z-10 space-y-2.5 text-xs text-emerald-100 bg-white/10 p-4 rounded-2xl border border-white/15">
             <div className="flex items-center gap-2">
               <i className="fa-solid fa-shield-halved text-amber-300 shrink-0" aria-hidden="true"></i>
-              <span>Tài khoản và mật khẩu được mã hóa, bảo vệ an toàn phía máy chủ</span>
+              <span>Thông tin đăng nhập được bảo vệ an toàn</span>
             </div>
             <div className="flex items-center gap-2">
               <i className="fa-solid fa-star text-amber-300 shrink-0" aria-hidden="true"></i>
@@ -774,7 +774,7 @@ export function AccountPage() {
               )}
               <button type="submit" disabled={busy} className="button primary w-full py-3">
                 <i className="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                <span>{busy ? 'Đang đăng nhập…' : 'Đăng nhập vào LANGSON CONNECT'}</span>
+                <span>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</span>
               </button>
             </form>
           ) : (

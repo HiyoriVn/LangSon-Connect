@@ -69,3 +69,17 @@ Sau khi đánh giá bộ 16 ảnh Desktop + Mobile của V2 (`ui-review-v2/`), n
 - **Tài khoản & Đăng nhập**: Trên mobile đưa **form đăng nhập lên ngay viewport đầu tiên** dưới thanh thương hiệu gọn, đẩy phần giới thiệu chi tiết xuống dưới form (không xóa nội dung cuộc thi); bổ sung nút **hiện/ẩn mật khẩu** và thay thuật ngữ `PBKDF2/HttpOnly` bằng ngôn ngữ thân thiện.
 - **Ảnh đối chiếu V3 (`docs/visual-review/`)**:
   - `v3-home-1440.png`, `v3-digital-1440.png`, `v3-community-1440.png`, `v3-friends-1440.png`, `v3-home-390-viewport.png`, `v3-digital-390-viewport.png`, `v3-community-390-assistant.png`, `v3-account-390-viewport.png`.
+
+---
+
+## 6. Tinh chỉnh cuối V3.1 (`feat/ui-polish-v3`)
+
+Giữ nguyên toàn bộ bố cục V3 đã duyệt, hoàn thiện 5 điểm cuối trước khi khóa giao diện để chuyển sang nghiệm thu:
+
+1. **Weather Widget (`src/weather.tsx`)**: Tách trạng thái thời tiết & độ ẩm xuống dòng riêng trên mobile `360px`/`390px` (không cắt dấu `...`), giữ nguyên chiều cao gọn của Hero và API Open-Meteo.
+2. **Digital Skills (`public/assets/logos/*.svg`, `src/pages.tsx`)**: Nâng cấp đủ 7 logo SVG tự lưu nội bộ (Canva, ChatGPT, Google Gemini, CapCut, TikTok, Facebook, YouTube — không hotlink), chuẩn hóa kích thước và rút gọn nhãn danh mục trên card (`Dựng video`, `Thiết kế ảnh`, `Trợ lý AI`, `Hội thoại AI`, `Video ngắn`, `Mạng xã hội`, `Video dài`, `Viết & chia sẻ`) để không bị cắt `...` trên mobile 2 cột.
+3. **Assistant UI (`src/assistant.tsx`)**: Thu gọn đoạn giới thiệu, bố trí 4 gợi ý gọn gàng, bổ sung nút `Xóa chat` rõ ràng trên header, giữ ô nhập + nút `Gửi` dính gọn (`sticky bottom-0`) kèm tự cuộn vào khung nhìn khi mở bàn phím mobile.
+4. **Friends Guest Page (`src/social.tsx`)**: Bổ sung minh họa vector SVG nhẹ chủ đề học tập & văn hóa Xứ Lạng ở bên phải banner desktop (ẩn trên mobile để tiết kiệm không gian).
+5. **Authentication (`src/auth.tsx`)**: Rút gọn nút đăng nhập chính thành `"Đăng nhập"` và chỉnh câu mô tả bảo mật thành `"Thông tin đăng nhập được bảo vệ an toàn"`.
+- **Ảnh đối chiếu V3.1 (`docs/visual-review/`)**:
+  - `v31-home-360.png`, `v31-digital-390.png`, `v31-community-assistant-390.png`, `v31-friends-1440.png`, `v31-account-390.png`.

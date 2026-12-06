@@ -56,51 +56,55 @@ export function WeatherWidget({ variant = 'card' }: { variant?: 'hero' | 'card' 
         className="bg-black/30 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 lg:p-5 w-full lg:w-auto lg:min-w-[240px] self-stretch lg:self-center shadow-lg"
         aria-label="Thời tiết Lạng Sơn"
       >
-        {/* Mobile compact horizontal bar (< lg) */}
-        <div className="flex lg:hidden items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="text-2xl shrink-0" aria-hidden="true">
-              {data ? pickWeatherEmoji(data.condition) : '🌤️'}
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-100">
-                <i className="fa-solid fa-location-dot text-rose-400" aria-hidden="true"></i>
+        {/* Mobile compact 2-line bar (< lg) — không cắt chữ ở 360px/390px */}
+        <div className="flex lg:hidden flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-xl shrink-0" aria-hidden="true">
+                {data ? pickWeatherEmoji(data.condition) : '🌤️'}
+              </span>
+              {data && (
+                <strong className="font-display text-lg font-black text-white shrink-0">
+                  {Math.round(data.temperatureC)}°C
+                </strong>
+              )}
+              <span className="text-[11px] font-semibold text-emerald-100 inline-flex items-center gap-1 min-w-0">
+                <i className="fa-solid fa-location-dot text-rose-400 shrink-0" aria-hidden="true"></i>
                 <span className="truncate">{data?.location ?? 'TP. Lạng Sơn'}</span>
-              </div>
-              {loading && !data ? (
-                <div className="text-xs text-emerald-100/90" role="status">Đang tải thời tiết…</div>
-              ) : error ? (
-                <div className="text-xs text-amber-200 truncate" role="status">{error}</div>
-              ) : data ? (
-                <div className="text-xs text-white font-semibold truncate">
-                  <strong className="font-display text-base font-black mr-1.5">{Math.round(data.temperatureC)}°C</strong>
-                  <span>{data.condition}</span>
-                  {data.humidityPercent !== null ? ` • Ẩm ${data.humidityPercent}%` : ''}
-                </div>
-              ) : null}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {data && (
+                <a
+                  href={data.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold text-white no-underline"
+                >
+                  {data.source}
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => void load()}
+                disabled={loading}
+                aria-label="Làm mới thời tiết"
+                className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] flex items-center justify-center transition"
+              >
+                <i className={`fa-solid fa-rotate-right ${loading ? 'animate-spin' : ''}`} aria-hidden="true"></i>
+              </button>
             </div>
           </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {data && (
-              <a
-                href={data.sourceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="px-2 py-1 rounded-full bg-white/15 text-[10px] font-semibold text-white no-underline"
-              >
-                {data.source}
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={() => void load()}
-              disabled={loading}
-              aria-label="Làm mới thời tiết"
-              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs flex items-center justify-center transition"
-            >
-              <i className={`fa-solid fa-rotate-right ${loading ? 'animate-spin' : ''}`} aria-hidden="true"></i>
-            </button>
-          </div>
+          {loading && !data ? (
+            <div className="text-xs text-emerald-100/90" role="status">Đang tải thời tiết thực tế…</div>
+          ) : error ? (
+            <div className="text-xs text-amber-200" role="status">{error}</div>
+          ) : data ? (
+            <div className="text-xs text-emerald-50 font-medium leading-snug">
+              {data.condition}
+              {data.humidityPercent !== null ? ` • Độ ẩm ${data.humidityPercent}%` : ''}
+            </div>
+          ) : null}
         </div>
 
         {/* Desktop frosted weather card (lg+) */}

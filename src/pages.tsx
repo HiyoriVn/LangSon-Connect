@@ -18,6 +18,17 @@ const APP_LOGOS: Record<string, string> = {
   youtube: '/assets/logos/youtube.svg',
 };
 
+const SHORT_LESSON_BADGE: Record<string, string> = {
+  capcut: 'Dựng video',
+  canva: 'Thiết kế ảnh',
+  gemini: 'Trợ lý AI',
+  chatgpt: 'Hội thoại AI',
+  tiktok: 'Video ngắn',
+  facebook: 'Mạng xã hội',
+  youtube: 'Video dài',
+  'viet-bai-gioi-thieu': 'Viết & chia sẻ',
+};
+
 const DIGITAL_SIDEBAR: Array<{ id: string; label: string; shortLabel: string; icon: string; color: string }> = [
   { id: 'all', label: 'Tất cả bài học', shortLabel: 'Tất cả', icon: 'fa-solid fa-microchip', color: 'text-[#157A4B]' },
   { id: 'video', label: 'Dựng phim & Ảnh (CapCut, Canva)', shortLabel: 'Video & Ảnh', icon: 'fa-solid fa-film', color: 'text-amber-600' },
@@ -360,7 +371,9 @@ export function Digital({ params }: { params: URLSearchParams }) {
                         </span>
                       )}
                       <div className="min-w-0">
-                        <span className="text-[10px] sm:text-[11px] font-bold text-[#157A4B] block truncate">{lesson.badge}</span>
+                        <span className="text-[11px] font-bold text-[#157A4B] block">
+                          {SHORT_LESSON_BADGE[lesson.id] ?? lesson.badge}
+                        </span>
                         <h3 className="font-display font-extrabold text-slate-800 text-sm sm:text-base leading-snug m-0">
                           {lesson.name}
                         </h3>

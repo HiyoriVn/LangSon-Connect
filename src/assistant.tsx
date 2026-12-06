@@ -175,41 +175,42 @@ export function LangSonAssistant() {
 
   return (
     <section className="bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col" aria-label="Trợ lý Xứ Lạng">
-      <div className="p-4 bg-gradient-to-r from-[#157A4B] to-[#1B8A7A] text-white flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+      <div className="px-4 py-3 bg-gradient-to-r from-[#157A4B] to-[#1B8A7A] text-white flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg shrink-0" aria-hidden="true">
             🤖
           </div>
           <div className="min-w-0">
             <h2 className="font-display font-extrabold text-sm sm:text-base text-white m-0 truncate">Trợ lý Xứ Lạng</h2>
-            <p className="text-[11px] text-emerald-100 m-0 truncate">Tra cứu thông tin đã được công bố trên nền tảng</p>
+            <p className="text-[11px] text-emerald-100 m-0 truncate">Tra cứu nội dung đã công bố</p>
           </div>
         </div>
-        {messages.length > 0 && (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={clearHistory}
-            className="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold shrink-0 transition"
-          >
-            Làm mới
-          </button>
-        )}
+        <button
+          type="button"
+          disabled={busy || messages.length === 0}
+          onClick={clearHistory}
+          title="Xóa lịch sử hội thoại"
+          className="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-45 text-white text-[11px] font-bold shrink-0 inline-flex items-center gap-1 transition"
+        >
+          <i className="fa-solid fa-trash-can text-[10px]" aria-hidden="true"></i>
+          <span>Xóa chat</span>
+        </button>
       </div>
 
-      <div className="p-4 space-y-3">
-        <p className="text-xs text-slate-600 leading-relaxed m-0">
-          {disclaimer} Lịch sử hội thoại chỉ lưu tạm trên thiết bị này; vui lòng không nhập số điện thoại hay thông tin cá nhân.
+      <div className="p-3.5 sm:p-4 space-y-3">
+        <p className="text-[11px] text-slate-500 leading-snug m-0">
+          Tra cứu dữ liệu đã công bố trên nền tảng (chưa bật AI tạo sinh). Không nhập số điện thoại hay thông tin cá nhân.
         </p>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Câu hỏi gợi ý">
-          {STARTER_PROMPTS.map(prompt => (
+        {/* Gợi ý câu hỏi gọn 2 cột / chip ngắn */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5" role="group" aria-label="Câu hỏi gợi ý">
+          {STARTER_PROMPTS.slice(0, 4).map(prompt => (
             <button
               key={prompt}
               type="button"
               disabled={busy}
               onClick={() => void ask(prompt)}
-              className="px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-[#157A4B] text-[#0F5C38] hover:text-white border border-emerald-200 text-[11px] font-bold transition text-left"
+              className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-[#157A4B] text-[#0F5C38] hover:text-white border border-emerald-200 text-[11px] font-bold transition text-left line-clamp-1"
             >
               {prompt}
             </button>
@@ -218,10 +219,9 @@ export function LangSonAssistant() {
 
         <div className="chat-log" role="log" aria-live="polite">
           {messages.length === 0 ? (
-            <div className="text-center py-6 px-3 text-xs text-slate-500 space-y-1">
-              <div className="text-2xl" aria-hidden="true">✨</div>
+            <div className="text-center py-4 px-2 text-xs text-slate-500 space-y-1">
               <p className="m-0">
-                Chọn một câu hỏi gợi ý phía trên hoặc hỏi về địa điểm, ẩm thực, lễ hội, kỹ năng số, từ điển Tày–Nùng–Dao hoặc lịch trình Lạng Sơn.
+                Chọn gợi ý phía trên hoặc nhập câu hỏi về địa điểm, ẩm thực, lễ hội, kỹ năng số và từ điển Lạng Sơn.
               </p>
             </div>
           ) : (
@@ -233,8 +233,8 @@ export function LangSonAssistant() {
                 <FormattedReply text={msg.text} />
                 {msg.sources && msg.sources.length > 0 && (
                   <div className="chat-sources">
-                    <small className="text-[11px] text-slate-500 font-semibold">Nguồn liên quan trên nền tảng:</small>
-                    <div className="flex flex-wrap gap-1.5 mt-1.5">
+                    <small className="text-[11px] text-slate-500 font-semibold">Nguồn liên quan:</small>
+                    <div className="flex flex-wrap gap-1.5 mt-1">
                       {msg.sources.map(src => (
                         <a
                           key={src.url + src.title}
@@ -264,12 +264,14 @@ export function LangSonAssistant() {
           {busy && <p className="text-xs text-[#157A4B] font-semibold m-0" role="status">Đang tra cứu thông tin công bố…</p>}
         </div>
 
-        <form className="flex items-center gap-2" onSubmit={handleSubmit}>
+        {/* Ô nhập dính gọn gàng, tự cuộn vào vùng nhìn thấy khi mở bàn phím mobile */}
+        <form className="sticky bottom-0 bg-white pt-1 flex items-center gap-2" onSubmit={handleSubmit}>
           <input
             type="text"
             value={input}
+            onFocus={e => e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest' })}
             onChange={e => setInput(e.target.value.slice(0, MAX_INPUT))}
-            placeholder="Hỏi về địa danh, món ăn, bài học số..."
+            placeholder="Nhập câu hỏi về Lạng Sơn, kỹ năng số..."
             minLength={2}
             maxLength={MAX_INPUT}
             disabled={busy}
@@ -283,10 +285,13 @@ export function LangSonAssistant() {
             className="px-4 py-2.5 rounded-xl bg-[#157A4B] hover:bg-[#0F5C38] disabled:opacity-50 text-white text-xs sm:text-sm font-bold transition shrink-0"
           >
             <i className="fa-solid fa-paper-plane mr-1" aria-hidden="true"></i>
-            {busy ? 'Tìm…' : 'Hỏi'}
+            {busy ? 'Tìm…' : 'Gửi'}
           </button>
         </form>
-        <div className="text-right text-[11px] text-slate-400">{input.length}/{MAX_INPUT} ký tự</div>
+        <div className="flex items-center justify-between text-[10px] text-slate-400">
+          <span className="truncate">{disclaimer}</span>
+          <span className="shrink-0 ml-2">{input.length}/{MAX_INPUT}</span>
+        </div>
       </div>
     </section>
   );
