@@ -22,7 +22,8 @@ Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại 
   - `6` ảnh đại diện mẫu Việt Nam (`public/assets/avatars/`).
 - **Mở rộng và chuẩn hóa phân loại Khám phá Lạng Sơn**: tăng từ **23 → 54 mục** (`15` Địa điểm, `18` Ẩm thực, `4` Trang phục dân tộc, `14` Lễ hội, `3` Lịch sử & Di sản) với **5 album cùng chủ thể** (`tam-thanh`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`) đồng bộ vào D1 qua các migration bổ sung `0006`–`0009`:
   - Đã tách riêng `banh-coong-phu` (*Bánh coóng phù Lạng Sơn*) khỏi `banh-cuon-trung` (*Bánh cuốn trứng Lạng Sơn*) và tách riêng `hong-bao-lam` (*Hồng không hạt Bảo Lâm*) khỏi `na-chi-lang` (*Na Chi Lăng*).
-  - Đã gỡ ảnh khác chủ thể khỏi `ky-cung-ky-lua` (*Đền Kỳ Cùng* — bỏ ảnh Chùa Thành và Phố đi bộ Kỳ Lừa, vốn đã là 2 mục riêng `chua-thanh` và `pho-di-bo-ky-lua`) và `tam-thanh` (giữ riêng ảnh Động & Chùa Tam Thanh, bỏ ảnh Núi Tô Thị vốn đã có mục riêng `nang-to-thi`).
+  - Đã gỡ ảnh khác chủ thể khỏi `ky-cung-ky-lua` (*Đền Kỳ Cùng* — bỏ ảnh Chùa Thành và Phố đi bộ Kỳ Lừa, vốn đã là 2 mục riêng `chua-thanh` và `pho-di-bo-ky-lua`) và `tam-thanh` (giữ riêng ảnh Động & Chùa Tam Thanh, bỏ ảnh Núi Tô Thị vốn đã có mục riêng `nui-to-thi`; xác nhận không có mục trùng `nang-to-thi`).
+  - Đã rà soát toàn bộ 47 ảnh chụp màn hình bài học về thông tin cá nhân (PII): phát hiện tên tài khoản/email mẫu trong `public/assets/lessons/youtube-4.jpg` và đã che hoàn toàn bằng nhãn mẫu trung lập (`Kenh YouTube cua ban / email@example.com`). Các ảnh Facebook, TikTok, ChatGPT, Gemini, Canva, CapCut còn lại không lộ thông tin cá nhân học sinh.
 - **Tài nguyên chưa đưa lên công khai (`11` tệp có lý do cụ thể)**: 2 tệp ảnh bài học trùng nhị phân MD5 (`Capcut/II/B1.jpg`, `Capcut/II/B2.jpg`), 5 ảnh UI mockup thiết kế nội bộ và 4 ảnh mã UUID không có chú thích địa danh (`IMG_1eb1df4f`, `IMG_2e31fa8f`, `IMG_bddc8ae7`, `IMG_f2ff44be`).
 
 ### Mục Khám phá đang thiếu ảnh (`image: null`)

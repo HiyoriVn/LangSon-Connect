@@ -79,6 +79,16 @@ assert.ok(
   assistRes.data.reply.includes('Bắc Lệ') || (assistRes.data.sources || []).some(s => s.title.includes('Bắc Lệ')),
   'Assistant must retrieve newly expanded Explore item hoi-den-bac-le',
 );
+const costumeAssistRes = await req('/api/assistant/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ message: 'Trang phục dân tộc Mông ở Lạng Sơn' }),
+});
+assert.equal(costumeAssistRes.status, 200);
+assert.ok(
+  (costumeAssistRes.data.sources || []).some(s => s.title.includes('Mông')),
+  'Assistant must route ethnic costume queries to Explore instead of Dictionary',
+);
 console.log('PASS [2/5] Trợ lý Xứ Lạng retrieves newly expanded Explore content from D1');
 
 // 3. Verify Admin CMS gallery CRUD (create with gallery & draft -> hidden -> publish -> reorder -> delete)

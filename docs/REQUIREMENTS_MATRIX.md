@@ -1,6 +1,6 @@
 # Ma trận đối chiếu yêu cầu (REQUIREMENTS_MATRIX)
 
-Đối chiếu chính xác **27 mã yêu cầu** (`H01–H04`: 4, `K01–K06`: 6, `N01–N05`: 5, `C01–C06`: 6, `G01`: 1, `T01–T05`: 5) theo [docs/REQUIREMENTS.md](REQUIREMENTS.md) tại mốc `feat/release-candidate` ngày 06/12/2026.
+Đối chiếu chính xác **27 mã yêu cầu** (`H01–H04`: 4, `K01–K06`: 6, `N01–N05`: 5, `C01–C06`: 6, `G01`: 1, `T01–T05`: 5) theo [docs/REQUIREMENTS.md](REQUIREMENTS.md) tại mốc `feat/final-integration` ngày 06/12/2026.
 
 ## Tổng hợp chính xác (27 / 27 mã yêu cầu)
 
@@ -20,17 +20,17 @@
 
 | # | Mã | Yêu cầu gốc | Trang & API | Lập trình | Test local | Online Preview | Đáp ứng yêu cầu | Nghiệm thu nhóm | Ghi chú / Việc cần bổ sung |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **H01** | Hướng dẫn Canva, CapCut, TikTok, Facebook, Gemini, ChatGPT, YouTube | `#/digital`, `/api/content`, `/api/admin/content/lessons` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ 7 công cụ kèm 7 logo ứng dụng (`public/assets/logos/`) & 21 ảnh hướng dẫn từng bước thật từ `reference/original/`. |
+| 1 | **H01** | Hướng dẫn Canva, CapCut, TikTok, Facebook, Gemini, ChatGPT, YouTube | `#/digital`, `/api/content`, `/api/admin/content/lessons` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ 7 công cụ kèm 7 logo ứng dụng (`public/assets/logos/`) & toàn bộ **47/47 ảnh hướng dẫn duy nhất (40 bước tuần tự)** từ `reference/original/` (đã che PII trên `youtube-4.jpg`). |
 | 2 | **H02** | Dạy viết bài địa danh, văn hóa, ẩm thực & chia sẻ đúng cách | `#/digital?item=viet-bai-gioi-thieu` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ 3 bước viết, kiểm chứng nguồn ảnh và soát lại. |
 | 3 | **H03** | Dạy bảo mật tài khoản, nhận diện link giả mạo, phòng lừa đảo | `#/digital?section=safety`, `/api/assistant/chat` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Đủ 4 chủ đề An toàn số + tích hợp Trợ lý Xứ Lạng. |
-| 4 | **H04** | Bài học theo bước, mục tiêu, thực hành, câu hỏi ngắn, logo & ảnh bước | `#/digital` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Đã có hướng dẫn theo bước, 7 logo app & 21 ảnh chụp từng bước thật; còn thiếu câu hỏi ngắn cuối bài. |
+| 4 | **H04** | Bài học theo bước, mục tiêu, thực hành, câu hỏi ngắn, logo & ảnh bước | `#/digital` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Đã có 40 bước tuần tự, 7 logo app & 47 ảnh chụp từng bước thật kèm Lightbox; còn thiếu câu hỏi ngắn cuối bài. |
 | 5 | **K01** | Địa điểm du lịch có ảnh, mô tả, vị trí, trải nghiệm, đánh giá 1–5 sao | `#/explore?category=places`, `/api/reviews` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng từ 8 → **15 địa điểm** từ ZIP gốc kèm album ảnh & Lightbox, bản đồ, đánh giá 1–5 sao D1. |
-| 6 | **K02** | Món ăn truyền thống có ảnh thực tế, đánh giá 1–5 sao theo món | `#/explore?category=food`, `/api/reviews` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng từ 6 → **16 món ăn/đặc sản** (15/16 đủ ảnh + album Hồng Bảo Lâm & Bánh coóng phù); riêng `vit-quay` vẫn chờ ảnh vịt quay nguyên con. |
+| 6 | **K02** | Món ăn truyền thống có ảnh thực tế, đánh giá 1–5 sao theo món | `#/explore?category=food`, `/api/reviews` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng từ 6 → **18 món ăn/đặc sản** (đã tách riêng `banh-coong-phu` & `hong-bao-lam`, 17/18 đủ ảnh); riêng `vit-quay` vẫn chờ ảnh vịt quay nguyên con. |
 | 7 | **K03** | Trang phục dân tộc có ảnh minh họa & thông tin đặc trưng | `#/explore?category=costume` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng 3 → **4 dân tộc** (Tày 2 ảnh, Nùng 6 ảnh, Dao 3 ảnh, Mông 2 ảnh — đủ 13/13 ảnh ZIP theo album). |
 | 8 | **K04** | Lễ hội có hình, tên, ý nghĩa, địa điểm, thời gian kiểm chứng | `#/explore?category=festival` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | Mở rộng 4 → **14 lễ hội** (13/14 có ảnh ZIP gốc); thiếu ảnh `hat-then`; chờ nhóm bổ sung thời gian & lịch lễ hội chi tiết. |
 | 9 | **K05** | Lịch sử, văn hóa, phong tục, di sản có ảnh minh họa | `#/explore?category=history` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Mở rộng 2 → **3 chuyên đề** (thêm Khởi nghĩa Bắc Sơn & Kháng chiến chống Pháp). |
 | 10 | **K06** | Tìm địa danh theo khu vực, chủ đề & liên kết chỉ đường | `#/explore` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | Có lọc khu vực, tìm không dấu và liên kết Google Maps. |
-| 11 | **N01** | Dịch văn bản đa ngôn ngữ, thêm ảnh & tệp tải lên | `#/library?mode=translation`, `/api/translation/*` | Có | Có (mock) | Một phần (OCR/tệp online, API chờ key) | **Chờ cấu hình** | Chờ nghiệm thu | OCR (`tesseract.js`) & PDF/DOCX/TXT chạy online tại trình duyệt; dịch máy chủ chờ `TRANSLATION_API_KEY` (đã có quota 450k ký tự/tháng). |
+| 11 | **N01** | Dịch văn bản đa ngôn ngữ, thêm ảnh & tệp tải lên | `#/library?mode=translation`, `/api/translation/*` | Có | Có (mock) | Một phần (OCR/tệp online, API chờ kích hoạt) | **Chờ cấu hình** | Chờ nghiệm thu | OCR (`tesseract.js`) & PDF/DOCX/TXT chạy online tại trình duyệt; dịch máy chủ đề xuất **Cloudflare Workers AI (`@cf/meta/m2m100-1.2b`, 10.000 Neurons/ngày miễn phí không cần thẻ, ZDR)** hoặc **DeepL API Free (500k ký tự/tháng)** chờ chủ tài khoản bật. |
 | 12 | **N02** | Nhập giọng nói & nghe văn bản gốc/bản dịch hai chiều | `#/library?mode=translation` | Có | Có | Có (tùy thiết bị) | **Một phần** | Chờ nghiệm thu | Web Speech API có thông báo rõ khi thiết bị không hỗ trợ. |
 | 13 | **N03** | Từ điển Tày, Nùng, Dao (20 từ/tiếng, nghĩa, ví dụ, audio xác thực) | `#/library`, `/api/content`, `/api/admin/content/dictionary` | Có | Có | Có | **Một phần** | Chờ nghiệm thu | 60 dòng JSON nhưng 2 từ trùng (`Nùng: mỏ`, `Dao: mài`) -> 58 từ D1; chưa có audio xác thực. |
 | 14 | **N04** | Hội thoại cho khách nước ngoài | `#/library?mode=phrases` | Có | Có | Có | **Đầy đủ** | Chờ nghiệm thu | 4 nhóm, 11 cặp hỏi–đáp Việt–Anh có tìm kiếm. |

@@ -1,5 +1,12 @@
 # Lịch sử thay đổi
 
+## v1.0.2-final-qa — 06/12/2026 (nhánh `feat/final-integration`)
+
+- Hoàn tất **Live Services & Final Functional QA**: xác nhận không có mục trùng `nang-to-thi` (chỉ có `nui-to-thi`), làm sạch mô tả chéo còn sót của `banh-cuon-trung` và `na-chi-lang` trong `src/data/explore.json`.
+- Rà soát thông tin cá nhân (PII) trên toàn bộ 47 ảnh chụp màn hình bài học: phát hiện và che hoàn toàn tên tài khoản/email mẫu trên `public/assets/lessons/youtube-4.jpg`.
+- Kiểm tra secret Cloudflare Pages Preview (`0` secret): ghi nhận blocker Cloudinary Live; hoàn tất đánh giá giải pháp dịch thuật miễn phí không cần thẻ thanh toán (**Cloudflare Workers AI `@cf/meta/m2m100-1.2b`** — 10.000 Neurons/ngày miễn phí, ZDR & No Training; dự phòng **DeepL API Free** 500k ký tự/tháng).
+- Cập nhật đồng bộ [docs/FULL_ASSET_INVENTORY.md](docs/FULL_ASSET_INVENTORY.md), [docs/REQUIREMENTS_MATRIX.md](docs/REQUIREMENTS_MATRIX.md), [docs/UAT_CHECKLIST.md](docs/UAT_CHECKLIST.md), [docs/CONTENT_AUDIT.md](docs/CONTENT_AUDIT.md), [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) (ghi rõ danh sách nội dung chưa xác minh và ảnh hưởng D1 Preview dùng chung tới các deployment nhánh cũ).
+
 ## v1.0.1-content-accuracy — 06/12/2026 (nhánh `feat/final-integration`)
 
 - Sửa triệt để phân loại nội dung Khám phá Lạng Sơn (**52 → 54 mục**: `15` Địa điểm, `18` Ẩm thực, `4` Trang phục, `14` Lễ hội, `3` Lịch sử): tách riêng `banh-coong-phu` (*Bánh coóng phù Lạng Sơn*) và `hong-bao-lam` (*Hồng không hạt Bảo Lâm*); loại bỏ ảnh khác chủ thể khỏi `banh-cuon-trung`, `na-chi-lang`, `ky-cung-ky-lua` (*Đền Kỳ Cùng*) và `tam-thanh`, giữ **5 album cùng chủ thể** (`tam-thanh`, `ao-cham-tay`, `trang-phuc-nung`, `trang-phuc-dao`, `trang-phuc-mong`).

@@ -224,8 +224,11 @@ export async function answerFromPublishedD1(
     };
   }
 
-  // 3. Dictionary / Ethnic languages intent
-  const asksDict = /(tieng tay|tieng nung|tieng dao|tu dien|dan toc|flashcard|nghia la|dich sang)/.test(normalized);
+  // 3. Dictionary / Ethnic languages intent (do not hijack costume/festival/explore questions containing "dân tộc")
+  const asksExploreCulture = /(trang phuc|ao cham|le hoi|van hoa|di san|am thuc|mon an|dia diem)/.test(normalized);
+  const asksDict =
+    !asksExploreCulture &&
+    /(tieng tay|tieng nung|tieng dao|tu dien|dan toc|flashcard|nghia la|dich sang)/.test(normalized);
   const langFilter = normalized.includes('tay')
     ? 'Tày'
     : normalized.includes('nung')

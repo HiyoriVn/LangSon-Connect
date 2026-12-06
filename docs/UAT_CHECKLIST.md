@@ -1,8 +1,8 @@
-# Kịch bản Kiểm thử Nghiệm thu (UAT Checklist) – LANGSON CONNECT (`v1.0.0-rc.2`)
+# Kịch bản Kiểm thử Nghiệm thu (UAT Checklist) – LANGSON CONNECT (`feat/final-integration`)
 
 Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người nghiệm thu kiểm tra toàn bộ **27 yêu cầu** (`H01–H04`, `K01–K06`, `N01–N05`, `C01–C06`, `G01`, `T01–T05`) trên môi trường **Preview trực tuyến** trước khi phê duyệt đưa lên Production.
 
-- **URL Preview**: `https://feat-release-candidate.langson-connect.pages.dev`
+- **URL Preview chính thức cho UAT**: `https://feat-final-integration.langson-connect.pages.dev` *(lưu ý: không dùng URL nhánh cũ như `feat-ui-polish-v3` để nghiệm thu vì cùng trỏ về D1 Preview mới nhưng thiếu các tệp ảnh tĩnh `/assets/explore/*` mới)*
 - **Thiết bị khuyến nghị**: 1 máy tính (màn hình rộng `>= 1280px`) và 1 điện thoại (hoặc chế độ Responsive `390px`).
 - **Quy ước đánh dấu**: `[x]` Đạt | `[ ]` Chưa đạt / Chờ bổ sung tài nguyên | Ghi chú lỗi cụ thể (ảnh chụp màn hình + bước tái hiện) ở cột Ghi chú.
 
@@ -12,7 +12,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| **H01** | Hướng dẫn 7 ứng dụng (CapCut, Canva, Gemini, ChatGPT, TikTok, Facebook, YouTube) | Vào `#/digital`, kiểm tra 7 thẻ ứng dụng có logo rõ nét; mở từng ứng dụng (VD: `#/digital?item=capcut`) và xem từng bước | Đủ 7 công cụ, hiển thị logo + 21 ảnh minh họa thật theo từng bước từ tài liệu gốc, không vỡ ảnh | `[ ]` | |
+| **H01** | Hướng dẫn 7 ứng dụng (CapCut, Canva, Gemini, ChatGPT, TikTok, Facebook, YouTube) | Vào `#/digital`, kiểm tra 7 thẻ ứng dụng có logo rõ nét; mở từng ứng dụng (VD: `#/digital?item=capcut`, `#/digital?item=tiktok`) và xem từng bước | Đủ 7 công cụ, hiển thị 7 logo + **47 ảnh minh họa duy nhất (40 bước tuần tự)** kèm Lightbox phóng to, không vỡ ảnh | `[ ]` | |
 | **H02** | Nâng cao năng lực số & an toàn mạng | Vào `#/digital`, mở phần **Cẩm nang An toàn số** (tránh lừa đảo, bảo mật 2 lớp, ứng xử văn minh) | Hiển thị đầy đủ nội dung an toàn số, dễ đọc trên cả desktop và mobile | `[ ]` | |
 | **H03** | Trò chơi ôn luyện tương tác (Trắc nghiệm, Ghép cặp, Lật thẻ) | Vào `#/games`, chơi thử Quiz văn hóa/ngôn ngữ, ghép cặp từ vựng Tày–Nùng–Dao, lật thẻ ghi nhớ | Chấm điểm chính xác, có phản hồi đúng/sai ngay, chạy mượt không cần đăng nhập | `[ ]` | |
 | **H04** | Trợ lý Xứ Lạng (hỏi đáp & gợi ý lịch trình) | Mở nút **Trợ lý Xứ Lạng**, hỏi `"Gợi ý lịch trình 1 ngày ở Lạng Sơn"` và `"Phở chua là gì?"` | Trả lời dựa trên dữ liệu đã công bố trong D1 kèm trích dẫn nguồn, không bịa đặt | `[ ]` | |
@@ -23,7 +23,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| **K01** | Danh mục Du lịch, Ẩm thực, Văn hóa – Lễ hội | Vào `#/explore`, lọc theo từng tab Địa danh / Ẩm thực / Lễ hội | Hiển thị đủ 14 mục nội dung từ D1, lọc nhanh và chính xác | `[ ]` | |
+| **K01** | Danh mục Du lịch, Ẩm thực, Trang phục, Lễ hội, Lịch sử | Vào `#/explore`, lọc theo từng tab Địa điểm / Ẩm thực / Trang phục / Lễ hội / Lịch sử | Hiển thị đủ **54 mục** nội dung từ D1 (`15 + 18 + 4 + 14 + 3`) kèm **5 album cùng chủ thể**, lọc nhanh và chính xác | `[ ]` | |
 | **K02** | Chi tiết nội dung & ảnh minh họa | Mở từng thẻ trong `#/explore` | Nội dung tiếng Việt chuẩn dấu; lưu ý 2 mục `vit-quay` và `hat-then` đang chờ nhóm bổ sung ảnh gốc | `[ ]` | Xác nhận ảnh còn thiếu |
 | **K03** | Đánh giá 1–5 sao và bình luận địa điểm/món ăn | Đăng nhập, mở 1 địa điểm (VD: Đỉnh Mẫu Sơn), gửi đánh giá 5 sao kèm nhận xét | Lưu vào D1, cập nhật điểm trung bình và số lượt đánh giá; không đăng nhập chỉ xem được | `[ ]` | |
 | **K04** | Chức năng tìm kiếm tổng hợp | Nhập từ khóa (VD: `"Mẫu Sơn"`, `"CapCut"`, `"Slíp"`) tại thanh tìm kiếm toàn trang | Trả về kết quả gộp từ Khám phá, Kỹ năng số và Từ điển; bấm vào mở đúng trang chi tiết | `[ ]` | |
@@ -36,7 +36,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 | Mã | Hạng mục kiểm thử | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| **N01** | Từ điển Tày – Nùng – Dao | Vào `#/library`, lọc theo tiếng Tày / Nùng / Dao, tìm từ và xem phiên âm/nghĩa | Hiển thị 44 mục từ với đúng dấu thanh/dấu tiếng dân tộc (nhóm cần rà 2 mục trùng `mỏ`, `mài`) | `[ ]` | Xác nhận 2 từ trùng |
+| **N01** | Từ điển Tày – Nùng – Dao | Vào `#/library`, lọc theo tiếng Tày / Nùng / Dao, tìm từ và xem phiên âm/nghĩa | Hiển thị 58 từ duy nhất trong D1 (60 dòng JSON gốc) với đúng dấu thanh/dấu tiếng dân tộc (nhóm cần rà 2 mục trùng `Nùng: mỏ`, `Dao: mài` và trạng thái `verified=0`) | `[ ]` | Xác nhận 2 từ trùng |
 | **N02** | Thẻ ghi nhớ (Flashcard) & phát âm TTS | Trong `#/library`, lật thẻ Flashcard và bấm nút Nghe phát âm | Thẻ lật mượt; nút phát âm gọi Web Speech API (hoặc báo rõ nếu trình duyệt không hỗ trợ giọng) | `[ ]` | |
 | **N03** | Dịch văn bản đa ngôn ngữ (Việt/Anh/Trung...) | Vào khu vực **Dịch thuật** tại `#/library`, nhập câu và bấm Dịch | Khi chưa gắn `TRANSLATION_API_KEY`: báo trạng thái **chưa cấu hình** rõ ràng (không giả lập kết quả). Khi đã gắn key: trả bản dịch thực | `[ ]` | Chờ API key nếu bật |
 | **N04** | Nhập liệu bằng giọng nói (STT) | Bấm nút micro trong khung Dịch thuật trên trình duyệt hỗ trợ (Chrome/Edge) | Ghi nhận giọng nói đưa vào ô nhập liệu, hoặc báo rõ nếu trình duyệt chưa hỗ trợ | `[ ]` | |
@@ -50,7 +50,7 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 |---|---|---|---|---|---|
 | **C01** | Xem và đăng bài cộng đồng | Chưa đăng nhập: xem được bài đã duyệt tại `#/community`. Đã đăng nhập: tạo bài mới | Bài mới lưu vào D1 (theo quy trình duyệt), không cho người chưa đăng nhập đăng bài | `[ ]` | |
 | **C02** | Tương tác Thích & Bình luận | Bấm Thích và gửi bình luận trên 1 bài viết đã duyệt | Tăng/giảm lượt thích và hiển thị bình luận ngay, lưu bền vững sau khi F5 | `[ ]` | |
-| **C03** | Đính kèm ảnh/video vào bài viết | Thử chọn tệp ảnh/video khi đăng bài cộng đồng | Khi R2 chưa bật trên Preview: báo rõ trạng thái dịch vụ lưu trữ media chưa kích hoạt (không treo trang) | `[ ]` | Chờ bật Cloudflare R2 |
+| **C03** | Đính kèm ảnh/video vào bài viết | Thử chọn tệp ảnh/video khi đăng bài cộng đồng | Khi chưa gắn 3 secret **Cloudinary Free** (hoặc bật R2) trên Preview: báo rõ trạng thái dịch vụ lưu trữ media chưa kích hoạt (`503`, không treo trang) | `[ ]` | Chờ gắn 3 secret Cloudinary Free |
 | **C04** | Báo cáo nội dung vi phạm | Bấm nút **Báo cáo** trên 1 bài viết hoặc bình luận, nhập lý do và gửi | Gửi thành công, hiện trong hàng đợi kiểm duyệt của Admin | `[ ]` | |
 | **C05** | Kết bạn & Quản lý danh sách bạn bè | Vào `#/friends`, tìm thành viên, gửi lời mời kết bạn, chấp nhận / hủy / chặn | Trạng thái lời mời cập nhật đúng; tài khoản bị chặn không thể tương tác | `[ ]` | |
 | **C06** | Nhắn tin trực tiếp (An toàn cho người dùng <18 tuổi) | Kiểm tra tab Nhắn tin trong `#/friends` | Đang tắt có chủ đích (`MESSAGING_ENABLED=false`) kèm thông báo lý do an toàn; chỉ mở khi nhóm chốt quy trình giám sát | `[ ]` | Chốt chính sách an toàn |
@@ -76,6 +76,12 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 | **T05** | Giao diện đáp ứng (Responsive), Khả năng truy cập & Nhật ký kiểm toán | Kiểm tra trên màn hình `390px` (không tràn ngang), kiểm tra `Audit Logs` trong `#/admin` | Không tràn bố cục ngang, chữ dễ đọc, mọi hành động quản trị đều ghi lại trong `admin_audit_logs` | `[ ]` | |
 
 ---
+
+## Nội dung chờ nhóm học sinh xác minh trước khi mở Production
+
+1. **54 mục Khám phá (`status: pending_review`)**: Đặc biệt 31 mục mở rộng từ ZIP gốc hiện có mô tả tóm tắt và ghi chú chờ nhóm bổ sung địa chỉ cụ thể, lịch lễ hội, tư liệu chi tiết; 2 mục `vit-quay` và `hat-then` đang thiếu ảnh thật đúng chủ thể (`image: null`); 4 ảnh mã UUID trong ZIP gốc chưa rõ địa danh nên chưa đưa lên công khai.
+2. **Từ điển Tày – Nùng – Dao (`verified = 0`)**: 58 từ duy nhất (60 dòng gốc) cần người bản địa xác nhận dấu/nghĩa, bổ sung audio phát âm và xử lý 2 mục trùng (`Nùng: mỏ`, `Dao: mài`).
+3. **Trò chơi dân gian & Cẩm nang an toàn**: Cần nhóm duyệt luật chơi dân gian (Lày cỏ, Đánh yến, Ném còn) và danh bạ hỗ trợ địa phương cấp xã/huyện.
 
 ## Xác nhận Nghiệm thu của Nhóm
 
