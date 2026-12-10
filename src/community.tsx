@@ -435,7 +435,7 @@ export function CommunityForumPage({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#157A4B] text-white text-xs font-bold mb-2">
-              <i className="fa-solid fa-users" aria-hidden="true"></i> KẾT NỐI CỘNG ĐỒNG X-LEARN
+              <i className="fa-solid fa-users" aria-hidden="true"></i> HỌC TẬP CỘNG ĐỒNG & AN TOÀN SỐ
             </span>
             <h1 className="font-display text-2xl sm:text-4xl font-black text-slate-800 mb-1.5">
               Kết nối – Chia sẻ – Hỗ trợ
@@ -1077,7 +1077,7 @@ export function CommunityForumPage({
                 <i className="fa-solid fa-cloud-sun text-sky-600" aria-hidden="true"></i>
                 <span>Thời tiết TP. Lạng Sơn</span>
               </h2>
-              <WeatherWidget />
+              <WeatherWidget variant="compact" />
             </section>
 
             {featuredFestival && (

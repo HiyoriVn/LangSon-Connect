@@ -285,7 +285,7 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
       {/* Sidebar Desktop (lg+) */}
       <aside className="hidden lg:block lg:col-span-3 space-y-4">
         <nav
-          aria-label="Lĩnh vực học tập gắn với sinh kế"
+          aria-label="Lĩnh vực học tập và sinh kế"
           className="bg-white rounded-3xl p-3.5 border border-emerald-100 shadow-sm space-y-1.5"
         >
           {DOMAIN_KEYS.map((key) => {
@@ -310,8 +310,8 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
         </nav>
 
         <div className="rounded-3xl p-5 bg-gradient-to-br from-emerald-50 via-teal-50 to-amber-50 border border-emerald-100 text-center shadow-sm space-y-2">
-          <p className="font-display font-black text-lg text-[#0F5C38] m-0">Học tập gắn với sinh kế</p>
-          <p className="font-display font-bold text-xs text-[#157A4B] m-0">4 lĩnh vực • 12 mô hình thực tiễn</p>
+          <p className="font-display font-black text-lg text-[#0F5C38] m-0">Học tập và sinh kế</p>
+          <p className="font-display font-bold text-xs text-[#157A4B] m-0">Đa dạng lĩnh vực • Mô hình thực tiễn</p>
           <div className="text-3xl py-1" aria-hidden="true">🌱🐐🌲🐟</div>
           <p className="text-xs text-slate-600 leading-relaxed m-0">
             Kiến thức nông – lâm – ngư nghiệp chọn lọc, trực quan và gắn với định hướng phát triển kinh tế bền vững Xứ Lạng.
@@ -325,13 +325,13 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
         <div className="rounded-2xl sm:rounded-3xl p-5 sm:p-7 bg-gradient-to-r from-[#E6F7EE] via-[#EFFAF3] to-[#FEF7E6] border border-emerald-100 shadow-sm">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-[#157A4B] text-[11px] font-bold mb-2">
             <i className="fa-solid fa-seedling" aria-hidden="true"></i>
-            <span>4 lĩnh vực • 16 bài học sinh kế</span>
+            <span>Đa dạng lĩnh vực • Nhiều bài học sinh kế</span>
           </div>
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">
-            Học tập gắn với sinh kế
+            Học tập và sinh kế
           </h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-2xl leading-relaxed m-0">
-            Khám phá kiến thức tổng quan và 12 ví dụ trực quan về chăn nuôi – thú y, trồng trọt – bảo vệ thực vật, phát triển lâm nghiệp và nuôi trồng thủy sản.
+            Khám phá kiến thức tổng quan cùng nhiều ví dụ trực quan về chăn nuôi – thú y, trồng trọt – bảo vệ thực vật, phát triển lâm nghiệp và nuôi trồng thủy sản.
           </p>
         </div>
 
@@ -510,7 +510,7 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
                   className="font-display text-lg sm:text-xl font-extrabold text-slate-800 m-0 flex items-center gap-2"
                 >
                   <i className={`${activeDomainMeta.icon} ${activeDomainMeta.color}`} aria-hidden="true"></i>
-                  <span>Ví dụ minh họa trực quan ({examples.length})</span>
+                  <span>Ví dụ minh họa trực quan</span>
                 </h2>
               </div>
 

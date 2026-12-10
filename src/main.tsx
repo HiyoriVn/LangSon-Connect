@@ -25,11 +25,11 @@ import './style.css';
 const NAV_ITEMS: Array<{ id: Page; label: string; icon: string }> = [
   { id: 'home', label: 'Trang chủ', icon: 'fa-solid fa-house' },
   { id: 'digital', label: 'Học tập công nghệ số', icon: 'fa-solid fa-laptop-code' },
-  { id: 'livelihood', label: 'Học tập gắn với sinh kế', icon: 'fa-solid fa-seedling' },
-  { id: 'explore', label: 'Văn hóa Xứ Lạng', icon: 'fa-solid fa-map-location-dot' },
-  { id: 'community', label: 'Kết nối cộng đồng', icon: 'fa-solid fa-comments' },
-  { id: 'library', label: 'Công cụ ngôn ngữ', icon: 'fa-solid fa-book-open' },
-  { id: 'games', label: 'Giải trí', icon: 'fa-solid fa-gamepad' },
+  { id: 'livelihood', label: 'Học tập và sinh kế', icon: 'fa-solid fa-seedling' },
+  { id: 'explore', label: 'Tri thức văn hóa Xứ Lạng', icon: 'fa-solid fa-map-location-dot' },
+  { id: 'community', label: 'Học tập cộng đồng và An toàn số', icon: 'fa-solid fa-comments' },
+  { id: 'library', label: 'Ngôn ngữ và kết nối', icon: 'fa-solid fa-book-open' },
+  { id: 'games', label: 'Khám phá và trải nghiệm', icon: 'fa-solid fa-gamepad' },
 ];
 
 const HOME_TILES = [
@@ -44,7 +44,7 @@ const HOME_TILES = [
   {
     page: 'livelihood' as Page,
     emoji: '🌱',
-    title: 'Học tập gắn với sinh kế',
+    title: 'Học tập và sinh kế',
     desc: 'Kỹ năng, nghề nghiệp, việc làm',
     cardClass: 'bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] border-purple-200',
     arrowClass: 'bg-purple-600/15 text-purple-700',
@@ -52,7 +52,7 @@ const HOME_TILES = [
   {
     page: 'explore' as Page,
     emoji: '🗺️',
-    title: 'Văn hóa Xứ Lạng',
+    title: 'Tri thức văn hóa Xứ Lạng',
     desc: 'Du lịch, văn hóa, ẩm thực',
     cardClass: 'bg-gradient-to-b from-[#E3F5E8] to-[#D1EDD9] border-emerald-200',
     arrowClass: 'bg-emerald-600/15 text-emerald-700',
@@ -60,7 +60,7 @@ const HOME_TILES = [
   {
     page: 'community' as Page,
     emoji: '👥',
-    title: 'Kết nối cộng đồng',
+    title: 'Học tập cộng đồng và An toàn số',
     desc: 'Hỏi đáp, chia sẻ, hỗ trợ',
     cardClass: 'bg-gradient-to-b from-[#FFEDD5] to-[#FED7AA] border-orange-200',
     arrowClass: 'bg-orange-600/15 text-orange-700',
@@ -68,7 +68,7 @@ const HOME_TILES = [
   {
     page: 'library' as Page,
     emoji: '📖',
-    title: 'Công cụ ngôn ngữ',
+    title: 'Ngôn ngữ và kết nối',
     desc: 'Dịch thuật, từ điển dân tộc',
     cardClass: 'bg-gradient-to-b from-[#DCFCE7] to-[#BBF7D0] border-teal-200',
     arrowClass: 'bg-teal-600/15 text-teal-700',
@@ -76,7 +76,7 @@ const HOME_TILES = [
   {
     page: 'games' as Page,
     emoji: '🎮',
-    title: 'Giải trí',
+    title: 'Khám phá và trải nghiệm',
     desc: 'Trò chơi văn hóa, flashcard',
     cardClass: 'bg-gradient-to-b from-[#FCE7F3] to-[#FBCFE8] border-pink-200',
     arrowClass: 'bg-pink-600/15 text-pink-700',
@@ -84,7 +84,46 @@ const HOME_TILES = [
 ];
 
 function Home() {
-  const { explore, dictionary, guides, source } = useContent();
+  const { guides, livelihood } = useContent();
+  const featuredDigital = guides.find((g) => g.id === 'notebooklm') ?? guides[0];
+  const featuredLivelihood = livelihood.find((l) => l.id === 'livestock-goat') ?? livelihood[0];
+  const lessonShortcuts = [
+    {
+      badge: 'Học tập công nghệ số',
+      badgeIcon: 'fa-solid fa-laptop-code',
+      title: featuredDigital ? `Làm chủ ${featuredDigital.name}` : 'Làm chủ công cụ AI NotebookLM',
+      summary:
+        featuredDigital?.desc ??
+        'Hướng dẫn từng bước sử dụng công cụ AI hỗ trợ tổng hợp tài liệu, ghi chú và học tập hiệu quả.',
+      image: '/assets/lessons/notebooklm-step-2.jpg',
+      href: route('digital', { item: featuredDigital?.id ?? 'notebooklm' }),
+      cta: 'Bắt đầu bài học',
+    },
+    {
+      badge: 'Học tập và sinh kế',
+      badgeIcon: 'fa-solid fa-seedling',
+      title: featuredLivelihood?.title ?? 'Kỹ thuật nuôi dê giống và chăm sóc đàn dê',
+      summary:
+        featuredLivelihood?.summary ??
+        'Tìm hiểu quy trình chọn giống, chăm sóc và phát triển sinh kế bền vững phù hợp với điều kiện Xứ Lạng.',
+      image: featuredLivelihood?.image ?? '/assets/livelihood/livestock-goat.jpg',
+      href: route('livelihood', {
+        domain: featuredLivelihood?.domain ?? 'livestock',
+        item: featuredLivelihood?.id ?? 'livestock-goat',
+      }),
+      cta: 'Xem hướng dẫn & video',
+    },
+    {
+      badge: 'Ngôn ngữ và kết nối',
+      badgeIcon: 'fa-solid fa-book-open',
+      title: 'Từ điển Tiếng Tày – Nùng – Dao',
+      summary:
+        'Tra cứu kho từ vựng tiếng dân tộc đa dạng kèm nghĩa tiếng Việt, ví dụ thực tế và thẻ lật ôn tập sinh động.',
+      image: '/assets/explore/festivals/dan-tinh-lang-son.jpg',
+      href: route('library', { language: 'Tày' }),
+      cta: 'Tra cứu từ điển',
+    },
+  ];
   return (
     <div className="space-y-6 sm:space-y-7">
       {/* Hero Banner Xứ Lạng — thu gọn hợp lý trên mobile */}
@@ -103,7 +142,7 @@ function Home() {
             Khơi nguồn sáng kiến • Kiến tạo tương lai
           </p>
           <p className="text-xs sm:text-base text-emerald-50/95 leading-relaxed max-w-xl">
-            Nền tảng học tập cộng đồng, phát triển kỹ năng số, du lịch sinh thái, dịch thuật đa ngôn ngữ và bảo tồn văn hóa bản địa xứ Lạng.
+            Nền tảng học tập cộng đồng, cung cấp nền tảng kỹ năng số, dịch thuật đa ngôn ngữ, tri thức văn hóa địa phương, kỹ thuật nghề nghiệp hướng tới phát triển kinh tế.
           </p>
           <div className="pt-1.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
             <a
@@ -117,7 +156,7 @@ function Home() {
               href={route('explore')}
               className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-xs sm:text-sm transition no-underline"
             >
-              Khám phá Lạng Sơn
+              Tri thức văn hóa Xứ Lạng
             </a>
           </div>
         </div>
@@ -167,7 +206,7 @@ function Home() {
             <i className="fa-solid fa-video" aria-hidden="true"></i>
           </div>
           <div>
-            <h3 className="font-bold text-slate-800 text-sm">Làm chủ {guides.length} Công cụ Kỹ năng số</h3>
+            <h3 className="font-bold text-slate-800 text-sm">Làm chủ đa dạng Công cụ Kỹ năng số</h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
               Hướng dẫn trực quan từng bước kèm ảnh chụp thực tế: CapCut, Canva, TikTok, Facebook, YouTube, Gemini, ChatGPT, NotebookLM & Claude AI.
             </p>
@@ -180,7 +219,7 @@ function Home() {
           <div>
             <h3 className="font-bold text-slate-800 text-sm">Bảo tồn Tiếng Tày – Nùng & Dao</h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Kho {dictionary.length} từ vựng giao tiếp bản địa kèm thẻ lật Flashcard 3D, công cụ đọc tài liệu & nhận diện chữ ảnh.
+              Kho từ vựng giao tiếp bản địa phong phú kèm thẻ lật Flashcard 3D, công cụ đọc tài liệu & nhận diện chữ ảnh.
             </p>
           </div>
         </div>
@@ -197,79 +236,48 @@ function Home() {
         </div>
       </section>
 
-      {/* Gợi ý khám phá nổi bật từ D1 */}
-      <section aria-labelledby="places-title">
+      {/* Gợi ý các bài học đa dạng (Công nghệ số · Sinh kế · Từ điển) */}
+      <section aria-labelledby="suggested-lessons-title">
         <div className="flex items-center justify-between mb-4">
-          <h2 id="places-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
+          <h2 id="suggested-lessons-title" className="font-display text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <i className="fa-solid fa-compass text-[#157A4B]" aria-hidden="true"></i>
-            <span>Gợi ý khám phá Xứ Lạng</span>
+            <span>Gợi ý các bài học</span>
           </h2>
-          <a
-            href={route('explore')}
-            className="text-xs sm:text-sm font-bold text-[#157A4B] hover:text-[#0F5C38] inline-flex items-center gap-1 no-underline"
-          >
-            <span>Xem tất cả</span>
-            <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
         </div>
 
-        {source === 'loading' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" role="status" aria-label="Đang tải gợi ý khám phá">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="bg-white rounded-3xl border border-emerald-100 overflow-hidden animate-pulse">
-                <div className="h-48 bg-emerald-100/70"></div>
-                <div className="p-4 space-y-2">
-                  <div className="h-4 bg-emerald-100 rounded w-2/3"></div>
-                  <div className="h-3 bg-slate-100 rounded w-full"></div>
-                </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {lessonShortcuts.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="card-hover group bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col no-underline"
+            >
+              <div className="relative h-48 bg-emerald-50 overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
+                  <i className={`${item.badgeIcon} text-emerald-300 mr-1`} aria-hidden="true"></i>
+                  {item.badge}
+                </span>
               </div>
-            ))}
-          </div>
-        ) : explore.places.length === 0 ? (
-          <p className="empty" role="status">
-            Chưa có địa điểm nào được công bố.
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {explore.places.slice(0, 3).map((item) => (
-              <a
-                key={item.id}
-                href={route('explore', { category: 'places', item: item.id })}
-                className="card-hover group bg-white rounded-3xl border border-emerald-100 shadow-sm overflow-hidden flex flex-col no-underline"
-              >
-                <div className="relative h-48 bg-emerald-50 overflow-hidden">
-                  {item.image ? (
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-4xl text-emerald-300">🌄</div>
-                  )}
-                  {item.area && (
-                    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold backdrop-blur-sm">
-                      <i className="fa-solid fa-location-dot text-rose-400 mr-1" aria-hidden="true"></i>
-                      {item.area}
-                    </span>
-                  )}
+              <div className="p-4 flex-1 flex flex-col justify-between gap-2">
+                <div>
+                  <h3 className="font-display font-extrabold text-slate-800 text-base group-hover:text-[#157A4B] transition">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{item.summary}</p>
                 </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    <h3 className="font-display font-extrabold text-slate-800 text-base group-hover:text-[#157A4B] transition">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">{item.summary}</p>
-                  </div>
-                  <span className="text-xs font-bold text-[#157A4B] inline-flex items-center gap-1 pt-1">
-                    Khám phá chi tiết <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-        )}
+                <span className="text-xs font-bold text-[#157A4B] inline-flex items-center gap-1 pt-1">
+                  {item.cta} <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
       </section>
     </div>
   );
@@ -404,8 +412,8 @@ function App() {
             </div>
           </a>
 
-          {/* Menu chính Desktop — gọn trên 1 hàng, bọc 2 dòng tinh tế ở 1280px như mẫu */}
-          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-0.5 text-[12px] font-semibold text-slate-700 min-w-0">
+          {/* Menu chính Desktop — gọn trên 1 hàng, bọc 2 dòng tinh tế để không tràn ngang ở 1280px & 1440px */}
+          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-0.5 text-[11.5px] font-semibold text-slate-700 min-w-0">
             {NAV_ITEMS.map((item) => {
               const active =
                 page === item.id ||
@@ -415,7 +423,7 @@ function App() {
                   key={item.id}
                   href={route(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-2 py-1.5 rounded-xl transition text-center leading-tight max-w-[106px] 2xl:max-w-none 2xl:whitespace-nowrap no-underline ${
+                  className={`px-2 py-1.5 rounded-xl transition text-center leading-tight max-w-[104px] 2xl:max-w-[122px] no-underline ${
                     active
                       ? 'bg-[#157A4B] text-white shadow-sm'
                       : 'text-slate-700 hover:bg-emerald-50 hover:text-[#157A4B]'
@@ -658,7 +666,7 @@ function App() {
               </div>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed max-w-md m-0">
-              Nền tảng học tập công nghệ số, học tập gắn với sinh kế, khám phá văn hóa – du lịch Lạng Sơn, công cụ ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
+              Nền tảng học tập cộng đồng, cung cấp nền tảng kỹ năng số, dịch thuật đa ngôn ngữ, tri thức văn hóa địa phương, kỹ thuật nghề nghiệp hướng tới phát triển kinh tế.
             </p>
           </div>
 

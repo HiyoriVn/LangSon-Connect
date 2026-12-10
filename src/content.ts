@@ -7,15 +7,15 @@ import livelihood from './data/livelihood.json';
 
 export const sections = {
   home: { label: 'Trang chủ', icon: '⌂' },
-  digital: { label: 'Học tập công nghệ số', icon: '💻', description: 'Học sử dụng 9 ứng dụng công nghệ số, AI và bảo mật an toàn mạng.' },
-  livelihood: { label: 'Học tập gắn với sinh kế', icon: '🌱', description: 'Kiến thức chăn nuôi, trồng trọt, lâm nghiệp và nuôi trồng thủy sản gắn với thực tiễn Xứ Lạng.' },
-  explore: { label: 'Văn hóa Xứ Lạng', icon: '📍', description: 'Tìm địa điểm, món ăn, trang phục, lễ hội và những câu chuyện văn hóa Xứ Lạng.' },
-  community: { label: 'Kết nối cộng đồng', icon: '👥', description: 'Diễn đàn cộng đồng, Trợ lý AI Xứ Lạng, kết bạn, nhắn tin riêng, đánh giá địa điểm và an toàn số.' },
-  library: { label: 'Công cụ ngôn ngữ', icon: '📖', description: 'Từ điển Tày – Nùng – Dao, dịch thuật đa ngôn ngữ và 21 hội thoại giao lưu Việt – Anh – Trung.' },
-  games: { label: 'Giải trí', icon: '🎮', description: 'Ôn từ bằng thẻ lật Flashcard và thử tài nhận diện văn hóa Xứ Lạng.' },
+  digital: { label: 'Học tập công nghệ số', icon: '💻', description: 'Học sử dụng đa dạng ứng dụng công nghệ số, AI và bảo mật an toàn mạng.' },
+  livelihood: { label: 'Học tập và sinh kế', icon: '🌱', description: 'Kiến thức chăn nuôi, trồng trọt, lâm nghiệp và nuôi trồng thủy sản gắn với thực tiễn Xứ Lạng.' },
+  explore: { label: 'Tri thức văn hóa Xứ Lạng', icon: '📍', description: 'Tìm địa điểm, món ăn, trang phục, lễ hội và những câu chuyện văn hóa Xứ Lạng.' },
+  community: { label: 'Học tập cộng đồng và An toàn số', icon: '👥', description: 'Diễn đàn cộng đồng, Trợ lý AI Xứ Lạng, kết bạn, nhắn tin riêng, đánh giá địa điểm và an toàn số.' },
+  library: { label: 'Ngôn ngữ và kết nối', icon: '📖', description: 'Từ điển Tày – Nùng – Dao, dịch thuật đa ngôn ngữ và nhiều hội thoại giao lưu Việt – Anh – Trung.' },
+  games: { label: 'Khám phá và trải nghiệm', icon: '🎮', description: 'Ôn từ bằng thẻ lật Flashcard và thử tài nhận diện văn hóa Xứ Lạng.' },
   account: { label: 'Tài khoản', icon: '👤' },
-  friends: { label: 'Kết nối cộng đồng', icon: '🤝' },
-  messages: { label: 'Kết nối cộng đồng', icon: '💬' },
+  friends: { label: 'Học tập cộng đồng và An toàn số', icon: '🤝' },
+  messages: { label: 'Học tập cộng đồng và An toàn số', icon: '💬' },
   admin: { label: 'Quản trị', icon: '🛡️' },
   search: { label: 'Kết quả tìm kiếm', icon: '⌕' },
 } as const;
@@ -45,7 +45,7 @@ export const livelihoodDomains = {
     emoji: '🍊',
     color: 'text-emerald-700',
     badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    desc: 'Quy trình canh tác bền vững với 3 đặc sản Xứ Lạng: Hồng Bảo Lâm, Quýt Bắc Sơn và Na Chi Lăng.',
+    desc: 'Quy trình canh tác bền vững với nhiều đặc sản Xứ Lạng như Hồng Bảo Lâm, Quýt Bắc Sơn và Na Chi Lăng.',
   },
   forestry: {
     label: 'Phát triển lâm nghiệp',
@@ -111,7 +111,7 @@ export const searchIndex = [
     url: route('digital', { item: item.id }), keywords: item.steps.map(step => step.title).join(' '),
   })),
   ...livelihood.map(item => ({
-    title: item.title, description: item.summary, label: livelihoodDomains[item.domain as LivelihoodDomain]?.label ?? 'Học tập gắn với sinh kế',
+    title: item.title, description: item.summary, label: livelihoodDomains[item.domain as LivelihoodDomain]?.label ?? 'Học tập và sinh kế',
     url: route('livelihood', { domain: item.domain, item: item.id }),
     keywords: [item.subtitle, ...item.sections.map(s => s.title)].join(' '),
   })),

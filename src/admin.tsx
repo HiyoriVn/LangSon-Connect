@@ -589,12 +589,12 @@ export function AdminDashboardPage() {
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>
-            Văn hóa Xứ Lạng
+            Tri thức văn hóa Xứ Lạng
           </button>
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'livelihood'} onClick={() => setTab('livelihood')}>
-            Học tập gắn với sinh kế
+            Học tập và sinh kế
           </button>
         )}
         {canEdit && (

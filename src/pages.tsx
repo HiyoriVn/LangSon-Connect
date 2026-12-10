@@ -156,7 +156,7 @@ export function Digital({ params }: { params: URLSearchParams }) {
         <div className="banner-digital-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Học tập công nghệ số</h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
-            Hướng dẫn từng bước kèm ảnh chụp thực tế cho <strong>{guides.length} ứng dụng phổ biến</strong>, kỹ năng viết bài và bảo mật an toàn mạng.
+            Hướng dẫn từng bước kèm ảnh chụp thực tế cho <strong>nhiều ứng dụng phổ biến</strong>, kỹ năng viết bài và bảo mật an toàn mạng.
           </p>
         </div>
 
@@ -424,7 +424,7 @@ export function Digital({ params }: { params: URLSearchParams }) {
                   : guideCategories[active as keyof typeof guideCategories] ?? 'Bài học'}
               </h2>
               <span className="text-[11px] sm:text-xs font-bold text-[#157A4B] bg-emerald-50 px-3 py-1 rounded-full shrink-0">
-                {active === 'all' ? `${guides.length} ứng dụng • ${filtered.length} bài` : `${filtered.length} bài`}
+                Đa dạng bài hướng dẫn
               </span>
             </div>
 
@@ -980,20 +980,13 @@ export function Explore({ params }: { params: URLSearchParams }) {
                   <i className={`${item.icon} w-5 text-center ${isActive ? 'text-white' : item.color}`} aria-hidden="true"></i>
                   <span>{item.label}</span>
                 </span>
-                <span
-                  className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                  }`}
-                >
-                  {explore[item.id].length}
-                </span>
               </a>
             );
           })}
         </nav>
 
         <div className="rounded-3xl p-5 bg-gradient-to-br from-emerald-100 via-teal-50 to-amber-50 border border-emerald-100 text-center shadow-sm">
-          <p className="font-display font-black text-lg text-[#157A4B] italic">Khám phá Lạng Sơn</p>
+          <p className="font-display font-black text-lg text-[#157A4B] italic">Tri thức văn hóa Xứ Lạng</p>
           <div className="text-4xl my-2" aria-hidden="true">🏯🌸⛰️</div>
           <p className="text-xs text-slate-600 leading-relaxed">
             Vùng đất địa đầu Tổ quốc giàu bản sắc văn hóa Tày, Nùng, Dao, Kinh, Sán Chỉ
@@ -1005,7 +998,7 @@ export function Explore({ params }: { params: URLSearchParams }) {
       <div className="lg:col-span-9 space-y-4 sm:space-y-5">
         <div className="banner-explore-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">
-            Khám phá Lạng Sơn 🌄
+            Tri thức văn hóa Xứ Lạng 🌄
           </h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-2xl leading-relaxed m-0">
             Trải nghiệm cảnh sắc kỳ vĩ, ẩm thực đặc sắc, trang phục dân tộc và bề dày lịch sử – lễ hội vùng đất xứ Lạng.
@@ -1126,7 +1119,6 @@ export function Library({ params }: { params: URLSearchParams }) {
     const items = group.items.filter((item) => matches(query, group.cat, ...Object.values(item).map(String)));
     return items.length ? [{ ...group, items }] : [];
   });
-  const totalPairs = phraseGroups.reduce((acc, g) => acc + g.items.length, 0);
 
   const libNav = [
     { id: 'dictionary', label: 'Từ điển tiếng dân tộc', shortLabel: 'Từ điển', icon: 'fa-solid fa-spell-check', color: 'text-amber-600', href: route('library') },
@@ -1172,7 +1164,7 @@ export function Library({ params }: { params: URLSearchParams }) {
       {/* Nội dung Thư viện số */}
       <div className="lg:col-span-9 space-y-4 sm:space-y-5">
         <div className="banner-library-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Công cụ ngôn ngữ</h1>
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Ngôn ngữ và kết nối</h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
             Từ điển tiếng Tày – Nùng – Dao, công cụ dịch thuật (OCR ảnh, PDF, DOCX, TXT) và cẩm nang giao lưu Việt – Anh – Trung.
           </p>
@@ -1212,7 +1204,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                   🗣️ Giao lưu Du lịch Xứ Lạng (Việt – Anh – Trung)
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 mb-0">
-                  {totalPairs} cặp hội thoại theo {phraseGroups.length} chủ đề thực tế • Hỗ trợ Tiếng Việt, Tiếng Anh, Tiếng Trung giản thể kèm Pinyin và phát âm.
+                  Nhiều cặp hội thoại theo đa dạng chủ đề thực tế • Hỗ trợ Tiếng Việt, Tiếng Anh, Tiếng Trung giản thể kèm Pinyin và phát âm.
                 </p>
               </div>
               {selected && (
@@ -1220,7 +1212,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                   href={route('library', { mode: 'phrases' })}
                   className="text-xs font-bold text-[#157A4B] no-underline"
                 >
-                  ← Xem tất cả {phraseGroups.length} chủ đề
+                  ← Xem tất cả chủ đề
                 </a>
               )}
             </div>
@@ -1241,7 +1233,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-display font-extrabold text-[#157A4B] text-base m-0">{group.cat}</h3>
                       <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
-                        {group.items.length} hội thoại
+                        Mẫu câu thực tế
                       </span>
                     </div>
                     <div className="space-y-2.5">
@@ -1388,7 +1380,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                   📕 Từ điển Tiếng Dân tộc Lạng Sơn
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 mb-0">
-                  {words.length} mục từ · Phát âm tiếng {language}: Đang cập nhật
+                  Kho từ vựng đa dạng · Phát âm tiếng {language}: Đang cập nhật
                 </p>
               </div>
               <nav aria-label="Ngôn ngữ từ điển" className="flex flex-wrap gap-1.5">
