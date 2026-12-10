@@ -1,6 +1,13 @@
 # Trạng thái dự án
 
-Mốc đánh giá: **PRODUCTION RELEASE V1.0 (Public Beta)** — ngày 06/12/2026.
+Mốc đánh giá mới nhất: **X-LEARN V1.1 (Preview Release)** — nhánh `feat/xlearn-v1.1`, ngày 10/12/2026 *(Production V1.0.1 giữ nguyên tại https://langson-connect.pages.dev, chưa deploy Production khi chưa được chủ dự án xác nhận)*.
+
+- **Preview URL X-LEARN V1.1**: `https://feat-xlearn-v1-1.langson-connect.pages.dev` (`APP_ENV = "preview"`, D1 Preview `langson-connect-preview` đã áp dụng migration `0015_xlearn_v1_1.sql` tương thích ngược)
+- **Đạt 70/70 kiểm thử tích hợp (`10/10` suite)**: gồm `phase11-xlearn-v1-1.test.mjs` kiểm chứng 9 ứng dụng công nghệ số, 16 bài học sinh kế (4 lĩnh vực, 12 ví dụ, 5 video, cảnh báo nước mặn Ốc hương), 21 hội thoại 3 ngôn ngữ (`谅山`), Trợ lý Xứ Lạng nhận diện kiến thức sinh kế và CMS RBAC tách trạng thái xuất bản/xác minh.
+- **Kiểm tra giao diện đa màn hình (`360px`, `390px`, `768px`, `1280px`, `1440px`)**: `0px` tràn ngang, `0` lỗi console, video HTML5 phát mượt (`goat.mp4` 6.73 MB, `pig.mp4` 4.56 MB, `rabbit.mp4` 9.29 MB, `carp.mp4` 4.38 MB, `grass-carp.mp4` nén từ 30.36 MB → 5.42 MB).
+- **Gói tài nguyên `Bản 2` (`34` tệp = `29` ảnh + `5` video)**: đã kiểm kê đầy đủ tại [docs/FULL_ASSET_INVENTORY.md](FULL_ASSET_INVENTORY.md) và [docs/CONTENT_AUDIT.md](CONTENT_AUDIT.md); đã che toàn bộ PII trên ảnh NotebookLM & Claude AI và gắn cảnh báo 18+ cho Claude AI.
+
+Mốc Production trước đó: **PRODUCTION RELEASE V1.0.1 (Public Beta)** — ngày 06/12/2026.
 
 - **Production URL (Public Beta)**: https://langson-connect.pages.dev (`APP_ENV = "production"`, D1 độc lập `langson-connect-prod`)
 - Đối chiếu đủ **27/27 mã yêu cầu**: [docs/REQUIREMENTS_MATRIX.md](REQUIREMENTS_MATRIX.md) (`18 Đầy đủ`, `8 Một phần`, `0 Chờ cấu hình`, `1 Chờ xác nhận`, `0 Chưa làm`).

@@ -17,34 +17,42 @@ import { ContentProvider, useContent } from './contentStore';
 import { AdminDashboardPage } from './admin';
 import { AccountPage, AuthProvider, UserAvatar, useAuth } from './auth';
 import { CommunityForumPage } from './community';
+import { Livelihood } from './livelihood';
 import { Digital, Explore, Library, Games } from './pages';
-import { FriendsPage, MessagesPage } from './social';
 import { WeatherWidget } from './weather';
 import './style.css';
 
 const NAV_ITEMS: Array<{ id: Page; label: string; icon: string }> = [
-  { id: 'home', label: 'Học tập', icon: 'fa-solid fa-house' },
-  { id: 'digital', label: 'Kỹ năng số', icon: 'fa-solid fa-laptop-code' },
-  { id: 'explore', label: 'Khám phá', icon: 'fa-solid fa-map-location-dot' },
-  { id: 'friends', label: 'Kết nối', icon: 'fa-solid fa-user-group' },
-  { id: 'community', label: 'Cộng đồng', icon: 'fa-solid fa-comments' },
+  { id: 'home', label: 'Trang chủ', icon: 'fa-solid fa-house' },
+  { id: 'digital', label: 'Học tập công nghệ số', icon: 'fa-solid fa-laptop-code' },
+  { id: 'livelihood', label: 'Học tập sinh kế', icon: 'fa-solid fa-seedling' },
+  { id: 'explore', label: 'Văn hóa Xứ Lạng', icon: 'fa-solid fa-map-location-dot' },
+  { id: 'community', label: 'Kết nối cộng đồng', icon: 'fa-solid fa-comments' },
   { id: 'library', label: 'Thư viện số', icon: 'fa-solid fa-book-open' },
-  { id: 'games', label: 'Tiện ích', icon: 'fa-solid fa-gamepad' },
+  { id: 'games', label: 'Giải trí', icon: 'fa-solid fa-gamepad' },
 ];
 
 const HOME_TILES = [
   {
     page: 'digital' as Page,
     emoji: '💻',
-    title: 'Học kỹ năng số',
+    title: 'Học tập công nghệ số',
     desc: 'Sử dụng công nghệ thật dễ dàng',
     cardClass: 'bg-gradient-to-b from-[#E5F0FF] to-[#D6E6FF] border-blue-100',
     arrowClass: 'bg-blue-600/15 text-blue-700',
   },
   {
+    page: 'livelihood' as Page,
+    emoji: '🌱',
+    title: 'Học tập sinh kế',
+    desc: 'Kỹ năng, nghề nghiệp, việc làm',
+    cardClass: 'bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] border-purple-200',
+    arrowClass: 'bg-purple-600/15 text-purple-700',
+  },
+  {
     page: 'explore' as Page,
     emoji: '🗺️',
-    title: 'Khám phá Lạng Sơn',
+    title: 'Văn hóa Xứ Lạng',
     desc: 'Du lịch, văn hóa, ẩm thực',
     cardClass: 'bg-gradient-to-b from-[#E3F5E8] to-[#D1EDD9] border-emerald-200',
     arrowClass: 'bg-emerald-600/15 text-emerald-700',
@@ -52,7 +60,7 @@ const HOME_TILES = [
   {
     page: 'community' as Page,
     emoji: '👥',
-    title: 'Cộng đồng',
+    title: 'Kết nối cộng đồng',
     desc: 'Hỏi đáp, chia sẻ, hỗ trợ',
     cardClass: 'bg-gradient-to-b from-[#FFEDD5] to-[#FED7AA] border-orange-200',
     arrowClass: 'bg-orange-600/15 text-orange-700',
@@ -72,14 +80,6 @@ const HOME_TILES = [
     desc: 'Trò chơi văn hóa, flashcard',
     cardClass: 'bg-gradient-to-b from-[#FCE7F3] to-[#FBCFE8] border-pink-200',
     arrowClass: 'bg-pink-600/15 text-pink-700',
-  },
-  {
-    page: 'friends' as Page,
-    emoji: '🤝',
-    title: 'Kết nối',
-    desc: 'Tìm bạn học tập Xứ Lạng',
-    cardClass: 'bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] border-purple-200',
-    arrowClass: 'bg-purple-600/15 text-purple-700',
   },
 ];
 
@@ -169,7 +169,7 @@ function Home() {
           <div>
             <h3 className="font-bold text-slate-800 text-sm">Làm chủ {guides.length} Công cụ Kỹ năng số</h3>
             <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-              Hướng dẫn trực quan từng bước kèm ảnh chụp thực tế: CapCut, Canva, TikTok, Facebook, YouTube, Gemini & ChatGPT.
+              Hướng dẫn trực quan từng bước kèm ảnh chụp thực tế: CapCut, Canva, TikTok, Facebook, YouTube, Gemini, ChatGPT, NotebookLM & Claude AI.
             </p>
           </div>
         </div>
@@ -367,8 +367,8 @@ function App() {
   useEffect(() => {
     document.title =
       page === 'home'
-        ? 'LANGSON CONNECT - Học để tự tin • Lan tỏa quê hương'
-        : `${sections[page].label} | LANGSON CONNECT`;
+        ? 'X-LEARN — Tri thức dẫn lối – Kết nối Xứ Lạng'
+        : `${sections[page].label} | X-LEARN`;
   }, [page]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
@@ -385,38 +385,37 @@ function App() {
       {/* ==================== HEADER BẢN MẪU NÂNG CẤP ==================== */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Logo chính thức LANGSON CONNECT */}
-          <a href={route('home')} className="flex items-center gap-2.5 text-left shrink-0 group no-underline">
+          {/* Logo chính thức X-LEARN */}
+          <a href={route('home')} className="flex items-center gap-2 text-left shrink-0 group no-underline">
             <img
-              src="/assets/langson-connect-logo.jpg"
+              src="/assets/brand/xlearn-logo.png"
               width={44}
               height={44}
-              alt="Logo LANGSON CONNECT"
+              alt="Logo X-LEARN"
               className="w-11 h-11 rounded-xl object-contain transition-transform group-hover:scale-105"
             />
             <div>
-              <div className="font-display font-black text-[15px] leading-none tracking-tight text-[#0F4C81]">
-                LANGSON
+              <div className="font-display font-black text-[17px] leading-none tracking-tight text-[#0F4C81]">
+                X-<span className="text-[#16A34A]">LEARN</span>
               </div>
-              <div className="font-display font-black text-[15px] leading-tight tracking-tight text-[#16A34A]">
-                CONNECT
-              </div>
-              <div className="text-[9.5px] text-slate-500 font-medium hidden sm:block">
-                Học để tự tin • Lan tỏa quê hương
+              <div className="text-[9.5px] text-slate-500 font-semibold hidden sm:block mt-0.5">
+                Tri thức dẫn lối – Kết nối Xứ Lạng
               </div>
             </div>
           </a>
 
-          {/* Menu chính Desktop — luôn gọn trên 1 hàng */}
-          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-0.5 text-[13.5px] font-semibold text-slate-700">
+          {/* Menu chính Desktop — gọn trên 1 hàng, bọc 2 dòng tinh tế ở 1280px như mẫu */}
+          <nav aria-label="Điều hướng chính" className="hidden xl:flex items-center gap-0.5 text-[12px] font-semibold text-slate-700 min-w-0">
             {NAV_ITEMS.map((item) => {
-              const active = page === item.id || (item.id === 'friends' && page === 'messages');
+              const active =
+                page === item.id ||
+                (item.id === 'community' && (page === 'friends' || page === 'messages'));
               return (
                 <a
                   key={item.id}
                   href={route(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-3 py-2 rounded-xl transition whitespace-nowrap no-underline ${
+                  className={`px-2 py-1.5 rounded-xl transition text-center leading-tight max-w-[98px] 2xl:max-w-none 2xl:whitespace-nowrap no-underline ${
                     active
                       ? 'bg-[#157A4B] text-white shadow-sm'
                       : 'text-slate-700 hover:bg-emerald-50 hover:text-[#157A4B]'
@@ -430,7 +429,7 @@ function App() {
               <a
                 href={route('admin')}
                 aria-current={page === 'admin' ? 'page' : undefined}
-                className={`px-3 py-2 rounded-xl transition whitespace-nowrap no-underline ${
+                className={`px-2.5 py-1.5 rounded-xl transition whitespace-nowrap no-underline ${
                   page === 'admin'
                     ? 'bg-[#0F4C81] text-white shadow-sm'
                     : 'text-[#0F4C81] bg-blue-50 hover:bg-blue-100'
@@ -443,7 +442,7 @@ function App() {
 
           {/* Tìm kiếm toàn cục + Tin nhắn + Tài khoản + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <form role="search" onSubmit={submitSearch} className="relative hidden md:block w-48 lg:w-56">
+            <form role="search" onSubmit={submitSearch} className="relative hidden md:block w-40 lg:w-44 2xl:w-52">
               <i
                 className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"
                 aria-hidden="true"
@@ -625,13 +624,14 @@ function App() {
         )}
         {page === 'home' && <Home />}
         {page === 'digital' && <Digital key={params.toString()} params={params} />}
+        {page === 'livelihood' && <Livelihood key={params.toString()} params={params} />}
         {page === 'explore' && <Explore key={params.toString()} params={params} />}
         {page === 'library' && <Library key={params.toString()} params={params} />}
         {page === 'games' && <Games />}
         {page === 'search' && <SearchResults query={params.get('q')?.trim() ?? ''} />}
-        {page === 'community' && <CommunityForumPage />}
-        {page === 'friends' && <FriendsPage />}
-        {page === 'messages' && <MessagesPage params={params} />}
+        {page === 'community' && <CommunityForumPage params={params} unreadDm={unreadDm} />}
+        {page === 'friends' && <CommunityForumPage params={params} initialTab="friends" unreadDm={unreadDm} />}
+        {page === 'messages' && <CommunityForumPage params={params} initialTab="messages" unreadDm={unreadDm} />}
         {page === 'account' && <AccountPage />}
         {page === 'admin' && <AdminDashboardPage />}
       </main>
@@ -642,7 +642,7 @@ function App() {
           <div className="md:col-span-5 space-y-2">
             <div className="flex items-center gap-2.5">
               <img
-                src="/assets/langson-connect-logo.jpg"
+                src="/assets/brand/xlearn-logo.png"
                 width={36}
                 height={36}
                 alt=""
@@ -650,15 +650,15 @@ function App() {
               />
               <div>
                 <div className="font-display font-black text-sm text-[#157A4B]">
-                  LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời
+                  X-LEARN • Cuộc thi Lạng Sơn Học tập suốt đời
                 </div>
                 <div className="text-[11px] text-slate-500 font-semibold">
-                  Học để tự tin • Lan tỏa quê hương
+                  Tri thức dẫn lối – Kết nối Xứ Lạng
                 </div>
               </div>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed max-w-md m-0">
-              Nền tảng học kỹ năng số, khám phá văn hóa – du lịch Lạng Sơn, tra cứu ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
+              Nền tảng học tập công nghệ số, học tập sinh kế, khám phá văn hóa – du lịch Lạng Sơn, tra cứu ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
             </p>
           </div>
 
@@ -695,8 +695,8 @@ function App() {
         </div>
 
         <div className="max-w-[1400px] mx-auto pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 text-center sm:text-left">
-          <div className="font-bold text-[#157A4B]">LANGSON CONNECT • Cuộc thi Lạng Sơn Học tập suốt đời</div>
-          <div>Khơi nguồn sáng kiến • Kiến tạo tương lai</div>
+          <div className="font-bold text-[#157A4B]">X-LEARN • Cuộc thi Lạng Sơn Học tập suốt đời</div>
+          <div>Tri thức dẫn lối – Kết nối Xứ Lạng</div>
         </div>
       </footer>
     </div>

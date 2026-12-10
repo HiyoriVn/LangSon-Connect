@@ -12,8 +12,10 @@ type AdminTab =
   | 'msgReports'
   | 'users'
   | 'explore'
+  | 'livelihood'
   | 'lessons'
   | 'dictionary'
+  | 'phrases'
   | 'audit';
 
 interface DashboardStats {
@@ -58,6 +60,35 @@ export function AdminDashboardPage() {
   const [editingExploreId, setEditingExploreId] = useState<string | null>(null);
   const [exId, setExId] = useState('');
   const [exCat, setExCat] = useState('places');
+
+  // CMS Livelihood
+  const [livelihoodItems, setLivelihoodItems] = useState<Array<Record<string, unknown>>>([]);
+  const [editingLivId, setEditingLivId] = useState<string | null>(null);
+  const [livDomain, setLivDomain] = useState('livestock');
+  const [livTitle, setLivTitle] = useState('');
+  const [livSubtitle, setLivSubtitle] = useState('');
+  const [livSummary, setLivSummary] = useState('');
+  const [livImage, setLivImage] = useState('');
+  const [livVideoUrl, setLivVideoUrl] = useState('');
+  const [livSourceTitle, setLivSourceTitle] = useState('');
+  const [livSourceUrl, setLivSourceUrl] = useState('');
+  const [livStatus, setLivStatus] = useState<'published' | 'draft'>('published');
+  const [livVerification, setLivVerification] = useState<'pending_verification' | 'verified'>('pending_verification');
+  const [livVerificationNote, setLivVerificationNote] = useState('');
+
+  // CMS Phrases (21 trilingual dialogues)
+  const [phraseItems, setPhraseItems] = useState<Array<Record<string, unknown>>>([]);
+  const [editingPhraseId, setEditingPhraseId] = useState<string | null>(null);
+  const [phrQVi, setPhrQVi] = useState('');
+  const [phrQEn, setPhrQEn] = useState('');
+  const [phrQZh, setPhrQZh] = useState('');
+  const [phrQPinyin, setPhrQPinyin] = useState('');
+  const [phrAVi, setPhrAVi] = useState('');
+  const [phrAEn, setPhrAEn] = useState('');
+  const [phrAZh, setPhrAZh] = useState('');
+  const [phrAPinyin, setPhrAPinyin] = useState('');
+  const [phrStatus, setPhrStatus] = useState<'published' | 'draft'>('published');
+  const [phrVerification, setPhrVerification] = useState<'pending_verification' | 'verified'>('verified');
   const [exTitle, setExTitle] = useState('');
   const [exSubtitle, setExSubtitle] = useState('');
   const [exSummary, setExSummary] = useState('');
@@ -162,6 +193,20 @@ export function AdminDashboardPage() {
     if (res.ok && data?.ok) setWords(data.words ?? []);
   }, [canEdit]);
 
+  const loadLivelihood = useCallback(async () => {
+    if (!canEdit) return;
+    const res = await fetch('/api/admin/content/livelihood', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setLivelihoodItems(data.items ?? []);
+  }, [canEdit]);
+
+  const loadPhrases = useCallback(async () => {
+    if (!canEdit) return;
+    const res = await fetch('/api/admin/content/phrases', { credentials: 'same-origin' });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) setPhraseItems(data.phrases ?? []);
+  }, [canEdit]);
+
   const loadAudit = useCallback(async () => {
     if (!canModerate) return;
     const res = await fetch('/api/admin/audit-logs?limit=40', { credentials: 'same-origin' });
@@ -177,8 +222,10 @@ export function AdminDashboardPage() {
     if (tab === 'msgReports') void loadMsgReports();
     if (tab === 'users') void loadUsers();
     if (tab === 'explore') void loadExplore();
+    if (tab === 'livelihood') void loadLivelihood();
     if (tab === 'lessons') void loadLessons();
     if (tab === 'dictionary') void loadDictionary();
+    if (tab === 'phrases') void loadPhrases();
     if (tab === 'audit') void loadAudit();
   }, [
     user,
@@ -189,15 +236,17 @@ export function AdminDashboardPage() {
     loadMsgReports,
     loadUsers,
     loadExplore,
+    loadLivelihood,
     loadLessons,
     loadDictionary,
+    loadPhrases,
     loadAudit,
   ]);
 
   if (status === 'loading') {
     return (
       <>
-        <h1>Quản trị LANGSON CONNECT</h1>
+        <h1>Quản trị X-LEARN</h1>
         <p role="status">Đang kiểm tra quyền truy cập…</p>
       </>
     );
@@ -206,7 +255,7 @@ export function AdminDashboardPage() {
   if (!user) {
     return (
       <>
-        <h1>Quản trị LANGSON CONNECT</h1>
+        <h1>Quản trị X-LEARN</h1>
         <section className="placeholder reading">
           <h2>Yêu cầu đăng nhập</h2>
           <p>Bạn cần đăng nhập bằng tài khoản quản trị, kiểm duyệt hoặc biên tập để truy cập trang này.</p>
@@ -221,7 +270,7 @@ export function AdminDashboardPage() {
   if (user.role === 'user') {
     return (
       <>
-        <h1>Quản trị LANGSON CONNECT</h1>
+        <h1>Quản trị X-LEARN</h1>
         <section className="placeholder reading">
           <h2>Không có quyền truy cập</h2>
           <p>
@@ -506,7 +555,7 @@ export function AdminDashboardPage() {
     <>
       <div className="section-heading">
         <div>
-          <h1>Quản trị LANGSON CONNECT</h1>
+          <h1>Quản trị X-LEARN</h1>
           <p className="muted">
             Đăng nhập: <strong>{user.displayName}</strong> (@{user.username}) ·{' '}
             <span className="role-badge">{ROLE_LABELS[user.role]}</span>
@@ -540,17 +589,27 @@ export function AdminDashboardPage() {
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>
-            Khám phá
+            Văn hóa Xứ Lạng
+          </button>
+        )}
+        {canEdit && (
+          <button type="button" aria-pressed={tab === 'livelihood'} onClick={() => setTab('livelihood')}>
+            Học tập sinh kế
           </button>
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'lessons'} onClick={() => setTab('lessons')}>
-            Bài học số
+            Công nghệ số
           </button>
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'dictionary'} onClick={() => setTab('dictionary')}>
             Từ điển & Flashcard
+          </button>
+        )}
+        {canEdit && (
+          <button type="button" aria-pressed={tab === 'phrases'} onClick={() => setTab('phrases')}>
+            Hội thoại 3 ngôn ngữ
           </button>
         )}
         {canModerate && (
@@ -1219,6 +1278,262 @@ export function AdminDashboardPage() {
                     Xóa
                   </button>
                 </div>
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
+
+      {tab === 'livelihood' && canEdit && (
+        <section className="cms-grid">
+          <article className="body">
+            <h2>{editingLivId ? `Chỉnh sửa bài sinh kế: ${editingLivId}` : 'Chọn bài học sinh kế để cập nhật'}</h2>
+            {editingLivId ? (
+              <form
+                className="auth-form"
+                onSubmit={async (e: FormEvent<HTMLFormElement>) => {
+                  e.preventDefault();
+                  setNotice(null);
+                  const res = await fetch('/api/admin/content/livelihood', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                      id: editingLivId,
+                      domain: livDomain,
+                      title: livTitle,
+                      subtitle: livSubtitle,
+                      summary: livSummary,
+                      image: livImage,
+                      videoUrl: livVideoUrl,
+                      sourceTitle: livSourceTitle,
+                      sourceUrl: livSourceUrl,
+                      status: livStatus,
+                      verificationStatus: livVerification,
+                      verificationNote: livVerificationNote,
+                    }),
+                  });
+                  const data = await res.json().catch(() => null);
+                  if (res.ok && data?.ok) {
+                    setNotice({ kind: 'ok', text: `Đã cập nhật bài học sinh kế “${livTitle}”.` });
+                    setEditingLivId(null);
+                    await loadLivelihood();
+                    await refreshContent();
+                  } else {
+                    setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể cập nhật bài học sinh kế.' });
+                  }
+                }}
+              >
+                <label className="field">
+                  <span>Lĩnh vực</span>
+                  <select value={livDomain} onChange={e => setLivDomain(e.target.value)}>
+                    <option value="livestock">Chăn nuôi và thú y</option>
+                    <option value="crops">Trồng trọt và bảo vệ thực vật</option>
+                    <option value="forestry">Phát triển lâm nghiệp</option>
+                    <option value="aquaculture">Nuôi trồng thủy sản</option>
+                  </select>
+                </label>
+                <label className="field">
+                  <span>Tiêu đề</span>
+                  <input type="text" value={livTitle} onChange={e => setLivTitle(e.target.value)} required />
+                </label>
+                <label className="field">
+                  <span>Phụ đề</span>
+                  <input type="text" value={livSubtitle} onChange={e => setLivSubtitle(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Tóm tắt nội dung</span>
+                  <textarea rows={3} value={livSummary} onChange={e => setLivSummary(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Đường dẫn ảnh (/assets/livelihood/...)</span>
+                  <input type="text" value={livImage} onChange={e => setLivImage(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Đường dẫn video có sẵn (để trống nếu chưa có)</span>
+                  <input type="text" value={livVideoUrl} onChange={e => setLivVideoUrl(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Tên nguồn tham khảo</span>
+                  <input type="text" value={livSourceTitle} onChange={e => setLivSourceTitle(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Liên kết nguồn tham khảo</span>
+                  <input type="text" value={livSourceUrl} onChange={e => setLivSourceUrl(e.target.value)} />
+                </label>
+                <label className="field">
+                  <span>Trạng thái xuất bản (tách riêng với xác minh)</span>
+                  <select value={livStatus} onChange={e => setLivStatus(e.target.value as 'published' | 'draft')}>
+                    <option value="published">Đã xuất bản (Hiển thị công khai)</option>
+                    <option value="draft">Bản nháp (Ẩn khỏi người dùng)</option>
+                  </select>
+                </label>
+                <label className="field">
+                  <span>Trạng thái xác minh chuyên môn</span>
+                  <select
+                    value={livVerification}
+                    onChange={e => setLivVerification(e.target.value as 'pending_verification' | 'verified')}
+                  >
+                    <option value="pending_verification">Chờ xác minh chuyên môn</option>
+                    <option value="verified">Đã xác minh chuyên môn</option>
+                  </select>
+                </label>
+                <label className="field">
+                  <span>Ghi chú kiểm chứng nội bộ (CMS)</span>
+                  <textarea rows={2} value={livVerificationNote} onChange={e => setLivVerificationNote(e.target.value)} />
+                </label>
+                <div className="tabs">
+                  <button type="submit" className="button primary">Lưu thay đổi</button>
+                  <button type="button" onClick={() => setEditingLivId(null)}>Hủy</button>
+                </div>
+              </form>
+            ) : (
+              <p className="muted">
+                Chọn nút <strong>Sửa</strong> ở danh sách bên cạnh để cập nhật tiêu đề, nội dung, ảnh, video, nguồn tham khảo và trạng thái xuất bản / xác minh chuyên môn.
+              </p>
+            )}
+          </article>
+
+          <article className="body">
+            <h2>Danh sách bài học sinh kế ({livelihoodItems.length})</h2>
+            {livelihoodItems.map(item => (
+              <div key={String(item.id)} className="admin-row">
+                <div>
+                  <strong>{String(item.title)}</strong>{' '}
+                  <small className="muted">
+                    ({String(item.domain)} · {item.status === 'draft' ? 'Bản nháp' : 'Đã xuất bản'} ·{' '}
+                    {item.verificationStatus === 'verified' ? 'Đã xác minh' : 'Chờ xác minh'})
+                  </small>
+                  {item.videoUrl ? <small className="muted"> · 🎬 Có video</small> : null}
+                </div>
+                <div className="tabs">
+                  <button
+                    type="button"
+                    className="btn-compact"
+                    onClick={() => {
+                      setEditingLivId(String(item.id));
+                      setLivDomain(String(item.domain ?? 'livestock'));
+                      setLivTitle(String(item.title ?? ''));
+                      setLivSubtitle(String(item.subtitle ?? ''));
+                      setLivSummary(String(item.summary ?? ''));
+                      setLivImage(String(item.image ?? ''));
+                      setLivVideoUrl(String(item.videoUrl ?? ''));
+                      setLivSourceTitle(String(item.sourceTitle ?? ''));
+                      setLivSourceUrl(String(item.sourceUrl ?? ''));
+                      setLivStatus(item.status === 'draft' ? 'draft' : 'published');
+                      setLivVerification(
+                        item.verificationStatus === 'verified' ? 'verified' : 'pending_verification',
+                      );
+                      setLivVerificationNote(String(item.verificationNote ?? ''));
+                    }}
+                  >
+                    Sửa
+                  </button>
+                </div>
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
+
+      {tab === 'phrases' && canEdit && (
+        <section className="cms-grid">
+          <article className="body">
+            <h2>{editingPhraseId ? `Sửa hội thoại: ${editingPhraseId}` : 'Chọn cặp hội thoại để chỉnh sửa'}</h2>
+            {editingPhraseId ? (
+              <form
+                className="auth-form"
+                onSubmit={async (e: FormEvent<HTMLFormElement>) => {
+                  e.preventDefault();
+                  setNotice(null);
+                  const res = await fetch('/api/admin/content/phrases', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                      id: editingPhraseId,
+                      q_vi: phrQVi,
+                      q_en: phrQEn,
+                      q_zh: phrQZh,
+                      q_pinyin: phrQPinyin,
+                      a_vi: phrAVi,
+                      a_en: phrAEn,
+                      a_zh: phrAZh,
+                      a_pinyin: phrAPinyin,
+                      status: phrStatus,
+                      verificationStatus: phrVerification,
+                    }),
+                  });
+                  const data = await res.json().catch(() => null);
+                  if (res.ok && data?.ok) {
+                    setNotice({ kind: 'ok', text: `Đã cập nhật hội thoại ${editingPhraseId}.` });
+                    setEditingPhraseId(null);
+                    await loadPhrases();
+                    await refreshContent();
+                  } else {
+                    setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể cập nhật hội thoại.' });
+                  }
+                }}
+              >
+                <label className="field"><span>Câu hỏi (VI)</span><input type="text" value={phrQVi} onChange={e => setPhrQVi(e.target.value)} required /></label>
+                <label className="field"><span>Question (EN)</span><input type="text" value={phrQEn} onChange={e => setPhrQEn(e.target.value)} required /></label>
+                <label className="field"><span>提问 (中文)</span><input type="text" value={phrQZh} onChange={e => setPhrQZh(e.target.value)} required /></label>
+                <label className="field"><span>Pinyin (提问)</span><input type="text" value={phrQPinyin} onChange={e => setPhrQPinyin(e.target.value)} /></label>
+                <label className="field"><span>Trả lời (VI)</span><input type="text" value={phrAVi} onChange={e => setPhrAVi(e.target.value)} required /></label>
+                <label className="field"><span>Answer (EN)</span><input type="text" value={phrAEn} onChange={e => setPhrAEn(e.target.value)} required /></label>
+                <label className="field"><span>回答 (中文)</span><input type="text" value={phrAZh} onChange={e => setPhrAZh(e.target.value)} required /></label>
+                <label className="field"><span>Pinyin (回答)</span><input type="text" value={phrAPinyin} onChange={e => setPhrAPinyin(e.target.value)} /></label>
+                <label className="field">
+                  <span>Xuất bản</span>
+                  <select value={phrStatus} onChange={e => setPhrStatus(e.target.value as 'published' | 'draft')}>
+                    <option value="published">Đã xuất bản</option>
+                    <option value="draft">Bản nháp</option>
+                  </select>
+                </label>
+                <label className="field">
+                  <span>Xác minh</span>
+                  <select value={phrVerification} onChange={e => setPhrVerification(e.target.value as 'pending_verification' | 'verified')}>
+                    <option value="verified">Đã xác minh</option>
+                    <option value="pending_verification">Chờ xác minh</option>
+                  </select>
+                </label>
+                <div className="tabs">
+                  <button type="submit" className="button primary">Lưu hội thoại</button>
+                  <button type="button" onClick={() => setEditingPhraseId(null)}>Hủy</button>
+                </div>
+              </form>
+            ) : (
+              <p className="muted">Chọn <strong>Sửa</strong> ở danh sách 21 cặp hội thoại Việt – Anh – Trung bên cạnh.</p>
+            )}
+          </article>
+
+          <article className="body">
+            <h2>Danh sách hội thoại 3 ngôn ngữ ({phraseItems.length})</h2>
+            {phraseItems.map(p => (
+              <div key={String(p.id)} className="admin-row">
+                <div>
+                  <strong>{String(p.q_vi)}</strong>
+                  <div><small className="muted">{String(p.q_en)} · {String(p.q_zh)}</small></div>
+                </div>
+                <button
+                  type="button"
+                  className="btn-compact"
+                  onClick={() => {
+                    setEditingPhraseId(String(p.id));
+                    setPhrQVi(String(p.q_vi ?? ''));
+                    setPhrQEn(String(p.q_en ?? ''));
+                    setPhrQZh(String(p.q_zh ?? ''));
+                    setPhrQPinyin(String(p.q_pinyin ?? ''));
+                    setPhrAVi(String(p.a_vi ?? ''));
+                    setPhrAEn(String(p.a_en ?? ''));
+                    setPhrAZh(String(p.a_zh ?? ''));
+                    setPhrAPinyin(String(p.a_pinyin ?? ''));
+                    setPhrStatus(p.status === 'draft' ? 'draft' : 'published');
+                    setPhrVerification(p.verificationStatus === 'verified' ? 'verified' : 'pending_verification');
+                  }}
+                >
+                  Sửa
+                </button>
               </div>
             ))}
           </article>

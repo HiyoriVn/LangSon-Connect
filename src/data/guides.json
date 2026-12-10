@@ -74,7 +74,7 @@
       },
       {
         "title": "Bước 13: Kết quả xuất video & Chia sẻ đa nền tảng",
-        "detail": "Sau khi xuất xong, video được lưu trong thư viện ảnh và sẵn sàng chia sẻ lên TikTok, Facebook, YouTube hoặc LANGSON CONNECT.",
+        "detail": "Sau khi xuất xong, video được lưu trong thư viện ảnh và sẵn sàng chia sẻ lên TikTok, Facebook, YouTube hoặc X-LEARN.",
         "image": "/assets/lessons/capcut-4.jpg"
       }
     ],
@@ -642,6 +642,168 @@
         ],
         "correctIndex": 0,
         "explanation": "Màn hình Bước 4 hiển thị thông báo yêu cầu người đăng xác nhận tuân thủ quy định bảo vệ quyền riêng tư trẻ em (COPPA)."
+      }
+    ]
+  },
+  {
+    "id": "notebooklm",
+    "cat": "ai",
+    "name": "NotebookLM",
+    "badge": "Ghi chú & Tổng hợp tài liệu AI",
+    "icon": "📓",
+    "color": "bg-slate-900 text-white",
+    "desc": "NotebookLM là công cụ hỗ trợ học tập và nghiên cứu dựa trên trí tuệ nhân tạo (AI) do Google phát triển, giúp tóm tắt tài liệu, đặt câu hỏi trực tiếp trên nguồn bạn tải lên và tạo ghi chú thông minh.",
+    "safetyNote": "Kiểm tra điều kiện độ tuổi và chính sách tài khoản Google hiện hành trước khi sử dụng (học sinh dưới độ tuổi quy định cần có tài khoản giáo dục do nhà trường quản lý hoặc có phụ huynh giám sát). Không tải lên tài liệu chứa thông tin cá nhân nhạy cảm (CCCD, số điện thoại, mật khẩu) và luôn kiểm chứng lại nội dung AI tóm tắt.",
+    "source": "https://gcs.vn/cach-su-dung-notebooklm/",
+    "steps": [
+      {
+        "title": "Bước 1: Truy cập trang chủ NotebookLM",
+        "detail": "Mở trình duyệt web trên máy tính hoặc điện thoại, truy cập trang chính thức notebooklm.google.com để bắt đầu."
+      },
+      {
+        "title": "Bước 2: Chọn Dùng thử NotebookLM",
+        "detail": "Tại giao diện chính của trang web, nhấn nút \"Dùng thử NotebookLM\" để chuyển sang màn hình đăng nhập tài khoản Google.",
+        "image": "/assets/lessons/notebooklm-step-2.jpg"
+      },
+      {
+        "title": "Bước 3: Nhập địa chỉ email Google của bạn",
+        "detail": "Điền địa chỉ email tài khoản Google vào ô trống, sau đó nhấn \"Tiếp theo\". Lưu ý dùng chế độ khách nếu đang sử dụng máy tính công cộng.",
+        "image": "/assets/lessons/notebooklm-step-3.jpg"
+      },
+      {
+        "title": "Bước 4: Nhập mật khẩu và xác minh đăng nhập",
+        "detail": "Điền mật khẩu tương ứng của tài khoản email, nhấn \"Tiếp theo\" và hoàn tất bước xác minh bảo mật (nếu có).",
+        "image": "/assets/lessons/notebooklm-step-4.jpg"
+      },
+      {
+        "title": "Bước 5: Tạo sổ ghi chú mới",
+        "detail": "Tại màn hình chính \"Sổ ghi chú của tôi\", nhấn chọn nút \"+ Tạo mới\" để khởi tạo một sổ học tập và tải tài liệu nguồn (PDF, Google Docs, văn bản) vào.",
+        "image": "/assets/lessons/notebooklm-note-step-2.jpg"
+      },
+      {
+        "title": "Bước 6: Hỏi đáp, tóm tắt và lưu ghi chú",
+        "detail": "Nhập câu hỏi vào khung trò chuyện để NotebookLM tổng hợp câu trả lời bám sát nguồn đã tải lên, sau đó nhấn \"Lưu vào ghi chú\" hoặc tạo \"Tài liệu tóm tắt\" để ôn tập.",
+        "image": "/assets/lessons/notebooklm-note-step-3.jpg"
+      }
+    ],
+    "objectives": [
+      "Hiểu mục đích sử dụng NotebookLM để tóm tắt, tra cứu và tổ chức tài liệu học tập theo nguồn tin cậy.",
+      "Thực hiện được các bước đăng nhập, tạo sổ ghi chú mới và đặt câu hỏi bám sát tài liệu.",
+      "Biết bảo vệ thông tin cá nhân và kiểm chứng lại nội dung trước khi sử dụng trong bài học."
+    ],
+    "practice": "Tạo một sổ ghi chú mới trên NotebookLM, tải lên 1 tài liệu giới thiệu về di tích hoặc đặc sản Lạng Sơn, sau đó đặt 3 câu hỏi ôn tập và lưu thành ghi chú tóm tắt.",
+    "quiz": [
+      {
+        "question": "Điểm nổi bật của NotebookLM khi hỗ trợ học tập là gì?",
+        "options": [
+          "Tóm tắt và trả lời câu hỏi bám sát trực tiếp các tài liệu nguồn bạn cung cấp",
+          "Tự động chỉnh sửa video ngắn đăng TikTok",
+          "Thay thế hoàn toàn việc kiểm tra độ chính xác của tài liệu",
+          "Không cần kết nối Internet để đăng nhập"
+        ],
+        "correctIndex": 0,
+        "explanation": "NotebookLM do Google phát triển giúp quản lý tài liệu, tóm tắt và hỏi đáp bám sát trực tiếp các nguồn bạn tải lên."
+      },
+      {
+        "question": "Để bắt đầu một không gian tài liệu mới trong NotebookLM, bạn nhấn vào nút nào?",
+        "options": [
+          "+ Tạo mới",
+          "Đăng xuất",
+          "Cài đặt hệ thống",
+          "Xóa tài khoản"
+        ],
+        "correctIndex": 0,
+        "explanation": "Tại giao diện chính Sổ ghi chú của tôi, bạn nhấn nút \"+ Tạo mới\" để tạo sổ ghi chú mới."
+      },
+      {
+        "question": "Nguyên tắc an toàn nào cần nhớ khi dùng NotebookLM?",
+        "options": [
+          "Không tải lên dữ liệu cá nhân nhạy cảm và luôn đối chiếu lại thông tin AI tổng hợp",
+          "Tải lên ảnh căn cước công dân và mật khẩu để AI ghi nhớ hộ",
+          "Tin tưởng tuyệt đối 100% mà không cần đọc lại",
+          "Chia sẻ mật khẩu Google của bạn cho người lạ"
+        ],
+        "correctIndex": 0,
+        "explanation": "Luôn bảo vệ dữ liệu riêng tư (không đưa CCCD, mật khẩu, số điện thoại) và kiểm chứng lại nội dung trước khi nộp bài hoặc chia sẻ."
+      }
+    ]
+  },
+  {
+    "id": "claude",
+    "cat": "ai",
+    "name": "Claude AI",
+    "badge": "Trợ lý phân tích & viết AI (18+)",
+    "icon": "🧠",
+    "color": "bg-amber-800 text-white",
+    "desc": "Claude AI là trợ lý trí tuệ nhân tạo do Anthropic phát triển, hỗ trợ phân tích văn bản dài, tóm tắt tài liệu, hỗ trợ viết lách và lập trình. Lưu ý quan trọng: Theo điều khoản hiện hành của Anthropic, người dùng đăng ký tài khoản Claude phải từ đủ 18 tuổi trở lên.",
+    "safetyNote": "QUY ĐỊNH ĐỘ TUỔI (18+): Điều khoản người tiêu dùng của Anthropic yêu cầu người đăng ký tài khoản Claude AI phải từ đủ 18 tuổi trở lên. Học sinh dưới 18 tuổi KHÔNG tự đăng ký tài khoản Claude AI; phần hướng dẫn dưới đây chỉ dành cho giáo viên, phụ huynh và người học trưởng thành (từ 18 tuổi trở lên) tham khảo, hoặc học sinh tìm hiểu khái niệm dưới sự hướng dẫn của giáo viên. Tuyệt đối không nhập dữ liệu nhạy cảm hay thông tin cá nhân vào khung trò chuyện AI.",
+    "source": "https://blog.slimcrm.vn/ung-dung-ai/huong-dan-su-dung-claude-ai",
+    "steps": [
+      {
+        "title": "Bước 1: Tìm hiểu tổng quan và điều kiện độ tuổi (18+)",
+        "detail": "Claude AI (claude.ai) do Anthropic phát triển với nhiều dòng mô hình (Haiku, Sonnet, Opus) phục vụ phân tích văn bản, tóm tắt tài liệu và viết nội dung. Trước khi đăng ký, cần đảm bảo người dùng đủ 18 tuổi theo điều khoản dịch vụ của Anthropic.",
+        "image": "/assets/lessons/claude-overview.jpg"
+      },
+      {
+        "title": "Bước 2: Chọn phương thức đăng ký (chỉ dành cho người từ đủ 18 tuổi)",
+        "detail": "Người dùng từ đủ 18 tuổi truy cập claude.ai, sau đó chọn đăng nhập bằng tài khoản Google (\"Continue with Google\") hoặc nhập địa chỉ email (\"Continue with email\") để nhận mã xác minh 6 chữ số.",
+        "image": "/assets/lessons/claude-step-2.jpg"
+      },
+      {
+        "title": "Bước 3: Đọc và xác nhận điều khoản dịch vụ & độ tuổi",
+        "detail": "Đọc kỹ Consumer Terms và Acceptable Use Policy của Anthropic. Ô xác nhận yêu cầu người đăng ký cam kết đã đủ 18 tuổi trở lên trước khi nhấn \"Create account\".",
+        "image": "/assets/lessons/claude-step-4.jpg"
+      },
+      {
+        "title": "Bước 4: Xác minh số điện thoại bảo mật (nếu hệ thống yêu cầu)",
+        "detail": "Tùy theo khu vực và thời điểm, hệ thống có thể yêu cầu nhập số điện thoại để nhận mã OTP tăng cường bảo mật tài khoản. Không chia sẻ mã OTP này cho bất kỳ ai.",
+        "image": "/assets/lessons/claude-step-5.jpg"
+      },
+      {
+        "title": "Bước 5: Làm quen giao diện làm việc của Claude",
+        "detail": "Trong giao diện chính, người dùng có thể nhấn dấu \"+\" để đính kèm tài liệu cần tóm tắt, chọn phiên bản mô hình phù hợp và nhập câu lệnh rõ ràng (nêu bối cảnh, yêu cầu và định dạng đầu ra).",
+        "image": "/assets/lessons/claude-step-6.jpg"
+      }
+    ],
+    "objectives": [
+      "Nhận biết công dụng của Claude AI trong việc phân tích tài liệu dài, hỗ trợ soạn thảo và học tập.",
+      "Hiểu rõ quy định độ tuổi tối thiểu 18+ của Anthropic để sử dụng công nghệ đúng quy định pháp lý và an toàn.",
+      "Biết cách viết câu lệnh rõ ràng, đính kèm tài liệu an toàn và luôn kiểm chứng kết quả AI."
+    ],
+    "practice": "Dành cho giáo viên / người học từ đủ 18 tuổi: Đưa một đoạn văn bản giới thiệu về Lễ hội Kỳ Lừa (không chứa thông tin cá nhân) và yêu cầu AI tóm tắt thành 3 gạch đầu dòng ngắn gọn, sau đó đối chiếu lại với nguồn chính thức. Học sinh dưới 18 tuổi thực hành đặt câu hỏi tương tự trực tiếp trên Trợ lý Xứ Lạng ngay trong X-LEARN.",
+    "quiz": [
+      {
+        "question": "Theo điều khoản sử dụng hiện hành của Anthropic, độ tuổi tối thiểu để tự đăng ký tài khoản Claude AI là bao nhiêu?",
+        "options": [
+          "Từ đủ 18 tuổi trở lên",
+          "Từ 10 tuổi trở lên",
+          "Không có quy định độ tuổi",
+          "Chỉ dành cho trẻ em dưới 12 tuổi"
+        ],
+        "correctIndex": 0,
+        "explanation": "Anthropic quy định người dùng đăng ký tài khoản tiêu dùng Claude AI phải xác nhận đã đủ 18 tuổi trở lên."
+      },
+      {
+        "question": "Học sinh dưới 18 tuổi nên làm gì khi muốn tra cứu kiến thức học tập và văn hóa Lạng Sơn bằng AI?",
+        "options": [
+          "Sử dụng Trợ lý Xứ Lạng an toàn ngay trên X-LEARN hoặc học dưới sự hướng dẫn của giáo viên/phụ huynh",
+          "Khai gian tuổi để tự đăng ký tài khoản",
+          "Mượn mật khẩu tài khoản của người lạ trên mạng",
+          "Nhập số điện thoại và địa chỉ nhà lên mạng"
+        ],
+        "correctIndex": 0,
+        "explanation": "Học sinh dưới 18 tuổi không tự đăng ký các nền tảng AI yêu cầu 18+, mà nên dùng công cụ giáo dục phù hợp lứa tuổi như Trợ lý Xứ Lạng hoặc có người lớn hướng dẫn."
+      },
+      {
+        "question": "Trên giao diện làm việc của Claude AI, nút dấu \"+\" trong khung nhập lệnh dùng để làm gì?",
+        "options": [
+          "Đính kèm tài liệu hoặc tệp văn bản cần phân tích/tóm tắt",
+          "Xóa tài khoản vĩnh viễn",
+          "Đổi mật khẩu Wi-Fi",
+          "Tắt trình duyệt"
+        ],
+        "correctIndex": 0,
+        "explanation": "Biểu tượng dấu \"+\" cho phép người dùng tải lên tài liệu học tập (không chứa dữ liệu nhạy cảm) để nhờ AI hỗ trợ tóm tắt và phân tích."
       }
     ]
   }

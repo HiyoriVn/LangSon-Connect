@@ -150,3 +150,47 @@ Ngày kiểm kê: **06/12/2026** — Quét trực tiếp toàn bộ thư mục `
 | B4.jpg | `Lạng sơn connect/Nội dung bài học/Youtube/B4.jpg` | Hình ảnh | Ảnh minh họa bài học Youtube (B4.jpg) | Kỹ năng số | Tên tệp & thư mục gốc | **Đã sử dụng** | Digital Skills: YouTube (`youtube-4.jpg`) | — | Đã tích hợp & che tên/email mẫu (PII) |
 | Tài liệu không có tiêu đề.docx | `Tài liệu không có tiêu đề.docx` | Tài liệu Word | Tài liệu không có tiêu đề.docx | Tài liệu gốc | Tên tệp & thư mục gốc | **Đã tham chiếu** | `src/data/dictionary.json` | — | Tài liệu gốc của nhóm |
 | Yêu cầu phần mềm.docx | `Yêu cầu phần mềm.docx` | Tài liệu Word | Yêu cầu phần mềm.docx | Tài liệu gốc | Tên tệp & thư mục gốc | **Đã tham chiếu** | `docs/REQUIREMENTS.md` | — | Tài liệu gốc của nhóm |
+
+
+---
+
+## Phần mở rộng X-LEARN V1.1 — Kiểm kê 34 Tài nguyên `Bản 2` (`Bản 2-20261210T095157Z-1-001.zip` + `Bản 2.docx`)
+
+Ngày kiểm kê: **10/12/2026** — Tổng cộng **34 tệp** trong gói ZIP (`29` hình ảnh + `5` video) và `2` ảnh mockup nhúng trong `Bản 2.docx`.
+
+| # | Tệp gốc trong ZIP `Bản 2/` | Loại | Dung lượng gốc | Tệp đích trong `public/` | Trạng thái | Ghi chú kiểm kê & xử lý |
+|---|---|---|---|---|---|---|
+| 1 | `Giao diện + Logo mới/logo mới.jpg` | Ảnh | 144 KB | `public/assets/brand/xlearn-logo.png`, `public/favicon.png` | **Đã tích hợp** | Logo chính thức X-LEARN |
+| 2 | `Giao diện + Logo mới/giao diện trang chủ mới.jpg` | Ảnh mẫu | 143 KB | *(Tham chiếu thiết kế nội bộ)* | **Đã tham chiếu** | Mẫu thanh điều hướng 7+1 & 6 thẻ trang chủ |
+| 3 | `Giao diện + Logo mới/giao diện kết nối+cộng đồng.jpg` | Ảnh mẫu | 206 KB | *(Tham chiếu thiết kế nội bộ)* | **Đã tham chiếu** | Mẫu bố cục 3 cột Kết nối cộng đồng (không lấy số liệu giả) |
+| 4 | `Kĩ thuật chăn nuôi và thú y/Tổng Quát.jpg` | Ảnh | 79 KB | `public/assets/livelihood/livestock-overview.jpg` | **Đã tích hợp** | Bài `livestock-overview` |
+| 5 | `Kĩ thuật chăn nuôi và thú y/Kĩ Thuật nuôi dê.jpg` | Ảnh | 709 KB | `public/assets/livelihood/livestock-goat.jpg` | **Đã tích hợp** | Bài `livestock-goat` |
+| 6 | `Kĩ thuật chăn nuôi và thú y/Kĩ Thuật nuôi heo.jpg` | Ảnh | 86 KB | `public/assets/livelihood/livestock-pig.jpg` | **Đã tích hợp** | Bài `livestock-pig` |
+| 7 | `Kĩ thuật chăn nuôi và thú y/Kĩ Thuật nuôi thỏ.jpg` | Ảnh | 96 KB | `public/assets/livelihood/livestock-rabbit.jpg` | **Đã tích hợp** | Bài `livestock-rabbit` |
+| 8 | `Kĩ thuật trồng trọt và bảo vệ thực vật/Tổng quát.jpg` | Ảnh | 172 KB | `public/assets/livelihood/crops-overview.jpg` | **Đã tích hợp** | Bài `crops-overview` |
+| 9 | `Kĩ thuật trồng trọt và bảo vệ thực vật/Hồng Bảo Lâm.jpg` | Ảnh | 100 KB | `public/assets/livelihood/crops-persimmon.jpg` | **Đã tích hợp** | Bài `crops-persimmon` |
+| 10 | `Kĩ thuật trồng trọt và bảo vệ thực vật/Quýt Bắc Sơn.jpg` | Ảnh | 257 KB | `public/assets/livelihood/crops-tangerine.jpg` | **Đã tích hợp** | Bài `crops-tangerine` |
+| 11 | `Kĩ thuật trồng trọt và bảo vệ thực vật/Na Chi Lăng.jpg` | Ảnh | 339 KB | `public/assets/livelihood/crops-custard-apple.jpg` | **Đã tích hợp** | Bài `crops-custard-apple` |
+| 12 | `Phát triển lâm nghiệp/Tổng quát.jpg` | Ảnh | 375 KB | `public/assets/livelihood/forestry-overview.jpg` | **Đã tích hợp** | Bài `forestry-overview` |
+| 13 | `Phát triển lâm nghiệp/Cây hồi.jpg` | Ảnh | 116 KB | `public/assets/livelihood/forestry-star-anise.jpg` | **Đã tích hợp** | Bài `forestry-star-anise` |
+| 14 | `Phát triển lâm nghiệp/Cây Thông.jpg` | Ảnh | 138 KB | `public/assets/livelihood/forestry-pine.jpg` | **Đã tích hợp** | Bài `forestry-pine` |
+| 15 | `Phát triển lâm nghiệp/Cây quế.jpg` | Ảnh | 398 KB | `public/assets/livelihood/forestry-cinnamon.jpg` | **Đã tích hợp** | Bài `forestry-cinnamon` |
+| 16 | `THỦY SẢN/Tổng Quát.jpg` | Ảnh | 108 KB | `public/assets/livelihood/aquaculture-overview.jpg` | **Đã tích hợp** | Bài `aquaculture-overview` |
+| 17 | `THỦY SẢN/Cá Chép.jpg` | Ảnh | 22 KB | `public/assets/livelihood/aquaculture-carp.jpg` | **Đã tích hợp** | Bài `aquaculture-carp` (độ phân giải nhỏ 259×194) |
+| 18 | `THỦY SẢN/Cá trắm.jpg` | Ảnh | 23 KB | `public/assets/livelihood/aquaculture-grass-carp.jpg` | **Đã tích hợp** | Bài `aquaculture-grass-carp` |
+| 19 | `THỦY SẢN/Ốc hương.jpg` | Ảnh | 61 KB | `public/assets/livelihood/aquaculture-babylon-snail.jpg` | **Đã tích hợp** | Bài `aquaculture-babylon-snail` (gắn cảnh báo nước mặn) |
+| 20 | `Video/video con dê.mp4` | Video | 6.72 MB | `public/assets/videos/livelihood/goat.mp4` (+poster) | **Đã tích hợp** | H.264/AAC faststart (6.73 MB), NotebookLM |
+| 21 | `Video/video con lợn.mp4` | Video | 4.54 MB | `public/assets/videos/livelihood/pig.mp4` (+poster) | **Đã tích hợp** | H.264/AAC faststart (4.56 MB), NotebookLM |
+| 22 | `Video/video con thỏ.mp4` | Video | 9.28 MB | `public/assets/videos/livelihood/rabbit.mp4` (+poster) | **Đã tích hợp** | H.264/AAC faststart (9.29 MB), NotebookLM |
+| 23 | `Video/ cá chép .mp4` | Video | 4.37 MB | `public/assets/videos/livelihood/carp.mp4` (+poster) | **Đã tích hợp** | H.264/AAC faststart (4.38 MB), NotebookLM |
+| 24 | `Video/video cá trắm.mp4` | Video | 30.36 MB | `public/assets/videos/livelihood/grass-carp.mp4` (+poster) | **Đã tích hợp** | Nén 960×540 H.264/AAC faststart → **5.42 MB** (<25 MiB) |
+| 25 | `ỨNG DỤNG/NOTEBOOKLM/dki bước 2.jpg` | Ảnh | 35 KB | `public/assets/lessons/notebooklm-step-2.jpg` | **Đã tích hợp** | NotebookLM Bước 2 (không PII) |
+| 26 | `ỨNG DỤNG/NOTEBOOKLM/dki bước 3.jpg` | Ảnh | 35 KB | `public/assets/lessons/notebooklm-step-3.jpg` | **Đã tích hợp** | **Đã che PII** email `anhltq@hvn.vn` |
+| 27 | `ỨNG DỤNG/NOTEBOOKLM/dki bước 4.jpg` | Ảnh | 21 KB | `public/assets/lessons/notebooklm-step-4.jpg` | **Đã tích hợp** | **Đã che PII** email `anhltq@hvn.vn` |
+| 28 | `ỨNG DỤNG/NOTEBOOKLM/tạo gchu bước 2.jpg` | Ảnh | 27 KB | `public/assets/lessons/notebooklm-note-step-2.jpg` | **Đã tích hợp** | NotebookLM Bước 5 |
+| 29 | `ỨNG DỤNG/NOTEBOOKLM/tạo gchu bước 3.jpg` | Ảnh | 38 KB | `public/assets/lessons/notebooklm-note-step-3.jpg` | **Đã tích hợp** | NotebookLM Bước 6 |
+| 30 | `ỨNG DỤNG/Claude AI/trang chủ.jpg` | Ảnh | 65 KB | `public/assets/lessons/claude-overview.jpg` | **Đã tích hợp** | Claude AI Bước 1 (nguồn SlimCRM, lưu ý 18+) |
+| 31 | `ỨNG DỤNG/Claude AI/bước 2.jpg` | Ảnh | 95 KB | `public/assets/lessons/claude-step-2.jpg` | **Đã tích hợp** | Claude AI Bước 2 (nguồn SlimCRM) |
+| 32 | `ỨNG DỤNG/Claude AI/bước 4.jpg` | Ảnh | 60 KB | `public/assets/lessons/claude-step-4.jpg` | **Đã tích hợp** | Claude AI Bước 3 (xác nhận điều khoản 18+) |
+| 33 | `ỨNG DỤNG/Claude AI/bước 5.jpg` | Ảnh | 50 KB | `public/assets/lessons/claude-step-5.jpg` | **Đã tích hợp** | **Đã che PII** SĐT `0354 960` |
+| 34 | `ỨNG DỤNG/Claude AI/bước 6.jpg` | Ảnh | 43 KB | `public/assets/lessons/claude-step-6.jpg` | **Đã tích hợp** | **Đã che PII** tên người dùng `quy` |

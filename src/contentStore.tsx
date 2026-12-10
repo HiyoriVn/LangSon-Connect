@@ -6,12 +6,14 @@ import {
   explore as staticExplore,
   guides as staticGuides,
   languages,
-  phrases,
+  livelihood as staticLivelihood,
+  livelihoodDomains,
+  phrases as staticPhrases,
   route,
   security,
   writingLesson,
 } from './content';
-import type { Category } from './content';
+import type { Category, LivelihoodDomain } from './content';
 
 export interface ExploreRecord {
   id: string;
@@ -55,7 +57,51 @@ export interface LessonRecord {
   steps: LessonStep[];
   objectives?: string[];
   practice?: string;
+  safetyNote?: string;
+  source?: string;
   quiz?: LessonQuizQuestion[];
+}
+
+export interface LivelihoodSection {
+  title: string;
+  points: string[];
+}
+
+export interface LivelihoodRecord {
+  id: string;
+  domain: LivelihoodDomain;
+  isOverview: boolean;
+  sortOrder: number;
+  title: string;
+  subtitle: string;
+  summary: string;
+  image: string | null;
+  videoUrl: string | null;
+  videoPoster: string | null;
+  sections: LivelihoodSection[];
+  safetyNote: string;
+  sourceTitle: string;
+  sourceUrl: string;
+  verificationStatus: 'pending_verification' | 'verified';
+  verificationNote?: string;
+}
+
+export interface PhraseItem {
+  id: string;
+  q_vi: string;
+  q_en: string;
+  q_zh: string;
+  q_pinyin?: string;
+  a_vi: string;
+  a_en: string;
+  a_zh: string;
+  a_pinyin?: string;
+}
+
+export interface PhraseGroup {
+  id: string;
+  cat: string;
+  items: PhraseItem[];
 }
 
 export interface DictionaryRecord {
@@ -83,6 +129,8 @@ interface ContentContextValue {
   explore: ExploreByCategory;
   guides: LessonRecord[];
   dictionary: DictionaryRecord[];
+  livelihood: LivelihoodRecord[];
+  phrases: PhraseGroup[];
   areas: Record<string, string>;
   searchIndex: SearchEntry[];
   refreshContent: () => Promise<void>;
@@ -107,6 +155,13 @@ const EMPTY_EXPLORE: ExploreByCategory = {
   history: [],
 };
 
+const STATIC_LESSON_EXTRAS = new Map<string, { safetyNote?: string; source?: string }>(
+  (staticGuides as unknown as LessonRecord[]).map(g => [
+    g.id,
+    { safetyNote: g.safetyNote, source: g.source },
+  ]),
+);
+
 function staticExploreCopy(): ExploreByCategory {
   const mapList = (list: typeof staticExplore.places, withDefaultArea = false): ExploreRecord[] =>
     list.map(i => {
@@ -129,7 +184,7 @@ function staticExploreCopy(): ExploreByCategory {
 }
 
 function staticGuidesCopy(): LessonRecord[] {
-  return staticGuides.map(g => ({
+  return (staticGuides as unknown as LessonRecord[]).map(g => ({
     ...g,
     steps: g.steps.map(s => ({ ...s })),
   }));
@@ -147,18 +202,41 @@ function staticDictionaryCopy(): DictionaryRecord[] {
   }));
 }
 
+function staticLivelihoodCopy(): LivelihoodRecord[] {
+  return (staticLivelihood as unknown as LivelihoodRecord[]).map(item => ({
+    ...item,
+    sections: item.sections.map(s => ({ title: s.title, points: [...s.points] })),
+  }));
+}
+
+function staticPhrasesCopy(): PhraseGroup[] {
+  return (staticPhrases as unknown as PhraseGroup[]).map(g => ({
+    ...g,
+    items: g.items.map(item => ({ ...item })),
+  }));
+}
+
 function buildSearchIndex(
   exploreData: ExploreByCategory,
   lessonsData: LessonRecord[],
   dictionaryData: DictionaryRecord[],
+  livelihoodData: LivelihoodRecord[],
+  phrasesData: PhraseGroup[],
 ): SearchEntry[] {
   return [
     ...[...lessonsData, writingLesson].map(item => ({
       title: item.name,
       description: item.desc,
-      label: 'Kỹ năng số',
+      label: 'Học tập công nghệ số',
       url: route('digital', { item: item.id }),
       keywords: item.steps.map(step => step.title).join(' '),
+    })),
+    ...livelihoodData.map(item => ({
+      title: item.title,
+      description: item.summary,
+      label: livelihoodDomains[item.domain]?.label ?? 'Học tập sinh kế',
+      url: route('livelihood', { domain: item.domain, item: item.id }),
+      keywords: [item.subtitle, ...item.sections.map(s => `${s.title} ${s.points.join(' ')}`)].join(' '),
     })),
     ...security.map((item, index) => ({
       title: item.title,
@@ -183,10 +261,10 @@ function buildSearchIndex(
       url: route('library', { language: word.language, item: String(word.id) }),
       keywords: word.example,
     })),
-    ...phrases.map((group, index) => ({
+    ...phrasesData.map((group, index) => ({
       title: group.cat,
-      description: group.items[0].q_vi,
-      label: 'Hội thoại Việt–Anh',
+      description: group.items[0]?.q_vi ?? '',
+      label: 'Hội thoại Việt – Anh – Trung',
       url: route('library', { mode: 'phrases', item: String(index) }),
       keywords: group.items.map(item => Object.values(item).join(' ')).join(' '),
     })),
@@ -200,6 +278,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [exploreData, setExploreData] = useState<ExploreByCategory>(EMPTY_EXPLORE);
   const [guidesData, setGuidesData] = useState<LessonRecord[]>([]);
   const [dictionaryData, setDictionaryData] = useState<DictionaryRecord[]>([]);
+  const [livelihoodData, setLivelihoodData] = useState<LivelihoodRecord[]>(staticLivelihoodCopy);
+  const [phrasesData, setPhrasesData] = useState<PhraseGroup[]>(staticPhrasesCopy);
   const [areasMap, setAreasMap] = useState<Record<string, string>>({});
 
   const refreshContent = useCallback(async () => {
@@ -217,6 +297,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         explore?: Array<ExploreRecord & { category: Category }>;
         lessons?: LessonRecord[];
         dictionary?: DictionaryRecord[];
+        livelihood?: LivelihoodRecord[];
+        phrases?: PhraseGroup[];
       };
 
       if (
@@ -257,18 +339,23 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         }
       }
 
-      const nextLessons: LessonRecord[] = data.lessons.map(lesson => ({
-        id: lesson.id,
-        cat: lesson.cat,
-        icon: lesson.icon || '📘',
-        badge: lesson.badge || '',
-        name: lesson.name,
-        desc: lesson.desc || '',
-        steps: Array.isArray(lesson.steps) ? lesson.steps : [],
-        objectives: Array.isArray(lesson.objectives) ? lesson.objectives : [],
-        practice: typeof lesson.practice === 'string' ? lesson.practice : '',
-        quiz: Array.isArray(lesson.quiz) ? lesson.quiz : [],
-      }));
+      const nextLessons: LessonRecord[] = data.lessons.map(lesson => {
+        const extras = STATIC_LESSON_EXTRAS.get(lesson.id);
+        return {
+          id: lesson.id,
+          cat: lesson.cat,
+          icon: lesson.icon || '📘',
+          badge: lesson.badge || '',
+          name: lesson.name,
+          desc: lesson.desc || '',
+          steps: Array.isArray(lesson.steps) ? lesson.steps : [],
+          objectives: Array.isArray(lesson.objectives) ? lesson.objectives : [],
+          practice: typeof lesson.practice === 'string' ? lesson.practice : '',
+          safetyNote: lesson.safetyNote ?? extras?.safetyNote ?? '',
+          source: lesson.source ?? extras?.source ?? '',
+          quiz: Array.isArray(lesson.quiz) ? lesson.quiz : [],
+        };
+      });
 
       const nextDictionary: DictionaryRecord[] = data.dictionary
         .filter(word => (languages as readonly string[]).includes(word.language))
@@ -282,9 +369,38 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           verified: Boolean(word.verified),
         }));
 
+      const nextLivelihood: LivelihoodRecord[] =
+        Array.isArray(data.livelihood)
+          ? data.livelihood.map(item => ({
+              id: item.id,
+              domain: (Object.hasOwn(livelihoodDomains, item.domain) ? item.domain : 'livestock') as LivelihoodDomain,
+              isOverview: Boolean(item.isOverview),
+              sortOrder: Number(item.sortOrder ?? 0),
+              title: item.title,
+              subtitle: item.subtitle ?? '',
+              summary: item.summary ?? '',
+              image: item.image ?? null,
+              videoUrl: item.videoUrl ?? null,
+              videoPoster: item.videoPoster ?? null,
+              sections: Array.isArray(item.sections) ? item.sections : [],
+              safetyNote: item.safetyNote ?? '',
+              sourceTitle: item.sourceTitle ?? '',
+              sourceUrl: item.sourceUrl ?? '',
+              verificationStatus: item.verificationStatus === 'verified' ? 'verified' : 'pending_verification',
+              verificationNote: item.verificationNote ?? '',
+            }))
+          : staticLivelihoodCopy();
+
+      const nextPhrases: PhraseGroup[] =
+        Array.isArray(data.phrases) && data.phrases.length > 0
+          ? data.phrases
+          : staticPhrasesCopy();
+
       setExploreData(grouped);
       setGuidesData(nextLessons);
       setDictionaryData(nextDictionary);
+      setLivelihoodData(nextLivelihood);
+      setPhrasesData(nextPhrases);
       setAreasMap(nextAreas);
       setSource('api');
     } catch {
@@ -292,6 +408,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       setExploreData(staticExploreCopy());
       setGuidesData(staticGuidesCopy());
       setDictionaryData(staticDictionaryCopy());
+      setLivelihoodData(staticLivelihoodCopy());
+      setPhrasesData(staticPhrasesCopy());
       setAreasMap(DEFAULT_AREAS);
       setSource('fallback');
     }
@@ -302,8 +420,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [refreshContent]);
 
   const searchIndex = useMemo(
-    () => buildSearchIndex(exploreData, guidesData, dictionaryData),
-    [exploreData, guidesData, dictionaryData],
+    () => buildSearchIndex(exploreData, guidesData, dictionaryData, livelihoodData, phrasesData),
+    [exploreData, guidesData, dictionaryData, livelihoodData, phrasesData],
   );
 
   return (
@@ -313,6 +431,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         explore: exploreData,
         guides: guidesData,
         dictionary: dictionaryData,
+        livelihood: livelihoodData,
+        phrases: phrasesData,
         areas: areasMap,
         searchIndex,
         refreshContent,

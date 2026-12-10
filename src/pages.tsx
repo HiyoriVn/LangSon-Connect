@@ -13,6 +13,8 @@ const APP_LOGOS: Record<string, string> = {
   canva: '/assets/logos/canva.svg',
   gemini: '/assets/logos/gemini.svg',
   chatgpt: '/assets/logos/chatgpt.svg',
+  notebooklm: '/assets/logos/notebooklm.svg',
+  claude: '/assets/logos/claude.svg',
   tiktok: '/assets/logos/tiktok.svg',
   facebook: '/assets/logos/facebook.svg',
   youtube: '/assets/logos/youtube.svg',
@@ -23,6 +25,8 @@ const SHORT_LESSON_BADGE: Record<string, string> = {
   canva: 'Thiết kế ảnh',
   gemini: 'Trợ lý AI',
   chatgpt: 'Hội thoại AI',
+  notebooklm: 'Ghi chú AI',
+  claude: 'Trợ lý AI (18+)',
   tiktok: 'Video ngắn',
   facebook: 'Mạng xã hội',
   youtube: 'Video dài',
@@ -32,7 +36,7 @@ const SHORT_LESSON_BADGE: Record<string, string> = {
 const DIGITAL_SIDEBAR: Array<{ id: string; label: string; shortLabel: string; icon: string; color: string }> = [
   { id: 'all', label: 'Tất cả bài học', shortLabel: 'Tất cả', icon: 'fa-solid fa-microchip', color: 'text-[#157A4B]' },
   { id: 'video', label: 'Dựng phim & Ảnh (CapCut, Canva)', shortLabel: 'Video & Ảnh', icon: 'fa-solid fa-film', color: 'text-amber-600' },
-  { id: 'ai', label: 'Làm chủ AI (Gemini, ChatGPT)', shortLabel: 'Công cụ AI', icon: 'fa-solid fa-robot', color: 'text-blue-600' },
+  { id: 'ai', label: 'Làm chủ AI (Gemini, ChatGPT, NotebookLM, Claude)', shortLabel: 'Công cụ AI', icon: 'fa-solid fa-robot', color: 'text-blue-600' },
   { id: 'social', label: 'Sáng tạo & Đăng bài (TikTok, FB, YT)', shortLabel: 'Mạng xã hội', icon: 'fa-solid fa-share-nodes', color: 'text-pink-600' },
   { id: 'safety', label: 'Bảo mật & An toàn mạng', shortLabel: 'An toàn mạng', icon: 'fa-solid fa-shield-halved', color: 'text-emerald-600' },
 ];
@@ -80,11 +84,11 @@ function Photo({ src, alt, className = 'w-full aspect-[16/10] object-cover' }: {
   );
 }
 
-function speakWord(text: string) {
+function speakWord(text: string, lang = 'vi-VN') {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'vi-VN';
+  utter.lang = lang;
   window.speechSynthesis.speak(utter);
 }
 
@@ -150,7 +154,7 @@ export function Digital({ params }: { params: URLSearchParams }) {
       {/* Nội dung chính — xuất hiện ngay đầu trang trên mobile */}
       <div className="lg:col-span-9 space-y-4 sm:space-y-5">
         <div className="banner-digital-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Kỹ năng số</h1>
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Học tập công nghệ số</h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
             Hướng dẫn từng bước kèm ảnh chụp thực tế cho <strong>{guides.length} ứng dụng phổ biến</strong>, kỹ năng viết bài và bảo mật an toàn mạng.
           </p>
@@ -270,18 +274,44 @@ export function Digital({ params }: { params: URLSearchParams }) {
 
             <p className="text-sm text-slate-600 leading-relaxed m-0">{filtered[0].desc}</p>
 
+            {/* Lưu ý an toàn & điều kiện độ tuổi */}
+            {'safetyNote' in filtered[0] && typeof filtered[0].safetyNote === 'string' && filtered[0].safetyNote && (
+              <div className="rounded-2xl p-4 bg-amber-50 border border-amber-300 text-amber-950 text-xs sm:text-sm leading-relaxed flex items-start gap-2.5">
+                <i className="fa-solid fa-shield-halved text-amber-600 text-base mt-0.5 shrink-0" aria-hidden="true"></i>
+                <div>
+                  <strong>Lưu ý an toàn: </strong>
+                  {filtered[0].safetyNote}
+                </div>
+              </div>
+            )}
+
             {/* Mục tiêu bài học (H04) */}
             {'objectives' in filtered[0] && Array.isArray(filtered[0].objectives) && filtered[0].objectives.length > 0 && (
               <div className="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200 space-y-2">
                 <h3 className="font-display font-extrabold text-[#157A4B] text-sm m-0 flex items-center gap-2">
                   <i className="fa-solid fa-bullseye" aria-hidden="true"></i>
-                  Mục tiêu bài học
+                  Mục đích sử dụng & Mục tiêu bài học
                 </h3>
                 <ul className="space-y-1.5 m-0 pl-5 text-xs sm:text-sm text-slate-700">
                   {filtered[0].objectives.map((obj: string) => (
                     <li key={obj}>{obj}</li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {/* Nguồn tham khảo bài học */}
+            {'source' in filtered[0] && typeof filtered[0].source === 'string' && filtered[0].source && (
+              <div className="text-xs text-slate-500">
+                <strong className="text-slate-700">Nguồn tham khảo: </strong>
+                <a
+                  href={filtered[0].source}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-[#157A4B] hover:underline font-semibold break-all"
+                >
+                  {filtered[0].source} ↗
+                </a>
               </div>
             )}
 
@@ -1079,27 +1109,29 @@ export function Explore({ params }: { params: URLSearchParams }) {
 /* 3. THƯ VIỆN SỐ (P0 MOBILE TABS + RESPONSIVE DICTIONARY CARDS/TABLE)       */
 /* ========================================================================= */
 export function Library({ params }: { params: URLSearchParams }) {
-  const { dictionary, source } = useContent();
+  const { dictionary, phrases: livePhrases, source } = useContent();
   const mode = params.get('mode') ?? 'dictionary';
   const language = languages.find((value) => value === params.get('language')) ?? 'Tày';
   const selected = params.get('item');
   const [query, setQuery] = useState('');
+  const phraseGroups = livePhrases.length > 0 ? livePhrases : phrases;
   const words = dictionary.filter(
     (word) =>
       word.language === language &&
       (!selected || selected === String(word.id)) &&
       matches(query, word.term, word.meaning, word.example),
   );
-  const groups = phrases.flatMap((group, index) => {
+  const groups = phraseGroups.flatMap((group, index) => {
     if (selected !== null && selected !== String(index)) return [];
-    const items = group.items.filter((item) => matches(query, group.cat, ...Object.values(item)));
+    const items = group.items.filter((item) => matches(query, group.cat, ...Object.values(item).map(String)));
     return items.length ? [{ ...group, items }] : [];
   });
+  const totalPairs = phraseGroups.reduce((acc, g) => acc + g.items.length, 0);
 
   const libNav = [
     { id: 'dictionary', label: 'Từ điển tiếng dân tộc', shortLabel: 'Từ điển', icon: 'fa-solid fa-spell-check', color: 'text-amber-600', href: route('library') },
     { id: 'translation', label: 'Dịch thuật đa ngôn ngữ', shortLabel: 'Dịch thuật', icon: 'fa-solid fa-language', color: 'text-blue-600', href: route('library', { mode: 'translation' }) },
-    { id: 'phrases', label: 'Giao lưu (Tiếng Anh Du lịch)', shortLabel: 'Tiếng Anh', icon: 'fa-solid fa-comments', color: 'text-emerald-600', href: route('library', { mode: 'phrases' }) },
+    { id: 'phrases', label: 'Giao lưu (Việt – Anh – Trung)', shortLabel: 'Giao lưu', icon: 'fa-solid fa-comments', color: 'text-emerald-600', href: route('library', { mode: 'phrases' }) },
   ];
 
   return (
@@ -1142,7 +1174,7 @@ export function Library({ params }: { params: URLSearchParams }) {
         <div className="banner-library-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
           <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Thư viện số</h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
-            Từ điển tiếng Tày – Nùng – Dao, công cụ dịch thuật (OCR ảnh, PDF, DOCX, TXT) và cẩm nang tiếng Anh du lịch.
+            Từ điển tiếng Tày – Nùng – Dao, công cụ dịch thuật (OCR ảnh, PDF, DOCX, TXT) và cẩm nang giao lưu Việt – Anh – Trung.
           </p>
         </div>
 
@@ -1174,13 +1206,23 @@ export function Library({ params }: { params: URLSearchParams }) {
           <Translation />
         ) : mode === 'phrases' ? (
           <div className="bg-white rounded-3xl p-4 sm:p-6 border border-emerald-100 shadow-sm space-y-4">
-            <div>
-              <h2 className="font-display font-extrabold text-slate-800 text-lg m-0">
-                🗣️ Cẩm nang Tiếng Anh Du lịch Lạng Sơn
-              </h2>
-              <p className="text-xs text-slate-500 mt-0.5 mb-0">
-                Mẫu câu thực tế giúp người dân và du khách giao tiếp tự tin về đường đi, món ăn đặc sản và văn hóa Xứ Lạng.
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display font-extrabold text-slate-800 text-lg m-0">
+                  🗣️ Giao lưu Du lịch Xứ Lạng (Việt – Anh – Trung)
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5 mb-0">
+                  {totalPairs} cặp hội thoại theo {phraseGroups.length} chủ đề thực tế • Hỗ trợ Tiếng Việt, Tiếng Anh, Tiếng Trung giản thể kèm Pinyin và phát âm.
+                </p>
+              </div>
+              {selected && (
+                <a
+                  href={route('library', { mode: 'phrases' })}
+                  className="text-xs font-bold text-[#157A4B] no-underline"
+                >
+                  ← Xem tất cả {phraseGroups.length} chủ đề
+                </a>
+              )}
             </div>
             {!selected && (
               <input
@@ -1188,7 +1230,7 @@ export function Library({ params }: { params: URLSearchParams }) {
                 aria-label="Tìm câu giao tiếp"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Tìm mẫu câu tiếng Việt hoặc tiếng Anh..."
+                placeholder="Tìm mẫu câu tiếng Việt, tiếng Anh, tiếng Trung hoặc Pinyin..."
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:border-[#157A4B] outline-none text-sm"
               />
             )}
@@ -1196,17 +1238,137 @@ export function Library({ params }: { params: URLSearchParams }) {
               <div className="space-y-4">
                 {groups.map((group) => (
                   <div key={group.cat} className="rounded-2xl border border-emerald-100 bg-[#F8FCF9] p-4 space-y-3">
-                    <h3 className="font-display font-extrabold text-[#157A4B] text-base m-0">{group.cat}</h3>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-display font-extrabold text-[#157A4B] text-base m-0">{group.cat}</h3>
+                      <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100/70 px-2.5 py-0.5 rounded-full">
+                        {group.items.length} hội thoại
+                      </span>
+                    </div>
                     <div className="space-y-2.5">
-                      {group.items.map((item) => (
-                        <details key={item.q_en} className="bg-white rounded-xl p-3.5 border border-emerald-100 shadow-sm">
-                          <summary className="cursor-pointer font-bold text-slate-800 text-sm" lang="en">
-                            {item.q_en}
+                      {group.items.map((item, idx) => (
+                        <details key={item.id ?? item.q_en} className="bg-white rounded-xl p-3.5 border border-emerald-100 shadow-sm">
+                          <summary className="cursor-pointer font-bold text-slate-800 text-sm leading-snug">
+                            <span className="text-[#157A4B] mr-1.5">Câu {idx + 1}:</span>
+                            <span>{item.q_vi}</span>
                           </summary>
-                          <div className="mt-2.5 pt-2.5 border-t border-slate-100 space-y-1.5 text-xs sm:text-sm">
-                            <p className="text-slate-600 m-0"><strong className="text-slate-800">Hỏi:</strong> {item.q_vi}</p>
-                            <p className="text-[#157A4B] font-semibold m-0" lang="en"><strong>Answer:</strong> {item.a_en}</p>
-                            <p className="text-slate-600 m-0"><strong className="text-slate-800">Trả lời:</strong> {item.a_vi}</p>
+                          <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            {/* Cột Câu hỏi */}
+                            <div className="rounded-xl p-3 bg-slate-50/90 border border-slate-200/70 space-y-1.5">
+                              <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-500">
+                                Câu hỏi / Question / 提问
+                              </div>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-slate-800 font-semibold m-0">
+                                  <span className="text-emerald-700 font-bold mr-1">VI:</span>
+                                  {item.q_vi}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => speakWord(item.q_vi, 'vi-VN')}
+                                  title="Nghe câu hỏi tiếng Việt"
+                                  aria-label={`Nghe câu hỏi tiếng Việt: ${item.q_vi}`}
+                                  className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-[#157A4B] hover:border-emerald-300 inline-flex items-center justify-center shrink-0"
+                                >
+                                  <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                </button>
+                              </div>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-blue-900 font-medium m-0" lang="en">
+                                  <span className="text-blue-600 font-bold mr-1">EN:</span>
+                                  {item.q_en}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => speakWord(item.q_en, 'en-US')}
+                                  title="Nghe câu hỏi tiếng Anh"
+                                  aria-label={`Nghe câu hỏi tiếng Anh: ${item.q_en}`}
+                                  className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-blue-600 hover:bg-blue-50 inline-flex items-center justify-center shrink-0"
+                                >
+                                  <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                </button>
+                              </div>
+                              {item.q_zh && (
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <p className="text-rose-900 font-medium m-0" lang="zh-Hans">
+                                      <span className="text-rose-600 font-bold mr-1">中文:</span>
+                                      {item.q_zh}
+                                    </p>
+                                    {item.q_pinyin && (
+                                      <p className="text-[11px] text-slate-500 italic m-0 mt-0.5">{item.q_pinyin}</p>
+                                    )}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => speakWord(item.q_zh, 'zh-CN')}
+                                    title="Nghe câu hỏi tiếng Trung"
+                                    aria-label={`Nghe câu hỏi tiếng Trung: ${item.q_zh}`}
+                                    className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-rose-600 hover:bg-rose-50 inline-flex items-center justify-center shrink-0"
+                                  >
+                                    <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+
+                            {/* Cột Trả lời */}
+                            <div className="rounded-xl p-3 bg-emerald-50/60 border border-emerald-100 space-y-1.5">
+                              <div className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700">
+                                Trả lời / Answer / 回答
+                              </div>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-slate-800 font-semibold m-0">
+                                  <span className="text-emerald-700 font-bold mr-1">VI:</span>
+                                  {item.a_vi}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => speakWord(item.a_vi, 'vi-VN')}
+                                  title="Nghe câu trả lời tiếng Việt"
+                                  aria-label={`Nghe câu trả lời tiếng Việt: ${item.a_vi}`}
+                                  className="w-7 h-7 rounded-lg bg-white border border-emerald-200 text-[#157A4B] hover:bg-emerald-100 inline-flex items-center justify-center shrink-0"
+                                >
+                                  <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                </button>
+                              </div>
+                              <div className="flex items-start justify-between gap-2">
+                                <p className="text-[#0F5C38] font-medium m-0" lang="en">
+                                  <span className="text-blue-600 font-bold mr-1">EN:</span>
+                                  {item.a_en}
+                                </p>
+                                <button
+                                  type="button"
+                                  onClick={() => speakWord(item.a_en, 'en-US')}
+                                  title="Nghe câu trả lời tiếng Anh"
+                                  aria-label={`Nghe câu trả lời tiếng Anh: ${item.a_en}`}
+                                  className="w-7 h-7 rounded-lg bg-white border border-emerald-200 text-blue-600 hover:bg-blue-50 inline-flex items-center justify-center shrink-0"
+                                >
+                                  <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                </button>
+                              </div>
+                              {item.a_zh && (
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <p className="text-rose-900 font-medium m-0" lang="zh-Hans">
+                                      <span className="text-rose-600 font-bold mr-1">中文:</span>
+                                      {item.a_zh}
+                                    </p>
+                                    {item.a_pinyin && (
+                                      <p className="text-[11px] text-slate-500 italic m-0 mt-0.5">{item.a_pinyin}</p>
+                                    )}
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => speakWord(item.a_zh, 'zh-CN')}
+                                    title="Nghe câu trả lời tiếng Trung"
+                                    aria-label={`Nghe câu trả lời tiếng Trung: ${item.a_zh}`}
+                                    className="w-7 h-7 rounded-lg bg-white border border-emerald-200 text-rose-600 hover:bg-rose-50 inline-flex items-center justify-center shrink-0"
+                                  >
+                                    <i className="fa-solid fa-volume-high text-[10px]" aria-hidden="true"></i>
+                                  </button>
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </details>
                       ))}

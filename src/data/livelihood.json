@@ -1,0 +1,762 @@
+[
+  {
+    "id": "livestock-overview",
+    "domain": "livestock",
+    "isOverview": true,
+    "sortOrder": 1,
+    "title": "Tổng quan: Kỹ thuật chăn nuôi an toàn sinh học và thú y",
+    "subtitle": "5 nguyên tắc cốt lõi bảo vệ đàn vật nuôi tại nông hộ",
+    "summary": "Chăn nuôi an toàn sinh học giúp phòng chống dịch bệnh động vật, giảm thiểu rủi ro kinh tế và bảo vệ môi trường nông thôn thông qua kiểm soát con giống, thức ăn, chuồng trại và vệ sinh thú y.",
+    "image": "/assets/livelihood/livestock-overview.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Kiểm soát con giống",
+        "points": [
+          "Chọn con giống khỏe mạnh, rõ nguồn gốc và đã tiêm phòng đầy đủ vắc xin theo quy định.",
+          "Nuôi cách ly ít nhất 2 tuần trước khi nhập đàn mới.",
+          "Áp dụng nguyên tắc \"cùng vào – cùng ra\", hạn chế nuôi ghép nhiều lứa tuổi hoặc nhiều loài vật nuôi trong cùng chuồng."
+        ]
+      },
+      {
+        "title": "2. Kiểm soát thức ăn và nước uống",
+        "points": [
+          "Sử dụng thức ăn rõ nguồn gốc, bảo quản nơi khô ráo, tránh chuột, gián và nấm mốc.",
+          "Cung cấp nguồn nước sạch (nước máy hoặc nước giếng đã lọc); không dùng nước ao, hồ, sông, suối chưa qua xử lý."
+        ]
+      },
+      {
+        "title": "3. Vệ sinh chuồng trại và xử lý chất thải",
+        "points": [
+          "Bố trí chuồng nuôi tách biệt với nơi ở của người, thông thoáng, đủ ánh sáng và dễ vệ sinh.",
+          "Dọn dẹp chuồng trại, máng ăn, máng uống hằng ngày; thu gom chất thải qua hầm Biogas, đệm lót sinh học hoặc ủ phân hữu cơ."
+        ]
+      },
+      {
+        "title": "4. Kiểm soát người, phương tiện và động vật trung gian",
+        "points": [
+          "Xây dựng hàng rào, cổng ngõ tách biệt khu chăn nuôi với khu sinh hoạt.",
+          "Vệ sinh, sát trùng kỹ trước và sau khi ra vào chuồng nuôi; chủ động phòng trừ chuột, ruồi, muỗi và côn trùng truyền bệnh."
+        ]
+      },
+      {
+        "title": "5. Phòng chống dịch bệnh thú y",
+        "points": [
+          "Theo dõi sức khỏe đàn vật nuôi hằng ngày; khi phát hiện vật nuôi ốm, chết hoặc có dấu hiệu bất thường cần cách ly ngay và báo cho cán bộ thú y cơ sở hoặc UBND xã."
+        ]
+      }
+    ],
+    "safetyNote": "Nội dung mang tính giáo dục tổng quan về an toàn sinh học. Khi có dịch bệnh hoặc cần dùng vắc xin/thuốc thú y, người chăn nuôi cần tuân thủ hướng dẫn trực tiếp của cán bộ thú y địa phương.",
+    "sourceTitle": "Cổng thông tin điện tử xã Quân Chu (Thái Nguyên) — Hướng dẫn chăn nuôi an toàn sinh học",
+    "sourceUrl": "https://quanchu.thainguyen.gov.vn/tin-moi/huong-dan-cac-bien-phap-chan-nuoi-an-toan-sinh-hoc-trong-chan-nuoi-nong-ho-de-phong-chong-dich-benh-dong-vat-267963",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã biên tập lại từ Bản 2.docx theo nguyên tắc giáo dục tổng quan. Chờ cán bộ chuyên môn / nhóm tác giả đối chiếu thêm khuyến nghị thú y tỉnh Lạng Sơn."
+  },
+  {
+    "id": "livestock-goat",
+    "domain": "livestock",
+    "isOverview": false,
+    "sortOrder": 2,
+    "title": "Kỹ thuật nuôi dê giống và chăm sóc đàn dê",
+    "subtitle": "Chọn giống đực – cái, ghép đôi và quản lý sinh sản hiệu quả",
+    "summary": "Nuôi dê phù hợp với địa hình đồi núi và nguồn lá cây phong phú tại Lạng Sơn. Nắm vững kỹ thuật chọn giống, tránh cận huyết và chăm sóc khoa học giúp nâng cao chất lượng đàn dê.",
+    "image": "/assets/livelihood/livestock-goat.jpg",
+    "videoUrl": "/assets/videos/livelihood/goat.mp4",
+    "videoPoster": "/assets/videos/livelihood/posters/goat.jpg",
+    "sections": [
+      {
+        "title": "1. Chọn dê đực giống",
+        "points": [
+          "Chọn con đực khỏe mạnh nhất trong đàn, bố mẹ có năng suất tốt, không bệnh tật hay khuyết tật.",
+          "Ngoại hình cân đối: đầu ngắn rộng, tai dày dài, ngực nở, 4 chân chắc khỏe, cơ quan sinh dục phát triển đều."
+        ]
+      },
+      {
+        "title": "2. Chọn dê cái giống",
+        "points": [
+          "Đầu rộng, cổ vừa phải, lưng phẳng, hông rộng, da mềm; bốn chân thẳng, móng khít và chắc chắn.",
+          "Bầu vú nở rộng, cân đối, núm vú đều hướng về phía trước; loại bỏ con chân yếu hoặc dị dạng."
+        ]
+      },
+      {
+        "title": "3. Ghép đôi và quản lý giống",
+        "points": [
+          "Nhân giống thuần chủng (khác bố mẹ, ông bà để tránh đồng huyết) hoặc lai tạo để cải thiện năng suất.",
+          "Ghi chép sổ theo dõi con giống, lịch phối giống và sinh đẻ; định kỳ 2–3 năm luân chuyển đực giống giữa các đàn.",
+          "Phối giống trong thời điểm dê động dục thích hợp (thường trong vòng 24 giờ sau khi động dục)."
+        ]
+      },
+      {
+        "title": "4. Chăm sóc và vận động",
+        "points": [
+          "Nuôi tách riêng dê đực giống với khu dê cái, cho vận động định kỳ và chải lông giữ vệ sinh.",
+          "Điều tiết tần suất phối giống hợp lý để giữ sức khỏe cho đực giống và loại thải con già yếu hoặc tỷ lệ thụ thai thấp."
+        ]
+      }
+    ],
+    "safetyNote": "Các thông số chọn giống và phối giống mang tính tham khảo học tập. Hộ chăn nuôi cần kết hợp điều kiện chuồng trại thực tế và tư vấn của cán bộ khuyến nông địa phương.",
+    "sourceTitle": "Người Chăn Nuôi — Tài liệu kỹ thuật chăn nuôi gia súc",
+    "sourceUrl": "https://nguoichannuoi.vn/kien-thuc/chan-nuoi-gia-suc/heo/dinh-duong-heo/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nguồn URL trong Bản 2.docx trỏ về bài dinh dưỡng heo; cần nhóm bổ sung đúng đường dẫn bài kỹ thuật nuôi dê khi duyệt CMS."
+  },
+  {
+    "id": "livestock-pig",
+    "domain": "livestock",
+    "isOverview": false,
+    "sortOrder": 3,
+    "title": "Kỹ thuật nuôi lợn (heo) an toàn và hiệu quả",
+    "subtitle": "Chọn nái hậu bị, khẩu phần theo giai đoạn và vệ sinh chuồng nuôi",
+    "summary": "Quy trình nuôi lợn hiệu quả đòi hỏi sự kết hợp đồng bộ giữa chọn giống khỏe mạnh, cân đối khẩu phần ăn theo từng giai đoạn sinh trưởng và giữ chuồng trại khô ráo, sạch bệnh.",
+    "image": "/assets/livelihood/livestock-pig.jpg",
+    "videoUrl": "/assets/videos/livelihood/pig.mp4",
+    "videoPoster": "/assets/videos/livelihood/posters/pig.jpg",
+    "sections": [
+      {
+        "title": "1. Chọn giống gây nái",
+        "points": [
+          "Ngoại hình cân đối, dài đòn, mông vai nở, có từ 12 núm vú rõ và cách đều nhau.",
+          "Chọn theo lý lịch từ những lợn mẹ khỏe mạnh, nuôi con khéo (từ 8 heo con cai sữa khỏe mạnh/lứa trở lên)."
+        ]
+      },
+      {
+        "title": "2. Khẩu phần dinh dưỡng theo giai đoạn",
+        "points": [
+          "Đảm bảo đủ 4 nhóm dưỡng chất: tinh bột, đạm (protein), khoáng chất và vitamin.",
+          "Điều chỉnh tỷ lệ đạm và năng lượng phù hợp giữa giai đoạn nuôi choai (tăng trưởng khung xương, cơ) và giai đoạn vỗ béo."
+        ]
+      },
+      {
+        "title": "3. Quản lý chuồng trại và chăm sóc",
+        "points": [
+          "Phân lô, phân đàn theo trọng lượng để đảm bảo mật độ thoáng mát và tránh tranh ăn.",
+          "Cho ăn thức ăn tinh trước, thức ăn thô sau; không thay đổi khẩu phần đột ngột; cung cấp đủ nước uống sạch.",
+          "Chuồng nuôi đảm bảo ấm về mùa đông, mát về mùa hè, nền chuồng luôn khô ráo."
+        ]
+      },
+      {
+        "title": "4. Nguyên tắc phòng bệnh thú y",
+        "points": [
+          "Thực hiện tiêm phòng đầy đủ các bệnh truyền nhiễm phổ biến theo lịch khuyến cáo của cơ quan thú y địa phương.",
+          "Thực hiện tẩy giun sán định kỳ và tiêu độc khử trùng chuồng trại trước mỗi lứa nuôi."
+        ]
+      }
+    ],
+    "safetyNote": "Không tự ý sử dụng thuốc thú y, thuốc tẩy giun hoặc phác đồ vắc xin khi chưa có chỉ định của cán bộ thú y. Tham khảo hướng dẫn chính thức từ trạm thú y địa phương.",
+    "sourceTitle": "Người Chăn Nuôi — Dinh dưỡng & kỹ thuật chăn nuôi heo",
+    "sourceUrl": "https://nguoichannuoi.vn/kien-thuc/chan-nuoi-gia-suc/heo/dinh-duong-heo/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã lược bỏ tên thương mại thuốc tẩy giun cụ thể (Tetramysone, Dipterex, Levamysone) và thông số khẩu phần chưa kiểm chứng khỏi hướng dẫn bắt buộc; lưu ghi chú kiểm chứng chuyên môn."
+  },
+  {
+    "id": "livestock-rabbit",
+    "domain": "livestock",
+    "isOverview": false,
+    "sortOrder": 4,
+    "title": "Kỹ thuật nuôi thỏ và chăm sóc thỏ con",
+    "subtitle": "Chọn giống, dinh dưỡng giàu xơ và quy trình cai sữa an toàn",
+    "summary": "Thỏ là vật nuôi dễ tận dụng nguồn rau cỏ địa phương, quay vòng vốn nhanh. Chú trọng vệ sinh lồng nuôi, khẩu phần giàu chất xơ và cai sữa từ từ giúp đàn thỏ phát triển khỏe mạnh.",
+    "image": "/assets/livelihood/livestock-rabbit.jpg",
+    "videoUrl": "/assets/videos/livelihood/rabbit.mp4",
+    "videoPoster": "/assets/videos/livelihood/posters/rabbit.jpg",
+    "sections": [
+      {
+        "title": "1. Chọn giống và nhân giống",
+        "points": [
+          "Chọn thỏ giống từ đàn mẹ khỏe mạnh, tỷ lệ nuôi sống cao (từ lứa thứ 2–3 trở đi).",
+          "Thỏ đực đầu to, tai dày dựng hình chữ V; thỏ cái lưng thẳng, bốn chân khỏe, 8–10 vú cân đối.",
+          "Có thể nhân giống thuần hoặc nhân giống lai tùy mục tiêu sản xuất."
+        ]
+      },
+      {
+        "title": "2. Dinh dưỡng cân đối",
+        "points": [
+          "Rau cỏ tươi và cỏ khô là nguồn thức ăn giàu chất xơ quan trọng (rau muống, dây khoai lang, cỏ sạch đã phơi ráo nước).",
+          "Tránh các loại rau quả dễ gây rối loạn tiêu hóa; bổ sung thức ăn viên hợp lý theo độ tuổi."
+        ]
+      },
+      {
+        "title": "3. Chăm sóc thỏ con và cai sữa",
+        "points": [
+          "Thực hiện cai sữa từ từ bằng cách giảm dần số cữ bú trong 3–4 ngày để tránh sốc tiêu hóa.",
+          "Sau khi tách mẹ, tập dần từ rau cỏ khô, rau tươi đến thức ăn viên và giữ chuồng ấm áp, tránh gió lùa."
+        ]
+      },
+      {
+        "title": "4. Vệ sinh và phòng bệnh",
+        "points": [
+          "Vệ sinh lồng nuôi, máng ăn, máng uống và ổ đẻ hằng ngày; sát trùng định kỳ.",
+          "Tiêm phòng bệnh bại huyết và chủ động phòng các bệnh thường gặp (ghẻ, cầu trùng) theo hướng dẫn của bác sĩ thú y."
+        ]
+      }
+    ],
+    "safetyNote": "Các liều lượng thuốc thú y trị ghẻ, cầu trùng (như Ivermectin, Dextomax, Anticoc...) không được công bố như chỉ định tự dùng. Luôn tham vấn cán bộ thú y trước khi điều trị cho đàn thỏ.",
+    "sourceTitle": "Tài liệu tổng hợp kỹ thuật chăn nuôi nông hộ (Bản 2)",
+    "sourceUrl": "https://nguoichannuoi.vn/kien-thuc/chan-nuoi-gia-suc/heo/dinh-duong-heo/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã chuyển liều lượng thuốc thú y cụ thể từ Bản 2.docx sang dạng giáo dục tổng quan và ghi chú kiểm chứng chuyên môn thú y."
+  },
+  {
+    "id": "crops-overview",
+    "domain": "crops",
+    "isOverview": true,
+    "sortOrder": 1,
+    "title": "Tổng quan: Kỹ thuật trồng cây ăn quả và bảo vệ thực vật",
+    "subtitle": "Quy trình trồng bền vững và quản lý dịch hại tổng hợp",
+    "summary": "Canh tác cây ăn quả bền vững bắt đầu từ việc chọn giống sạch bệnh, cải tạo đất tơi xốp, cắt tỉa tạo tán khoa học và ưu tiên các biện pháp bảo vệ thực vật sinh học, an toàn.",
+    "image": "/assets/livelihood/crops-overview.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Chọn giống và chuẩn bị đất trồng",
+        "points": [
+          "Chọn cây giống tại vườn ươm uy tín, có chứng nhận kiểm dịch thực vật và phù hợp khí hậu – thổ nhưỡng địa phương.",
+          "Làm đất tơi xốp, giàu mùn, thoát nước tốt; làm sạch cỏ và xử lý vôi bột để hạn chế mầm bệnh."
+        ]
+      },
+      {
+        "title": "2. Kỹ thuật trồng và giữ ẩm",
+        "points": [
+          "Đặt cây thẳng giữa hố, lấp đất ngang cổ rễ (không lấp quá sâu gây ngạt rễ), cắm cọc cố định và tưới đẫm nước.",
+          "Phủ rơm rạ hoặc cỏ khô quanh gốc để giữ ẩm; tạo rãnh thoát nước vào mùa mưa tránh úng rễ."
+        ]
+      },
+      {
+        "title": "3. Cắt tỉa tạo tán và bón phân theo giai đoạn",
+        "points": [
+          "Cắt bỏ cành sâu bệnh, cành vượt, cành tăm để vườn thông thoáng, hạn chế nấm bệnh.",
+          "Bón phân hợp lý: tăng hữu cơ ở giai đoạn kiến thiết; bổ sung Kali, Canxi và vi lượng lúc ra hoa – nuôi quả; bón phục hồi sau thu hoạch."
+        ]
+      },
+      {
+        "title": "4. Bảo vệ thực vật an toàn (IPM)",
+        "points": [
+          "Ưu tiên biện pháp sinh học (nấm đối kháng Trichoderma, thiên địch) và biện pháp cơ giới (vệ sinh vườn, bẫy đèn, bẫy dính).",
+          "Nếu buộc phải dùng thuốc bảo vệ thực vật, tuân thủ nghiêm nguyên tắc 4 đúng (đúng thuốc – đúng liều – đúng lúc – đúng cách) và đảm bảo thời gian cách ly an toàn trước thu hoạch."
+        ]
+      }
+    ],
+    "safetyNote": "Nguyên tắc 4 đúng và thời gian cách ly thuốc bảo vệ thực vật cần tuân thủ đúng nhãn sản phẩm và hướng dẫn của Chi cục Trồng trọt & Bảo vệ thực vật địa phương.",
+    "sourceTitle": "Phân bón Nova — Kỹ thuật trồng cây ăn quả",
+    "sourceUrl": "https://phanbonnova.com/ky-thuat-trong-cay-an-qua/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã biên tập thành quy trình dễ đọc; giữ nguyên tắc an toàn IPM và thời gian cách ly."
+  },
+  {
+    "id": "crops-persimmon",
+    "domain": "crops",
+    "isOverview": false,
+    "sortOrder": 2,
+    "title": "Kỹ thuật trồng và chăm sóc Hồng không hạt Bảo Lâm",
+    "subtitle": "Đặc sản cây ăn quả tiêu biểu của Xứ Lạng",
+    "summary": "Hồng Bảo Lâm nổi tiếng với vị ngọt giòn, không hạt và khả năng thích nghi tốt trên đất đồi Lạng Sơn. Chăm sóc đúng thời vụ và thu hoạch, khử chát đúng cách giúp quả đạt chất lượng cao.",
+    "image": "/assets/livelihood/crops-persimmon.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Đặc điểm giống và điều kiện sinh thái",
+        "points": [
+          "Gồm nhóm hồng ngâm (cần khử chát sau thu hoạch) và hồng dấm; nổi bật với các giống hồng không hạt địa phương như hồng Lạng, hồng Bảo Lâm.",
+          "Cây ưa ánh sáng, chịu hạn khá, phù hợp đất tầng dày, thoát nước tốt, độ pH khoảng 5,0–5,5."
+        ]
+      },
+      {
+        "title": "2. Nhân giống và thời vụ trồng",
+        "points": [
+          "Nhân giống chủ yếu bằng phương pháp ghép (ghép mắt có gỗ hoặc ghép cành chẻ bên) để giữ đặc tính giống tốt.",
+          "Thời vụ trồng phù hợp vào khoảng tháng 1–2 dương lịch (trước và sau Tết Nguyên đán)."
+        ]
+      },
+      {
+        "title": "3. Bón phân theo chu kỳ sinh trưởng",
+        "points": [
+          "Đào hố bón lót kỹ bằng phân hữu cơ và phân khoáng cân đối trước khi trồng.",
+          "Giai đoạn kiến thiết (1–3 năm): bón định kỳ 3 đợt/năm; giai đoạn kinh doanh (từ năm thứ 4): bón trước ra hoa, khi có quả non và phục hồi sau thu hoạch."
+        ]
+      },
+      {
+        "title": "4. Thu hoạch và khử chát",
+        "points": [
+          "Thu hái khi vỏ quả chuyển màu vàng sang đỏ đúng độ chín sinh lý.",
+          "Khử chát bằng phương pháp truyền thống: ngâm nước sạch/nước vôi trong 3–4 ngày, ngâm nước ấm 40–50°C trong 1,5–2 ngày hoặc ủ kín cùng lá cây trong chum vại."
+        ]
+      }
+    ],
+    "safetyNote": "Liều lượng phân bón cụ thể phụ thuộc vào độ phì của từng vườn đồi. Nên tham khảo hướng dẫn khuyến nông tại huyện Cao Lộc và tỉnh Lạng Sơn.",
+    "sourceTitle": "Supe Lâm Thao — Kỹ thuật chăm sóc cây hồng",
+    "sourceUrl": "https://supelamthao.vn/ky-thuat-cham-soc-cay-hong/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã tổng quan hóa phần bón phân NPK-S Lâm Thao để tránh phụ thuộc nhãn thương mại đơn lẻ."
+  },
+  {
+    "id": "crops-tangerine",
+    "domain": "crops",
+    "isOverview": false,
+    "sortOrder": 3,
+    "title": "Kỹ thuật thâm canh Quýt vàng Bắc Sơn",
+    "subtitle": "Cây đặc sản chỉ dẫn địa lý nổi tiếng của vùng thung lũng Bắc Sơn",
+    "summary": "Quýt vàng Bắc Sơn phát triển tốt trên vùng đất giàu mùn, thoát nước tốt tại Lạng Sơn. Áp dụng đúng mật độ trồng, tủ gốc giữ ẩm và cắt tỉa tạo tán giúp tăng năng suất và chất lượng quả.",
+    "image": "/assets/livelihood/crops-tangerine.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Chọn đất, mật độ và thời vụ",
+        "points": [
+          "Chọn đất tầng dày từ 1 m trở lên, tơi xốp, giàu mùn, thoát nước tốt, độ pH khoảng 5,5–6,0 và độ dốc thoai thoải (3°–20°, tốt nhất 3°–8°).",
+          "Khoảng cách trồng phổ biến từ 4 × 5 m đến 4 × 6 m; thời vụ trồng chính vào tháng 2–3 (hoặc vụ thu tháng 8–9)."
+        ]
+      },
+      {
+        "title": "2. Kỹ thuật trồng và giữ ẩm gốc",
+        "points": [
+          "Đặt cây ngang cổ rễ hoặc cao hơn mặt hố 2–3 cm, cắm cọc chống gió lay và tưới đẫm nước.",
+          "Làm cỏ quanh gốc bằng tay (tránh cuốc làm đứt rễ tơ), phủ rơm rạ hoặc xác thực vật dày 10–15 cm cách gốc khoảng 10 cm để giữ ẩm."
+        ]
+      },
+      {
+        "title": "3. Trồng xen và cắt tỉa tạo tán",
+        "points": [
+          "Có thể trồng xen cây họ đậu rễ nông (cách gốc tối thiểu 0,5 m) để cải tạo đất và hạn chế cỏ dại.",
+          "Giai đoạn 1–3 tuổi: bấm ngọn tạo cành cấp 1–3 và ngắt hoa để nuôi thân. Thời kỳ kinh doanh: tỉa cành sâu bệnh sau thu hoạch và tỉa quả dị dạng, quả ra muộn."
+        ]
+      },
+      {
+        "title": "4. Bón phân và chăm sóc dinh dưỡng",
+        "points": [
+          "Bón phân chia thành 4 đợt/năm ở cả giai đoạn kiến thiết cơ bản và thời kỳ kinh doanh.",
+          "Bổ sung vi lượng (Bo, Mg, Kẽm, Đồng) hợp lý vào giai đoạn trước ra hoa và đậu quả non theo khuyến nghị kỹ thuật."
+        ]
+      }
+    ],
+    "safetyNote": "Khi sử dụng phân bón lá hoặc chất điều tiết sinh trưởng, cần thực hiện đúng hướng dẫn của Sở Khoa học và Công nghệ / cơ quan khuyến nông tỉnh Lạng Sơn.",
+    "sourceTitle": "Sở Khoa học và Công nghệ tỉnh Lạng Sơn — Kỹ thuật thâm canh Quýt vàng Bắc Sơn",
+    "sourceUrl": "https://sokhcn.langson.gov.vn/tin-tuc-su-kien/da-phuong-tien/ky-thuat-tham-canh-tang-nang-suat-chat-luong-cay-quyt-vang-bac-son-quy-trinh-ky-thuat-xu-ly-giam-hat-quyt-vang-bac-son.html",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nguồn chính thống từ Sở KH&CN Lạng Sơn; đã sửa lỗi ký hiệu độ dốc (3–200 → 3°–20°) và tổng quan hóa tên sản phẩm phân bón lá."
+  },
+  {
+    "id": "crops-custard-apple",
+    "domain": "crops",
+    "isOverview": false,
+    "sortOrder": 4,
+    "title": "Kỹ thuật trồng và chăm sóc Na Chi Lăng",
+    "subtitle": "Cây trồng chủ lực gắn với vùng núi đá vôi Chi Lăng – Hữu Lũng",
+    "summary": "Na Chi Lăng là thương hiệu nông sản nổi tiếng của tỉnh Lạng Sơn. Quy trình chọn giống, đào hố đúng mật độ, bón phân cân đối và thu hoạch đúng độ mở mắt quyết định hương vị đặc trưng của quả.",
+    "image": "/assets/livelihood/crops-custard-apple.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Phương pháp nhân giống",
+        "points": [
+          "Gieo hạt từ quả chín chính vụ, phẩm chất tốt ở ngoài tán; xử lý nhẹ vỏ hạt giúp hạt nảy mầm đồng đều.",
+          "Nhân giống vô tính bằng chiết cành, giâm cành hoặc ghép mắt/ghép cành khi gốc ghép đạt đường kính 8–10 mm."
+        ]
+      },
+      {
+        "title": "2. Thời vụ và mật độ trồng",
+        "points": [
+          "Trồng 2 vụ chính mỗi năm tại miền Bắc: vụ xuân (tháng 2–3) và vụ thu (tháng 8–9).",
+          "Đào hố rộng 0,5 m, sâu 0,5 m; khoảng cách phổ biến 2 × 3 m (tương đương 1.400–1.600 cây/ha)."
+        ]
+      },
+      {
+        "title": "3. Bón phân theo độ tuổi",
+        "points": [
+          "Bón lót phân hữu cơ kết hợp vôi bột và NPK trước khi trồng.",
+          "Giai đoạn 1–3 năm: bón định kỳ 3 tháng/lần kết hợp phân chuồng hoai mục. Thời kỳ kinh doanh: chia 3 đợt bón/năm và bổ sung phân hữu cơ định kỳ 2 năm/lần."
+        ]
+      },
+      {
+        "title": "4. Thu hoạch và bảo quản",
+        "points": [
+          "Mùa na chính vụ thường kéo dài từ tháng 6 đến tháng 9.",
+          "Thu hái nhiều đợt khi quả đã mở mắt, vỏ chuyển vàng xanh; cắt kèm một đoạn cuống ngắn và dấm nơi thoáng mát vài ngày cho chín đều."
+        ]
+      }
+    ],
+    "safetyNote": "Đối với mô hình trồng na trên sườn núi đá vôi tại Chi Lăng, người trồng nên kết hợp hướng dẫn thụ phấn bổ sung và tỉa cành tạo tán từ cán bộ khuyến nông huyện.",
+    "sourceTitle": "Supe Lâm Thao — Hướng dẫn chăm sóc cây na",
+    "sourceUrl": "https://supelamthao.vn/huong-dan-cham-soc-cay-na/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nội dung chuẩn hóa từ Bản 2.docx; chờ nhóm đối chiếu thêm quy trình VietGAP Na Chi Lăng."
+  },
+  {
+    "id": "forestry-overview",
+    "domain": "forestry",
+    "isOverview": true,
+    "sortOrder": 1,
+    "title": "Tổng quan: Phát triển lâm nghiệp bền vững Xứ Lạng",
+    "subtitle": "Phát huy lợi thế kinh tế rừng gắn với bảo vệ môi trường sinh thái",
+    "summary": "Lạng Sơn có diện tích đất lâm nghiệp rộng lớn với nhiều loài cây bản địa giá trị cao như hồi, quế, thông. Phát triển rừng bền vững kết hợp chế biến sâu đang tạo nguồn sinh kế ổn định cho người dân.",
+    "image": "/assets/livelihood/forestry-overview.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Cơ cấu cây lâm nghiệp chủ lực",
+        "points": [
+          "Tập trung phát triển các loài cây lâm nghiệp giá trị kinh tế cao và phù hợp thổ nhưỡng như hồi, quế, thông, sở, keo, bạch đàn."
+        ]
+      },
+      {
+        "title": "2. Nâng cao chất lượng rừng trồng",
+        "points": [
+          "Ứng dụng khoa học kỹ thuật vào chọn tạo giống chất lượng, trồng rừng thâm canh và chuyển hóa rừng gỗ nhỏ sang rừng gỗ lớn.",
+          "Hướng tới cấp chứng chỉ quản lý rừng bền vững để nâng cao giá trị lâm sản."
+        ]
+      },
+      {
+        "title": "3. Bảo vệ rừng và phòng cháy chữa cháy rừng",
+        "points": [
+          "Tăng cường quản lý, tuần tra bảo vệ rừng và chủ động các biện pháp phòng cháy chữa cháy rừng vào mùa khô hanh.",
+          "Nâng cao ý thức cộng đồng trong việc chấp hành Luật Lâm nghiệp."
+        ]
+      },
+      {
+        "title": "4. Chế biến sâu và tiêu thụ theo chuỗi giá trị",
+        "points": [
+          "Phát triển chế biến sâu các sản phẩm từ rừng như tinh dầu hồi, tinh dầu quế, nhựa thông, ván bóc và viên nén gỗ gắn với liên kết tiêu thụ."
+        ]
+      }
+    ],
+    "safetyNote": "Việc khai thác, vận chuyển lâm sản và sử dụng lửa gần rừng phải tuân thủ nghiêm quy định của Luật Lâm nghiệp và hướng dẫn của lực lượng Kiểm lâm địa phương.",
+    "sourceTitle": "Báo Lạng Sơn — Lạng Sơn góp xanh từ lợi thế rừng",
+    "sourceUrl": "https://baolangson.vn/lang-son-gop-xanh-tu-loi-the-rung-5088155.html",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nguồn báo địa phương chính thống (Báo Lạng Sơn)."
+  },
+  {
+    "id": "forestry-star-anise",
+    "domain": "forestry",
+    "isOverview": false,
+    "sortOrder": 2,
+    "title": "Kỹ thuật nhân giống, trồng và chăm sóc Cây Hồi",
+    "subtitle": "Cây đặc sản quý giá mang lại sinh kế lâu dài cho người dân Lạng Sơn",
+    "summary": "Cây hồi là biểu tượng kinh tế lâm nghiệp của Xứ Lạng, cho thu hoạch hoa hồi và tinh dầu giá trị cao. Nắm vững yêu cầu sinh thái, chọn cây giống chuẩn và chăm sóc đúng kỹ thuật giúp rừng hồi phát triển bền vững.",
+    "image": "/assets/livelihood/forestry-star-anise.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Điều kiện sinh thái thích hợp",
+        "points": [
+          "Địa hình đồi núi có độ cao 200–800 m, độ dốc thoải; khí hậu ẩm mát (nhiệt độ trung bình 20–22°C, lượng mưa 1.200–1.500 mm/năm).",
+          "Đất feralit tầng dày, nhiều mùn, tơi xốp, thoát nước tốt; giai đoạn đầu cây chịu bóng nhẹ."
+        ]
+      },
+      {
+        "title": "2. Kỹ thuật nhân giống",
+        "points": [
+          "Nhân giống bằng hạt từ rừng giống được công nhận (cây mẹ 20–40 tuổi, sai quả, không sâu bệnh).",
+          "Hoặc nhân giống bằng ghép nêm trên gốc ghép 2 năm tuổi với cành ghép lấy từ cây mẹ ưu trội từ 15 năm tuổi trở lên."
+        ]
+      },
+      {
+        "title": "3. Tiêu chuẩn cây giống và trồng rừng",
+        "points": [
+          "Cây giống xuất vườn khỏe mạnh, không sâu bệnh (bầu 9×12 cm từ 18 tháng tuổi, cao ≥ 40 cm; hoặc bầu 13×18 cm > 28 tháng tuổi, cao > 80 cm).",
+          "Trồng vào vụ xuân, xuân hè hoặc vụ thu với mật độ khoảng 500 cây/ha; đào hố 40×40×40 cm, bón lót và lấp đất cao hơn cổ rễ 2–3 cm."
+        ]
+      },
+      {
+        "title": "4. Chăm sóc và nuôi dưỡng rừng hồi",
+        "points": [
+          "Năm đầu: làm cỏ xới gốc bán kính 0,5 m, trồng dặm cây chết. Năm 2–5: bón phân bổ sung và loại bỏ dần cây phù trợ.",
+          "Từ năm thứ 6 trở đi: phát thực bì, xới đất theo tán, kết hợp tỉa cành tạo tán và tỉa thưa hợp lý."
+        ]
+      }
+    ],
+    "safetyNote": "Quy trình trồng mới và cải tạo rừng hồi nên tuân theo hướng dẫn kỹ thuật cập nhật của Sở Nông nghiệp và Môi trường tỉnh Lạng Sơn.",
+    "sourceTitle": "Sở Nông nghiệp & Môi trường tỉnh Lạng Sơn — Hướng dẫn kỹ thuật cây hồi",
+    "sourceUrl": "https://sonnmt.langson.gov.vn/thong-tin-chuyen-nganh2/trong-trot-bao-ve-thuc-vat/huong-dan-ky-thuat-nhan-giong-trong-cham-soc-cay-hoi-tren-dia-ban-tinh-lang-son.html",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nguồn chuyên ngành tỉnh Lạng Sơn; đã sửa lỗi ký hiệu nhiệt độ (20-220C → 20–22°C)."
+  },
+  {
+    "id": "forestry-pine",
+    "domain": "forestry",
+    "isOverview": false,
+    "sortOrder": 3,
+    "title": "Kỹ thuật trồng và bảo vệ Cây Thông đuôi ngựa",
+    "subtitle": "Cây lâm nghiệp đa tác dụng: gỗ, nhựa thông và phòng hộ đồi núi",
+    "summary": "Thông đuôi ngựa thích hợp với vùng đồi núi cao biên giới phía Bắc, vừa phủ xanh đất trống vừa cho giá trị khai thác nhựa và gỗ lâu dài. Công tác phòng cháy và phòng sâu róm thông là yếu tố then chốt.",
+    "image": "/assets/livelihood/forestry-pine.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Đặc điểm sinh thái",
+        "points": [
+          "Cây ưa sáng (lúc nhỏ dưới 3 tuổi chịu bóng râm nhẹ), thích hợp khí hậu á nhiệt đới và vùng núi cao từ 500–700 m trở lên.",
+          "Ưa đất sâu, thoát nước tốt, độ pH 4,5–5,5; không chịu được đất úng, bí hoặc đá vôi; rễ cám cần nấm cộng sinh."
+        ]
+      },
+      {
+        "title": "2. Gieo ươm và tiêu chuẩn cây con",
+        "points": [
+          "Thu hái quả chín từ cây trội, phơi tách hạt; ngâm hạt nước ấm 35–40°C trong 5–6 giờ rồi ủ nứt nanh trước khi cấy bầu.",
+          "Ruột bầu cần bổ sung đất mùn thông có nấm cộng sinh; cây con đem trồng đạt 4–6 tháng tuổi, cao 10–15 cm, có lá thật."
+        ]
+      },
+      {
+        "title": "3. Trồng rừng",
+        "points": [
+          "Thời vụ thích hợp là vụ xuân (tháng 3–4) và đầu hè (tháng 5–6).",
+          "Đào hố 30×30×30 cm, mật độ trồng 2.500–3.300 cây/ha; xé bỏ vỏ bầu khi đặt cây và nện chặt gốc."
+        ]
+      },
+      {
+        "title": "4. Chăm sóc, bảo vệ và khai thác",
+        "points": [
+          "Chăm sóc rừng non tối thiểu 3 năm đầu; thiết kế băng trắng, băng xanh phòng chống cháy rừng và theo dõi sớm sâu róm thông ăn lá.",
+          "Sau khoảng 15 năm có thể tỉa thưa lấy gỗ nguyên liệu; sau 25–30 năm có thể khai thác nhựa hoặc gỗ lớn theo quy định."
+        ]
+      }
+    ],
+    "safetyNote": "Rừng thông rất dễ bén lửa vào mùa hanh khô. Tuyệt đối không đốt thực bì bừa bãi và tuân thủ nghiêm phương án phòng cháy chữa cháy rừng.",
+    "sourceTitle": "Viện Khoa học Lâm nghiệp Việt Nam (VAFS) — Kỹ thuật trồng thông đuôi ngựa",
+    "sourceUrl": "https://vafs.gov.vn/vn/ky-thuat-trong-thong-duoi-ngua-2/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Nguồn từ Viện Khoa học Lâm nghiệp Việt Nam (VAFS)."
+  },
+  {
+    "id": "forestry-cinnamon",
+    "domain": "forestry",
+    "isOverview": false,
+    "sortOrder": 4,
+    "title": "Kỹ thuật trồng và chăm sóc Cây Quế",
+    "subtitle": "Cây đa giá trị từ vỏ quế, tinh dầu lá đến gỗ gia dụng",
+    "summary": "Quế là cây lâm nghiệp có giá trị kinh tế cao, tất cả các bộ phận từ vỏ, lá, cành đến gỗ đều có thể sử dụng. Trồng đúng đất, chăm sóc ẩm và tỉa cành hợp lý giúp cây cao thẳng, cho vỏ dày chất lượng.",
+    "image": "/assets/livelihood/forestry-cinnamon.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Đặc điểm sinh thái và giá trị kinh tế",
+        "points": [
+          "Ưa khí hậu ẩm, mưa nhiều, đất sét pha cát tầng sâu trên 1 m và thoát nước tốt; không trồng trên đất ngập úng hoặc đá ong hóa.",
+          "Vỏ quế bóc từ thân cành, lá chưng cất tinh dầu, quả dùng trong dược liệu – thực phẩm và gỗ dùng đóng đồ gia dụng."
+        ]
+      },
+      {
+        "title": "2. Nhân giống và gieo ươm",
+        "points": [
+          "Nhân giống chủ yếu từ hạt của cây mẹ từ 15 năm tuổi trở lên, thu hái vào tháng 2–3 khi quả chín tím thẫm, rửa sạch vỏ thịt và gieo sớm.",
+          "Đất vườn ươm tơi xốp pha cát, lên luống thoát nước tốt, bón lót phân chuồng hoai mục và che phủ rơm rạ sạch bệnh."
+        ]
+      },
+      {
+        "title": "3. Kỹ thuật trồng rừng",
+        "points": [
+          "Trồng chủ yếu vào vụ xuân khi đất đủ ẩm; đào hố kích thước 40×40×40 cm.",
+          "Cây giống đem trồng đạt 1–1,5 năm tuổi, cao 50–70 cm; mật độ trồng tham khảo 4.000–5.000 cây/ha tùy mục tiêu kinh doanh."
+        ]
+      },
+      {
+        "title": "4. Chăm sóc và bảo vệ rừng quế",
+        "points": [
+          "Làm cỏ quanh gốc, chống xói mòn và giữ ẩm trong giai đoạn đầu đến khi rừng khép tán.",
+          "Khi cây 3–4 tuổi, tỉa bớt cành thấp vào mùa đông hoặc đầu xuân để thân cao thẳng, dễ bóc vỏ; chú trọng phòng chống cháy rừng."
+        ]
+      }
+    ],
+    "safetyNote": "Khi xử lý hạt giống bằng hóa chất nông nghiệp (như dung dịch Bordeaux), cần thực hiện đúng hướng dẫn an toàn của cán bộ kỹ thuật lâm nghiệp.",
+    "sourceTitle": "Viện Khoa học Lâm nghiệp Việt Nam (VAFS) — Kỹ thuật trồng cây quế",
+    "sourceUrl": "https://vafs.gov.vn/vn/ky-thuat-trong-cay-que/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã hiệu chỉnh URL nguồn từ `afs.gov.vn/...` sang `https://vafs.gov.vn/vn/ky-thuat-trong-cay-que/`."
+  },
+  {
+    "id": "aquaculture-overview",
+    "domain": "aquaculture",
+    "isOverview": true,
+    "sortOrder": 1,
+    "title": "Tổng quan: Kỹ thuật nuôi trồng thủy sản bền vững",
+    "subtitle": "4 khâu quyết định: chuẩn bị ao, chọn giống, thức ăn và quản lý nước",
+    "summary": "Nuôi trồng thủy sản đạt hiệu quả cao đòi hỏi chuẩn bị ao nuôi sạch mầm bệnh, chọn giống khỏe đồng đều, cho ăn đúng cách và duy trì chất lượng nước cùng hàm lượng oxy ổn định.",
+    "image": "/assets/livelihood/aquaculture-overview.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "1. Chuẩn bị và cải tạo ao nuôi",
+        "points": [
+          "Chọn địa điểm có nguồn nước sạch, thuận tiện cấp và thoát nước; thiết kế bờ ao chắc chắn.",
+          "Tháo cạn, vét bùn đáy, tu sửa bờ ao và khử trùng bằng vôi để diệt cá tạp, mầm bệnh.",
+          "Lấy nước vào ao qua lưới lọc và xử lý ổn định trước khi thả giống."
+        ]
+      },
+      {
+        "title": "2. Lựa chọn và thả con giống",
+        "points": [
+          "Mua giống tại cơ sở uy tín, rõ nguồn gốc; chọn cá giống đồng đều, bơi nhanh nhẹn theo đàn, không xây xát hay dị tật.",
+          "Thả giống vào buổi sáng sớm hoặc chiều mát (tránh mưa to, nắng gắt); thuần hóa nhiệt độ và tắm nước muối loãng phòng ký sinh trùng trước khi thả."
+        ]
+      },
+      {
+        "title": "3. Quản lý thức ăn",
+        "points": [
+          "Cân đối dinh dưỡng và điều chỉnh khẩu phần phù hợp từng giai đoạn phát triển, tránh dư thừa gây ô nhiễm nước.",
+          "Cho ăn đúng giờ, đúng lượng, đúng vị trí (thường chia ít nhất 2 lần/ngày vào sáng và chiều mát)."
+        ]
+      },
+      {
+        "title": "4. Quản lý chất lượng nguồn nước",
+        "points": [
+          "Định kỳ bổ sung hoặc thay nước sạch, sử dụng chế phẩm vi sinh hỗ trợ làm sạch môi trường nước.",
+          "Phát quang cỏ quanh bờ ao đất và chuẩn bị thiết bị sục khí/cung cấp oxy khi thời tiết thay đổi."
+        ]
+      }
+    ],
+    "safetyNote": "Mật độ thả và liều lượng vôi/chế phẩm sinh học cần điều chỉnh theo diện tích, độ sâu và chất lượng nước thực tế của từng ao nuôi.",
+    "sourceTitle": "Sách giáo khoa Công nghệ 7 & Trung tâm Khuyến nông — Kỹ thuật nuôi trồng thủy sản nước ngọt",
+    "sourceUrl": "https://khuyennong.ninhbinh.gov.vn/khoa-hoc-ky-thuat/mot-so-bie-n-pha-p-ky-thuat-trong-cai-tao-ao-chon-va-tha-ca-giong-trong-nuoi-trong-thuy-san-nuoc-ngot-718.html",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Tổng hợp từ 4 nguồn giáo dục và khuyến nông trong Bản 2.docx (đã lược bỏ tham số utm_source)."
+  },
+  {
+    "id": "aquaculture-carp",
+    "domain": "aquaculture",
+    "isOverview": false,
+    "sortOrder": 2,
+    "title": "Kỹ thuật nuôi Cá Chép trong ao đất",
+    "subtitle": "Loài cá nước ngọt truyền thống dễ nuôi, thích nghi tốt vùng trung du – miền núi",
+    "summary": "Cá chép (như giống cá chép V1) là đối tượng nuôi nước ngọt phổ biến, có thể nuôi đơn hoặc nuôi ghép với các loài cá khác trong ao hộ gia đình, cho năng suất ổn định sau khoảng 8 tháng nuôi.",
+    "image": "/assets/livelihood/aquaculture-carp.jpg",
+    "videoUrl": "/assets/videos/livelihood/carp.mp4",
+    "videoPoster": "/assets/videos/livelihood/posters/carp.jpg",
+    "sections": [
+      {
+        "title": "1. Cải tạo ao và gây màu nước",
+        "points": [
+          "Tu sửa bờ, phát quang cỏ, tháo cạn vét bùn đáy và lấp hang hốc ven bờ.",
+          "Bón vôi bột khử trùng và phơi ao khoảng 3 ngày; sau đó bón lót gây thức ăn tự nhiên, lọc nước sạch vào ao đến khi nước có màu xanh nõn chuối và đạt độ sâu khoảng 1 m."
+        ]
+      },
+      {
+        "title": "2. Mùa vụ và mật độ thả",
+        "points": [
+          "Cá giống lưu năm trước thường thả vào tháng 2–3; cá giống sản xuất trong năm thả vào tháng 5–6 hoặc tháng 10–11.",
+          "Điều chỉnh mật độ linh hoạt tùy mô hình nuôi đơn (dày hơn) hay nuôi ghép cùng các loài cá khác trong ao."
+        ]
+      },
+      {
+        "title": "3. Thức ăn và chăm sóc định kỳ",
+        "points": [
+          "Cho ăn 2 lần/ngày (sáng và chiều mát) bằng thức ăn tổng hợp hoặc thức ăn phối trộn giàu ngũ cốc và đạm phù hợp giai đoạn.",
+          "Định kỳ khử trùng nguồn nước ao bằng vôi bột, treo túi vôi cạnh sàng ăn và kiểm tra tăng trưởng hằng tháng."
+        ]
+      },
+      {
+        "title": "4. Thu hoạch",
+        "points": [
+          "Sau khoảng 8 tháng nuôi chăm sóc tốt, cá đạt trọng lượng thương phẩm (khoảng 0,5–0,7 kg/con) có thể tiến hành thu hoạch."
+        ]
+      }
+    ],
+    "safetyNote": "Các định mức vôi bột, phân bón lót và tỷ lệ thức ăn mang tính tham khảo học tập; cần căn cứ điều kiện ao thực tế và tư vấn khuyến ngư địa phương.",
+    "sourceTitle": "Tạp chí Thủy sản Việt Nam — Quy trình nuôi cá chép V1",
+    "sourceUrl": "https://thuysanvietnam.com.vn/quy-trinh-nuoi-ca-chep-v1/",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Ảnh minh họa gốc có độ phân giải thấp (259×194 px); khuyến nghị nhóm bổ sung ảnh độ phân giải cao hơn trong các bản cập nhật sau."
+  },
+  {
+    "id": "aquaculture-grass-carp",
+    "domain": "aquaculture",
+    "isOverview": false,
+    "sortOrder": 3,
+    "title": "Kỹ thuật nuôi Cá Trắm cỏ thâm canh trong ao",
+    "subtitle": "Tận dụng nguồn cỏ xanh tự nhiên kết hợp quản lý môi trường nước",
+    "summary": "Cá trắm cỏ là loài cá nước ngọt có giá trị kinh tế tốt, tận dụng được nguồn thức ăn xanh (cỏ voi, lá ngô, rau xanh) sẵn có ở nông thôn kết hợp thức ăn viên để rút ngắn thời gian nuôi.",
+    "image": "/assets/livelihood/aquaculture-grass-carp.jpg",
+    "videoUrl": "/assets/videos/livelihood/grass-carp.mp4",
+    "videoPoster": "/assets/videos/livelihood/posters/grass-carp.jpg",
+    "sections": [
+      {
+        "title": "1. Chuẩn bị ao nuôi",
+        "points": [
+          "Dọn sạch cỏ thủy sinh, tát cạn ao và loại bỏ địch hại (cá dữ, rắn).",
+          "Bón vôi khử trùng đáy ao, phơi khô 5–7 ngày rồi cấp nước qua lưới lọc nhiều đợt tới mực nước tiêu chuẩn."
+        ]
+      },
+      {
+        "title": "2. Chọn và thả cá giống",
+        "points": [
+          "Chọn cá giống khỏe mạnh, kích cỡ đồng đều (khoảng 8–10 cm/con), không xây xát.",
+          "Thời vụ thả tốt nhất vào tháng 3–4 khi thời tiết ấm áp, vào sáng sớm hoặc chiều mát; tắm nước muối loãng phòng bệnh trước khi thả."
+        ]
+      },
+      {
+        "title": "3. Thức ăn và khẩu phần",
+        "points": [
+          "Kết hợp thức ăn xanh (cỏ voi, lá ngô, rau sạch — khoảng 20–30%) và thức ăn viên công nghiệp (khoảng 70–80%) để cá lớn nhanh và hạn chế đục nước.",
+          "Điều chỉnh lượng thức ăn theo trọng lượng đàn cá và tình hình thời tiết; ngừng cho ăn ngay khi thấy cá nổi đầu hoặc bỏ ăn."
+        ]
+      },
+      {
+        "title": "4. Quản lý ao và chất lượng nước",
+        "points": [
+          "Kiểm tra bờ ao, cống cấp thoát nước hằng ngày và theo dõi sức khỏe cá định kỳ 1–2 lần/tháng.",
+          "Duy trì các chỉ số môi trường ổn định: pH khoảng 6,5–8,0, nhiệt độ nước 25–32°C và hàm lượng oxy hòa tan trên 5 mg/l."
+        ]
+      }
+    ],
+    "safetyNote": "Video minh họa dài 6 phút 27 giây đã được chuẩn hóa H.264/AAC tối ưu dung lượng. Các thông số hóa chất xử lý ao cần thực hiện theo khuyến nghị của cơ quan thủy sản địa phương.",
+    "sourceTitle": "Tép Bạc — Kỹ thuật nuôi thâm canh cá trắm cỏ trong ao",
+    "sourceUrl": "https://tepbac.com/technical/full/394/ky-thuat-nuoi-tham-canh-ca-tram-co-trong-ao",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Video cá trắm đã được nén từ 30,36 MB xuống 5,42 MB (960×540 H.264/AAC faststart) để tương thích giới hạn tệp tĩnh Cloudflare Pages."
+  },
+  {
+    "id": "aquaculture-babylon-snail",
+    "domain": "aquaculture",
+    "isOverview": false,
+    "sortOrder": 4,
+    "title": "Tìm hiểu mô hình nuôi Ốc hương thương phẩm (Thủy sản nước mặn)",
+    "subtitle": "Ví dụ mở rộng về nuôi trồng thủy sản ven biển — không áp dụng cho điều kiện nước ngọt Lạng Sơn",
+    "summary": "Ốc hương là đối tượng nuôi trồng thủy sản nước mặn có giá trị kinh tế cao ở các tỉnh ven biển Việt Nam. Bài học giúp người học mở rộng kiến thức so sánh giữa nuôi thủy sản nước ngọt và nước mặn.",
+    "image": "/assets/livelihood/aquaculture-babylon-snail.jpg",
+    "videoUrl": null,
+    "videoPoster": null,
+    "sections": [
+      {
+        "title": "Lưu ý quan trọng về điều kiện tự nhiên",
+        "points": [
+          "Ốc hương là loài thủy sản nước mặn (độ mặn yêu cầu 25–35‰), thích hợp tại các vùng ven biển có nguồn nước biển sạch.",
+          "Đây là ví dụ minh họa mở rộng kiến thức thủy sản nước mặn trong chương trình học tập, KHÔNG mặc định phù hợp với điều kiện tự nhiên nội địa nước ngọt của tỉnh Lạng Sơn."
+        ]
+      },
+      {
+        "title": "1. Điều kiện ao nuôi nước mặn",
+        "points": [
+          "Cần nguồn nước biển sạch, ổn định độ mặn (25–35‰), pH 7,5–8,5 và nhiệt độ 26–30°C.",
+          "Đáy ao là cát hoặc cát pha san hô sạch ít bùn, độ sâu 0,8–1,5 m, có hệ thống cấp thoát nước và lưới chắn quanh ao."
+        ]
+      },
+      {
+        "title": "2. Chọn giống và thức ăn",
+        "points": [
+          "Chọn ốc giống đồng đều, sạch bệnh, thuần hóa trước khi thả vào sáng sớm hoặc chiều mát.",
+          "Thức ăn chủ yếu là động vật thủy sản tươi sống đã sơ chế sạch, không dùng nguyên liệu bảo quản hóa chất."
+        ]
+      },
+      {
+        "title": "3. Chăm sóc môi trường và thu hoạch",
+        "points": [
+          "Kiểm tra thức ăn thừa hằng ngày, thay nước định kỳ, tăng cường quạt nước cung cấp oxy và giám sát pH, độ mặn, khí độc.",
+          "Sau khoảng 5–6 tháng nuôi, ốc đạt kích cỡ thương phẩm có thể tháo cạn nước và thu hoạch cẩn thận do ốc có tập tính chui cát."
+        ]
+      }
+    ],
+    "safetyNote": "Cảnh báo địa lý: Ốc hương là ví dụ nuôi trồng thủy sản nước mặn vùng biển, không triển khai nuôi trong ao nước ngọt tự nhiên tại Lạng Sơn.",
+    "sourceTitle": "Báo Dân tộc và Phát triển (VietNamNet) — Kỹ thuật nuôi ốc hương thương phẩm trong ao",
+    "sourceUrl": "https://dantocphattrien.vietnamnet.vn/ky-thuat-nuoi-oc-huong-thuong-pham-trong-ao-33661.html",
+    "verificationStatus": "pending_verification",
+    "verificationNote": "Đã gắn cảnh báo rõ ràng đây là ví dụ thủy sản nước mặn, không mặc định phù hợp điều kiện tự nhiên Lạng Sơn theo yêu cầu V1.1."
+  }
+]

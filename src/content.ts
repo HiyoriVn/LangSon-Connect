@@ -3,17 +3,19 @@ import explore from './data/explore.json';
 import dictionary from './data/dictionary.json';
 import security from './data/security.json';
 import phrases from './data/phrases.json';
+import livelihood from './data/livelihood.json';
 
 export const sections = {
-  home: { label: 'Học tập', icon: '⌂' },
-  digital: { label: 'Kỹ năng số', icon: '💻', description: 'Học chỉnh sửa ảnh, dựng video và chia sẻ câu chuyện về Xứ Lạng.' },
-  explore: { label: 'Khám phá Lạng Sơn', icon: '📍', description: 'Tìm địa điểm, món ăn và những câu chuyện văn hóa Xứ Lạng.' },
-  library: { label: 'Thư viện số', icon: '📖', description: 'Tra từ Tày, Nùng, Dao và luyện hội thoại Việt–Anh khi đi du lịch.' },
-  games: { label: 'Tiện ích', icon: '🎮', description: 'Ôn từ bằng thẻ lật và thử tài nhận diện Xứ Lạng qua ảnh.' },
-  community: { label: 'Trợ lý AI & Cộng đồng', icon: '👥', description: 'Diễn đàn chia sẻ, bình luận, đánh giá và cập nhật trợ lý AI.' },
+  home: { label: 'Trang chủ', icon: '⌂' },
+  digital: { label: 'Học tập công nghệ số', icon: '💻', description: 'Học sử dụng 9 ứng dụng công nghệ số, AI và bảo mật an toàn mạng.' },
+  livelihood: { label: 'Học tập sinh kế', icon: '🌱', description: 'Kiến thức chăn nuôi, trồng trọt, lâm nghiệp và nuôi trồng thủy sản gắn với thực tiễn Xứ Lạng.' },
+  explore: { label: 'Văn hóa Xứ Lạng', icon: '📍', description: 'Tìm địa điểm, món ăn, trang phục, lễ hội và những câu chuyện văn hóa Xứ Lạng.' },
+  community: { label: 'Kết nối cộng đồng', icon: '👥', description: 'Diễn đàn cộng đồng, Trợ lý AI Xứ Lạng, kết bạn, nhắn tin riêng, đánh giá địa điểm và an toàn số.' },
+  library: { label: 'Thư viện số', icon: '📖', description: 'Từ điển Tày – Nùng – Dao, dịch thuật đa ngôn ngữ và 21 hội thoại giao lưu Việt – Anh – Trung.' },
+  games: { label: 'Giải trí', icon: '🎮', description: 'Ôn từ bằng thẻ lật Flashcard và thử tài nhận diện văn hóa Xứ Lạng.' },
   account: { label: 'Tài khoản', icon: '👤' },
-  friends: { label: 'Bạn bè', icon: '🤝' },
-  messages: { label: 'Tin nhắn', icon: '💬' },
+  friends: { label: 'Kết nối cộng đồng', icon: '🤝' },
+  messages: { label: 'Kết nối cộng đồng', icon: '💬' },
   admin: { label: 'Quản trị', icon: '🛡️' },
   search: { label: 'Kết quả tìm kiếm', icon: '⌕' },
 } as const;
@@ -26,12 +28,52 @@ export const guideCategories = {
   video: 'Dựng phim & thiết kế', ai: 'Làm chủ AI', social: 'Mạng xã hội', safety: 'An toàn số',
 } as const;
 
+export const livelihoodDomains = {
+  livestock: {
+    label: 'Chăn nuôi và thú y',
+    shortLabel: 'Chăn nuôi',
+    icon: 'fa-solid fa-cow',
+    emoji: '🐐',
+    color: 'text-amber-700',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+    desc: 'An toàn sinh học chuồng trại cùng kỹ thuật nuôi dê, nuôi lợn và nuôi thỏ.',
+  },
+  crops: {
+    label: 'Trồng trọt và bảo vệ thực vật',
+    shortLabel: 'Trồng trọt',
+    icon: 'fa-solid fa-seedling',
+    emoji: '🍊',
+    color: 'text-emerald-700',
+    badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    desc: 'Quy trình canh tác bền vững với 3 đặc sản Xứ Lạng: Hồng Bảo Lâm, Quýt Bắc Sơn và Na Chi Lăng.',
+  },
+  forestry: {
+    label: 'Phát triển lâm nghiệp',
+    shortLabel: 'Lâm nghiệp',
+    icon: 'fa-solid fa-tree',
+    emoji: '🌲',
+    color: 'text-teal-700',
+    badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+    desc: 'Kinh tế rừng bền vững và kỹ thuật trồng, bảo vệ cây hồi, cây thông, cây quế.',
+  },
+  aquaculture: {
+    label: 'Nuôi trồng thủy sản',
+    shortLabel: 'Thủy sản',
+    icon: 'fa-solid fa-fish-fins',
+    emoji: '🐟',
+    color: 'text-sky-700',
+    badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
+    desc: 'Cải tạo ao, quản lý nguồn nước cùng kỹ thuật nuôi cá chép, cá trắm và tìm hiểu mô hình ốc hương nước mặn.',
+  },
+} as const;
+
 export type Category = keyof typeof categories;
+export type LivelihoodDomain = keyof typeof livelihoodDomains;
 export type Page = keyof typeof sections;
 export type Guide = (typeof guides)[number];
 export type ExploreItem = (typeof explore)[Category][number];
 export const languages = ['Tày', 'Nùng', 'Dao'] as const;
-export { guides, explore, dictionary, security, phrases };
+export { guides, explore, dictionary, security, phrases, livelihood };
 
 export const normalize = (value: string) => value
   .toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/đ/g, 'd').trim();
@@ -65,8 +107,13 @@ export const writingLesson = {
 
 export const searchIndex = [
   ...[...guides, writingLesson].map(item => ({
-    title: item.name, description: item.desc, label: 'Kỹ năng số',
+    title: item.name, description: item.desc, label: 'Học tập công nghệ số',
     url: route('digital', { item: item.id }), keywords: item.steps.map(step => step.title).join(' '),
+  })),
+  ...livelihood.map(item => ({
+    title: item.title, description: item.summary, label: livelihoodDomains[item.domain as LivelihoodDomain]?.label ?? 'Học tập sinh kế',
+    url: route('livelihood', { domain: item.domain, item: item.id }),
+    keywords: [item.subtitle, ...item.sections.map(s => s.title)].join(' '),
   })),
   ...security.map((item, index) => ({
     title: item.title, description: item.points[0], label: 'An toàn số',
@@ -82,7 +129,7 @@ export const searchIndex = [
     url: route('library', { language: word.language, item: String(word.id) }), keywords: word.example,
   })),
   ...phrases.map((group, index) => ({
-    title: group.cat, description: group.items[0].q_vi, label: 'Hội thoại Việt–Anh',
+    title: group.cat, description: group.items[0].q_vi, label: 'Hội thoại Việt – Anh – Trung',
     url: route('library', { mode: 'phrases', item: String(index) }),
     keywords: group.items.map(item => Object.values(item).join(' ')).join(' '),
   })),

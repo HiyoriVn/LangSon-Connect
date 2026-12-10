@@ -443,7 +443,7 @@ export function AccountPage() {
         <section className="placeholder reading">
           <h2>Dịch vụ tài khoản chưa sẵn sàng</h2>
           <p>
-            Hệ thống tài khoản hiện đang tạm gián đoạn kết nối. Bạn vẫn có thể xem toàn bộ nội dung công khai trên LANGSON CONNECT.
+            Hệ thống tài khoản hiện đang tạm gián đoạn kết nối. Bạn vẫn có thể xem toàn bộ nội dung công khai trên X-LEARN.
           </p>
           <div className="tabs">
             <button type="button" onClick={() => void refresh()}>
@@ -643,8 +643,8 @@ export function AccountPage() {
         <div className="lg:hidden bg-gradient-to-r from-[#0F5C38] to-[#157A4B] text-white px-5 py-4 flex items-center gap-3.5">
           <div className="bg-white rounded-2xl p-1.5 shadow shrink-0">
             <img
-              src="/assets/langson-connect-logo.jpg"
-              alt="LANGSON CONNECT"
+              src="/assets/brand/xlearn-logo.png"
+              alt="Logo X-LEARN"
               className="w-11 h-11 object-contain"
             />
           </div>
@@ -653,7 +653,7 @@ export function AccountPage() {
               Cuộc thi Lạng Sơn Học tập suốt đời
             </div>
             <h1 className="font-display text-base font-black text-white m-0 leading-snug">
-              Chào mừng đến với LANGSON CONNECT
+              Chào mừng đến với X-LEARN
             </h1>
           </div>
         </div>
@@ -665,8 +665,8 @@ export function AccountPage() {
           <div className="relative z-10 hidden lg:block">
             <div className="bg-white rounded-3xl p-3 inline-flex items-center justify-center shadow-lg mb-4">
               <img
-                src="/assets/langson-connect-logo.jpg"
-                alt="LANGSON CONNECT"
+                src="/assets/brand/xlearn-logo.png"
+                alt="Logo X-LEARN"
                 className="w-24 h-24 object-contain"
               />
             </div>

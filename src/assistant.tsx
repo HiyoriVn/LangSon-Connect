@@ -85,7 +85,7 @@ export function LangSonAssistant() {
   const [busy, setBusy] = useState(false);
   const [lastQuestion, setLastQuestion] = useState('');
   const [disclaimer, setDisclaimer] = useState(
-    'Tra cứu từ thông tin đã công bố trên LANGSON CONNECT kèm nguồn tham khảo.',
+    'Tra cứu từ thông tin đã công bố trên X-LEARN kèm nguồn tham khảo.',
   );
 
   useEffect(() => {

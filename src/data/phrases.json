@@ -1,87 +1,262 @@
 [
   {
-    "cat": "1. Chào đón & Hỏi đường đến Lạng Sơn",
+    "id": "welcome-directions",
+    "cat": "I. Chào đón & Hỏi đường đi",
     "items": [
       {
-        "q_en": "Welcome to Lang Son! How can I help you explore our hometown today?",
-        "q_vi": "Chào mừng bạn đến với Lạng Sơn! Tôi có thể giúp gì cho chuyến khám phá quê hương chúng tôi hôm nay?",
-        "a_en": "Thank you! How do I get from Lang Son City to Mau Son Peak or Tam Thanh Cave?",
-        "a_vi": "Cảm ơn bạn! Tôi đi từ Thành phố Lạng Sơn lên Đỉnh Mẫu Sơn hoặc Động Tam Thanh bằng cách nào?"
+        "id": "p-1-1",
+        "q_vi": "Chào mừng bạn đến Lạng Sơn! Đây có phải lần đầu bạn đến đây không?",
+        "q_en": "Welcome to Lang Son! Is this your first time here?",
+        "q_zh": "欢迎来到谅山！这是您第一次来这里吗？",
+        "q_pinyin": "Huānyíng láidào Liàngshān! Zhè shì nín dì yī cì lái zhèlǐ ma?",
+        "a_vi": "Đúng, đây là lần đầu tôi đến Lạng Sơn.",
+        "a_en": "Yes, this is my first visit to Lang Son.",
+        "a_zh": "是的，这是我第一次来谅山。",
+        "a_pinyin": "Shì de, zhè shì wǒ dì yī cì lái Liàngshān."
       },
       {
-        "q_en": "Tam Thanh Cave is right in the city center, just 10 minutes by taxi. Mau Son Peak is about 30 kilometers east of the city.",
-        "q_vi": "Động Tam Thanh nằm ngay trung tâm thành phố, chỉ mất 10 phút đi taxi. Đỉnh Mẫu Sơn cách thành phố khoảng 30 km về phía Đông.",
-        "a_en": "Is the road to Huu Nghi International Border Gate easy to travel?",
-        "a_vi": "Đường đi tới Cửa khẩu Quốc tế Hữu Nghị có dễ di chuyển không?"
+        "id": "p-1-2",
+        "q_vi": "Tôi nên tham quan những địa điểm nào ở Lạng Sơn?",
+        "q_en": "What places should I visit in Lang Son?",
+        "q_zh": "在谅山，我应该去哪些地方参观？",
+        "q_pinyin": "Zài Liàngshān, wǒ yīnggāi qù nǎxiē dìfāng cānguān?",
+        "a_vi": "Bạn nên đến núi Mẫu Sơn, động Tam Thanh hoặc động Nhị Thanh.",
+        "a_en": "You should visit Mau Son Mountain, Tam Thanh Cave, or Nhi Thanh Cave.",
+        "a_zh": "你应该去茂山、三清洞或二清洞看看。",
+        "a_pinyin": "Nǐ yīnggāi qù Màoshān, Sānqīng Dòng huò Èrqīng Dòng kànkan."
       },
       {
-        "q_en": "Yes, very convenient! You can take National Highway 1A north for about 17 kilometers to reach Milestone 1116 at Huu Nghi Border Gate.",
-        "q_vi": "Rất thuận tiện ạ! Bạn đi theo Quốc lộ 1A về phía Bắc khoảng 17 km là tới Cột mốc 1116 tại Cửa khẩu Quốc tế Hữu Nghị.",
-        "a_en": "Where is the best place to watch the sunrise and clouds in Bac Son Valley?",
-        "a_vi": "Nơi nào đẹp nhất để ngắm bình minh và săn mây ở Thung lũng Bắc Sơn?"
+        "id": "p-1-3",
+        "q_vi": "Tôi có thể đến đó bằng cách nào?",
+        "q_en": "How can I get there?",
+        "q_zh": "我该怎么去那里？",
+        "q_pinyin": "Wǒ gāi zěnme qù nàlǐ?",
+        "a_vi": "Bạn có thể đi ô tô, xe máy hoặc taxi.",
+        "a_en": "You can go by car, motorbike, or taxi.",
+        "a_zh": "你可以乘汽车、摩托车或出租车前往。",
+        "a_pinyin": "Nǐ kěyǐ chéng qìchē, mótuōchē huò chūzūchē qiánwǎng."
+      },
+      {
+        "id": "p-1-4",
+        "q_vi": "Tôi có thể tìm khách sạn gần nhất ở đâu?",
+        "q_en": "Where can I find a hotel nearby?",
+        "q_zh": "哪里可以找到最近的酒店？",
+        "q_pinyin": "Nǎlǐ kěyǐ zhǎodào zuìjìn de jiǔdiàn?",
+        "a_vi": "Bạn có thể tìm trên Google Maps.",
+        "a_en": "You can look it up on Google Maps.",
+        "a_zh": "你可以在谷歌地图上查一下。",
+        "a_pinyin": "Nǐ kěyǐ zài Gǔgē dìtú shàng chá yīxià."
       }
     ]
   },
   {
-    "cat": "2. Ẩm thực & Đặc sản Xứ Lạng",
+    "id": "food-specialties",
+    "cat": "II. Ẩm thực & Đặc sản Xứ Lạng",
     "items": [
       {
+        "id": "p-2-1",
+        "q_vi": "Những món ăn truyền thống nào nhất định phải thử ở Lạng Sơn?",
         "q_en": "What are the must-try traditional dishes in Lang Son?",
-        "q_vi": "Những món ăn truyền thống nhất định phải thử ở Lạng Sơn là gì?",
-        "a_en": "You must try Lang Son Roast Duck with Mac Mat leaves, Sour Pho (Pho Chua), Khau Nhuc, and Egg Steamed Rice Rolls!",
-        "a_vi": "Bạn nhất định phải thử Vịt quay Lạng Sơn lá mắc mật, Phở chua, Khâu nhục và Bánh cuốn trứng!"
+        "q_zh": "谅山有哪些必尝的传统菜肴？",
+        "q_pinyin": "Liàngshān yǒu nǎxiē bì cháng de chuántǒng càiyáo?",
+        "a_vi": "Bạn nên thử vịt quay, phở chua, khâu nhục hoặc bánh cuốn trứng.",
+        "a_en": "You should try roasted duck, sour pho, Khau Nhuc, or egg steamed rice rolls.",
+        "a_zh": "您应该尝试一下烤鸭、酸河粉、扣肉或鸡蛋卷粉。",
+        "a_pinyin": "Nín yīnggāi chángshì yīxià kǎoyā, suān héfěn, kòuròu huò jīdàn juǎnfěn."
       },
       {
-        "q_en": "What makes Lang Son Roast Duck taste so special and aromatic?",
-        "q_vi": "Điều gì làm cho món Vịt quay Lạng Sơn có hương vị đặc biệt và thơm đến vậy?",
-        "a_en": "It is stuffed with fresh Mac Mat leaves, wild honey, and traditional Tay-Nung spices, giving it crispy golden skin and tender meat.",
-        "a_vi": "Vịt được nhồi lá mắc mật tươi, mật ong rừng và gia vị truyền thống của người Tày – Nùng, tạo nên lớp da vàng giòn và thịt ngọt mềm."
+        "id": "p-2-2",
+        "q_vi": "Vịt quay Lạng Sơn nổi tiếng vì điều gì?",
+        "q_en": "What is Lang Son roasted duck famous for?",
+        "q_zh": "谅山烤鸭因何而闻名？",
+        "q_pinyin": "Liàngshān kǎoyā yīn hé ér wénmíng?",
+        "a_vi": "Món ăn nổi tiếng với lá mắc mật và hương vị đặc trưng.",
+        "a_en": "It is famous for its special Mac Mat leaves and unique flavor.",
+        "a_zh": "这道菜以黄皮叶（Mắc Mật）和独特风味而闻名。",
+        "a_pinyin": "Zhè dào cài yǐ huángpí yè (Mắc Mật) hé dútè fēngwèi ér wénmíng."
       },
       {
-        "q_en": "Can I buy Chi Lang custard apples or Bao Lam seedless persimmons as gifts?",
-        "q_vi": "Tôi có thể mua na Chi Lăng hoặc hồng không hạt Bảo Lâm về làm quà không?",
-        "a_en": "Of course! They are famous local fruits grown on limestone mountains, very sweet and fresh.",
-        "a_vi": "Tất nhiên rồi! Đó là những loại trái cây đặc sản nổi tiếng trồng trên núi đá vôi, rất ngọt và tươi ngon."
+        "id": "p-2-3",
+        "q_vi": "Phở chua được làm từ những nguyên liệu gì?",
+        "q_en": "What is sour pho made of?",
+        "q_zh": "酸河粉是用哪些食材制作的？",
+        "q_pinyin": "Suān héfěn shì yòng nǎxiē shícái zhìzuò de?",
+        "a_vi": "Món ăn gồm bánh phở, thịt quay, rau và nước sốt đặc biệt.",
+        "a_en": "It is made with rice noodles, roasted meat, vegetables, and a special sauce.",
+        "a_zh": "这道菜由河粉、烤肉、蔬菜和特制酱汁组成。",
+        "a_pinyin": "Zhè dào cài yóu héfěn, kǎoròu, shūcài hé tèzhì jiàngzhī zǔchéng."
+      },
+      {
+        "id": "p-2-4",
+        "q_vi": "Đồ ăn Lạng Sơn có cay không?",
+        "q_en": "Is Lang Son food spicy?",
+        "q_zh": "谅山的食物辣吗？",
+        "q_pinyin": "Liàngshān de shíwù là ma?",
+        "a_vi": "Một số món cay nhưng nhiều món không cay.",
+        "a_en": "Some dishes are spicy, but many are not.",
+        "a_zh": "有些菜很辣，但很多菜并不辣。",
+        "a_pinyin": "Yǒuxiē cài hěn là, dàn hěnduō cài bìng bù là."
+      },
+      {
+        "id": "p-2-5",
+        "q_vi": "Bạn có thể giới thiệu một nhà hàng địa phương ngon không?",
+        "q_en": "Can you recommend a good local restaurant?",
+        "q_zh": "您能推荐一家不错的当地餐厅吗？",
+        "q_pinyin": "Nín néng tuījiàn yī jiā bùcuò de dāngdì cāntīng ma?",
+        "a_vi": "Tôi khuyên bạn nên thử một nhà hàng địa phương ở trung tâm thành phố.",
+        "a_en": "I recommend trying a local restaurant in the city center.",
+        "a_zh": "我建议去市中心的一家当地餐馆尝尝。",
+        "a_pinyin": "Wǒ jiànyì qù shìzhōngxīn de yī jiā dāngdì cānguǎn chángchang."
       }
     ]
   },
   {
-    "cat": "3. Hỏi giá cả & Mua sắm tại Chợ Đông Kinh / Kỳ Lừa",
+    "id": "prices-shopping",
+    "cat": "III. Hỏi giá cả & Mua sắm",
     "items": [
       {
-        "q_en": "Excuse me, how much is a whole Lang Son roast duck?",
-        "q_vi": "Xin lỗi, một con vịt quay Lạng Sơn nguyên con giá bao nhiêu tiền?",
-        "a_en": "It is 300,000 VND per duck, including dipping sauce and pickled bamboo shoots with Mac Mat fruit.",
-        "a_vi": "Giá 300.000 đồng một con ạ, đã bao gồm nước chấm và măng ớt ngâm quả mắc mật."
+        "id": "p-3-1",
+        "q_vi": "Cái này giá bao nhiêu?",
+        "q_en": "How much is this?",
+        "q_zh": "这个多少钱？",
+        "q_pinyin": "Zhège duōshǎo qián?",
+        "a_vi": "Nó có giá 100.000 đồng.",
+        "a_en": "It costs 100,000 VND.",
+        "a_zh": "价格是10万越南盾。",
+        "a_pinyin": "Jiàgé shì shí wàn Yuènándùn."
       },
       {
-        "q_en": "Could you give me a little discount if I buy three brocade scarves?",
-        "q_vi": "Bạn có thể giảm giá một chút nếu tôi mua ba chiếc khăn thổ cẩm không?",
-        "a_en": "Sure! For three handmade Tay-Nung indigo scarves, the special price is 250,000 VND.",
-        "a_vi": "Chắc chắn rồi! Với ba chiếc khăn nhuộm chàm thủ công của người Tày – Nùng, giá ưu đãi là 250.000 đồng."
+        "id": "p-3-2",
+        "q_vi": "Tôi có thể được giảm giá không?",
+        "q_en": "Can I get a discount?",
+        "q_zh": "我能获得折扣吗？",
+        "q_pinyin": "Wǒ néng huòdé zhékòu ma?",
+        "a_vi": "Có, tôi có thể giảm cho bạn một chút.",
+        "a_en": "Yes, I can give you a small discount.",
+        "a_zh": "可以，我能给您一点折扣。",
+        "a_pinyin": "Kěyǐ, wǒ néng gěi nín yīdiǎn zhékòu."
       },
       {
-        "q_en": "Do you accept QR code bank transfer or cash?",
-        "q_vi": "Cửa hàng có nhận chuyển khoản mã QR hay tiền mặt không?",
-        "a_en": "We accept both cash and QR mobile banking. Thank you for supporting local artisans!",
-        "a_vi": "Chúng tôi nhận cả tiền mặt và quét mã QR ngân hàng. Cảm ơn bạn đã ủng hộ nghệ nhân địa phương!"
+        "id": "p-3-3",
+        "q_vi": "Tôi có thể mua đặc sản địa phương ở đâu?",
+        "q_en": "Where can I buy local specialties?",
+        "q_zh": "哪里可以买到当地特产？",
+        "q_pinyin": "Nǎlǐ kěyǐ mǎidào dāngdì tèchǎn?",
+        "a_vi": "Bạn có thể mua ở chợ Đông Kinh hoặc chợ Kỳ Lừa.",
+        "a_en": "You can buy them at Dong Kinh Market or Ky Lua Market.",
+        "a_zh": "您可以在同京市场或奇驴市场买到。",
+        "a_pinyin": "Nín kěyǐ zài Tóngjīng shìchǎng huò Qílǘ shìchǎng mǎidào."
+      },
+      {
+        "id": "p-3-4",
+        "q_vi": "Tôi nên mua quà lưu niệm gì ở Lạng Sơn?",
+        "q_en": "What souvenirs should I buy in Lang Son?",
+        "q_zh": "在谅山应该买些什么纪念品？",
+        "q_pinyin": "Zài Liàngshān yīnggāi mǎi xiē shénme jìniànpǐn?",
+        "a_vi": "Bạn có thể mua đặc sản, đồ thủ công và sản phẩm truyền thống.",
+        "a_en": "You can buy local specialties, handicrafts, and traditional products.",
+        "a_zh": "您可以购买当地特产、手工艺品和传统产品。",
+        "a_pinyin": "Nín kěyǐ gòumǎi dāngdì tèchǎn, shǒugōngyìpǐn hé chuántǒng chǎnpǐn."
       }
     ]
   },
   {
-    "cat": "4. Văn hóa, Lễ hội & Trang phục Dân tộc",
+    "id": "culture-festivals",
+    "cat": "IV. Văn hóa, Lễ hội & Trang phục dân tộc",
     "items": [
       {
-        "q_en": "When does the Ky Cung - Ta Phu Temple Festival take place?",
-        "q_vi": "Lễ hội Đền Kỳ Cùng – Tả Phủ diễn ra vào thời gian nào?",
-        "a_en": "It takes place annually from the 22nd to the 27th day of the first lunar month with grand palanquin processions.",
-        "a_vi": "Lễ hội diễn ra hàng năm từ ngày 22 đến ngày 27 tháng Giêng Âm lịch với nghi lễ rước kiệu hoành tráng."
+        "id": "p-4-1",
+        "q_vi": "Những dân tộc nào sinh sống ở Lạng Sơn?",
+        "q_en": "Which ethnic groups live in Lang Son?",
+        "q_zh": "谅山居住着哪些民族？",
+        "q_pinyin": "Liàngshān jūzhùzhe nǎxiē mínzú?",
+        "a_vi": "Các dân tộc chính gồm Tày, Nùng, Dao và Kinh.",
+        "a_en": "The main ethnic groups include Tay, Nung, Dao, and Kinh people.",
+        "a_zh": "主要民族包括岱族、侬族、瑶族和京族。",
+        "a_pinyin": "Zhǔyào mínzú bāokuò Dàizú, Nóngzú, Yáozú hé Jīngzú."
       },
       {
-        "q_en": "What is \"Hat Then - Dan Tinh\" in Lang Son culture?",
-        "q_vi": "\"Hát Then – Đàn Tính\" trong văn hóa Lạng Sơn là gì?",
-        "a_en": "It is a UNESCO-recognized intangible cultural heritage of the Tay and Nung people, combining singing, lute music, and spiritual storytelling.",
-        "a_vi": "Đó là di sản văn hóa phi vật thể được UNESCO công nhận của người Tày, Nùng, kết hợp giữa ca hát, tiếng đàn Tính và kể chuyện tâm linh."
+        "id": "p-4-2",
+        "q_vi": "Trang phục truyền thống của người Tày có gì đặc biệt?",
+        "q_en": "What is special about Tay traditional clothing?",
+        "q_zh": "岱族人的传统服饰有什么特别之处？",
+        "q_pinyin": "Dàizúrén de chuántǒng fúshì yǒu shénme tèbié zhī chù?",
+        "a_vi": "Trang phục thường giản dị và được may từ vải nhuộm chàm.",
+        "a_en": "It is usually simple and often made from indigo-dyed fabric.",
+        "a_zh": "这些服装通常款式简约，采用靛蓝染制的面料制成。",
+        "a_pinyin": "Zhèxiē fúzhuāng tōngcháng kuǎnshì jiǎnyuē, cǎiyòng diànlán rǎnzhì de miànliào zhìchéng."
+      },
+      {
+        "id": "p-4-3",
+        "q_vi": "Lễ hội Lồng Tồng là gì?",
+        "q_en": "What is the Long Tong Festival?",
+        "q_zh": "什么是“隆通节”（下田节）？",
+        "q_pinyin": "Shénme shì “Lóngtōng Jié” (Xiàtián Jié)?",
+        "a_vi": "Đây là lễ hội truyền thống của người Tày, cầu mong mùa màng tốt tươi và may mắn.",
+        "a_en": "It is a traditional Tay festival to pray for good crops and good luck.",
+        "a_zh": "这是岱族的一个传统节日，旨在祈求五谷丰登与吉祥如意。",
+        "a_pinyin": "Zhè shì Dàizú de yīgè chuántǒng jiérì, zhǐzài qíqiú wǔgǔ fēngdēng yǔ jíxiáng rúyì."
+      },
+      {
+        "id": "p-4-4",
+        "q_vi": "Lễ hội Kỳ Lừa diễn ra khi nào?",
+        "q_en": "When does the Ky Lua Festival take place?",
+        "q_zh": "奇驴庙会在什么时候举行？",
+        "q_pinyin": "Qílǘ Miàohuì zài shénme shíhou jǔxíng?",
+        "a_vi": "Lễ hội diễn ra vào tháng Giêng âm lịch.",
+        "a_en": "It takes place in the first lunar month.",
+        "a_zh": "该节日于农历正月举行。",
+        "a_pinyin": "Gāi jiérì yú nónglì zhēngyuè jǔxíng."
+      },
+      {
+        "id": "p-4-5",
+        "q_vi": "Tôi có thể thưởng thức loại hình âm nhạc truyền thống nào ở Lạng Sơn?",
+        "q_en": "What traditional music can I enjoy in Lang Son?",
+        "q_zh": "在谅山可以欣赏到什么样的传统音乐？",
+        "q_pinyin": "Zài Liàngshān kěyǐ xīnshǎng dào shénme yàng de chuántǒng yīnyuè?",
+        "a_vi": "Bạn có thể thưởng thức hát Then và hát Sli.",
+        "a_en": "You can enjoy Then singing and Sli singing.",
+        "a_zh": "您可以欣赏天曲（Hát Then）和诗丽民歌（Hát Sli）。",
+        "a_pinyin": "Nín kěyǐ xīnshǎng Tiānqǔ (Hát Then) hé Shīlì míngē (Hát Sli)."
+      }
+    ]
+  },
+  {
+    "id": "sightseeing-experience",
+    "cat": "V. Tham quan & Trải nghiệm du lịch",
+    "items": [
+      {
+        "id": "p-5-1",
+        "q_vi": "Tôi có thể chụp ảnh ở đây không?",
+        "q_en": "Can I take photos here?",
+        "q_zh": "我可以在这里拍照吗？",
+        "q_pinyin": "Wǒ kěyǐ zài zhèlǐ pāizhào ma?",
+        "a_vi": "Tất nhiên! Bạn có thể chụp ảnh ở đây.",
+        "a_en": "Of course! You can take photos here.",
+        "a_zh": "当然可以！您可以在这里拍照。",
+        "a_pinyin": "Dāngrán kěyǐ! Nín kěyǐ zài zhèlǐ pāizhào."
+      },
+      {
+        "id": "p-5-2",
+        "q_vi": "Mùa nào thích hợp để đến Mẫu Sơn?",
+        "q_en": "What is the best season to visit Mau Son?",
+        "q_zh": "什么季节最适合去茂山？",
+        "q_pinyin": "Shénme jìjié zuì shìhé qù Màoshān?",
+        "a_vi": "Mùa đông được yêu thích bởi thời tiết lạnh và đôi khi có băng giá.",
+        "a_en": "Winter is popular for its cold weather and occasional frost.",
+        "a_zh": "人们喜爱冬天，因为这里有寒冷的天气和偶尔出现的霜冻。",
+        "a_pinyin": "Rénmen xǐ'ài dōngtiān, yīnwèi zhèlǐ yǒu hánlěng de tiānqì hé ǒu'ěr chūxiàn de shuāngdòng."
+      },
+      {
+        "id": "p-5-3",
+        "q_vi": "Lạng Sơn có thác nước nào đẹp không?",
+        "q_en": "Are there any beautiful waterfalls in Lang Son?",
+        "q_zh": "谅山有美丽的瀑布吗？",
+        "q_pinyin": "Liàngshān yǒu měilì de pùbù ma?",
+        "a_vi": "Có, thác Đăng Mò ở Lạng Sơn.",
+        "a_en": "Yes, Dang Mo Waterfall is in Lang Son.",
+        "a_zh": "是的，当莫瀑布位于谅山。",
+        "a_pinyin": "Shì de, Dāngmò Pùbù wèiyú Liàngshān."
       }
     ]
   }

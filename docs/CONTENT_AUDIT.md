@@ -56,3 +56,21 @@ Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại 
 - **Thời tiết**: Đã tích hợp API thực tế **Open-Meteo** (`/api/weather`) cho TP. Lạng Sơn, hiển thị rõ nguồn (`Open-Meteo`) và thời điểm cập nhật, không hiển thị số liệu giả khi nguồn lỗi.
 - **Cẩm nang an toàn**: Đã có hướng dẫn an toàn số, lưu ý đi lại đồi núi và tổng đài quốc gia 113/114/115; chờ nhóm xác nhận danh bạ hỗ trợ địa phương cụ thể.
 - **Trò chơi dân gian**: Chưa có bộ nội dung trò chơi dân gian được nhóm duyệt (đã bổ sung Quiz văn hóa Lạng Sơn dựa trên dữ liệu Khám phá hiện có).
+
+
+---
+
+## 6. Bổ sung Kiểm kê Gói Nâng cấp X-LEARN V1.1 (`Bản 2.docx` & ZIP 34 tài nguyên — ngày 10/12/2026)
+
+- **Nguồn tài liệu**: `Bản 2.docx` (27 trang, 2 ảnh mẫu bố cục nhúng) và `Bản 2-20261210T095157Z-1-001.zip` (**34 tệp**: 29 hình ảnh + 5 video).
+- **Nhận diện thương hiệu mới**: Đổi sang **X-LEARN** (*Tri thức dẫn lối – Kết nối Xứ Lạng*), tích hợp logo mới từ `logo mới.jpg` sang `public/assets/brand/xlearn-logo.png`, `xlearn-logo.jpg`, `xlearn-icon-192.png` và `public/favicon.png`. Giữ nguyên tên cuộc thi *Lạng Sơn Học tập suốt đời*.
+- **Bài học Công nghệ số mở rộng (`7 → 9` ứng dụng)**:
+  - **NotebookLM** (`notebooklm`, 6 bước, 5 ảnh minh họa): Đã che sạch email cá nhân/doanh nghiệp (`anhltq@hvn.vn`) trên `notebooklm-step-3.jpg` và `notebooklm-step-4.jpg`.
+  - **Claude AI** (`claude`, 5 bước, 5 ảnh minh họa): Đã che số điện thoại (`0354 960`) trên `claude-step-5.jpg` và tên người dùng (`quy`) trên `claude-step-6.jpg`. Ghi rõ điều kiện **đủ 18 tuổi trở lên** theo Consumer Terms của Anthropic — không hướng dẫn học sinh chưa đủ tuổi tự đăng ký. Lưu ý nguồn ảnh có dấu `SlimCRM` (`https://blog.slimcrm.vn/ung-dung-ai/huong-dan-su-dung-claude-ai`) đã ghi nguồn và theo dõi kiểm chứng bản quyền trong CMS.
+- **Chuyên mục Học tập sinh kế (`4` lĩnh vực, `16` bài học = `4` tổng quan + `12` ví dụ)**:
+  - Đủ **16/16 ảnh** tại `public/assets/livelihood/` (đã xóa EXIF, chuẩn hóa tên tệp). Lưu ý ảnh `aquaculture-carp.jpg` có độ phân giải gốc nhỏ (`259×194`), đề xuất nhóm bổ sung ảnh sắc nét hơn về sau.
+  - Tích hợp **5/5 video hiện có** tại `public/assets/videos/livelihood/` (`goat.mp4`, `pig.mp4`, `rabbit.mp4`, `carp.mp4`, `grass-carp.mp4`) kèm 5 poster thumbnail. Toàn bộ 5 video đều là video minh họa giáo dục do nhóm tạo bằng Gemini NotebookLM, nội dung tiếng Việt phù hợp học sinh. Video `grass-carp.mp4` đã được nén chuẩn H.264/AAC (`960×540`, `faststart`) từ `30,36 MB` xuống **`5,42 MB`** (< giới hạn `25 MiB` của Cloudflare Pages).
+  - 7 ví dụ chưa có video chỉ hiển thị ảnh và nội dung chuẩn, **không** hiển thị khung lỗi hay thông báo thiếu video.
+  - **Cảnh báo địa lý**: Bài `aquaculture-babylon-snail` (*Ốc hương*) gắn cảnh báo rõ là ví dụ nuôi trồng thủy sản nước mặn (25–35‰), không mặc định phù hợp điều kiện tự nhiên nước ngọt Lạng Sơn.
+  - **An toàn chuyên môn nông – lâm – ngư**: Các tên thuốc thú y/liều lượng cụ thể (`Ivermectin`, `Dextomax`, `Anticoc`, `HanE3`, `Tetramysone`, `Dipterex`, `Levamysone`) và thông số kỹ thuật chưa kiểm chứng đã được biên tập thành nguyên tắc giáo dục tổng quan, khuyến nghị tham vấn cán bộ thú y/khuyến nông địa phương và lưu ghi chú kiểm chứng riêng (`verification_note`) trong `cms_livelihood`.
+- **Giao lưu 3 ngôn ngữ (`src/data/phrases.json` & `cms_phrases`)**: Thay toàn bộ bằng **21 cặp hội thoại** chia đúng **5 chủ đề**, hỗ trợ **Tiếng Việt – Tiếng Anh – Tiếng Trung giản thể + Pinyin** và phát âm Web Speech API; đã soát lỗi chính tả và thống nhất Lạng Sơn thành `谅山` (sửa lỗi `凉山` ở chủ đề II câu 4).

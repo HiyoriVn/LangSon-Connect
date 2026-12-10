@@ -1,6 +1,40 @@
 import { json, requireDb } from '../_lib/http';
 import type { Env } from '../_lib/types';
 
+interface LivelihoodDbRow {
+  id: string;
+  domain: string;
+  is_overview: number;
+  sort_order: number;
+  title: string;
+  subtitle: string;
+  summary: string;
+  image: string | null;
+  video_url: string | null;
+  video_poster: string | null;
+  sections_json: string;
+  safety_note: string;
+  source_title: string;
+  source_url: string;
+  verification_status: string;
+  verification_note: string;
+}
+
+interface PhraseDbRow {
+  id: string;
+  topic_id: string;
+  topic_title: string;
+  sort_order: number;
+  q_vi: string;
+  q_en: string;
+  q_zh: string;
+  q_pinyin: string;
+  a_vi: string;
+  a_en: string;
+  a_zh: string;
+  a_pinyin: string;
+}
+
 export const onRequestGet: PagesFunction<Env> = async context => {
   const db = requireDb(context.env);
   if (db instanceof Response) return db;
@@ -65,6 +99,73 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       }>(),
   ]);
 
+  let livelihoodResults: LivelihoodDbRow[] = [];
+  let phraseResults: PhraseDbRow[] = [];
+
+  try {
+    const [livRes, phrRes] = await Promise.all([
+      db
+        .prepare(
+          `SELECT id, domain, is_overview, sort_order, title, subtitle, summary, image, video_url, video_poster,
+                  sections_json, safety_note, source_title, source_url, verification_status, verification_note
+           FROM cms_livelihood
+           WHERE status = 'published'
+           ORDER BY domain ASC, sort_order ASC, created_at ASC`,
+        )
+        .all<LivelihoodDbRow>(),
+      db
+        .prepare(
+          `SELECT id, topic_id, topic_title, sort_order, q_vi, q_en, q_zh, q_pinyin, a_vi, a_en, a_zh, a_pinyin
+           FROM cms_phrases
+           WHERE status = 'published'
+           ORDER BY sort_order ASC, created_at ASC`,
+        )
+        .all<PhraseDbRow>(),
+    ]);
+    livelihoodResults = livRes.results ?? [];
+    phraseResults = phrRes.results ?? [];
+  } catch {
+    // Backward compatibility when migration 0015 has not been applied yet
+  }
+
+  // Group phrases by topic_id preserving sort_order
+  const phraseGroupMap = new Map<
+    string,
+    {
+      id: string;
+      cat: string;
+      items: Array<{
+        id: string;
+        q_vi: string;
+        q_en: string;
+        q_zh: string;
+        q_pinyin: string;
+        a_vi: string;
+        a_en: string;
+        a_zh: string;
+        a_pinyin: string;
+      }>;
+    }
+  >();
+  for (const row of phraseResults) {
+    let grp = phraseGroupMap.get(row.topic_id);
+    if (!grp) {
+      grp = { id: row.topic_id, cat: row.topic_title, items: [] };
+      phraseGroupMap.set(row.topic_id, grp);
+    }
+    grp.items.push({
+      id: row.id,
+      q_vi: row.q_vi,
+      q_en: row.q_en,
+      q_zh: row.q_zh,
+      q_pinyin: row.q_pinyin ?? '',
+      a_vi: row.a_vi,
+      a_en: row.a_en,
+      a_zh: row.a_zh,
+      a_pinyin: row.a_pinyin ?? '',
+    });
+  }
+
   return json({
     ok: true,
     explore: (exploreRows.results ?? []).map(item => {
@@ -101,6 +202,25 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       ...word,
       verified: word.verified === 1,
     })),
+    livelihood: livelihoodResults.map(item => ({
+      id: item.id,
+      domain: item.domain,
+      isOverview: item.is_overview === 1,
+      sortOrder: item.sort_order,
+      title: item.title,
+      subtitle: item.subtitle ?? '',
+      summary: item.summary ?? '',
+      image: item.image ?? null,
+      videoUrl: item.video_url ?? null,
+      videoPoster: item.video_poster ?? null,
+      sections: safeParseArray(item.sections_json),
+      safetyNote: item.safety_note ?? '',
+      sourceTitle: item.source_title ?? '',
+      sourceUrl: item.source_url ?? '',
+      verificationStatus: item.verification_status === 'verified' ? 'verified' : 'pending_verification',
+      verificationNote: item.verification_note ?? '',
+    })),
+    phrases: Array.from(phraseGroupMap.values()),
   });
 };
 

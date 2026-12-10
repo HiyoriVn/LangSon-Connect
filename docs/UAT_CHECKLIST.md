@@ -87,3 +87,20 @@ Tài liệu này dùng cho nhóm phát triển (Như, Tú, Hà Anh) và người
 
 - **Người kiểm thử**: __________________________  |  **Ngày kiểm thử**: ____ / ____ / 2026
 - **Quyết định**: `[ ]` Đạt yêu cầu mở Production  |  `[ ]` Cần chỉnh sửa theo danh sách ghi chú kèm theo
+
+
+---
+
+## Phần 7 – Kiểm thử Nghiệm thu Nâng cấp X-LEARN V1.1 (`feat/xlearn-v1.1`)
+
+- **URL Preview X-LEARN V1.1**: `https://feat-xlearn-v1-1.langson-connect.pages.dev`
+
+| Mã | Hạng mục kiểm thử V1.1 | Bước thực hiện trên Preview | Kết quả mong đợi | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| **XL-01** | Nhận diện **X-LEARN** & Điều hướng 7+1 mục | Mở `#/`, kiểm tra logo, favicon, title, header, footer, `#/account`, `#/admin` | Hiển thị đúng tên **X-LEARN**, khẩu hiệu *Tri thức dẫn lối – Kết nối Xứ Lạng*, giữ *Lạng Sơn Học tập suốt đời*, 7 mục menu + Quản trị (staff), 6 thẻ chuyên mục trang chủ | `[ ]` | |
+| **XL-02** | Chuyên mục **Học tập sinh kế** (4 lĩnh vực, 16 bài, 16 ảnh) | Mở `#/livelihood`, chuyển qua 4 lĩnh vực (Chăn nuôi, Trồng trọt, Lâm nghiệp, Thủy sản) và mở chi tiết từng bài | Đủ 4 bài tổng quan + 12 ví dụ; 16 ảnh hiển thị sạch; Ốc hương có cảnh báo thủy sản nước mặn rõ ràng; bài chưa có video không báo thiếu video | `[ ]` | |
+| **XL-03** | Phát 5 video HTML5 Sinh kế | Mở Nuôi dê, Nuôi lợn, Nuôi thỏ, Cá chép, Cá trắm → nhấn phát, tua, chỉnh âm lượng, toàn màn hình trên desktop & mobile | Cả 5 video phát mượt, có poster thumbnail, không autoplay, tua nhanh được (`faststart`) | `[ ]` | |
+| **XL-04** | Giao lưu 21 hội thoại 3 ngôn ngữ (Việt – Anh – Trung + Pinyin) | Mở `#/library?mode=phrases`, kiểm tra đủ 5 chủ đề và 21 cặp câu, bấm nút nghe phát âm VI/EN/ZH | Đủ 21 cặp, Lạng Sơn thống nhất `谅山`, có Pinyin, từ điển Tày–Nùng–Dao & Dịch thuật không bị ảnh hưởng | `[ ]` | |
+| **XL-05** | Mở rộng Công nghệ số lên 9 ứng dụng (+NotebookLM & Claude AI) | Mở `#/digital?section=ai`, mở NotebookLM và Claude AI | Đủ 9 ứng dụng; không lộ email/SĐT/tên cá nhân trong ảnh; Claude AI hiển thị rõ cảnh báo quy định 18+ của Anthropic | `[ ]` | |
+| **XL-06** | Hub **Kết nối cộng đồng** tích hợp | Mở `#/community`, kiểm tra bố cục 3 cột desktop / tab mobile; kiểm tra tương thích ngược `#/friends` và `#/messages` | Gộp Bảng tin, Trợ lý AI, Kết bạn, Nhắn tin riêng (không cần admin cấp quyền), Đánh giá & An toàn số; không có số liệu giả; không tràn ngang trên 360/390px | `[ ]` | |
+| **XL-07** | CMS Sinh kế & Hội thoại + Trợ lý Xứ Lạng | Đăng nhập Admin/Editor vào `#/admin` → tab *Học tập sinh kế* & *Hội thoại 3 ngôn ngữ*; hỏi Trợ lý Xứ Lạng về nuôi dê / cây hồi | Sửa tách biệt `xuất bản` và `xác minh chuyên môn`; Trợ lý trả lời đúng kèm link `#/livelihood?...` | `[ ]` | |
