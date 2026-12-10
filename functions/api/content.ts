@@ -17,7 +17,6 @@ interface LivelihoodDbRow {
   source_title: string;
   source_url: string;
   verification_status: string;
-  verification_note: string;
 }
 
 interface PhraseDbRow {
@@ -107,7 +106,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       db
         .prepare(
           `SELECT id, domain, is_overview, sort_order, title, subtitle, summary, image, video_url, video_poster,
-                  sections_json, safety_note, source_title, source_url, verification_status, verification_note
+                  sections_json, safety_note, source_title, source_url, verification_status
            FROM cms_livelihood
            WHERE status = 'published'
            ORDER BY domain ASC, sort_order ASC, created_at ASC`,
@@ -218,7 +217,6 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       sourceTitle: item.source_title ?? '',
       sourceUrl: item.source_url ?? '',
       verificationStatus: item.verification_status === 'verified' ? 'verified' : 'pending_verification',
-      verificationNote: item.verification_note ?? '',
     })),
     phrases: Array.from(phraseGroupMap.values()),
   });

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { categories, guideCategories, languages, matches, phrases, route, security, writingLesson } from './content';
+import { categories, guideCategories, languages, matches, route, security, writingLesson } from './content';
 import type { Category } from './content';
 import { useContent } from './contentStore';
 import type { ExploreRecord, LessonQuizQuestion, LessonRecord } from './contentStore';
@@ -1114,7 +1114,7 @@ export function Library({ params }: { params: URLSearchParams }) {
   const language = languages.find((value) => value === params.get('language')) ?? 'Tày';
   const selected = params.get('item');
   const [query, setQuery] = useState('');
-  const phraseGroups = livePhrases.length > 0 ? livePhrases : phrases;
+  const phraseGroups = livePhrases;
   const words = dictionary.filter(
     (word) =>
       word.language === language &&

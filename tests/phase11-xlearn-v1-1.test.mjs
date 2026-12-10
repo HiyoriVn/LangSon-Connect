@@ -54,7 +54,12 @@ assert.equal(withVideo.length, 5, `Expected 5 livelihood articles with video, go
 const snail = livelihood.find(x => x.id === 'aquaculture-babylon-snail');
 assert.ok(snail, 'Missing aquaculture-babylon-snail');
 assert.match(snail.safetyNote, /nước mặn/i, 'Babylon snail must explicitly state saltwater disclaimer');
-console.log('PASS [2/5] 16 Livelihood articles (4 domains, 12 examples, 5 videos, saltwater warning) verified');
+for (const item of livelihood) {
+  assert.equal('verificationNote' in item, false, `Public /api/content must NOT expose verificationNote on ${item.id}`);
+  assert.equal('verification_note' in item, false, `Public /api/content must NOT expose verification_note on ${item.id}`);
+  assert.equal('updated_by' in item, false, `Public /api/content must NOT expose updated_by on ${item.id}`);
+}
+console.log('PASS [2/5] 16 Livelihood articles (4 domains, 12 examples, 5 videos, saltwater warning, no internal notes leaked) verified');
 
 // 3. Verify 21 trilingual dialogue pairs across 5 topics with unified 谅山
 const phrases = contentRes.data.phrases ?? [];
@@ -128,7 +133,25 @@ const patchRes = await req('/api/admin/content/livelihood', {
 assert.equal(patchRes.status, 200);
 assert.equal(patchRes.data.ok, true);
 
-// Revert back to pending_verification
+// Hide a livelihood item as draft -> must disappear from public /api/content
+const draftRes = await req('/api/admin/content/livelihood', {
+  method: 'PATCH',
+  cookie,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    id: 'livestock-goat',
+    status: 'draft',
+  }),
+});
+assert.equal(draftRes.status, 200);
+const afterDraft = await req('/api/content');
+assert.equal(
+  (afterDraft.data.livelihood ?? []).some(x => x.id === 'livestock-goat'),
+  false,
+  'Draft livelihood item must be hidden from public /api/content',
+);
+
+// Revert back to published + pending_verification
 await req('/api/admin/content/livelihood', {
   method: 'PATCH',
   cookie,
@@ -143,4 +166,4 @@ await req('/api/admin/content/livelihood', {
 const editorPhrases = await req('/api/admin/content/phrases', { cookie });
 assert.equal(editorPhrases.status, 200);
 assert.equal(editorPhrases.data.phrases.length, 21);
-console.log('PASS [5/5] CMS Livelihood & Phrases RBAC + separated publish/verification workflow verified');
+console.log('PASS [5/5] CMS Livelihood & Phrases RBAC, draft hiding, and separated publish/verification workflow verified');

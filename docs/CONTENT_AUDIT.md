@@ -74,3 +74,16 @@ Xem bảng kiểm kê đầy đủ từng tệp trong **131 tệp** gốc tại 
   - **Cảnh báo địa lý**: Bài `aquaculture-babylon-snail` (*Ốc hương*) gắn cảnh báo rõ là ví dụ nuôi trồng thủy sản nước mặn (25–35‰), không mặc định phù hợp điều kiện tự nhiên nước ngọt Lạng Sơn.
   - **An toàn chuyên môn nông – lâm – ngư**: Các tên thuốc thú y/liều lượng cụ thể (`Ivermectin`, `Dextomax`, `Anticoc`, `HanE3`, `Tetramysone`, `Dipterex`, `Levamysone`) và thông số kỹ thuật chưa kiểm chứng đã được biên tập thành nguyên tắc giáo dục tổng quan, khuyến nghị tham vấn cán bộ thú y/khuyến nông địa phương và lưu ghi chú kiểm chứng riêng (`verification_note`) trong `cms_livelihood`.
 - **Giao lưu 3 ngôn ngữ (`src/data/phrases.json` & `cms_phrases`)**: Thay toàn bộ bằng **21 cặp hội thoại** chia đúng **5 chủ đề**, hỗ trợ **Tiếng Việt – Tiếng Anh – Tiếng Trung giản thể + Pinyin** và phát âm Web Speech API; đã soát lỗi chính tả và thống nhất Lạng Sơn thành `谅山` (sửa lỗi `凉山` ở chủ đề II câu 4).
+
+
+### Rà soát Bản quyền & Trạng thái Xác minh (Final QA — 10/12/2026)
+
+| Nhóm tài nguyên | Số lượng | Trạng thái xác minh chuyên môn / bản quyền | Ghi chú hành động cho nhóm tác giả |
+| --- | --- | --- | --- |
+| Logo X-LEARN (`logo mới.jpg`) | 1 ảnh | **Chờ nhóm xác nhận quyền sở hữu thiết kế** | Sử dụng chính thức trên X-LEARN Preview theo bàn giao của nhóm. |
+| Ảnh bài học NotebookLM (`notebooklm-step-*.jpg`) | 5 ảnh | **Chờ xác nhận bản quyền ảnh chụp** | Nguồn tham khảo `gcs.vn`; đã che sạch email PII (`anhltq@hvn.vn`); khuyến nghị nhóm tự chụp lại trên giao diện NotebookLM để chủ động 100% bản quyền. |
+| Ảnh bài học Claude AI (`claude-*.jpg`) | 5 ảnh | **Chờ xác nhận bản quyền (có dấu `SlimCRM`)** | Nguồn `blog.slimcrm.vn`; đã che SĐT (`0354 960`) và tên (`quy`); khuyến nghị thay bằng ảnh tự chụp hoặc giữ trạng thái nội bộ nếu không có giấy phép sao chép từ SlimCRM. |
+| Ảnh Học tập sinh kế (`public/assets/livelihood/*.jpg`) | 16 ảnh | **Chờ xác nhận nguồn & quyền sử dụng (`pending_verification`)** | Đã xóa EXIF; riêng `aquaculture-carp.jpg` độ phân giải thấp (`259×194`). Không tự đánh dấu đã xác minh bản quyền hay chuyên môn. |
+| Video Học tập sinh kế (`goat`, `pig`, `rabbit`, `carp`, `grass-carp`) | 5 video | **Chờ xác nhận chuyên môn (`pending_verification`)** | Video do nhóm tạo bằng Gemini NotebookLM (`Gemini Notebook`), đã chuẩn hóa H.264/AAC `faststart` (< 10 MB/tệp). |
+| 21 cặp hội thoại 3 ngôn ngữ (`cms_phrases`) | 21 cặp | **Chờ xác nhận biên tập (`pending_verification`)** | Migration `0016_xlearn_v1_1_qa_fixes.sql` đưa toàn bộ bản ghi seed về `pending_verification` để không tự đánh dấu `verified` khi chưa qua biên tập viên duyệt trong CMS. |
+| API công khai `/api/content` | — | **Đã kiểm tra bảo mật** | Đã loại bỏ hoàn toàn `verificationNote` / `verification_note` khỏi `/api/content` công khai; `ContentProvider` không fallback đè dữ liệu tĩnh khi CMS trả danh sách rỗng `[]`. |

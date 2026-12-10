@@ -203,7 +203,7 @@ function staticDictionaryCopy(): DictionaryRecord[] {
 }
 
 function staticLivelihoodCopy(): LivelihoodRecord[] {
-  return (staticLivelihood as unknown as LivelihoodRecord[]).map(item => ({
+  return (staticLivelihood as unknown as LivelihoodRecord[]).map(({ verificationNote: _hidden, ...item }) => ({
     ...item,
     sections: item.sections.map(s => ({ title: s.title, points: [...s.points] })),
   }));
@@ -278,8 +278,8 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [exploreData, setExploreData] = useState<ExploreByCategory>(EMPTY_EXPLORE);
   const [guidesData, setGuidesData] = useState<LessonRecord[]>([]);
   const [dictionaryData, setDictionaryData] = useState<DictionaryRecord[]>([]);
-  const [livelihoodData, setLivelihoodData] = useState<LivelihoodRecord[]>(staticLivelihoodCopy);
-  const [phrasesData, setPhrasesData] = useState<PhraseGroup[]>(staticPhrasesCopy);
+  const [livelihoodData, setLivelihoodData] = useState<LivelihoodRecord[]>([]);
+  const [phrasesData, setPhrasesData] = useState<PhraseGroup[]>([]);
   const [areasMap, setAreasMap] = useState<Record<string, string>>({});
 
   const refreshContent = useCallback(async () => {
@@ -369,32 +369,27 @@ export function ContentProvider({ children }: { children: ReactNode }) {
           verified: Boolean(word.verified),
         }));
 
-      const nextLivelihood: LivelihoodRecord[] =
-        Array.isArray(data.livelihood)
-          ? data.livelihood.map(item => ({
-              id: item.id,
-              domain: (Object.hasOwn(livelihoodDomains, item.domain) ? item.domain : 'livestock') as LivelihoodDomain,
-              isOverview: Boolean(item.isOverview),
-              sortOrder: Number(item.sortOrder ?? 0),
-              title: item.title,
-              subtitle: item.subtitle ?? '',
-              summary: item.summary ?? '',
-              image: item.image ?? null,
-              videoUrl: item.videoUrl ?? null,
-              videoPoster: item.videoPoster ?? null,
-              sections: Array.isArray(item.sections) ? item.sections : [],
-              safetyNote: item.safetyNote ?? '',
-              sourceTitle: item.sourceTitle ?? '',
-              sourceUrl: item.sourceUrl ?? '',
-              verificationStatus: item.verificationStatus === 'verified' ? 'verified' : 'pending_verification',
-              verificationNote: item.verificationNote ?? '',
-            }))
-          : staticLivelihoodCopy();
+      const nextLivelihood: LivelihoodRecord[] = Array.isArray(data.livelihood)
+        ? data.livelihood.map(item => ({
+            id: item.id,
+            domain: (Object.hasOwn(livelihoodDomains, item.domain) ? item.domain : 'livestock') as LivelihoodDomain,
+            isOverview: Boolean(item.isOverview),
+            sortOrder: Number(item.sortOrder ?? 0),
+            title: item.title,
+            subtitle: item.subtitle ?? '',
+            summary: item.summary ?? '',
+            image: item.image ?? null,
+            videoUrl: item.videoUrl ?? null,
+            videoPoster: item.videoPoster ?? null,
+            sections: Array.isArray(item.sections) ? item.sections : [],
+            safetyNote: item.safetyNote ?? '',
+            sourceTitle: item.sourceTitle ?? '',
+            sourceUrl: item.sourceUrl ?? '',
+            verificationStatus: item.verificationStatus === 'verified' ? 'verified' : 'pending_verification',
+          }))
+        : [];
 
-      const nextPhrases: PhraseGroup[] =
-        Array.isArray(data.phrases) && data.phrases.length > 0
-          ? data.phrases
-          : staticPhrasesCopy();
+      const nextPhrases: PhraseGroup[] = Array.isArray(data.phrases) ? data.phrases : [];
 
       setExploreData(grouped);
       setGuidesData(nextLessons);
