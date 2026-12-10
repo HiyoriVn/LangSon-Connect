@@ -8,10 +8,10 @@ import livelihood from './data/livelihood.json';
 export const sections = {
   home: { label: 'Trang chủ', icon: '⌂' },
   digital: { label: 'Học tập công nghệ số', icon: '💻', description: 'Học sử dụng 9 ứng dụng công nghệ số, AI và bảo mật an toàn mạng.' },
-  livelihood: { label: 'Học tập sinh kế', icon: '🌱', description: 'Kiến thức chăn nuôi, trồng trọt, lâm nghiệp và nuôi trồng thủy sản gắn với thực tiễn Xứ Lạng.' },
+  livelihood: { label: 'Học tập gắn với sinh kế', icon: '🌱', description: 'Kiến thức chăn nuôi, trồng trọt, lâm nghiệp và nuôi trồng thủy sản gắn với thực tiễn Xứ Lạng.' },
   explore: { label: 'Văn hóa Xứ Lạng', icon: '📍', description: 'Tìm địa điểm, món ăn, trang phục, lễ hội và những câu chuyện văn hóa Xứ Lạng.' },
   community: { label: 'Kết nối cộng đồng', icon: '👥', description: 'Diễn đàn cộng đồng, Trợ lý AI Xứ Lạng, kết bạn, nhắn tin riêng, đánh giá địa điểm và an toàn số.' },
-  library: { label: 'Thư viện số', icon: '📖', description: 'Từ điển Tày – Nùng – Dao, dịch thuật đa ngôn ngữ và 21 hội thoại giao lưu Việt – Anh – Trung.' },
+  library: { label: 'Công cụ ngôn ngữ', icon: '📖', description: 'Từ điển Tày – Nùng – Dao, dịch thuật đa ngôn ngữ và 21 hội thoại giao lưu Việt – Anh – Trung.' },
   games: { label: 'Giải trí', icon: '🎮', description: 'Ôn từ bằng thẻ lật Flashcard và thử tài nhận diện văn hóa Xứ Lạng.' },
   account: { label: 'Tài khoản', icon: '👤' },
   friends: { label: 'Kết nối cộng đồng', icon: '🤝' },
@@ -111,7 +111,7 @@ export const searchIndex = [
     url: route('digital', { item: item.id }), keywords: item.steps.map(step => step.title).join(' '),
   })),
   ...livelihood.map(item => ({
-    title: item.title, description: item.summary, label: livelihoodDomains[item.domain as LivelihoodDomain]?.label ?? 'Học tập sinh kế',
+    title: item.title, description: item.summary, label: livelihoodDomains[item.domain as LivelihoodDomain]?.label ?? 'Học tập gắn với sinh kế',
     url: route('livelihood', { domain: item.domain, item: item.id }),
     keywords: [item.subtitle, ...item.sections.map(s => s.title)].join(' '),
   })),

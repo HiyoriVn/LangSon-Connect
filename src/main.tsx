@@ -25,10 +25,10 @@ import './style.css';
 const NAV_ITEMS: Array<{ id: Page; label: string; icon: string }> = [
   { id: 'home', label: 'Trang chủ', icon: 'fa-solid fa-house' },
   { id: 'digital', label: 'Học tập công nghệ số', icon: 'fa-solid fa-laptop-code' },
-  { id: 'livelihood', label: 'Học tập sinh kế', icon: 'fa-solid fa-seedling' },
+  { id: 'livelihood', label: 'Học tập gắn với sinh kế', icon: 'fa-solid fa-seedling' },
   { id: 'explore', label: 'Văn hóa Xứ Lạng', icon: 'fa-solid fa-map-location-dot' },
   { id: 'community', label: 'Kết nối cộng đồng', icon: 'fa-solid fa-comments' },
-  { id: 'library', label: 'Thư viện số', icon: 'fa-solid fa-book-open' },
+  { id: 'library', label: 'Công cụ ngôn ngữ', icon: 'fa-solid fa-book-open' },
   { id: 'games', label: 'Giải trí', icon: 'fa-solid fa-gamepad' },
 ];
 
@@ -44,7 +44,7 @@ const HOME_TILES = [
   {
     page: 'livelihood' as Page,
     emoji: '🌱',
-    title: 'Học tập sinh kế',
+    title: 'Học tập gắn với sinh kế',
     desc: 'Kỹ năng, nghề nghiệp, việc làm',
     cardClass: 'bg-gradient-to-b from-[#EDE9FE] to-[#DDD6FE] border-purple-200',
     arrowClass: 'bg-purple-600/15 text-purple-700',
@@ -68,7 +68,7 @@ const HOME_TILES = [
   {
     page: 'library' as Page,
     emoji: '📖',
-    title: 'Thư viện số',
+    title: 'Công cụ ngôn ngữ',
     desc: 'Dịch thuật, từ điển dân tộc',
     cardClass: 'bg-gradient-to-b from-[#DCFCE7] to-[#BBF7D0] border-teal-200',
     arrowClass: 'bg-teal-600/15 text-teal-700',
@@ -415,7 +415,7 @@ function App() {
                   key={item.id}
                   href={route(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`px-2 py-1.5 rounded-xl transition text-center leading-tight max-w-[98px] 2xl:max-w-none 2xl:whitespace-nowrap no-underline ${
+                  className={`px-2 py-1.5 rounded-xl transition text-center leading-tight max-w-[106px] 2xl:max-w-none 2xl:whitespace-nowrap no-underline ${
                     active
                       ? 'bg-[#157A4B] text-white shadow-sm'
                       : 'text-slate-700 hover:bg-emerald-50 hover:text-[#157A4B]'
@@ -658,7 +658,7 @@ function App() {
               </div>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed max-w-md m-0">
-              Nền tảng học tập công nghệ số, học tập sinh kế, khám phá văn hóa – du lịch Lạng Sơn, tra cứu ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
+              Nền tảng học tập công nghệ số, học tập gắn với sinh kế, khám phá văn hóa – du lịch Lạng Sơn, công cụ ngôn ngữ Tày – Nùng – Dao và kết nối cộng đồng an toàn.
             </p>
           </div>
 

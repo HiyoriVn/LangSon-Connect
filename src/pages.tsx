@@ -1172,7 +1172,7 @@ export function Library({ params }: { params: URLSearchParams }) {
       {/* Nội dung Thư viện số */}
       <div className="lg:col-span-9 space-y-4 sm:space-y-5">
         <div className="banner-library-bg rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-emerald-100 shadow-sm">
-          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Thư viện số</h1>
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-black text-[#157A4B] mb-1.5">Công cụ ngôn ngữ</h1>
           <p className="text-slate-700 font-medium text-xs sm:text-sm lg:text-base max-w-xl leading-relaxed m-0">
             Từ điển tiếng Tày – Nùng – Dao, công cụ dịch thuật (OCR ảnh, PDF, DOCX, TXT) và cẩm nang giao lưu Việt – Anh – Trung.
           </p>
@@ -1180,7 +1180,7 @@ export function Library({ params }: { params: URLSearchParams }) {
 
         {/* Mobile Segmented Tabs (< lg) — không trùng lặp card lớn */}
         <nav
-          aria-label="Chọn công cụ thư viện số"
+          aria-label="Chọn công cụ ngôn ngữ"
           className="grid grid-cols-3 lg:hidden gap-1.5 bg-white p-1.5 rounded-2xl border border-emerald-100 shadow-sm"
         >
           {libNav.map((item) => {

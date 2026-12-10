@@ -594,7 +594,7 @@ export function AdminDashboardPage() {
         )}
         {canEdit && (
           <button type="button" aria-pressed={tab === 'livelihood'} onClick={() => setTab('livelihood')}>
-            Học tập sinh kế
+            Học tập gắn với sinh kế
           </button>
         )}
         {canEdit && (

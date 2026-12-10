@@ -404,13 +404,13 @@ export async function answerFromPublishedD1(
   const sections: string[] = [];
 
   if (livelihoodMatches.length > 0 && (livelihoodHint || exploreMatches.length === 0 || livelihoodMatches[0].score >= (exploreMatches[0]?.score ?? 0))) {
-    sections.push('**Kiến thức Học tập sinh kế liên quan:**');
+    sections.push('**Kiến thức Học tập gắn với sinh kế liên quan:**');
     for (const { item } of livelihoodMatches) {
       sections.push(`- **${item.title}**: ${item.summary}`);
       sources.push({
         type: 'livelihood',
         title: item.title,
-        subtitle: LIVELIHOOD_DOMAIN_LABELS[item.domain] ?? 'Học tập sinh kế',
+        subtitle: LIVELIHOOD_DOMAIN_LABELS[item.domain] ?? 'Học tập gắn với sinh kế',
         url: `#/livelihood?domain=${encodeURIComponent(item.domain)}&item=${encodeURIComponent(item.id)}`,
         verified: item.verification_status === 'verified',
       });

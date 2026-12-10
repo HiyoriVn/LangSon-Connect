@@ -234,7 +234,7 @@ function buildSearchIndex(
     ...livelihoodData.map(item => ({
       title: item.title,
       description: item.summary,
-      label: livelihoodDomains[item.domain]?.label ?? 'Học tập sinh kế',
+      label: livelihoodDomains[item.domain]?.label ?? 'Học tập gắn với sinh kế',
       url: route('livelihood', { domain: item.domain, item: item.id }),
       keywords: [item.subtitle, ...item.sections.map(s => `${s.title} ${s.points.join(' ')}`)].join(' '),
     })),
