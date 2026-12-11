@@ -6,6 +6,11 @@
 
 # Lịch sử thay đổi
 
+## v1.1.0-xlearn — 11/12/2026 (Production Release — https://langson-connect.pages.dev, merge `feat/xlearn-v1.1` → `main`)
+
+- **Phát hành chính thức X-LEARN V1.1 lên Production** (`https://langson-connect.pages.dev`), áp dụng migrations `0015_xlearn_v1_1.sql` và `0016_xlearn_v1_1_qa_fixes.sql` lên D1 Production `langson-connect-prod` (tương thích ngược 100%, giữ nguyên toàn bộ tài khoản, bài viết, bình luận, bạn bè và tin nhắn hiện có).
+- **Hoàn thiện QA & Tinh chỉnh giao diện trước khi lên Production**: sửa `ContentProvider` không fallback dữ liệu tĩnh khi CMS trả mảng rỗng, loại bỏ `verificationNote` khỏi API công khai `/api/content`, đưa 21 bản ghi hội thoại seed về `pending_verification`, cập nhật 7 tên đề mục chính (*Trang chủ, Học tập công nghệ số, Học tập và sinh kế, Tri thức văn hóa Xứ Lạng, Học tập cộng đồng và An toàn số, Ngôn ngữ và kết nối, Khám phá và trải nghiệm*), đổi nút/mô tả Hero, thay lối tắt trang chủ bằng 3 bài học đa dạng, bỏ con số đếm cứng nội dung và sửa widget Thời tiết `variant="compact"` trong cột phải Cộng đồng.
+
 ## v1.1.0-xlearn-preview — 10/12/2026 (nhánh `feat/xlearn-v1.1` — Preview Release)
 
 - **Nhận diện thương hiệu X-LEARN & Điều hướng mới**: đổi tên sản phẩm thành **X-LEARN**, khẩu hiệu *Tri thức dẫn lối – Kết nối Xứ Lạng*, tích hợp logo mới (`public/assets/brand/xlearn-logo.png`, `public/favicon.png`), cập nhật metadata, header, footer, `#/account` và `#/admin`; giữ nguyên tên cuộc thi *Lạng Sơn Học tập suốt đời*. Sắp xếp lại thanh điều hướng 7+1 mục (*Trang chủ, Học tập công nghệ số, Học tập sinh kế, Văn hóa Xứ Lạng, Kết nối cộng đồng, Thư viện số, Giải trí, Quản trị*) và 6 thẻ chuyên mục trên trang chủ (`src/main.tsx`, `src/content.ts`, `index.html`).
