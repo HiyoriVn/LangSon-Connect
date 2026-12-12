@@ -1,8 +1,9 @@
 # Trạng thái dự án
 
-Mốc đánh giá mới nhất: **X-LEARN V1.1 (Production Release)** — nhánh `main` (merge từ `feat/xlearn-v1.1`), ngày 11/12/2026.
+Mốc đánh giá mới nhất: **X-LEARN V1.1 (Final Production Release)** — ngày 13/12/2026.
 
-- **Production URL chính thức**: https://langson-connect.pages.dev (`APP_ENV = "production"`, D1 Production `langson-connect-prod` đã áp dụng đầy đủ migrations `0001`–`0016`, bảo toàn toàn bộ dữ liệu Production hiện có).
+- **Production URL chính thức mới**: https://x-learn-chz.pages.dev (project Cloudflare Pages `x-learn`, `APP_ENV = "production"`, nối trực tiếp D1 Production `langson-connect-prod` với đầy đủ migrations `0001`–`0016`, bảo toàn 100% dữ liệu người dùng; tên miền cũ https://langson-connect.pages.dev tự động chuyển hướng sang tên miền mới bảo toàn đường dẫn & `#hash`).
+- **Trạng thái Media Storage (`Cloudinary Free`)**: Bộ kết nối `CloudinaryMediaProvider` (`authenticated` delivery qua `/api/media/[id]`) và bảo vệ chi phí 0 đồng (avatar ≤ 300 KB, ảnh ≤ 1 MB, video ≤ 10 MB/60s, auto-pause ở 90% hạn mức) đã sẵn sàng; chờ chủ dự án chạy 3 lệnh `wrangler pages secret put CLOUDINARY_* --project-name x-learn` để kích hoạt upload ảnh/video cộng đồng (tài nguyên tĩnh bài học/sinh kế phục vụ 100% trên Pages).
 - **Preview URL (`feat/xlearn-v1.1`)**: https://feat-xlearn-v1-1.langson-connect.pages.dev (`APP_ENV = "preview"`, D1 Preview `langson-connect-preview`).
 - **Đạt 70/70 kiểm thử tích hợp (`10/10` suite)**: gồm `phase11-xlearn-v1-1.test.mjs` kiểm chứng 9 ứng dụng công nghệ số, 16 bài học sinh kế (4 lĩnh vực, 12 ví dụ, 5 video, cảnh báo nước mặn Ốc hương), 21 hội thoại 3 ngôn ngữ (`谅山`), Trợ lý Xứ Lạng nhận diện kiến thức sinh kế và CMS RBAC tách trạng thái xuất bản/xác minh.
 - **Kiểm tra giao diện đa màn hình (`360px`, `390px`, `768px`, `1280px`, `1440px`)**: `0px` tràn ngang, `0` lỗi console, video HTML5 phát mượt (`goat.mp4` 6.73 MB, `pig.mp4` 4.56 MB, `rabbit.mp4` 9.29 MB, `carp.mp4` 4.38 MB, `grass-carp.mp4` nén từ 30.36 MB → 5.42 MB).

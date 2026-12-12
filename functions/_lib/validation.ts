@@ -69,6 +69,7 @@ export function validateAvatarUrl(raw: unknown): { value?: string | null; error?
   const trimmed = raw.trim();
   if (!trimmed) return { value: null };
   if (ASSET_AVATAR_PATTERN.test(trimmed)) return { value: trimmed };
+  if (/^\/api\/media\/[0-9a-f-]{36}$/i.test(trimmed)) return { value: trimmed };
   if (DATA_AVATAR_PATTERN.test(trimmed)) {
     if (trimmed.length > MAX_AVATAR_DATA_LENGTH) {
       return { error: 'Ảnh đại diện vượt quá dung lượng cho phép (tối đa ~150 KB).' };

@@ -96,3 +96,19 @@ Thực hiện đối chiếu ID tài khoản và cấp quyền trên đúng D1 P
 - **PBKDF2-SHA256**: sử dụng 100.000 vòng (đúng giới hạn tối đa được Cloudflare Workers SubtleCrypto hỗ trợ) và đã kiểm chứng thành công trên edge thực tế.
 - **Cookie phiên**: `ls_session` tự động gắn `HttpOnly; SameSite=Lax; Secure` trên HTTPS.
 - **Không lưu bí mật trong Git**: mọi API key (Gemini, dịch thuật ở Phase 04) phải cấu hình qua Cloudflare Pages Secrets / `.dev.vars` (đã nằm trong `.gitignore`), không dùng tiền tố `VITE_`.
+
+
+---
+
+## Triển khai Tên miền mới X-LEARN (`x-learn-chz.pages.dev`) & Kích hoạt Cloudinary Free (13/12/2026)
+
+- **Project Production mới**: `x-learn` → https://x-learn-chz.pages.dev (`wrangler.toml` `name = "x-learn"`, nối trực tiếp vào D1 Production hiện có `langson-connect-prod`, bảo toàn 100% tài khoản, bài viết, bạn bè và tin nhắn).
+- **Chuyển hướng từ tên miền cũ**: `https://langson-connect.pages.dev` vẫn giữ nguyên project (không xóa) và chuyển hướng tự động sang `https://x-learn-chz.pages.dev` kèm đường dẫn, query và `#hash`.
+- **Sao lưu D1 Production trước khi phát hành**: Đã sao lưu bằng `npx wrangler d1 export langson-connect-prod --remote` ngoài Git.
+- **Kích hoạt Cloudinary Free (không gửi Secret vào chat/Git)**: Chủ dự án chạy trực tiếp 3 lệnh sau trên máy cá nhân để bật upload ảnh đại diện, ảnh/video bài viết & đánh giá trên Production mới:
+  ```sh
+  npx wrangler pages secret put CLOUDINARY_CLOUD_NAME --project-name x-learn
+  npx wrangler pages secret put CLOUDINARY_API_KEY --project-name x-learn
+  npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name x-learn
+  ```
+- **Kiểm soát chi phí 0 đồng (`wrangler.toml`)**: `MEDIA_USER_QUOTA_BYTES = 20 MB`, `MEDIA_GLOBAL_QUOTA_BYTES = 500 MB` (tự dừng upload mới ở ngưỡng 90% = 450 MB), `MEDIA_MONTHLY_BANDWIDTH_BYTES = 10 GB/tháng`, có công tắc dừng khẩn cấp `MEDIA_UPLOADS_PAUSED = "true"`.

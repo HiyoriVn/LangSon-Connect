@@ -28,3 +28,13 @@ Ngày rà soát: 06/12/2026 · Nhánh: `feat/release-candidate`
   - Không cho tìm kiếm bạn bè bằng SĐT; không công khai SĐT ở bài viết/bình luận/đánh giá; không dùng SĐT chưa xác minh để khôi phục mật khẩu.
 - **Bảo vệ chi phí**: Quota ký tự dịch thuật kiểm tra và trừ nguyên tử trong `usage_quotas` (`450.000` ký tự/tháng) trước khi gọi provider.
 - **Phụ thuộc (`npm audit`)**: `found 0 vulnerabilities` cho toàn bộ cả runtime lẫn dev/build dependencies.
+
+
+---
+
+## Rà soát Bảo mật & Chi phí 0 đồng X-LEARN V1.1 (13/12/2026)
+
+- **Origin / CSRF / Cookies trên tên miền mới (`x-learn-chz.pages.dev`)**: `validateCsrf` đối chiếu động `new URL(request.url).origin` kết hợp `Sec-Fetch-Site`; cookie phiên `ls_session` đặt `HttpOnly; SameSite=Lax; Secure`, không hardcode tên miền cũ.
+- **Bảo vệ dữ liệu nội bộ CMS**: Đã loại bỏ hoàn toàn `verificationNote` / `verification_note` khỏi `/api/content` công khai; chỉ trả về cho vai trò `admin`/`editor`.
+- **Kiểm soát Media & Zero-cost**: Kiểm tra magic bytes thực tế phía máy chủ (chặn HTML/SVG/script giả mạo), ép giới hạn avatar ≤ 300 KB, ảnh ≤ 1 MB, video ≤ 10 MB & ≤ 60 giây, rate limit 15 lượt/15 phút/tài khoản, tự dừng upload ở ngưỡng 90% hạn mức lưu trữ/băng thông; Cloudinary dùng `type = "authenticated"` và proxy qua `/api/media/[id]`.
+- **Bảo vệ học sinh < 18 tuổi**: Bài Claude AI hiển thị rõ quy định 18+ của Anthropic; không lưu bí mật dịch vụ hay mật khẩu plaintext trong mã nguồn/Git.

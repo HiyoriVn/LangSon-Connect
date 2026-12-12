@@ -379,8 +379,27 @@ export function AccountPage() {
     if (!file) return;
     setProfileNotice(null);
     try {
-      const compressed = await compressAvatarFile(file);
-      setEditAvatar(compressed);
+      const compressedDataUrl = await compressAvatarFile(file);
+      // Prefer uploading compressed avatar (<= 300 KB) to Media Storage when configured
+      try {
+        const blobRes = await fetch(compressedDataUrl);
+        const blob = await blobRes.blob();
+        if (blob.size <= 300 * 1024) {
+          const form = new FormData();
+          form.append('file', new File([blob], 'avatar.jpg', { type: 'image/jpeg' }));
+          form.append('purpose', 'avatar');
+          const up = await fetch('/api/media/upload', { method: 'POST', credentials: 'same-origin', body: form });
+          const upData = await up.json().catch(() => null);
+          if (up.ok && upData?.ok && upData.media?.url) {
+            setEditAvatar(String(upData.media.url));
+            setProfileNotice({ kind: 'ok', text: 'Đã tải ảnh đại diện lên kho lưu trữ. Nhấn “Lưu hồ sơ” để áp dụng.' });
+            return;
+          }
+        }
+      } catch {
+        // Fallback to compact <= 150 KB thumbnail if external media storage is not configured
+      }
+      setEditAvatar(compressedDataUrl);
       setProfileNotice({ kind: 'ok', text: 'Đã chọn ảnh đại diện mới. Nhấn “Lưu hồ sơ” để áp dụng.' });
     } catch (err) {
       setProfileNotice({

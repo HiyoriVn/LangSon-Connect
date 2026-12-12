@@ -1,6 +1,6 @@
 # Ma trận đối chiếu yêu cầu (REQUIREMENTS_MATRIX)
 
-Đối chiếu chính xác **27 mã yêu cầu** (`H01–H04`: 4, `K01–K06`: 6, `N01–N05`: 5, `C01–C06`: 6, `G01`: 1, `T01–T05`: 5) theo [docs/REQUIREMENTS.md](REQUIREMENTS.md) và gói nâng cấp **X-LEARN V1.1** (`feat/xlearn-v1.1`, ngày 10/12/2026).
+Đối chiếu chính xác **27 mã yêu cầu** (`H01–H04`: 4, `K01–K06`: 6, `N01–N05`: 5, `C01–C06`: 6, `G01`: 1, `T01–T05`: 5) theo [docs/REQUIREMENTS.md](REQUIREMENTS.md) tại bản phát hành **X-LEARN V1.1 Final Production** (`https://x-learn-chz.pages.dev`, ngày 13/12/2026).
 
 ## Tổng hợp chính xác (27 / 27 mã yêu cầu)
 

@@ -6,6 +6,12 @@
 
 # Lịch sử thay đổi
 
+## v1.1.1-final-release — 13/12/2026 (New Production Domain — https://x-learn-chz.pages.dev)
+
+- **Chuyển tên miền Production chính thức sang X-LEARN**: khởi tạo project Cloudflare Pages `x-learn` (`https://x-learn-chz.pages.dev`), gắn D1 Production hiện có `langson-connect-prod` (đã sao lưu trước khi phát hành, không mất dữ liệu), Workers AI, Translation, Assistant, Messaging và canonical URL mới; cấu hình `https://langson-connect.pages.dev` tự động chuyển hướng bảo toàn đường dẫn và `#hash`.
+- **Bảo vệ chi phí 0 đồng cho Media (`TASK 03`)**: siết giới hạn nén ảnh đại diện ≤ 300 KB (hỗ trợ upload qua `/api/media/upload?purpose=avatar`), ảnh bài viết/đánh giá ≤ 1 MB, video cộng đồng ≤ 10 MB & ≤ 60 giây (kiểm tra thời lượng phía client và size/magic bytes phía server), theo dõi băng thông tháng trong D1 `usage_quotas`, tự động tạm dừng upload mới khi chạm 90% hạn mức lưu trữ/băng thông và bổ sung công tắc `MEDIA_UPLOADS_PAUSED`.
+- **Hoàn thiện bộ tài liệu phát hành & dự thi**: cập nhật `README.md`, `DEPLOYMENT.md`, `ADMIN_GUIDE.md`, `SECURITY_AUDIT.md`, `CONTENT_AUDIT.md`, `REQUIREMENTS_MATRIX.md`, `PROJECT_STATUS.md`, `CHANGELOG.md` và tạo mới `docs/THIRD_PARTY_NOTICES.md`.
+
 ## v1.1.0-xlearn — 11/12/2026 (Production Release — https://langson-connect.pages.dev, merge `feat/xlearn-v1.1` → `main`)
 
 - **Phát hành chính thức X-LEARN V1.1 lên Production** (`https://langson-connect.pages.dev`), áp dụng migrations `0015_xlearn_v1_1.sql` và `0016_xlearn_v1_1_qa_fixes.sql` lên D1 Production `langson-connect-prod` (tương thích ngược 100%, giữ nguyên toàn bộ tài khoản, bài viết, bình luận, bạn bè và tin nhắn hiện có).

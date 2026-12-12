@@ -1,7 +1,11 @@
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
-export const MAX_VIDEO_BYTES = 20 * 1024 * 1024; // 20 MB
-export const DEFAULT_USER_QUOTA_BYTES = 50 * 1024 * 1024; // 50 MB per user
-export const DEFAULT_GLOBAL_QUOTA_BYTES = 500 * 1024 * 1024; // 500 MB global preview cap
+export const MAX_AVATAR_BYTES = 300 * 1024; // 300 KB compressed avatar cap
+export const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB compressed post/review image cap
+export const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB community video cap
+export const MAX_VIDEO_DURATION_SECONDS = 60; // 60s community video cap
+export const DEFAULT_USER_QUOTA_BYTES = 20 * 1024 * 1024; // 20 MB per user
+export const DEFAULT_GLOBAL_QUOTA_BYTES = 500 * 1024 * 1024; // 500 MB global zero-cost cap
+export const GLOBAL_PAUSE_THRESHOLD_RATIO = 0.9; // Auto-pause new uploads at 90% capacity
+export const DEFAULT_MONTHLY_BANDWIDTH_BYTES = 10 * 1024 * 1024 * 1024; // 10 GB/month cap
 
 export type AllowedMime = 'image/jpeg' | 'image/png' | 'image/webp' | 'video/mp4';
 

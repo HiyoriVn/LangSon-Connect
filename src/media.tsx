@@ -10,14 +10,15 @@ export interface MediaItem {
   url: string;
 }
 
-const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-const MAX_VIDEO_BYTES = 20 * 1024 * 1024;
+const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB after compression
+const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB community video cap
+const MAX_VIDEO_DURATION_SECONDS = 60; // 60s community video cap
 
 /**
  * Re-encodes images through an offscreen canvas to strip EXIF GPS/device metadata
- * and keep upload sizes modest before sending to R2.
+ * and iteratively compress post/review images below 1 MB.
  */
-async function prepareImageFile(file: File): Promise<File> {
+async function prepareImageFile(file: File, maxBytes = MAX_IMAGE_BYTES): Promise<File> {
   const objectUrl = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
@@ -39,11 +40,32 @@ async function prepareImageFile(file: File): Promise<File> {
     if (!ctx) return file;
     ctx.drawImage(img, 0, 0, width, height);
 
-    const outMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, outMime, 0.84));
-    if (!blob) return file;
-    const ext = outMime === 'image/png' ? 'png' : 'jpg';
-    return new File([blob], `upload.${ext}`, { type: outMime });
+    const qualities = [0.84, 0.72, 0.6, 0.48];
+    let bestBlob: Blob | null = null;
+    for (const q of qualities) {
+      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', q));
+      if (blob) {
+        bestBlob = blob;
+        if (blob.size <= maxBytes) break;
+      }
+    }
+    if (!bestBlob) return file;
+    return new File([bestBlob], 'upload.jpg', { type: 'image/jpeg' });
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
+async function readVideoDuration(file: File): Promise<number | null> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    return await new Promise<number | null>(resolve => {
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => resolve(Number.isFinite(video.duration) ? video.duration : null);
+      video.onerror = () => resolve(null);
+      video.src = objectUrl;
+    });
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
@@ -74,30 +96,39 @@ export function MediaUploader({
     const isImage = ['image/jpeg', 'image/png', 'image/webp'].includes(rawFile.type);
     const isVideo = rawFile.type === 'video/mp4';
     if (!isImage && !isVideo) {
-      setNotice({ kind: 'error', text: 'Chỉ hỗ trợ ảnh JPEG, PNG, WebP (≤5 MB) và video MP4 (≤20 MB).' });
+      setNotice({ kind: 'error', text: 'Chỉ hỗ trợ ảnh JPEG, PNG, WebP (≤ 1 MB sau nén) và video MP4 (≤ 10 MB, ≤ 60 giây).' });
       return;
     }
 
     setNotice(null);
     let fileToUpload = rawFile;
+    let videoDuration: number | null = null;
     if (isImage) {
       try {
-        fileToUpload = await prepareImageFile(rawFile);
+        fileToUpload = await prepareImageFile(rawFile, MAX_IMAGE_BYTES);
       } catch {
         setNotice({ kind: 'error', text: 'Không thể xử lý ảnh này.' });
         return;
       }
       if (fileToUpload.size > MAX_IMAGE_BYTES) {
-        setNotice({ kind: 'error', text: 'Ảnh sau khi nén vẫn vượt quá 5 MB.' });
+        setNotice({ kind: 'error', text: 'Ảnh sau khi nén vẫn vượt quá 1 MB. Vui lòng chọn ảnh nhỏ hơn.' });
         return;
       }
-    } else if (fileToUpload.size > MAX_VIDEO_BYTES) {
-      setNotice({ kind: 'error', text: 'Video vượt quá giới hạn 20 MB.' });
-      return;
+    } else {
+      if (fileToUpload.size > MAX_VIDEO_BYTES) {
+        setNotice({ kind: 'error', text: 'Video cộng đồng vượt quá giới hạn 10 MB.' });
+        return;
+      }
+      videoDuration = await readVideoDuration(fileToUpload);
+      if (videoDuration !== null && videoDuration > MAX_VIDEO_DURATION_SECONDS) {
+        setNotice({ kind: 'error', text: 'Video cộng đồng vượt quá thời lượng tối đa 60 giây.' });
+        return;
+      }
     }
 
     const form = new FormData();
     form.append('file', fileToUpload);
+    if (videoDuration !== null) form.append('durationSec', String(Math.round(videoDuration)));
 
     setProgress(0);
     const xhr = new XMLHttpRequest();

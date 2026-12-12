@@ -102,3 +102,11 @@ Mọi thay đổi trong CMS được lưu trực tiếp vào Cloudflare D1 và p
    - Xác nhận tài khoản chính chủ của chủ dự án (để bootstrap `admin`), sau đó đăng ký tài khoản cho Tú và Hà Anh để cấp quyền `editor` / `moderator` và thử nhắn tin.
    - Nhóm học sinh hoàn thành xác minh nội dung theo [CONTENT_VERIFICATION_CHECKLIST.md](CONTENT_VERIFICATION_CHECKLIST.md) (ảnh `vit-quay`, 2 từ trùng từ điển, luật chơi dân gian).
    - Tạo D1 Production riêng (`langson-connect-prod`) và cấu hình GitHub Environment `production`.
+
+
+---
+
+## Cập nhật Quản trị X-LEARN V1.1 (`https://x-learn-chz.pages.dev/#/admin`)
+
+- **CMS mở rộng**: Quản trị thêm 2 phân hệ **Học tập và sinh kế** (`16` bài) và **Hội thoại 3 ngôn ngữ** (`21` cặp), tách riêng trạng thái **Xuất bản** (`published`/`draft`) và **Xác minh chuyên môn** (`pending_verification`/`verified`) cùng ghi chú nội bộ (`verification_note`, không lộ qua API công khai).
+- **Quản lý Media 0 đồng**: Giới hạn avatar ≤ 300 KB, ảnh bài viết ≤ 1 MB, video cộng đồng ≤ 10 MB & ≤ 60 giây, tự động dừng upload khi chạm 90% hạn mức lưu trữ/băng thông; sử dụng API `/api/admin/media/cleanup` định kỳ để dọn tệp `unattached` không còn sử dụng.

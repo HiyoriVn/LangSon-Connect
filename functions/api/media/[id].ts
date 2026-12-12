@@ -85,6 +85,21 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     return errorResponse(404, 'MEDIA_OBJECT_MISSING', 'Không tìm thấy dữ liệu tệp trên kho lưu trữ.');
   }
 
+  // Track approximate monthly served bandwidth in D1 usage_quotas (best-effort, non-blocking)
+  if (context.env.DB && row.size_bytes > 0) {
+    const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
+    const nowIso = new Date().toISOString();
+    context.waitUntil(
+      context.env.DB.prepare(
+        `INSERT INTO usage_quotas (key, used, updated_at) VALUES (?1, ?2, ?3)
+         ON CONFLICT(key) DO UPDATE SET used = used + ?2, updated_at = ?3`,
+      )
+        .bind(monthKey, row.size_bytes, nowIso)
+        .run()
+        .catch(() => {}),
+    );
+  }
+
   const headers = new Headers();
   headers.set('Content-Type', fetched.contentType || row.mime_type);
   headers.set('Content-Disposition', 'inline');
