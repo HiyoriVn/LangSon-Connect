@@ -11,6 +11,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   if (auth instanceof Response) return auth;
 
   const cutoffIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const staleReservationIso = new Date(Date.now() - 60 * 60 * 1000).toISOString();
   const rows = await db
     .prepare(
       `SELECT id, r2_key, media_kind FROM media_objects
@@ -18,6 +19,9 @@ export const onRequestPost: PagesFunction<Env> = async context => {
              AND NOT EXISTS (SELECT 1 FROM users WHERE avatar_url = '/api/media/' || media_objects.id))
           OR (target_type = 'post' AND NOT EXISTS (
             SELECT 1 FROM community_posts WHERE id = media_objects.target_id
+          ))
+          OR (target_type = 'review' AND NOT EXISTS (
+            SELECT 1 FROM item_reviews WHERE id = media_objects.target_id
           ))
        LIMIT 100`,
     )
@@ -35,6 +39,9 @@ export const onRequestPost: PagesFunction<Env> = async context => {
              AND NOT EXISTS (SELECT 1 FROM users WHERE avatar_url = '/api/media/' || media_objects.id))
          OR (target_type = 'post' AND NOT EXISTS (
            SELECT 1 FROM community_posts WHERE id = media_objects.target_id
+         ))
+         OR (target_type = 'review' AND NOT EXISTS (
+           SELECT 1 FROM item_reviews WHERE id = media_objects.target_id
          )))
        RETURNING id`,
     ).bind(item.id, cutoffIso).first();
@@ -48,7 +55,18 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     }
   }
 
+  const releasedRes = await db
+    .prepare('DELETE FROM media_upload_reservations WHERE created_at < ?')
+    .bind(staleReservationIso)
+    .run()
+    .catch(() => ({ meta: { changes: 0 } }));
+  const releasedReservations = Number(releasedRes.meta?.changes ?? 0);
+
   const pendingCount = targets.length - deletedCount;
-  await logAudit(db, auth.user.id, 'admin.media_cleanup', 'media', undefined, { deletedCount, pendingCount });
-  return json({ ok: true, deletedCount, pendingCount });
+  await logAudit(db, auth.user.id, 'admin.media_cleanup', 'media', undefined, {
+    deletedCount,
+    pendingCount,
+    releasedReservations,
+  });
+  return json({ ok: true, deletedCount, pendingCount, releasedReservations });
 };

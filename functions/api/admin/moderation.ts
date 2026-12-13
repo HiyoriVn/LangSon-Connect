@@ -2,6 +2,7 @@ import { logAudit, requireRole } from '../../_lib/auth';
 import { createNotification, MODERATION_STATUSES, sanitizeText } from '../../_lib/community';
 import type { ModerationStatus } from '../../_lib/community';
 import { errorResponse, json, parseJsonBody, requireDb } from '../../_lib/http';
+import { getMediaByTargets } from '../../_lib/media';
 import type { Env } from '../../_lib/types';
 
 export const onRequestGet: PagesFunction<Env> = async context => {
@@ -32,7 +33,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
          LIMIT 50`,
       )
       .bind(...binds)
-      .all(),
+      .all<Record<string, unknown>>(),
     db
       .prepare(
         `SELECT c.id, c.post_id, c.author_id, c.content, c.moderation_status, c.moderation_note, c.created_at,
@@ -46,7 +47,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
          LIMIT 50`,
       )
       .bind(...binds)
-      .all(),
+      .all<Record<string, unknown>>(),
     db
       .prepare(
         `SELECT r.id, r.item_type, r.item_id, r.user_id, r.rating, r.comment, r.moderation_status, r.moderation_note, r.created_at,
@@ -58,15 +59,34 @@ export const onRequestGet: PagesFunction<Env> = async context => {
          LIMIT 50`,
       )
       .bind(...binds)
-      .all(),
+      .all<Record<string, unknown>>(),
+  ]);
+
+  const postRows = posts.results ?? [];
+  const reviewRows = reviews.results ?? [];
+  const [postMediaMap, reviewMediaMap] = await Promise.all([
+    getMediaByTargets(
+      db,
+      'post',
+      postRows.map(p => String(p.id)),
+      auth.user.id,
+      true,
+    ),
+    getMediaByTargets(
+      db,
+      'review',
+      reviewRows.map(r => String(r.id)),
+      auth.user.id,
+      true,
+    ),
   ]);
 
   return json({
     ok: true,
     filter: validStatus ? statusFilter : 'all',
-    posts: posts.results ?? [],
+    posts: postRows.map(p => ({ ...p, media: postMediaMap.get(String(p.id)) ?? [] })),
     comments: comments.results ?? [],
-    reviews: reviews.results ?? [],
+    reviews: reviewRows.map(r => ({ ...r, media: reviewMediaMap.get(String(r.id)) ?? [] })),
   });
 };
 

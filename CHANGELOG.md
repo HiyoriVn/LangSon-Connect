@@ -1,3 +1,12 @@
+## V1.1.2 · 13/12/2026 (nhánh `fix/xlearn-v1.1.2-media-completion`)
+
+- Hoàn thiện vòng đời media cho Đánh giá 1–5 sao: `DELETE /api/reviews/[id]` tự động xóa tệp media đính kèm trên Cloudinary/R2 và D1; `GET /api/media/[id]` chặn truy cập media mồ côi khi đánh giá đã bị xóa; `src/reviews.tsx` nạp lại tệp đính kèm hiện có khi chỉnh sửa đánh giá.
+- Hoàn thiện kiểm duyệt & giám sát chi phí 0 đồng trong Quản trị (`#/admin`): `GET /api/admin/moderation` trả kèm ảnh/video đính kèm của bài viết và đánh giá để kiểm duyệt viên xem trước trực tiếp bằng `MediaGallery`; `GET /api/admin/dashboard` bổ sung thẻ thống kê số tệp media, dung lượng đã dùng / 500 MB và băng thông tháng / 10 GB kèm nút **"Dọn tệp media mồ côi"** (`POST /api/admin/media/cleanup`).
+- Mở rộng `POST /api/admin/media/cleanup` dọn thêm media đánh giá mồ côi và tự động giải phóng `media_upload_reservations` quá 1 giờ do lỗi upstream 502.
+- Kiểm kê lại toàn bộ tài nguyên gốc trên Google Drive (`Bản 2` và `Lạng sơn connect`): xác nhận chỉ có đúng 5 video sinh kế gốc; khôi phục an toàn **9/16 ảnh bài học sinh kế** bằng 5 poster video do nhóm tạo (`goat`, `pig`, `rabbit`, `carp`, `grass-carp`) và 4 ảnh đặc sản Lạng Sơn đã công bố (`hong-bao-lam`, `quyt-bac-son`, `na-chi-lang`, `hoa-hoi-lang-son`) qua `migrations/0018_v1_1_2_livelihood_safe_images.sql`; giữ nguyên chặn 404 đối với 26 URL ảnh đang chờ xác minh bản quyền của V1.1.1.
+- Sửa lỗi 404 ảnh trên thẻ **"Gợi ý các bài học"** ở Trang chủ (`src/main.tsx`) từng trỏ vào ảnh bị giữ (`notebooklm-step-2.jpg` và fallback `livestock-goat.jpg`), chuyển sang ảnh đã xác minh (`canva-1.jpg` và poster `goat.jpg`).
+- Bổ sung bộ kiểm thử tích hợp `tests/phase12-v1-1-2-media-completion.test.mjs`, nâng tổng kiểm thử cục bộ lên **85/85 PASS** (`74/74` tích hợp + `6/6` HTTP Range + `5/5` media validation).
+
 ## Preview V3.1 · Rà soát nội dung và nhắn tin theo lời mời
 
 ## V1.1.1 · 13/12/2026

@@ -85,18 +85,18 @@ const HOME_TILES = [
 
 function Home() {
   const { guides, livelihood } = useContent();
-  const featuredDigital = guides.find((g) => g.id === 'notebooklm') ?? guides[0];
+  const featuredDigital = guides.find((g) => g.id === 'canva') ?? guides[0];
   const featuredLivelihood = livelihood.find((l) => l.id === 'livestock-goat') ?? livelihood[0];
   const lessonShortcuts = [
     {
       badge: 'Học tập công nghệ số',
       badgeIcon: 'fa-solid fa-laptop-code',
-      title: featuredDigital ? `Làm chủ ${featuredDigital.name}` : 'Làm chủ công cụ AI NotebookLM',
+      title: featuredDigital ? `Làm chủ ${featuredDigital.name}` : 'Làm chủ thiết kế với Canva',
       summary:
         featuredDigital?.desc ??
-        'Hướng dẫn từng bước sử dụng công cụ AI hỗ trợ tổng hợp tài liệu, ghi chú và học tập hiệu quả.',
-      image: '/assets/lessons/notebooklm-step-2.jpg',
-      href: route('digital', { item: featuredDigital?.id ?? 'notebooklm' }),
+        'Hướng dẫn từng bước thiết kế áp phích, bài thuyết trình và ấn phẩm quảng bá du lịch Xứ Lạng.',
+      image: '/assets/lessons/canva-1.jpg',
+      href: route('digital', { item: featuredDigital?.id ?? 'canva' }),
       cta: 'Bắt đầu bài học',
     },
     {
@@ -106,7 +106,7 @@ function Home() {
       summary:
         featuredLivelihood?.summary ??
         'Tìm hiểu quy trình chọn giống, chăm sóc và phát triển sinh kế bền vững phù hợp với điều kiện Xứ Lạng.',
-      image: featuredLivelihood?.image ?? '/assets/livelihood/livestock-goat.jpg',
+      image: featuredLivelihood?.image ?? '/assets/videos/livelihood/posters/goat.jpg',
       href: route('livelihood', {
         domain: featuredLivelihood?.domain ?? 'livestock',
         item: featuredLivelihood?.id ?? 'livestock-goat',

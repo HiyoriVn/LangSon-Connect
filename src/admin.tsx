@@ -4,6 +4,8 @@ import { ROLE_LABELS, useAuth } from './auth';
 import type { AuthUser, UserRole } from './auth';
 import { route } from './content';
 import { useContent } from './contentStore';
+import { MediaGallery } from './media';
+import type { MediaItem } from './media';
 
 type AdminTab =
   | 'overview'
@@ -30,6 +32,15 @@ interface DashboardStats {
   exploreItems: number;
   lessons: number;
   dictionaryWords: number;
+  mediaCount?: number;
+  mediaBytes?: number;
+  mediaGlobalQuotaBytes?: number;
+  mediaMonthlyBandwidthBytes?: number;
+  mediaMonthlyBandwidthLimitBytes?: number;
+  mediaProvider?: string;
+  mediaConfigured?: boolean;
+  mediaUploadsPaused?: boolean;
+  mediaDeliveryPaused?: boolean;
 }
 
 export function AdminDashboardPage() {
@@ -304,6 +315,24 @@ export function AdminDashboardPage() {
       await loadDashboard();
     } else {
       setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể kiểm duyệt.' });
+    }
+  }
+
+  async function runMediaCleanup() {
+    setNotice(null);
+    const res = await fetch('/api/admin/media/cleanup', {
+      method: 'POST',
+      credentials: 'same-origin',
+    });
+    const data = await res.json().catch(() => null);
+    if (res.ok && data?.ok) {
+      setNotice({
+        kind: 'ok',
+        text: `Đã dọn ${Number(data.deletedCount ?? 0)} tệp media mồ côi (chờ thử lại: ${Number(data.pendingCount ?? 0)}, giải phóng giữ chỗ cũ: ${Number(data.releasedReservations ?? 0)}).`,
+      });
+      await loadDashboard();
+    } else {
+      setNotice({ kind: 'error', text: data?.error?.message ?? 'Không thể chạy dọn dẹp media.' });
     }
   }
 
@@ -663,6 +692,32 @@ export function AdminDashboardPage() {
                   {stats.exploreItems} / {stats.lessons} / {stats.dictionaryWords}
                 </strong>
               </article>
+              <article className="body stat-card">
+                <small>
+                  Kho media ({stats.mediaProvider ?? 'disabled'} ·{' '}
+                  {stats.mediaConfigured
+                    ? stats.mediaUploadsPaused
+                      ? 'Tạm ngưng upload'
+                      : 'Sẵn sàng'
+                    : 'Chưa cấu hình'})
+                </small>
+                <strong>
+                  {stats.mediaCount ?? 0} tệp · {((stats.mediaBytes ?? 0) / (1024 * 1024)).toFixed(1)} /{' '}
+                  {Math.round((stats.mediaGlobalQuotaBytes ?? 524288000) / (1024 * 1024))} MB
+                </strong>
+                <small className="muted">
+                  Băng thông tháng: {((stats.mediaMonthlyBandwidthBytes ?? 0) / (1024 * 1024)).toFixed(1)} MB /{' '}
+                  {Math.round((stats.mediaMonthlyBandwidthLimitBytes ?? 10737418240) / (1024 * 1024 * 1024))} GB
+                  {stats.mediaDeliveryPaused ? ' · Đang tạm dừng phân phối' : ''}
+                </small>
+                {canModerate && (
+                  <div style={{ marginTop: '.45rem' }}>
+                    <button type="button" className="btn-compact" onClick={() => void runMediaCleanup()}>
+                      Dọn tệp media mồ côi
+                    </button>
+                  </div>
+                )}
+              </article>
             </>
           )}
         </section>
@@ -691,6 +746,7 @@ export function AdminDashboardPage() {
                       @{String(p.author_username)} · {String(p.moderation_status)}
                     </small>
                     <p className="pre-wrap">{String(p.content)}</p>
+                    <MediaGallery items={Array.isArray(p.media) ? (p.media as MediaItem[]) : undefined} />
                   </div>
                   <div className="tabs">
                     <button type="button" className="btn-compact" onClick={() => void moderate('post', String(p.id), 'approved')}>
@@ -753,6 +809,7 @@ export function AdminDashboardPage() {
                       @{String(r.author_username)} · {String(r.moderation_status)}
                     </small>
                     {Boolean(r.comment) && <p className="pre-wrap">{String(r.comment)}</p>}
+                    <MediaGallery items={Array.isArray(r.media) ? (r.media as MediaItem[]) : undefined} />
                   </div>
                   <div className="tabs">
                     <button type="button" className="btn-compact" onClick={() => void moderate('review', String(r.id), 'approved')}>

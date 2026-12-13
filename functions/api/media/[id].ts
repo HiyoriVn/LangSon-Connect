@@ -35,6 +35,7 @@ async function authorizeMediaRead(
         )) AS unpublished_avatar
        FROM media_objects WHERE id = ?
        AND (target_type <> 'post' OR EXISTS (SELECT 1 FROM community_posts WHERE id = media_objects.target_id))
+       AND (target_type <> 'review' OR EXISTS (SELECT 1 FROM item_reviews WHERE id = media_objects.target_id))
        LIMIT 1`,
     )
     .bind(id)

@@ -1,5 +1,11 @@
 # Trạng thái dự án
 
+**13/12/2026 — X-LEARN V1.1.2 Candidate (`fix/xlearn-v1.1.2-media-completion`, từ `6afbf39`):**
+- Đã hoàn thiện vòng đời media cho đánh giá (`DELETE /api/reviews/[id]` dọn storage + D1, chặn đọc media đánh giá mồ côi, mở rộng `/api/admin/media/cleanup` cho `review` và giải phóng `media_upload_reservations` > 1 giờ), xem trước media trong hàng chờ kiểm duyệt `#/admin`, và thẻ giám sát dung lượng/băng thông + nút dọn mồ côi trên Admin Dashboard.
+- Đã đối chiếu Google Drive (`Bản 2` & `Lạng sơn connect`): khôi phục an toàn **9/16 ảnh sinh kế** qua `migrations/0018_v1_1_2_livelihood_safe_images.sql` từ 5 poster video do nhóm tạo và 4 ảnh đặc sản Lạng Sơn đã công bố; sửa ảnh 404 trên thẻ Trang chủ (`src/main.tsx`); giữ nguyên chặn 404 với 26 URL ảnh đang chờ xác minh bản quyền.
+- Đạt **85/85 kiểm thử cục bộ** (`74/74` tích hợp qua 11 suite gồm `phase12-v1-1-2-media-completion.test.mjs`, `6/6` HTTP Range, `5/5` media validation) và kiểm tra trình duyệt trực tiếp 7 tuyến đường ở `1280×800` & `390×844` (`0px` tràn ngang).
+- **Còn chờ chủ dự án (ngoài sandbox VM)**: Cấu hình 3 secret `CLOUDINARY_*` trên Cloudflare Pages project `x-learn` (Preview trước, sau đó Production), áp dụng migration `0017`–`0018` lên D1 Production sau khi sao lưu và triển khai Production.
+
 **13/12/2026 — BLOCKED:** Production `2ba5927`, Git bàn giao `8325e08`. Ứng viên có thay đổi kiểm soát media và migration 0017 cục bộ. Xem [nghiệm thu](FINAL_ACCEPTANCE_REPORT.md) và [cổng release](RELEASE_CHECKLIST.md).
 
 Mốc đánh giá mới nhất: **X-LEARN V1.1 (Final Production Release)** — ngày 13/12/2026.

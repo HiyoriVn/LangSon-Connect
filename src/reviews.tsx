@@ -121,6 +121,9 @@ export function ItemReviews({
         if (data.myReview) {
           setRating(data.myReview.rating);
           setComment(data.myReview.comment ?? '');
+          setReviewMedia(Array.isArray(data.myReview.media) ? (data.myReview.media as MediaItem[]) : []);
+        } else {
+          setReviewMedia([]);
         }
       }
     } catch {

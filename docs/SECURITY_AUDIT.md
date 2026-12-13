@@ -10,6 +10,7 @@
 | Delivery không chặn nguyên tử | P1 | Đọc trước, tăng best-effort sau | Dùng `consumeAtomicQuota` trước fetch, HEAD chịu kill switch, phản hồi no-store. Range upstream chưa nghiệm thu |
 | Xóa metadata khi upstream chưa xác nhận | P1 | Lỗi xóa bị bỏ qua | Chờ provider xác nhận và giữ metadata nếu lỗi. Local R2 kiểm tra quyền và xóa |
 | Xóa bài và dọn media lúc provider lỗi | P1 | Hai luồng dọn gián tiếp xóa metadata trước provider | Giữ tham chiếu và chặn đọc khi bài đã xóa. Admin cleanup giữ bản ghi để retry. Kiểm tra provider thật vẫn BLOCKED |
+| Xóa đánh giá để lại media mồ côi & giữ chỗ 502 treo quota (V1.1.2) | P1 | `DELETE /api/reviews/[id]` chưa xóa `media_objects`, `GET /api/media/[id]` và `cleanup.ts` chưa kiểm tra `target_type = 'review'`, reservation quá hạn chưa có bước giải phóng | Đã bổ sung dọn media khi xóa đánh giá, chặn đọc media đánh giá mồ côi (`404`), mở rộng `POST /api/admin/media/cleanup` cho `review` và giải phóng `media_upload_reservations` > 1 giờ. Đã kiểm thử cục bộ trong `phase12-v1-1-2-media-completion.test.mjs` |
 | Admin ẩn danh | Quan sát | Kiểm tra request đọc | Production trả 401, phân quyền từng vai trò kiểm thử local |
 
 Các phát hiện đối với bản ứng viên và hành vi Production thuộc hai commit khác nhau. Npm audit runtime báo 0 cảnh báo tại thời điểm kiểm tra.

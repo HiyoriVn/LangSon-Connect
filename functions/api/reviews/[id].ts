@@ -1,6 +1,7 @@
 import { logAudit, requireAuth } from '../../_lib/auth';
 import { isModeratorRole } from '../../_lib/community';
 import { errorResponse, json, requireDb } from '../../_lib/http';
+import { resolveMediaStorage } from '../../_lib/mediaStorage';
 import type { Env } from '../../_lib/types';
 
 export const onRequestDelete: PagesFunction<Env> = async context => {
@@ -24,8 +25,30 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
     return errorResponse(403, 'FORBIDDEN', 'Bạn không có quyền xóa đánh giá này.');
   }
 
+  const attached = await db
+    .prepare("SELECT id, r2_key, media_kind FROM media_objects WHERE target_type = 'review' AND target_id = ?")
+    .bind(reviewId)
+    .all<{ id: string; r2_key: string; media_kind: string }>();
+
   await db.prepare('DELETE FROM item_reviews WHERE id = ?').bind(reviewId).run();
-  await logAudit(db, auth.user.id, 'review.delete', 'review', reviewId);
+  let mediaCleanupPending = 0;
+  for (const item of attached.results ?? []) {
+    const storage = resolveMediaStorage(context.env, item.r2_key);
+    if (!storage.isConfigured()) {
+      mediaCleanupPending++;
+      continue;
+    }
+    try {
+      await storage.delete(item.r2_key, item.media_kind === 'video' ? 'video' : 'image');
+      await db
+        .prepare("DELETE FROM media_objects WHERE id = ? AND target_type = 'review' AND target_id = ?")
+        .bind(item.id, reviewId)
+        .run();
+    } catch {
+      mediaCleanupPending++;
+    }
+  }
+  await logAudit(db, auth.user.id, 'review.delete', 'review', reviewId, { mediaCleanupPending });
 
   return json({ ok: true });
 };
