@@ -66,6 +66,59 @@ export function detectMediaSignature(bytes: Uint8Array): { mime: AllowedMime; ki
   return null;
 }
 
+/**
+ * Parses MP4 binary container to locate the `mvhd` box inside `moov` and extract real duration in seconds.
+ * Prevents client-side spoofing of `durationSec` on community video uploads.
+ */
+export function extractMp4DurationSeconds(bytes: Uint8Array): number | null {
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const len = bytes.byteLength;
+  const readType = (offset: number) =>
+    String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
+
+  function scanBoxes(start: number, end: number, depth: number): number | null {
+    if (depth > 3) return null;
+    let offset = start;
+    while (offset + 8 <= end) {
+      let size = view.getUint32(offset, false);
+      const type = readType(offset + 4);
+      let headerSize = 8;
+      if (size === 1 && offset + 16 <= end) {
+        size = Number(view.getBigUint64(offset + 8, false));
+        headerSize = 16;
+      } else if (size === 0) {
+        size = end - offset;
+      }
+      if (size < headerSize || offset + size > end) break;
+
+      if (type === 'mvhd') {
+        const body = offset + headerSize;
+        if (body + 20 <= offset + size) {
+          const version = bytes[body];
+          if (version === 0 && body + 20 <= offset + size) {
+            const timescale = view.getUint32(body + 12, false);
+            const duration = view.getUint32(body + 16, false);
+            if (timescale > 0) return duration / timescale;
+          } else if (version === 1 && body + 32 <= offset + size) {
+            const timescale = view.getUint32(body + 20, false);
+            const duration = Number(view.getBigUint64(body + 24, false));
+            if (timescale > 0) return duration / timescale;
+          }
+        }
+        return null;
+      }
+      if (type === 'moov') {
+        const found = scanBoxes(offset + headerSize, offset + size, depth + 1);
+        if (found !== null) return found;
+      }
+      offset += size;
+    }
+    return null;
+  }
+
+  return scanBoxes(0, len, 0);
+}
+
 export async function attachMediaToTarget(
   db: D1Database,
   ownerId: string,

@@ -29,6 +29,7 @@ export interface Env {
   MESSAGING_ENABLED?: string;
   MEDIA_PROVIDER?: string;
   MEDIA_UPLOADS_PAUSED?: string;
+  MEDIA_DELIVERY_PAUSED?: string;
   MEDIA_USER_QUOTA_BYTES?: string;
   MEDIA_GLOBAL_QUOTA_BYTES?: string;
   MEDIA_MONTHLY_BANDWIDTH_BYTES?: string;

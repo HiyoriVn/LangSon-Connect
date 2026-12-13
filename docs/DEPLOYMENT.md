@@ -111,4 +111,4 @@ Thực hiện đối chiếu ID tài khoản và cấp quyền trên đúng D1 P
   npx wrangler pages secret put CLOUDINARY_API_KEY --project-name x-learn
   npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name x-learn
   ```
-- **Kiểm soát chi phí 0 đồng (`wrangler.toml`)**: `MEDIA_USER_QUOTA_BYTES = 20 MB`, `MEDIA_GLOBAL_QUOTA_BYTES = 500 MB` (tự dừng upload mới ở ngưỡng 90% = 450 MB), `MEDIA_MONTHLY_BANDWIDTH_BYTES = 10 GB/tháng`, có công tắc dừng khẩn cấp `MEDIA_UPLOADS_PAUSED = "true"`.
+- **Kiểm soát chi phí 0 đồng (`wrangler.toml`)**: `MEDIA_USER_QUOTA_BYTES = 20 MB`, `MEDIA_GLOBAL_QUOTA_BYTES = 500 MB` (tự dừng upload mới ở ngưỡng 90% = 450 MB), `MEDIA_MONTHLY_BANDWIDTH_BYTES = 10 GB/tháng` (chặn cứng phát media tại `GET /api/media/[id]` khi chạm ngưỡng), kiểm tra thời lượng MP4 `moov/mvhd` ≤ 60 giây phía máy chủ, có 2 công tắc dừng khẩn cấp `MEDIA_UPLOADS_PAUSED = "true"` và `MEDIA_DELIVERY_PAUSED = "true"`. Xem chi tiết tại [ZERO_COST_AUDIT.md](ZERO_COST_AUDIT.md) và [DATABASE_RECOVERY_GUIDE.md](DATABASE_RECOVERY_GUIDE.md).

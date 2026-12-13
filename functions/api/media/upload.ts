@@ -6,6 +6,7 @@ import {
   DEFAULT_MONTHLY_BANDWIDTH_BYTES,
   DEFAULT_USER_QUOTA_BYTES,
   detectMediaSignature,
+  extractMp4DurationSeconds,
   GLOBAL_PAUSE_THRESHOLD_RATIO,
   MAX_AVATAR_BYTES,
   MAX_IMAGE_BYTES,
@@ -104,7 +105,9 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     if (bytes.byteLength > MAX_VIDEO_BYTES) {
       return errorResponse(413, 'VIDEO_TOO_LARGE', 'Video cộng đồng vượt quá giới hạn 10 MB.');
     }
-    if (durationSec !== null && Number.isFinite(durationSec) && durationSec > MAX_VIDEO_DURATION_SECONDS) {
+    const parsedDuration = extractMp4DurationSeconds(bytes);
+    const effectiveDuration = parsedDuration ?? durationSec;
+    if (effectiveDuration !== null && Number.isFinite(effectiveDuration) && effectiveDuration > MAX_VIDEO_DURATION_SECONDS) {
       return errorResponse(400, 'VIDEO_TOO_LONG', 'Video cộng đồng vượt quá thời lượng tối đa 60 giây.');
     }
   }

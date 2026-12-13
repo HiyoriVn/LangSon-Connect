@@ -1,6 +1,7 @@
 import { getSessionAuth, logAudit, requireAuth } from '../../_lib/auth';
 import { isModeratorRole } from '../../_lib/community';
 import { errorResponse, json, requireDb } from '../../_lib/http';
+import { DEFAULT_MONTHLY_BANDWIDTH_BYTES } from '../../_lib/media';
 import { resolveMediaStorage } from '../../_lib/mediaStorage';
 import type { Env } from '../../_lib/types';
 
@@ -66,6 +67,14 @@ export const onRequestHead: PagesFunction<Env> = async context => {
 };
 
 export const onRequestGet: PagesFunction<Env> = async context => {
+  if (context.env.MEDIA_DELIVERY_PAUSED === 'true') {
+    return errorResponse(
+      503,
+      'MEDIA_DELIVERY_PAUSED',
+      'Hệ thống đang tạm ngưng phân phối tệp đa phương tiện để bảo vệ hạn mức miễn phí.',
+    );
+  }
+
   const id = typeof context.params.id === 'string' ? context.params.id.trim() : '';
   const authorized = await authorizeMediaRead(context.env, context.request, id);
   if (authorized instanceof Response) return authorized;
@@ -74,6 +83,25 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   const storage = resolveMediaStorage(context.env, row.r2_key);
   if (!storage.isConfigured()) {
     return errorResponse(503, 'MEDIA_NOT_CONFIGURED', 'Kho lưu trữ media chưa được cấu hình.');
+  }
+
+  // Enforce hard monthly bandwidth cap on GET delivery so bandwidth cannot drain after uploads pause
+  if (context.env.DB) {
+    const monthlyBwLimit =
+      Number(context.env.MEDIA_MONTHLY_BANDWIDTH_BYTES ?? DEFAULT_MONTHLY_BANDWIDTH_BYTES) ||
+      DEFAULT_MONTHLY_BANDWIDTH_BYTES;
+    const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
+    const bwRow = await context.env.DB.prepare('SELECT used FROM usage_quotas WHERE key = ?')
+      .bind(monthKey)
+      .first<{ used: number }>()
+      .catch(() => null);
+    if (Number(bwRow?.used ?? 0) >= monthlyBwLimit) {
+      return errorResponse(
+        503,
+        'MEDIA_BANDWIDTH_LIMIT_REACHED',
+        'Băng thông đa phương tiện trong tháng đã đạt ngưỡng miễn phí. Hệ thống tạm ngưng phân phối media cộng đồng.',
+      );
+    }
   }
 
   const fetched = await storage.get(row.r2_key, {

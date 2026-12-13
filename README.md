@@ -9,7 +9,7 @@ Nền tảng học tập cộng đồng thuộc cuộc thi **Lạng Sơn Học t
 
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS, phông `Be Vietnam Pro` & `Nunito` tự lưu trữ.
 - **Backend**: Cloudflare Pages Functions (`functions/api/*`), Cloudflare D1 (`langson-connect-prod`), Cloudflare Workers AI (`@cf/meta/m2m100-1.2b`), Open-Meteo API, và `MediaStorageProvider` hỗ trợ **Cloudinary Free** (`authenticated` signed delivery qua `/api/media/[id]`).
-- **Bảo vệ chi phí 0 đồng**: Nén ảnh phía trình duyệt (Avatar ≤ 300 KB, ảnh bài viết ≤ 1 MB), video cộng đồng ≤ 10 MB & ≤ 60 giây, kiểm tra magic bytes phía máy chủ, rate limit theo tài khoản, tự động tạm dừng upload khi chạm 90% hạn mức lưu trữ/băng thông, Workers AI giới hạn 4.000 Neurons/ngày.
+- **Bảo vệ chi phí 0 đồng**: Nén ảnh phía trình duyệt (Avatar ≤ 300 KB qua Media Storage hoặc ≤ 150 KB fallback D1; ảnh bài viết ≤ 1 MB), video cộng đồng ≤ 10 MB & ≤ 60 giây (xác thực binary `mvhd` phía máy chủ), kiểm tra magic bytes, rate limit theo tài khoản, tự động tạm dừng upload ở 90% hạn mức và chặn băng thông `GET /api/media/[id]` ở 100% hạn mức tháng, Workers AI giới hạn 4.000 Neurons/ngày.
 
 ## Cài đặt & Chạy cục bộ
 
