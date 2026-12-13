@@ -209,14 +209,22 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
     .all<{ id: string; r2_key: string; media_kind: string }>();
 
   await db.prepare('DELETE FROM community_posts WHERE id = ?').bind(postId).run();
-  await db.prepare("DELETE FROM media_objects WHERE target_type = 'post' AND target_id = ?").bind(postId).run();
+  let mediaCleanupPending = 0;
   for (const item of attached.results ?? []) {
     const storage = resolveMediaStorage(context.env, item.r2_key);
-    if (storage.isConfigured()) {
-      await storage.delete(item.r2_key, item.media_kind === 'video' ? 'video' : 'image').catch(() => {});
+    if (!storage.isConfigured()) {
+      mediaCleanupPending++;
+      continue;
+    }
+    try {
+      await storage.delete(item.r2_key, item.media_kind === 'video' ? 'video' : 'image');
+      await db.prepare("DELETE FROM media_objects WHERE id = ? AND target_type = 'post' AND target_id = ?")
+        .bind(item.id, postId).run();
+    } catch {
+      mediaCleanupPending++;
     }
   }
-  await logAudit(db, auth.user.id, 'community.post_delete', 'post', postId);
+  await logAudit(db, auth.user.id, 'community.post_delete', 'post', postId, { mediaCleanupPending });
 
   return json({ ok: true });
 };

@@ -1,5 +1,7 @@
 # Hướng dẫn triển khai Cloudflare Pages & D1
 
+**Mốc đang chạy:** project `x-learn`, deployment `dd6d8df2` ở `2ba5927`. Ứng viên cần migration 0017 trên Preview tách riêng. Workflow ứng viên trỏ sang `x-learn`; `langson-connect` đang phục vụ chuyển hướng. [Cổng release](RELEASE_CHECKLIST.md).
+
 Tài liệu này ghi nhận cấu hình triển khai thực tế của **LANGSON CONNECT** trên Cloudflare Pages, Pages Functions và D1 Database.
 
 ## 1. Tài nguyên môi trường Production & Preview hiện tại
@@ -58,9 +60,9 @@ Vì dự án Cloudflare Pages `langson-connect` được tạo qua Direct Upload
     1. Tạo tài khoản Cloudinary Free → lấy `Cloud Name`, `API Key`, `API Secret` trong Dashboard.
     2. Cài đặt 3 secret trên Cloudflare Pages (hoặc `.dev.vars` khi chạy local):
        ```powershell
-       npx wrangler pages secret put CLOUDINARY_CLOUD_NAME --project-name langson-connect
-       npx wrangler pages secret put CLOUDINARY_API_KEY --project-name langson-connect
-       npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name langson-connect
+       npx wrangler pages secret put CLOUDINARY_CLOUD_NAME --project-name x-learn
+       npx wrangler pages secret put CLOUDINARY_API_KEY --project-name x-learn
+       npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name x-learn
        ```
     3. Biến `MEDIA_PROVIDER = "cloudinary"` đã được cấu hình sẵn trong `wrangler.toml` (`[env.preview.vars]`).
   - **Phương án dự phòng Cloudflare R2**: vẫn giữ nguyên `R2MediaProvider` trong mã nguồn nếu sau này kích hoạt được R2 (khi chạy local không cần thẻ: `npx wrangler pages dev dist --r2=MEDIA=langson-connect-media-preview`).
@@ -84,7 +86,7 @@ npm run pages:dev
 ```sh
 npx wrangler d1 migrations apply langson-connect-preview --remote
 npm run build
-npx wrangler pages deploy dist --project-name langson-connect --branch feat/final-integration
+npx wrangler pages deploy dist --project-name x-learn --branch feat/final-integration
 ```
 
 ## 4. Cấp quyền Quản trị viên đầu tiên (Admin Bootstrap)
@@ -102,7 +104,7 @@ Thực hiện đối chiếu ID tài khoản và cấp quyền trên đúng D1 P
 
 ## Triển khai Tên miền mới X-LEARN (`x-learn-chz.pages.dev`) & Kích hoạt Cloudinary Free (13/12/2026)
 
-- **Project Production mới**: `x-learn` → https://x-learn-chz.pages.dev (`wrangler.toml` `name = "x-learn"`, nối trực tiếp vào D1 Production hiện có `langson-connect-prod`, bảo toàn 100% tài khoản, bài viết, bạn bè và tin nhắn).
+- **Project Production mới**: `x-learn` → https://x-learn-chz.pages.dev (`wrangler.toml` `name = "x-learn"`, nối trực tiếp vào D1 Production hiện có `langson-connect-prod`, tái sử dụng database hiện có).
 - **Chuyển hướng từ tên miền cũ**: `https://langson-connect.pages.dev` vẫn giữ nguyên project (không xóa) và chuyển hướng tự động sang `https://x-learn-chz.pages.dev` kèm đường dẫn, query và `#hash`.
 - **Sao lưu D1 Production trước khi phát hành**: Đã sao lưu bằng `npx wrangler d1 export langson-connect-prod --remote` ngoài Git.
 - **Kích hoạt Cloudinary Free (không gửi Secret vào chat/Git)**: Chủ dự án chạy trực tiếp 3 lệnh sau trên máy cá nhân để bật upload ảnh đại diện, ảnh/video bài viết & đánh giá trên Production mới:
@@ -111,4 +113,4 @@ Thực hiện đối chiếu ID tài khoản và cấp quyền trên đúng D1 P
   npx wrangler pages secret put CLOUDINARY_API_KEY --project-name x-learn
   npx wrangler pages secret put CLOUDINARY_API_SECRET --project-name x-learn
   ```
-- **Kiểm soát chi phí 0 đồng (`wrangler.toml`)**: `MEDIA_USER_QUOTA_BYTES = 20 MB`, `MEDIA_GLOBAL_QUOTA_BYTES = 500 MB` (tự dừng upload mới ở ngưỡng 90% = 450 MB), `MEDIA_MONTHLY_BANDWIDTH_BYTES = 10 GB/tháng` (chặn cứng phát media tại `GET /api/media/[id]` khi chạm ngưỡng), kiểm tra thời lượng MP4 `moov/mvhd` ≤ 60 giây phía máy chủ, có 2 công tắc dừng khẩn cấp `MEDIA_UPLOADS_PAUSED = "true"` và `MEDIA_DELIVERY_PAUSED = "true"`. Xem chi tiết tại [ZERO_COST_AUDIT.md](ZERO_COST_AUDIT.md) và [DATABASE_RECOVERY_GUIDE.md](DATABASE_RECOVERY_GUIDE.md).
+- **Giới hạn nội bộ của ứng dụng (`wrangler.toml`)**: `MEDIA_USER_QUOTA_BYTES = 20 MB`, `MEDIA_GLOBAL_QUOTA_BYTES = 500 MB` (tự dừng upload mới ở ngưỡng 90% = 450 MB), `MEDIA_MONTHLY_BANDWIDTH_BYTES = 10 GB/tháng` (chặn cứng phát media tại `GET /api/media/[id]` khi chạm ngưỡng), kiểm tra thời lượng MP4 `moov/mvhd` ≤ 60 giây phía máy chủ, có 2 công tắc dừng khẩn cấp `MEDIA_UPLOADS_PAUSED = "true"` và `MEDIA_DELIVERY_PAUSED = "true"`. Xem chi tiết tại [ZERO_COST_AUDIT.md](ZERO_COST_AUDIT.md) và [DATABASE_RECOVERY_GUIDE.md](DATABASE_RECOVERY_GUIDE.md).

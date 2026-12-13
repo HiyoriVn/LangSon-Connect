@@ -1,3 +1,4 @@
+import { isHeldImage, publicLessonStep } from '../../src/publication';
 import { json, requireDb } from '../_lib/http';
 import type { Env } from '../_lib/types';
 
@@ -192,7 +193,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       badge: lesson.badge,
       name: lesson.name,
       desc: lesson.description,
-      steps: safeParseArray(lesson.steps_json),
+      steps: safeParseArray(lesson.steps_json).map(publicLessonStep),
       objectives: safeParseArray(lesson.objectives_json).filter((x): x is string => typeof x === 'string'),
       practice: lesson.practice ?? '',
       quiz: safeParseArray(lesson.quiz_json),
@@ -209,7 +210,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
       title: item.title,
       subtitle: item.subtitle ?? '',
       summary: item.summary ?? '',
-      image: item.image ?? null,
+      image: isHeldImage(item.image) ? null : item.image,
       videoUrl: item.video_url ?? null,
       videoPoster: item.video_poster ?? null,
       sections: safeParseArray(item.sections_json),

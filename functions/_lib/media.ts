@@ -66,57 +66,51 @@ export function detectMediaSignature(bytes: Uint8Array): { mime: AllowedMime; ki
   return null;
 }
 
-/**
- * Parses MP4 binary container to locate the `mvhd` box inside `moov` and extract real duration in seconds.
- * Prevents client-side spoofing of `durationSec` on community video uploads.
- */
+/** Checks the structure and declared movie duration of an unfragmented MP4. */
 export function extractMp4DurationSeconds(bytes: Uint8Array): number | null {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const len = bytes.byteLength;
-  const readType = (offset: number) =>
-    String.fromCharCode(bytes[offset], bytes[offset + 1], bytes[offset + 2], bytes[offset + 3]);
 
-  function scanBoxes(start: number, end: number, depth: number): number | null {
-    if (depth > 3) return null;
-    let offset = start;
-    while (offset + 8 <= end) {
-      let size = view.getUint32(offset, false);
-      const type = readType(offset + 4);
-      let headerSize = 8;
-      if (size === 1 && offset + 16 <= end) {
-        size = Number(view.getBigUint64(offset + 8, false));
-        headerSize = 16;
+  function* boxes(start: number, end: number) {
+    let boxCount = 0;
+    for (let offset = start; offset < end;) {
+      if (++boxCount > 4096 || end - offset < 8) throw new RangeError();
+      const type = String.fromCharCode(...bytes.subarray(offset + 4, offset + 8));
+      let size = view.getUint32(offset);
+      let header = 8;
+      if (size === 1) {
+        if (end - offset < 16) throw new RangeError();
+        size = Number(view.getBigUint64(offset + 8));
+        header = 16;
       } else if (size === 0) {
         size = end - offset;
       }
-      if (size < headerSize || offset + size > end) break;
-
-      if (type === 'mvhd') {
-        const body = offset + headerSize;
-        if (body + 20 <= offset + size) {
-          const version = bytes[body];
-          if (version === 0 && body + 20 <= offset + size) {
-            const timescale = view.getUint32(body + 12, false);
-            const duration = view.getUint32(body + 16, false);
-            if (timescale > 0) return duration / timescale;
-          } else if (version === 1 && body + 32 <= offset + size) {
-            const timescale = view.getUint32(body + 20, false);
-            const duration = Number(view.getBigUint64(body + 24, false));
-            if (timescale > 0) return duration / timescale;
-          }
-        }
-        return null;
-      }
-      if (type === 'moov') {
-        const found = scanBoxes(offset + headerSize, offset + size, depth + 1);
-        if (found !== null) return found;
-      }
+      if (size < header || size > end - offset) throw new RangeError();
+      yield { type, body: offset + header, end: offset + size };
       offset += size;
     }
-    return null;
   }
 
-  return scanBoxes(0, len, 0);
+  try {
+    const top = [...boxes(0, bytes.length)];
+    if (top[0]?.type !== 'ftyp' || top[0].end - top[0].body < 8 ||
+        top.some(box => box.type === 'moof') ||
+        !top.some(box => box.type === 'mdat' && box.end > box.body)) return null;
+    const movies = top.filter(box => box.type === 'moov');
+    if (movies.length !== 1) return null;
+    const children = [...boxes(movies[0].body, movies[0].end)];
+    if (children.some(box => box.type === 'mvex') || !children.some(box => box.type === 'trak')) return null;
+    const headers = children.filter(box => box.type === 'mvhd');
+    if (headers.length !== 1) return null;
+    const { body, end } = headers[0];
+    const version = bytes[body];
+    if (version !== 0 && version !== 1) return null;
+    if (end - body < (version === 0 ? 100 : 112)) return null;
+    const timescale = view.getUint32(body + (version === 0 ? 12 : 20));
+    const duration = version === 0 ? view.getUint32(body + 16) : Number(view.getBigUint64(body + 24));
+    return timescale > 0 && Number.isSafeInteger(duration) && duration > 0 ? duration / timescale : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function attachMediaToTarget(
@@ -133,12 +127,12 @@ export async function attachMediaToTarget(
   const nowIso = new Date().toISOString();
   for (const mediaId of uniqueIds) {
     const row = await db
-      .prepare('SELECT id, owner_id, target_type, target_id FROM media_objects WHERE id = ? LIMIT 1')
+      .prepare('SELECT id, owner_id, target_type, target_id, moderation_status FROM media_objects WHERE id = ? LIMIT 1')
       .bind(mediaId)
-      .first<{ id: string; owner_id: string; target_type: string; target_id: string | null }>();
+      .first<{ id: string; owner_id: string; target_type: string; target_id: string | null; moderation_status: string }>();
 
-    if (!row) {
-      return { ok: false, error: 'Tệp media đính kèm không tồn tại.' };
+    if (!row || row.moderation_status === 'hidden') {
+      return { ok: false, error: 'Tệp media đính kèm không tồn tại hoặc không còn sử dụng được.' };
     }
     if (row.owner_id !== ownerId) {
       return { ok: false, error: 'Bạn không có quyền đính kèm tệp media của người khác.' };
@@ -147,14 +141,19 @@ export async function attachMediaToTarget(
       return { ok: false, error: 'Tệp media đã được gắn với nội dung khác.' };
     }
 
-    await db
+    const attached = await db
       .prepare(
         `UPDATE media_objects
          SET target_type = ?, target_id = ?, moderation_status = ?, updated_at = ?
-         WHERE id = ?`,
+         WHERE id = ? AND owner_id = ? AND moderation_status <> 'hidden'
+           AND (target_id IS NULL OR (target_type = ? AND target_id = ?))
+         RETURNING id`,
       )
-      .bind(targetType, targetId, moderationStatus, nowIso, mediaId)
-      .run();
+      .bind(targetType, targetId, moderationStatus, nowIso, mediaId, ownerId, targetType, targetId)
+      .first();
+    if (!attached) {
+      return { ok: false, error: 'Tệp media không còn có thể đính kèm.' };
+    }
   }
   return { ok: true };
 }

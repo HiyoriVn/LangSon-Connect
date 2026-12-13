@@ -1,0 +1,10 @@
+# Kiểm định tiếp quản X-LEARN V1.1
+
+Ngày 13/12/2026, giờ Việt Nam. Kết luận hiện tại nằm tại [Báo cáo nghiệm thu](FINAL_ACCEPTANCE_REPORT.md).
+
+- Checkout trong `Downloads` là bản React cũ, chưa có commit. Checkout trong `Documents` khớp repository `HiyoriVn/LangSon-Connect`. `git fetch origin` thành công. `origin/main` và `origin/feat/xlearn-v1.1` cùng ở `8325e08`. Kiểm định trên worktree `fix/xlearn-final-acceptance`, tách khỏi thư mục `ui-review-v2/` đang có của người dùng.
+- `2ba5927` đưa tên miền X-LEARN, giới hạn media, tài liệu và cấu hình Pages vào mã. Wrangler xác nhận deployment Production `dd6d8df2` mang commit này. `8325e08` thêm parser MP4, bộ đếm delivery và tài liệu bàn giao. Các thay đổi đó chưa thuộc deployment Production xác nhận được.
+- Wrangler 4.171.0 xác nhận project `x-learn`, hai deployment Production và danh sách secrets Production trống. Upload công khai trả lỗi cấu hình. `wrangler.toml` và danh sách D1 xác nhận hai ID riêng cho Production và Preview. Cấu hình tải sau khi deploy Preview xác nhận DB Preview 08307b18… và DB Production f86cd4c7… có bindings riêng. Preview 0017 đã áp dụng đúng database.
+- Lần chạy CLI đầu trong checkout cũ thiếu Wrangler trên PATH. Sau `npm ci` lệnh chạy được. Lần gom số đếm đầu bằng `UNION ALL` trả lỗi D1 7500 vì vượt giới hạn số vế truy vấn. Dùng các truy vấn con vô hướng thay thế. Wrangler yêu cầu tên hoặc binding để áp dụng migration. Lần dùng UUID trực tiếp bị từ chối và lần thử bằng tên đã xác thực khớp DB Preview thành công. Báo cáo cũ ghi lỗi exit 1 nhưng chưa xác định được nguyên nhân của từng lần chạy lịch sử.
+- Hai tên miền Pages dùng HTTPS. Chrome theo chuyển hướng JavaScript từ tên miền cũ và giữ nguyên path, query và hash. Phản hồi HTTP ban đầu là 200. Đường chuyển tiếp khi chỉ có meta refresh trỏ về trang chủ.
+- Khôi phục thử bản SQL lịch sử trong SQLite bộ nhớ đạt 24 bảng, `integrity_check=ok`, 0 vi phạm khóa ngoại. Export Production mới được lưu ngoài Git. Xem [quy trình recovery](DATABASE_RECOVERY_GUIDE.md).

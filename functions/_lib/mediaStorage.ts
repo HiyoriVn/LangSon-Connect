@@ -1,3 +1,4 @@
+import { MAX_VIDEO_DURATION_SECONDS } from './media';
 import type { Env } from './types';
 
 export interface MediaUploadInput {
@@ -59,6 +60,8 @@ export function parseCloudinaryStorageKey(
   return { resourceType, publicId, format };
 }
 
+export class MediaValidationError extends Error {}
+
 export class CloudinaryMediaProvider implements MediaStorageProvider {
   readonly name = 'cloudinary' as const;
   private readonly cloudName: string;
@@ -106,13 +109,20 @@ export class CloudinaryMediaProvider implements MediaStorageProvider {
     const url = `https://api.cloudinary.com/v1_1/${encodeURIComponent(this.cloudName)}/${resourceType}/upload`;
     const res = await this.fetchImpl(url, { method: 'POST', body: form });
     if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`Cloudinary upload failed (${res.status}): ${errText.slice(0, 180)}`);
+      throw new Error(`Cloudinary upload failed (${res.status})`);
     }
-    const payload = (await res.json()) as { public_id?: string; format?: string };
+    const payload = (await res.json()) as { public_id?: string; format?: string; duration?: number };
     const storedPublicId = payload.public_id ?? `${folder}/${publicId}`;
     const format = payload.format ?? (input.mediaKind === 'video' ? 'mp4' : 'jpg');
-    return { storageKey: `cld:${resourceType}:${format}:${storedPublicId}` };
+    const storageKey = `cld:${resourceType}:${format}:${storedPublicId}`;
+    if (resourceType === 'video' && (
+      typeof payload.duration !== 'number' || !Number.isFinite(payload.duration) ||
+      payload.duration <= 0 || payload.duration > MAX_VIDEO_DURATION_SECONDS
+    )) {
+      await this.delete(storageKey, 'video');
+      throw new MediaValidationError('Cloudinary could not verify an allowed video duration');
+    }
+    return { storageKey };
   }
 
   async get(
@@ -176,11 +186,14 @@ export class CloudinaryMediaProvider implements MediaStorageProvider {
     });
 
     const url = `https://api.cloudinary.com/v1_1/${encodeURIComponent(this.cloudName)}/${resourceType}/destroy`;
-    await this.fetchImpl(url, {
+    const response = await this.fetchImpl(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString(),
     });
+    if (!response.ok) throw new Error('Cloudinary delete failed');
+    const result = (await response.json()) as { result?: string };
+    if (result.result !== 'ok' && result.result !== 'not found') throw new Error('Cloudinary delete failed');
   }
 }
 
@@ -263,9 +276,7 @@ export function resolveMediaStorage(env: Env, preferredKey?: string): MediaStora
   if (preferredKey?.startsWith('cld:')) {
     return cloudinary ?? new DisabledMediaProvider();
   }
-  if (preferredKey && !preferredKey.startsWith('cld:') && r2) {
-    return r2;
-  }
+  if (preferredKey) return r2 ?? new DisabledMediaProvider();
 
   const configured = (env.MEDIA_PROVIDER ?? '').trim().toLowerCase();
   if (configured === 'cloudinary') {

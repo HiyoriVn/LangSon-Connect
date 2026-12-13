@@ -2,6 +2,7 @@ import { getSessionAuth, logAudit, requireAuth } from '../../_lib/auth';
 import { isModeratorRole } from '../../_lib/community';
 import { errorResponse, json, requireDb } from '../../_lib/http';
 import { DEFAULT_MONTHLY_BANDWIDTH_BYTES } from '../../_lib/media';
+import { consumeAtomicQuota } from '../../_lib/quota';
 import { resolveMediaStorage } from '../../_lib/mediaStorage';
 import type { Env } from '../../_lib/types';
 
@@ -13,6 +14,7 @@ interface MediaRow {
   media_kind: string;
   size_bytes: number;
   moderation_status: string;
+  unpublished_avatar: number;
 }
 
 async function authorizeMediaRead(
@@ -27,7 +29,13 @@ async function authorizeMediaRead(
 
   const row = await db
     .prepare(
-      'SELECT id, owner_id, r2_key, mime_type, media_kind, size_bytes, moderation_status FROM media_objects WHERE id = ? LIMIT 1',
+      `SELECT id, owner_id, r2_key, mime_type, media_kind, size_bytes, moderation_status,
+        (target_type = 'unattached' AND target_id IS owner_id AND NOT EXISTS (
+          SELECT 1 FROM users WHERE id = owner_id AND avatar_url = '/api/media/' || media_objects.id
+        )) AS unpublished_avatar
+       FROM media_objects WHERE id = ?
+       AND (target_type <> 'post' OR EXISTS (SELECT 1 FROM community_posts WHERE id = media_objects.target_id))
+       LIMIT 1`,
     )
     .bind(id)
     .first<MediaRow>();
@@ -36,7 +44,7 @@ async function authorizeMediaRead(
     return errorResponse(404, 'MEDIA_NOT_FOUND', 'Không tìm thấy tệp media.');
   }
 
-  if (row.moderation_status !== 'approved') {
+  if (row.moderation_status !== 'approved' || row.unpublished_avatar) {
     const auth = await getSessionAuth(db, request);
     const allowed = auth && (auth.user.id === row.owner_id || isModeratorRole(auth.user.role));
     if (!allowed) {
@@ -47,7 +55,12 @@ async function authorizeMediaRead(
   return { row };
 }
 
+function deliveryPaused(): Response {
+  return errorResponse(503, 'MEDIA_DELIVERY_PAUSED', 'Hệ thống đang tạm ngưng phân phối tệp đa phương tiện.');
+}
+
 export const onRequestHead: PagesFunction<Env> = async context => {
+  if (context.env.MEDIA_DELIVERY_PAUSED === 'true') return deliveryPaused();
   const id = typeof context.params.id === 'string' ? context.params.id.trim() : '';
   const authorized = await authorizeMediaRead(context.env, context.request, id);
   if (authorized instanceof Response) return authorized;
@@ -62,18 +75,12 @@ export const onRequestHead: PagesFunction<Env> = async context => {
   headers.set('Content-Type', row.mime_type);
   headers.set('Content-Length', String(row.size_bytes));
   headers.set('X-Content-Type-Options', 'nosniff');
-  headers.set('Cache-Control', row.moderation_status === 'approved' ? 'public, max-age=3600' : 'private, no-store');
+  headers.set('Cache-Control', 'private, no-store');
   return new Response(null, { status: 200, headers });
 };
 
 export const onRequestGet: PagesFunction<Env> = async context => {
-  if (context.env.MEDIA_DELIVERY_PAUSED === 'true') {
-    return errorResponse(
-      503,
-      'MEDIA_DELIVERY_PAUSED',
-      'Hệ thống đang tạm ngưng phân phối tệp đa phương tiện để bảo vệ hạn mức miễn phí.',
-    );
-  }
+  if (context.env.MEDIA_DELIVERY_PAUSED === 'true') return deliveryPaused();
 
   const id = typeof context.params.id === 'string' ? context.params.id.trim() : '';
   const authorized = await authorizeMediaRead(context.env, context.request, id);
@@ -85,23 +92,15 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     return errorResponse(503, 'MEDIA_NOT_CONFIGURED', 'Kho lưu trữ media chưa được cấu hình.');
   }
 
-  // Enforce hard monthly bandwidth cap on GET delivery so bandwidth cannot drain after uploads pause
-  if (context.env.DB) {
-    const monthlyBwLimit =
-      Number(context.env.MEDIA_MONTHLY_BANDWIDTH_BYTES ?? DEFAULT_MONTHLY_BANDWIDTH_BYTES) ||
-      DEFAULT_MONTHLY_BANDWIDTH_BYTES;
-    const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
-    const bwRow = await context.env.DB.prepare('SELECT used FROM usage_quotas WHERE key = ?')
-      .bind(monthKey)
-      .first<{ used: number }>()
-      .catch(() => null);
-    if (Number(bwRow?.used ?? 0) >= monthlyBwLimit) {
-      return errorResponse(
-        503,
-        'MEDIA_BANDWIDTH_LIMIT_REACHED',
-        'Băng thông đa phương tiện trong tháng đã đạt ngưỡng miễn phí. Hệ thống tạm ngưng phân phối media cộng đồng.',
-      );
-    }
+  const db = requireDb(context.env);
+  if (db instanceof Response) return db;
+  const monthlyLimit = Number(context.env.MEDIA_MONTHLY_BANDWIDTH_BYTES ?? DEFAULT_MONTHLY_BANDWIDTH_BYTES)
+    || DEFAULT_MONTHLY_BANDWIDTH_BYTES;
+  const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
+  // Reserve the whole object because upstream can ignore Range and return 200.
+  const quota = await consumeAtomicQuota(db, monthKey, row.size_bytes, monthlyLimit);
+  if (!quota.allowed) {
+    return errorResponse(503, 'MEDIA_BANDWIDTH_LIMIT_REACHED', 'Băng thông đa phương tiện đã đạt ngưỡng.');
   }
 
   const fetched = await storage.get(row.r2_key, {
@@ -113,26 +112,23 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     return errorResponse(404, 'MEDIA_OBJECT_MISSING', 'Không tìm thấy dữ liệu tệp trên kho lưu trữ.');
   }
 
-  // Track approximate monthly served bandwidth in D1 usage_quotas (best-effort, non-blocking)
-  if (context.env.DB && row.size_bytes > 0) {
-    const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
-    const nowIso = new Date().toISOString();
-    context.waitUntil(
-      context.env.DB.prepare(
-        `INSERT INTO usage_quotas (key, used, updated_at) VALUES (?1, ?2, ?3)
-         ON CONFLICT(key) DO UPDATE SET used = used + ?2, updated_at = ?3`,
-      )
-        .bind(monthKey, row.size_bytes, nowIso)
-        .run()
-        .catch(() => {}),
-    );
+  const range = fetched.status === 206 && /^bytes (\d+)-(\d+)\/(\d+)$/.exec(fetched.contentRange ?? '');
+  if (range) {
+    const [, start, end, total] = range.map(Number);
+    if (total === row.size_bytes && start <= end && end < total) {
+      const unused = row.size_bytes - (end - start + 1);
+      if (unused > 0) {
+        await db.prepare('UPDATE usage_quotas SET used = MAX(0, used - ?) WHERE key = ?')
+          .bind(unused, monthKey).run().catch(() => {});
+      }
+    }
   }
 
   const headers = new Headers();
   headers.set('Content-Type', fetched.contentType || row.mime_type);
   headers.set('Content-Disposition', 'inline');
   headers.set('X-Content-Type-Options', 'nosniff');
-  headers.set('Cache-Control', row.moderation_status === 'approved' ? 'public, max-age=3600' : 'private, no-store');
+  headers.set('Cache-Control', 'private, no-store');
   if (fetched.contentRange) headers.set('Content-Range', fetched.contentRange);
   if (fetched.acceptRanges) headers.set('Accept-Ranges', fetched.acceptRanges);
 
@@ -160,12 +156,16 @@ export const onRequestDelete: PagesFunction<Env> = async context => {
     return errorResponse(403, 'FORBIDDEN', 'Bạn không có quyền xóa tệp media này.');
   }
 
-  // Delete D1 metadata first so the media URL immediately stops resolving, then delete from storage provider
-  await db.prepare('DELETE FROM media_objects WHERE id = ?').bind(id).run();
   const storage = resolveMediaStorage(context.env, row.r2_key);
-  if (storage.isConfigured()) {
-    await storage.delete(row.r2_key, row.media_kind === 'video' ? 'video' : 'image').catch(() => {});
+  if (!storage.isConfigured()) {
+    return errorResponse(503, 'MEDIA_NOT_CONFIGURED', 'Kho lưu trữ media chưa được cấu hình.');
   }
+  try {
+    await storage.delete(row.r2_key, row.media_kind === 'video' ? 'video' : 'image');
+  } catch {
+    return errorResponse(502, 'MEDIA_DELETE_FAILED', 'Không thể xác nhận tệp đã bị xóa.');
+  }
+  await db.prepare('DELETE FROM media_objects WHERE id = ?').bind(id).run();
   await logAudit(db, auth.user.id, 'media.delete', 'media', id);
 
   return json({ ok: true });

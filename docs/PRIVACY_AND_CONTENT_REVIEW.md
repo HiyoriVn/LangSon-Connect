@@ -1,5 +1,7 @@
 # Rà soát Quyền riêng tư & An toàn Nội dung (PRIVACY_AND_CONTENT_REVIEW)
 
+**Tình trạng 13/12/2026:** public content mẫu không chứa `verificationNote`. Kiểm tra đăng nhập/role chỉ xác nhận trong phạm vi ma trận. Quy trình xóa dữ liệu, chính sách đối tượng học sinh và bản quyền chờ chủ dự án và tác giả xác minh. [Phân công](OWNER_ACTION_REQUIRED.md).
+
 Ngày rà soát: **13/12/2026** — Nền tảng **X-LEARN V1.1** (`https://x-learn-chz.pages.dev`).
 
 ## 1. Bảo vệ Quyền riêng tư & Người dùng Dưới 18 tuổi

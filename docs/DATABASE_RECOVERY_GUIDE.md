@@ -1,5 +1,18 @@
 # Hướng dẫn Toàn vẹn & Khôi phục Cơ sở dữ liệu (DATABASE_RECOVERY_GUIDE)
 
+## Lần kiểm định Codex
+
+Bản mới nhất `xlearn-prod-unblock-20261213-105856.sql` lưu ở `%LOCALAPPDATA%/XLearn-Backups` ngoài Git. Đã khôi phục thử trong SQLite bộ nhớ, integrity OK, khóa ngoại 0 lỗi. Backup có 14 người dùng, 22 phiên và 16 migration. D1 Production vẫn healthy sau xuất. [Checksum và số đếm](../artifacts/final-acceptance/test-results/backup-unblock.json).
+
+Export mới `xlearn-prod-codex-20261213-100231.sql` (235.561 byte) nằm trong thư mục riêng `%LOCALAPPDATA%/XLearn-Backups`. Bản cũ (221.205 byte) và bản mới đều khôi phục vào SQLite bộ nhớ, 24 bảng, integrity OK và 0 vi phạm khóa ngoại. Users 5 → 8, posts 1 → 2, reviews 1 → 1. Khôi phục lên một D1 độc lập chưa được thử. D1 Production chỉ có 16 migration. Migration 0017 đã áp dụng ở local và D1 Preview riêng.
+
+[Bản cũ](../artifacts/final-acceptance/test-results/sqlite-recovery.json) · [Bản mới](../artifacts/final-acceptance/test-results/sqlite-new-export.json) · [Đếm Production](../artifacts/final-acceptance/test-results/d1-production-counts.json).
+
+Wrangler đã in URL có chữ ký trong phiên export. URL có hạn một giờ và không xuất hiện trong tệp bàn giao. Khi export lần sau, dùng phiên quản trị riêng và chỉ ghi checksum, trạng thái và số đếm vào minh chứng.
+
+Các mốc dưới đây thuộc báo cáo trước. Khi diễn tập, đích ghi phải là SQLite hoặc D1 kiểm thử riêng; giữ Production ở chế độ đọc trong quá trình đối chiếu.
+
+
 Ngày xác minh: **13/12/2026** — Cơ sở dữ liệu Production: **`langson-connect-prod`** (`f86cd4c7-bd28-4073-b308-e7cb30941f79`).
 
 ## 1. Đối chiếu Số bản ghi Production D1 vs Bản sao lưu SQL
@@ -51,8 +64,8 @@ npx wrangler d1 export langson-connect-prod --remote --output "backup-xlearn-pro
    npx wrangler d1 execute langson-connect-prod-recovery --remote --file="path/to/backup.sql"
    ```
 2. Kiểm tra số bản ghi và `SELECT COUNT(*)` trên DB mới.
-3. Cập nhật `database_id` trong `wrangler.toml` (hoặc dùng Cloudflare D1 Time Travel để quay về mốc thời gian trước sự cố):
+3. Đối chiếu đích phục hồi với cấu hình và xem bookmark Time Travel để chuẩn bị phương án xử lý sự cố:
    ```sh
    npx wrangler d1 time-travel info langson-connect-prod
-   npx wrangler d1 time-travel restore langson-connect-prod --timestamp="<ISO-8601>"
+    # Lập kế hoạch khôi phục và xin phê duyệt trước khi thao tác lên Production.
    ```

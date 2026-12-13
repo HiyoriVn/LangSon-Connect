@@ -1,5 +1,7 @@
 # Trạng thái dự án
 
+**13/12/2026 — BLOCKED:** Production `2ba5927`, Git bàn giao `8325e08`. Ứng viên có thay đổi kiểm soát media và migration 0017 cục bộ. Xem [nghiệm thu](FINAL_ACCEPTANCE_REPORT.md) và [cổng release](RELEASE_CHECKLIST.md).
+
 Mốc đánh giá mới nhất: **X-LEARN V1.1 (Final Production Release)** — ngày 13/12/2026.
 
 - **Production URL chính thức mới**: https://x-learn-chz.pages.dev (project Cloudflare Pages `x-learn`, `APP_ENV = "production"`, nối trực tiếp D1 Production `langson-connect-prod` với đầy đủ migrations `0001`–`0016`, bảo toàn 100% dữ liệu người dùng; tên miền cũ https://langson-connect.pages.dev tự động chuyển hướng sang tên miền mới bảo toàn đường dẫn & `#hash`).

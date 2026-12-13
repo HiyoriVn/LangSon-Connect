@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { route } from './content';
@@ -289,8 +291,15 @@ export function Translation() {
     setExtracting(true);
     setNotice('Đang nhận diện chữ trên ảnh tại trình duyệt…');
     try {
-      const Tesseract = await import('tesseract.js');
+      const [Tesseract, worker, core] = await Promise.all([
+        import('tesseract.js'),
+        import('tesseract.js/dist/worker.min.js?url'),
+        import('tesseract.js-core/tesseract-core-lstm.wasm.js?url'),
+      ]);
       const result = await Tesseract.recognize(file, 'vie+eng', {
+        workerPath: worker.default,
+        corePath: core.default,
+        workerBlobURL: false,
         logger: m => {
           if (m.status === 'recognizing text' && typeof m.progress === 'number') {
             setNotice(`Đang nhận diện chữ trên ảnh: ${Math.round(m.progress * 100)}%…`);
@@ -334,7 +343,11 @@ export function Translation() {
         const res = await mammoth.extractRawText({ arrayBuffer });
         extracted = res.value ?? '';
       } else if (nameLower.endsWith('.pdf') || file.type === 'application/pdf') {
-        const pdfjs = await import('pdfjs-dist');
+        const [pdfjs, worker] = await Promise.all([
+          import('pdfjs-dist'),
+          import('pdfjs-dist/build/pdf.worker.min.mjs?url'),
+        ]);
+        pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
         const data = new Uint8Array(await file.arrayBuffer());
         const loadingTask = pdfjs.getDocument({ data, useWorkerFetch: false });
         const pdf = await loadingTask.promise;

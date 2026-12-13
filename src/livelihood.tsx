@@ -1,3 +1,4 @@
+import { isHeldImage } from './publication';
 import { useState } from 'react';
 import { livelihoodDomains, matches, route } from './content';
 import type { LivelihoodDomain } from './content';
@@ -65,7 +66,7 @@ function LivelihoodDetail({
       </div>
 
       {/* Ảnh đại diện */}
-      {item.image && (
+      {item.image && !isHeldImage(item.image) && (
         <div className="relative bg-slate-900/5">
           <button
             type="button"
@@ -74,7 +75,7 @@ function LivelihoodDetail({
             className="block w-full p-0 border-0 bg-transparent cursor-zoom-in"
           >
             <LivelihoodPhoto
-              src={item.image}
+              src={isHeldImage(item.image) ? null : item.image}
               alt={item.title}
               className="w-full max-h-[420px] object-cover"
             />
@@ -126,7 +127,13 @@ function LivelihoodDetail({
                 className="w-full max-h-[520px] rounded-xl bg-black"
                 aria-label={`Video minh họa: ${item.title}`}
               >
-                <source src={item.videoUrl} type="video/mp4" />
+                <source
+                  src={import.meta.env.DEV ? item.videoUrl : item.videoUrl.replace(
+                    /^\/assets\/videos\/livelihood\/((?:carp|goat|grass-carp|pig|rabbit)\.mp4)$/,
+                    '/api/livelihood-video/$1',
+                  )}
+                  type="video/mp4"
+                />
                 Trình duyệt của bạn không hỗ trợ phát video HTML5.
               </video>
             </div>
@@ -218,7 +225,7 @@ function LivelihoodDetail({
       </div>
 
       {/* Lightbox phóng to ảnh */}
-      {zoomOpen && item.image && (
+      {zoomOpen && item.image && !isHeldImage(item.image) && (
         <div
           role="dialog"
           aria-modal="true"
@@ -236,7 +243,7 @@ function LivelihoodDetail({
               Đóng ✕
             </button>
             <img
-              src={item.image}
+              src={item.image ?? undefined}
               alt={item.title}
               className="w-full max-h-[82vh] object-contain rounded-2xl shadow-2xl bg-black"
             />
@@ -413,7 +420,7 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
                   >
                     <div className="relative overflow-hidden">
                       <LivelihoodPhoto
-                        src={item.image}
+                        src={isHeldImage(item.image) ? null : item.image}
                         alt={item.title}
                         className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
                       />
@@ -453,7 +460,7 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
                 <div className="grid grid-cols-1 md:grid-cols-12">
                   <div className="md:col-span-5 relative bg-emerald-50">
                     <LivelihoodPhoto
-                      src={overview.image}
+                      src={isHeldImage(overview.image) ? null : overview.image}
                       alt={overview.title}
                       className="w-full h-full min-h-[210px] object-cover"
                     />
@@ -525,7 +532,7 @@ export function Livelihood({ params }: { params: URLSearchParams }) {
                     >
                       <div className="relative overflow-hidden">
                         <LivelihoodPhoto
-                          src={item.image}
+                          src={isHeldImage(item.image) ? null : item.image}
                           alt={item.title}
                           className="w-full aspect-[16/10] object-cover group-hover:scale-105 transition-transform duration-300"
                         />

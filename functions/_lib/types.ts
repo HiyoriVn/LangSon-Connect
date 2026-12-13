@@ -8,6 +8,8 @@ export interface AiBinding {
 
 export interface Env {
   DB?: D1Database;
+  ASSETS: Fetcher;
+  LIVELIHOOD_VIDEO_PAUSED?: string;
   MEDIA?: R2Bucket;
   AI?: AiBinding;
   APP_ENV?: string;

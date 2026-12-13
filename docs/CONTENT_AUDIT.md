@@ -1,5 +1,7 @@
 # Kiểm kê nội dung và tài nguyên (CONTENT_AUDIT)
 
+**Kiểm định 13/12/2026:** API D1 trả 54 mục văn hóa, 9 bài kỹ năng số, 58 mục từ điển, 16 mục sinh kế và 21 hội thoại trong 5 nhóm. Quét 147 đường dẫn asset trong API, 147 tồn tại trong checkout. Trong 23 URL HTTPS hiện có, HTTP HEAD trả 18 phản hồi thành công, 2 lỗi 404 và 3 trường hợp bị chặn hoặc không kết luận. Hai URL 404 trỏ tới kế hoạch lễ hội và danh mục kiểm kê di sản phi vật thể. [Kết quả kiểm tra link](../artifacts/final-acceptance/test-results/content-external-links.json). Tú đối chiếu đường dẫn thay thế cho danh mục di sản năm 2026 và đối chiếu kế hoạch lễ hội với văn bản số 213/KH-UBND. [Danh mục kiểm kê di sản](https://langson.gov.vn/van-ban/phe-duyet-va-cong-bo-danh-muc-kiem-ke-di-san-van-hoa-phi-vat-the-tren-dia-ban-tinh-lang-son-nam-2026-html-f41065f3) · [Văn bản tỉnh dẫn Kế hoạch 213](https://langson.gov.vn/upload/2006486/20260221/101_4c7c2.pdf#page=2). Bố cục các trang công khai đã lấy mẫu. [Kiểm kê asset](../artifacts/final-acceptance/test-results/public-content-inventory.json). Bản quyền và chuyên môn vẫn **BLOCKED-02**. [Phân công xác nhận](OWNER_ACTION_REQUIRED.md).
+
 Báo cáo kiểm kê thực tế ngày 06/12/2026 trên repository `LangSon-Connect` (`public/assets/`, `reference/asset-manifest.json`, `src/data/*.json`). Không tạo dữ liệu giả để che phần còn thiếu.
 
 ## 1. Tệp tài liệu gốc ngoài Git (`reference/original/`)

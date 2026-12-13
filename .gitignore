@@ -38,3 +38,6 @@ Thumbs.db
 .vscode/
 .idea/
 .langson-git/
+
+# Local acceptance evidence, exports and screenshots
+/artifacts/final-acceptance/

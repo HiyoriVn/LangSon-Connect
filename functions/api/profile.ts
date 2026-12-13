@@ -70,15 +70,25 @@ export const onRequestPatch: PagesFunction<Env> = async context => {
     nextAvatarUrl = check.value ?? null;
   }
 
+  const avatarMediaId = nextAvatarUrl !== auth.dbUser.avatar_url && nextAvatarUrl?.startsWith('/api/media/')
+    ? nextAvatarUrl.slice('/api/media/'.length)
+    : null;
   const nowIso = new Date().toISOString();
-  await db
+  const saved = await db
     .prepare(
       `UPDATE users
        SET display_name = ?, bio = ?, avatar_url = ?, updated_at = ?
-       WHERE id = ?`,
+       WHERE id = ?5 AND (?6 IS NULL OR EXISTS (
+         SELECT 1 FROM media_objects
+         WHERE id = ?6 AND owner_id = ?5 AND target_type = 'unattached' AND target_id = ?5
+           AND media_kind = 'image' AND moderation_status = 'approved'
+       ))`,
     )
-    .bind(nextDisplayName, nextBio, nextAvatarUrl, nowIso, auth.user.id)
+    .bind(nextDisplayName, nextBio, nextAvatarUrl, nowIso, auth.user.id, avatarMediaId)
     .run();
+  if (avatarMediaId && saved.meta.changes === 0) {
+    return errorResponse(400, 'INVALID_AVATAR', 'Ảnh đại diện tải lên không có sẵn cho tài khoản này.');
+  }
 
   const updated = await db
     .prepare('SELECT * FROM users WHERE id = ?')

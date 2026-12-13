@@ -1,5 +1,20 @@
 # Báo cáo rà soát bảo mật độc lập (SECURITY_AUDIT)
 
+## Bản ứng viên ngày 13/12/2026
+
+| Phát hiện | Mức độ | Nguyên nhân | Thay đổi và kiểm thử |
+| --- | --- | --- | --- |
+| Avatar tải lên không thể lưu | P0 | Giá trị target avatar nằm ngoài CHECK hiện có của D1 | Dùng quy ước self-target trên unattached và kiểm tra chủ sở hữu khi chọn ảnh. Local R2 xác nhận ảnh chờ chọn chỉ người dùng liên quan thấy |
+| Video thiếu thời lượng đáng tin vẫn nhận | P1 | Giá trị frontend thay thế parser | Bỏ fallback, kiểm tra cấu trúc và xác thực kết quả Cloudinary. Local kiểm tra nhận dạng video và từ chối khi chưa xác minh. Cloudinary thật BLOCKED |
+| Sau khi kiểm quota, nhiều yêu cầu đồng thời vẫn có thể cùng ghi | P1 | SUM tách khỏi ghi và upload upstream | Giữ chỗ bằng INSERT có điều kiện và chốt với metadata bằng D1 batch. Chưa nghiệm thu tải đồng thời với provider thật |
+| Delivery không chặn nguyên tử | P1 | Đọc trước, tăng best-effort sau | Dùng `consumeAtomicQuota` trước fetch, HEAD chịu kill switch, phản hồi no-store. Range upstream chưa nghiệm thu |
+| Xóa metadata khi upstream chưa xác nhận | P1 | Lỗi xóa bị bỏ qua | Chờ provider xác nhận và giữ metadata nếu lỗi. Local R2 kiểm tra quyền và xóa |
+| Xóa bài và dọn media lúc provider lỗi | P1 | Hai luồng dọn gián tiếp xóa metadata trước provider | Giữ tham chiếu và chặn đọc khi bài đã xóa. Admin cleanup giữ bản ghi để retry. Kiểm tra provider thật vẫn BLOCKED |
+| Admin ẩn danh | Quan sát | Kiểm tra request đọc | Production trả 401, phân quyền từng vai trò kiểm thử local |
+
+Các phát hiện đối với bản ứng viên và hành vi Production thuộc hai commit khác nhau. Npm audit runtime báo 0 cảnh báo tại thời điểm kiểm tra.
+
+
 Ngày rà soát: 06/12/2026 · Nhánh: `feat/release-candidate`
 
 ## 1. Tổng hợp phát hiện và trạng thái xử lý

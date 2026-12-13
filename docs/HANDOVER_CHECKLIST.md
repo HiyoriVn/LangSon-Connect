@@ -1,5 +1,7 @@
 # Danh mục Bàn giao Production (HANDOVER_CHECKLIST)
 
+**Quyết định 13/12/2026:** BLOCKED. Sử dụng [cổng release hiện hành](RELEASE_CHECKLIST.md), [kết quả kiểm thử](PRODUCTION_TEST_MATRIX.md) và [việc của chủ dự án](OWNER_ACTION_REQUIRED.md). Danh sách dưới ghi nhận đợt bàn giao trước.
+
 Ngày lập: **13/12/2026** — Phiên bản: **X-LEARN V1.1** (`https://x-learn-chz.pages.dev`).
 
 ## 1. Hạng mục Kỹ thuật đã Hoàn thành

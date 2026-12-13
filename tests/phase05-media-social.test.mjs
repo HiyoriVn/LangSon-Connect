@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 const BASE = 'http://127.0.0.1:8788';
@@ -44,14 +45,15 @@ async function register(prefix, tail) {
   return { user: r.json.user, cookie: getCookie(r.headers) };
 }
 
-// Valid minimal binary headers
+// Minimal signature fixtures for negative checks and an actual static MP4.
 const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52]);
 const MP4_BYTES = new Uint8Array([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d, 0x00, 0x00, 0x02, 0x00]);
 const FAKE_HTML = new TextEncoder().encode('<html><script>alert(1)</script></html>');
 
-async function uploadBlob(bytes, filename, mime, cookie) {
+async function uploadBlob(bytes, filename, mime, cookie, purpose) {
   const form = new FormData();
   form.append('file', new Blob([bytes], { type: mime }), filename);
+  if (purpose) form.append('purpose', purpose);
   return req('/api/media/upload', { method: 'POST', form, cookie });
 }
 
@@ -71,14 +73,31 @@ async function run() {
     { stdio: 'pipe' },
   );
 
-  // 1. Media upload: valid PNG & MP4, reject fake HTML/SVG, reject >5MB image
+  // 1. Images work with local R2. Video requires a provider that reports duration.
   const pngRes = await uploadBlob(PNG_BYTES, 'photo.png', 'image/png', alice.cookie);
   assert(pngRes.status === 201 && pngRes.json?.media?.mediaKind === 'image', `PNG upload failed: ${pngRes.status} ${pngRes.text}`);
   const pngId = pngRes.json.media.id;
 
   const mp4Res = await uploadBlob(MP4_BYTES, 'clip.mp4', 'video/mp4', alice.cookie);
-  assert(mp4Res.status === 201 && mp4Res.json?.media?.mediaKind === 'video', `MP4 upload failed: ${mp4Res.status} ${mp4Res.text}`);
-  const mp4Id = mp4Res.json.media.id;
+  assert(mp4Res.status === 400 && mp4Res.json?.error?.code === 'VIDEO_DURATION_UNVERIFIED',
+    'a truncated video must be rejected before storage');
+  const realVideo = readFileSync(new URL('../public/assets/videos/livelihood/goat.mp4', import.meta.url));
+  const unsupported = await uploadBlob(realVideo, 'goat.mp4', 'video/mp4', alice.cookie);
+  assert(unsupported.status === 503 && unsupported.json?.error?.code === 'VIDEO_VALIDATION_UNAVAILABLE',
+    'valid video must require provider-side validation');
+  const secondImage = await uploadBlob(PNG_BYTES, 'other.png', 'image/png', alice.cookie);
+  assert(secondImage.status === 201, 'second image upload failed');
+  const deleteId = secondImage.json.media.id;
+
+  const avatar = await uploadBlob(PNG_BYTES, 'avatar.png', 'image/png', alice.cookie, 'avatar');
+  assert(avatar.status === 201, 'avatar upload must work with the media schema');
+  const avatarUrl = avatar.json.media.url;
+  assert((await req(avatarUrl)).status === 404, 'unpublished avatar should be private');
+  assert((await req('/api/profile', { method: 'PATCH', cookie: bob.cookie, body: { avatarUrl } })).status === 400,
+    'another user cannot select the uploaded avatar');
+  assert((await req('/api/profile', { method: 'PATCH', cookie: alice.cookie, body: { avatarUrl } })).status === 200,
+    'owner can select the avatar');
+  assert((await req(avatarUrl)).status === 200, 'selected avatar should be visible');
 
   const badSig = await uploadBlob(FAKE_HTML, 'evil.jpg', 'image/jpeg', alice.cookie);
   assert(badSig.status === 400 && badSig.json?.error?.code === 'INVALID_FILE_SIGNATURE', `fake jpg should be rejected: ${badSig.status}`);
@@ -87,7 +106,7 @@ async function run() {
   hugePng.set(PNG_BYTES, 0);
   const tooBig = await uploadBlob(hugePng, 'huge.png', 'image/png', alice.cookie);
   assert(tooBig.status === 413 && tooBig.json?.error?.code === 'IMAGE_TOO_LARGE', `>5MB image should be 413: ${tooBig.status}`);
-  console.log('PASS [1/10] R2 upload accepts valid PNG/MP4 and rejects spoofed HTML & >5MB images');
+  console.log('PASS [1/10] R2 accepts PNG; rejects unverified MP4 and requires Cloudinary for valid MP4');
 
   // 2. Pending media isolation + moderation approval + delete
   assert((await req(`/api/media/${pngId}`)).status === 404, 'guest must not access pending media');
@@ -114,10 +133,10 @@ async function run() {
   });
   assert((await req(`/api/media/${pngId}`)).status === 200, 'approved media should be publicly readable');
 
-  // Bob cannot delete Alice's media; Alice can delete her mp4
-  assert((await req(`/api/media/${mp4Id}`, { method: 'DELETE', cookie: bob.cookie })).status === 403, 'non-owner delete should be 403');
-  assert((await req(`/api/media/${mp4Id}`, { method: 'DELETE', cookie: alice.cookie })).status === 200, 'owner delete failed');
-  assert((await req(`/api/media/${mp4Id}`, { cookie: alice.cookie })).status === 404, 'deleted media still exists');
+  // Bob cannot delete Alice's media; Alice can delete her second image
+  assert((await req(`/api/media/${deleteId}`, { method: 'DELETE', cookie: bob.cookie })).status === 403, 'non-owner delete should be 403');
+  assert((await req(`/api/media/${deleteId}`, { method: 'DELETE', cookie: alice.cookie })).status === 200, 'owner delete failed');
+  assert((await req(`/api/media/${deleteId}`, { cookie: alice.cookie })).status === 404, 'deleted media still exists');
   console.log('PASS [2/10] Pending media blocked from public, synced with post moderation, and ownership-checked on delete');
 
   // 3. Friends search: username works, phone blocked, no PII

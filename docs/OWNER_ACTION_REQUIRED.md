@@ -1,0 +1,7 @@
+# Việc cần chủ dự án và nhóm tác giả
+
+1. **BLOCKED-01 — Chủ tài khoản Cloudinary.** Mở Cloudinary Console, xác nhận gói Free và mức credit, dùng môi trường thử tách biệt. Project Pages là `x-learn` (tên miền `x-learn-chz.pages.dev`). Nhập riêng ba secrets `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` trong Cloudflare Pages Settings > Variables and Secrets của đúng môi trường. Giữ uploads tạm dừng cho đến khi hoàn tất Preview và chốt release. Dùng [runbook](OPERATIONS_RUNBOOK.md) để xác nhận các cờ.
+2. **BLOCKED-02 — Như.** Chốt bằng chứng quyền sử dụng ảnh SlimCRM và gcs.vn cùng Tú, Hà Anh. Xác nhận quy trình kiểm duyệt, yêu cầu xóa dữ liệu, quyền riêng tư học sinh và quy định sử dụng AI trước khi mở rộng đối tượng.
+3. **Tú.** Đối chiếu nguồn và quyền ảnh địa danh, ảnh sinh kế, đặc biệt `aquaculture-carp.jpg`. Xin phép hoặc cung cấp ảnh thay thế có bằng chứng. Chuyển nội dung sinh kế có yếu tố an toàn cho người có chuyên môn duyệt. Xác nhận hai nguồn tỉnh trả HTTP 404 trong [kiểm kê link](../artifacts/final-acceptance/test-results/content-external-links.json).
+4. **Hà Anh.** Xác nhận hai mục Nùng *mỏ* và Dao *mài* với nguồn gốc. Đối chiếu hội thoại và phiên âm, quyền ảnh minh họa bài kỹ năng số. Chỉ chuyển trạng thái CMS sau khi có xác nhận.
+5. **Chủ tài khoản Cloudflare.** Xác nhận tier Workers và việc phát sinh phí trong Billing, rồi duyệt thời điểm triển khai Production khi [cổng release](RELEASE_CHECKLIST.md) đạt đủ điều kiện. Cung cấp văn bản tiêu chí MC gốc nếu bộ tài liệu cuộc thi có bản riêng.

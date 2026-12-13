@@ -108,7 +108,27 @@ async function run() {
 
   assert((await req(`/api/community/posts/${postId}`, { method: 'DELETE', cookie: newCookie })).status === 200, 'delete post failed');
   assert((await req(`/api/media/${mediaId}`, { cookie: newCookie })).status === 404, 'attached media not cleaned up after post delete!');
-  console.log('PASS [4/5] SEC-04: Post detail includes media and post deletion cleans up attached R2 media');
+  const cloudMediaId = crypto.randomUUID();
+  const storedKey = `cld:image:png:qa/${cloudMediaId}`;
+  execSync(
+    `npx wrangler d1 execute langson-connect-preview --local --command "INSERT INTO media_objects (id, owner_id, r2_key, mime_type, media_kind, size_bytes, created_at, updated_at) VALUES ('${cloudMediaId}', '${userId}', '${storedKey}', 'image/png', 'image', 68, datetime('now'), datetime('now'));"`,
+    { stdio: 'pipe' },
+  );
+  const cloudPost = await req('/api/community/posts', {
+    method: 'POST',
+    cookie: newCookie,
+    body: { title: 'Kiểm tra giữ tham chiếu', category: 'chia-se', content: 'Kiểm tra kho thử nghiệm chưa cấu hình.', mediaIds: [cloudMediaId] },
+  });
+  assert(cloudPost.status === 201, 'post with unavailable provider fixture failed');
+  assert((await req(`/api/community/posts/${cloudPost.json.post.id}`, { method: 'DELETE', cookie: newCookie })).status === 200,
+    'post deletion should succeed while provider cleanup is pending');
+  assert((await req(`/api/media/${cloudMediaId}`, { cookie: newCookie })).status === 404,
+    'retained media for a deleted post must be private even to the former author');
+  assert((await req(`/api/media/${cloudMediaId}`, { method: 'DELETE', cookie: newCookie })).status === 503,
+    'provider failure must leave metadata available for cleanup retry');
+  execSync(`npx wrangler d1 execute langson-connect-preview --local --command "DELETE FROM media_objects WHERE id = '${cloudMediaId}';"`,
+    { stdio: 'pipe' });
+  console.log('PASS [4/5] Post deletion removes R2 media and retains inaccessible metadata for failed provider cleanup');
 
   // 5. SEC-03: Built dist/_headers includes CSP, X-Frame-Options, nosniff, Permissions-Policy
   const headersPath = path.join(process.cwd(), 'dist', '_headers');

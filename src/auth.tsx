@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { route } from './content';
+import { useMediaUploadEnabled } from './media';
 
 export type UserRole = 'user' | 'editor' | 'moderator' | 'admin';
 
@@ -373,6 +374,8 @@ export function AccountPage() {
     }
   }
 
+  const mediaUploadEnabled = useMediaUploadEnabled();
+
   async function handleAvatarSelect(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = '';
@@ -382,9 +385,9 @@ export function AccountPage() {
       const compressedDataUrl = await compressAvatarFile(file);
       // Prefer uploading compressed avatar (<= 300 KB) to Media Storage when configured
       try {
-        const blobRes = await fetch(compressedDataUrl);
-        const blob = await blobRes.blob();
-        if (blob.size <= 300 * 1024) {
+        const blobRes = mediaUploadEnabled ? await fetch(compressedDataUrl) : null;
+        const blob = await blobRes?.blob();
+        if (blob && blob.size <= 300 * 1024) {
           const form = new FormData();
           form.append('file', new File([blob], 'avatar.jpg', { type: 'image/jpeg' }));
           form.append('purpose', 'avatar');

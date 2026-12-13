@@ -1,5 +1,7 @@
 # Thông báo Phần mềm & Tài nguyên Bên thứ ba (THIRD_PARTY_NOTICES)
 
+**Đối chiếu 13/12/2026:** điều kiện Free của Cloudinary và Open-Meteo được cập nhật trong [bảng hạn mức](ZERO_COST_AUDIT.md). Quyền sử dụng ảnh SlimCRM, gcs.vn và nguồn sinh kế vẫn chờ nhóm xác nhận.
+
 Tài liệu này liệt kê các thư viện mã nguồn mở, dịch vụ hạ tầng, nguồn dữ liệu và tài nguyên bên thứ ba được sử dụng trong nền tảng **X-LEARN** (`https://x-learn-chz.pages.dev`).
 
 ## 1. Thư viện Mã nguồn mở (NPM)

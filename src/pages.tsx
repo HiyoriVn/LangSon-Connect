@@ -1,3 +1,4 @@
+import { isHeldImage } from './publication';
 import { useEffect, useState } from 'react';
 import { categories, guideCategories, languages, matches, route, security, writingLesson } from './content';
 import type { Category } from './content';
@@ -358,8 +359,8 @@ export function Digital({ params }: { params: URLSearchParams }) {
                     {(() => {
                       const stepImgs: string[] =
                         'images' in step && Array.isArray(step.images) && step.images.length > 0
-                          ? step.images.filter((x): x is string => typeof x === 'string' && Boolean(x))
-                          : 'image' in step && typeof step.image === 'string' && step.image
+                          ? step.images.filter((x): x is string => typeof x === 'string' && Boolean(x) && !isHeldImage(x))
+                          : 'image' in step && typeof step.image === 'string' && step.image && !isHeldImage(step.image)
                             ? [step.image]
                             : [];
                       if (stepImgs.length === 0) return null;

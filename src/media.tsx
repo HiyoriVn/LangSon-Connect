@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 
 export interface MediaItem {
@@ -8,6 +8,21 @@ export interface MediaItem {
   sizeBytes?: number;
   moderationStatus: string;
   url: string;
+}
+
+export function useMediaUploadEnabled(): boolean {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetch('/api/media/capabilities', { signal: controller.signal })
+      .then(async response => response.ok && (await response.json())?.uploadEnabled === true)
+      .then(setEnabled)
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  return enabled;
 }
 
 const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB after compression
@@ -83,11 +98,12 @@ export function MediaUploader({
   const [progress, setProgress] = useState<number | null>(null);
   const [notice, setNotice] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const xhrRef = useRef<XMLHttpRequest | null>(null);
+  const uploadEnabled = useMediaUploadEnabled();
 
   async function handleSelect(event: ChangeEvent<HTMLInputElement>) {
     const rawFile = event.target.files?.[0];
     event.target.value = '';
-    if (!rawFile) return;
+    if (!rawFile || !uploadEnabled) return;
     if (items.length >= maxItems) {
       setNotice({ kind: 'error', text: `Tối đa ${maxItems} tệp ảnh/video cho mỗi nội dung.` });
       return;
@@ -149,7 +165,10 @@ export function MediaUploader({
           onChange([...items, data.media as MediaItem]);
           setNotice({ kind: 'ok', text: 'Đã tải lên tệp media (sẽ đi kèm kiểm duyệt nội dung).' });
         } else {
-          setNotice({ kind: 'error', text: data?.error?.message ?? 'Tải tệp thất bại.' });
+          setNotice({
+            kind: 'error',
+            text: xhr.status >= 500 ? 'Tính năng đính kèm hiện chưa khả dụng.' : data?.error?.message ?? 'Tải tệp thất bại.',
+          });
         }
       } catch {
         setNotice({ kind: 'error', text: 'Phản hồi tải tệp không hợp lệ.' });
@@ -188,7 +207,7 @@ export function MediaUploader({
 
   return (
     <div className="media-uploader">
-      <div className="tabs" style={{ margin: '.4rem 0' }}>
+      {uploadEnabled && <div className="tabs" style={{ margin: '.4rem 0' }}>
         <label className="button btn-compact">
           📎 Đính kèm ảnh / video MP4 ({items.length}/{maxItems})
           <input
@@ -207,7 +226,7 @@ export function MediaUploader({
             </button>
           </>
         )}
-      </div>
+      </div>}
 
       {notice && (
         <p className={notice.kind === 'error' ? 'form-error' : 'form-ok'} role="status">

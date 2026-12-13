@@ -1,5 +1,7 @@
 # Hướng dẫn Quản trị Hệ thống (Admin & Moderator Guide) – LANGSON CONNECT
 
+**Mốc kiểm định 13/12/2026:** API admin Production trả 401 với khách. Kiểm thử role/CMS trên D1 cục bộ. Giữ trạng thái kiểm chứng hiện tại và tra [cờ tạm dừng và vận hành media](OPERATIONS_RUNBOOK.md).
+
 Tài liệu này dành cho Quản trị viên (`admin`), Kiểm duyệt viên (`moderator`) và Biên tập viên (`editor`) vận hành nền tảng **LANGSON CONNECT** trên Cloudflare Pages + D1.
 
 ---

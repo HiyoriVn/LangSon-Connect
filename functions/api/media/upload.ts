@@ -14,7 +14,7 @@ import {
   MAX_VIDEO_DURATION_SECONDS,
 } from '../../_lib/media';
 import { consumeRateLimit } from '../../_lib/rateLimit';
-import { resolveMediaStorage } from '../../_lib/mediaStorage';
+import { MediaValidationError, resolveMediaStorage } from '../../_lib/mediaStorage';
 import type { Env } from '../../_lib/types';
 
 export const onRequestPost: PagesFunction<Env> = async context => {
@@ -23,7 +23,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(
       503,
       'MEDIA_NOT_CONFIGURED',
-      'Dịch vụ lưu trữ ảnh/video (Cloudinary / R2) chưa được cấu hình trên môi trường này.',
+      'Tính năng tải ảnh và video cộng đồng hiện chưa khả dụng.',
     );
   }
   if (context.env.MEDIA_UPLOADS_PAUSED === 'true') {
@@ -56,9 +56,29 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(415, 'UNSUPPORTED_MEDIA_TYPE', 'Tải tệp phải sử dụng định dạng multipart/form-data.');
   }
 
+  const maxRequestBytes = MAX_VIDEO_BYTES + 64 * 1024;
+  if (Number(context.request.headers.get('Content-Length')) > maxRequestBytes) {
+    return errorResponse(413, 'REQUEST_TOO_LARGE', 'Dữ liệu tải lên vượt quá giới hạn.');
+  }
+
   let form: FormData;
   try {
-    form = await context.request.formData();
+    const reader = context.request.body?.getReader();
+    const chunks: Uint8Array<ArrayBuffer>[] = [];
+    let total = 0;
+    if (reader) {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > maxRequestBytes) {
+          void reader.cancel().catch(() => {});
+          return errorResponse(413, 'REQUEST_TOO_LARGE', 'Dữ liệu tải lên vượt quá giới hạn.');
+        }
+        chunks.push(new Uint8Array(value));
+      }
+    }
+    form = await new Response(new Blob(chunks), { headers: { 'Content-Type': contentType } }).formData();
   } catch {
     return errorResponse(400, 'INVALID_FORM_DATA', 'Không thể đọc dữ liệu tải lên.');
   }
@@ -69,8 +89,6 @@ export const onRequestPost: PagesFunction<Env> = async context => {
   }
   const purpose = String(form.get('purpose') ?? 'attachment').trim().toLowerCase();
   const isAvatar = purpose === 'avatar';
-  const durationRaw = form.get('durationSec');
-  const durationSec = durationRaw !== null ? Number(durationRaw) : null;
 
   if (file.size <= 0) {
     return errorResponse(400, 'EMPTY_FILE', 'Tệp tải lên không có dữ liệu.');
@@ -91,6 +109,10 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     );
   }
 
+  if (file.type !== detected.mime) {
+    return errorResponse(415, 'FILE_MIME_MISMATCH', 'Loại MIME không khớp với nội dung tệp.');
+  }
+
   if (isAvatar) {
     if (detected.kind !== 'image') {
       return errorResponse(400, 'INVALID_AVATAR_TYPE', 'Ảnh đại diện chỉ chấp nhận định dạng JPEG, PNG hoặc WebP.');
@@ -102,13 +124,15 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(413, 'IMAGE_TOO_LARGE', 'Ảnh bài viết vượt quá giới hạn 1 MB sau khi nén.');
   }
   if (detected.kind === 'video') {
-    if (bytes.byteLength > MAX_VIDEO_BYTES) {
-      return errorResponse(413, 'VIDEO_TOO_LARGE', 'Video cộng đồng vượt quá giới hạn 10 MB.');
+    const duration = extractMp4DurationSeconds(bytes);
+    if (duration === null) {
+      return errorResponse(400, 'VIDEO_DURATION_UNVERIFIED', 'Không thể xác minh thời lượng của video MP4 này.');
     }
-    const parsedDuration = extractMp4DurationSeconds(bytes);
-    const effectiveDuration = parsedDuration ?? durationSec;
-    if (effectiveDuration !== null && Number.isFinite(effectiveDuration) && effectiveDuration > MAX_VIDEO_DURATION_SECONDS) {
+    if (duration > MAX_VIDEO_DURATION_SECONDS) {
       return errorResponse(400, 'VIDEO_TOO_LONG', 'Video cộng đồng vượt quá thời lượng tối đa 60 giây.');
+    }
+    if (storage.name !== 'cloudinary') {
+      return errorResponse(503, 'VIDEO_VALIDATION_UNAVAILABLE', 'Hiện chưa có dịch vụ xác minh video.');
     }
   }
 
@@ -121,66 +145,59 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     DEFAULT_MONTHLY_BANDWIDTH_BYTES;
   const monthKey = `media:bw:${new Date().toISOString().slice(0, 7)}`;
 
-  const [userUsedRow, globalUsedRow, bwUsedRow] = await Promise.all([
-    db.prepare('SELECT COALESCE(SUM(size_bytes), 0) AS total FROM media_objects WHERE owner_id = ?')
-      .bind(auth.user.id)
-      .first<{ total: number }>(),
-    db.prepare('SELECT COALESCE(SUM(size_bytes), 0) AS total FROM media_objects').first<{ total: number }>(),
-    db.prepare('SELECT used FROM usage_quotas WHERE key = ?').bind(monthKey).first<{ used: number }>(),
-  ]);
-
-  if (Number(userUsedRow?.total ?? 0) + bytes.byteLength > userQuota) {
-    return errorResponse(
-      413,
-      'USER_STORAGE_QUOTA_EXCEEDED',
-      'Tài khoản của bạn đã vượt hạn mức dung lượng lưu trữ ảnh/video.',
-    );
-  }
-  if (Number(globalUsedRow?.total ?? 0) + bytes.byteLength > globalPauseLimit) {
-    return errorResponse(
-      507,
-      'GLOBAL_STORAGE_QUOTA_EXCEEDED',
-      'Hệ thống lưu trữ đang gần chạm hạn mức miễn phí nên tạm ngưng tải lên mới. Vui lòng thử lại sau.',
-    );
-  }
-  if (Number(bwUsedRow?.used ?? 0) >= Math.floor(monthlyBwLimit * GLOBAL_PAUSE_THRESHOLD_RATIO)) {
-    return errorResponse(
-      503,
-      'MEDIA_BANDWIDTH_PAUSED',
-      'Băng thông đa phương tiện trong tháng đang gần chạm hạn mức miễn phí nên tạm ngưng tải lên mới.',
-    );
-  }
-
   const id = crypto.randomUUID();
   const initialKey = `uploads/${auth.user.id}/${id}.${detected.ext}`;
   const status = isAvatar ? 'approved' : initialModerationStatus(auth.user.role);
-  const targetType = isAvatar ? 'avatar' : 'unattached';
+  // The existing schema allows unattached media. A self target marks an avatar candidate.
+  const targetType = 'unattached';
   const nowIso = new Date().toISOString();
 
-  const uploaded = await storage.upload({
-    key: initialKey,
-    bytes,
-    mimeType: detected.mime,
-    mediaKind: detected.kind,
-    ownerId: auth.user.id,
-    mediaId: id,
-  });
-  const storageKey = uploaded.storageKey;
-
-  try {
-    await db
-      .prepare(
-        `INSERT INTO media_objects
-         (id, owner_id, r2_key, mime_type, media_kind, size_bytes, target_type, target_id, moderation_status, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(id, auth.user.id, storageKey, detected.mime, detected.kind, bytes.byteLength, targetType, isAvatar ? auth.user.id : null, status, nowIso, nowIso)
-      .run();
-  } catch (err) {
-    // Roll back stored object if D1 metadata insert fails to maintain consistency
-    await storage.delete(storageKey, detected.kind).catch(() => {});
-    throw err;
+  const reservation = await db.prepare(
+    `INSERT INTO media_upload_reservations (id, owner_id, size_bytes, created_at)
+     SELECT ?1, ?2, ?3, ?4
+     WHERE COALESCE((SELECT SUM(size_bytes) FROM media_objects WHERE owner_id = ?2), 0)
+         + COALESCE((SELECT SUM(size_bytes) FROM media_upload_reservations WHERE owner_id = ?2), 0)
+         + ?3 <= ?5
+       AND COALESCE((SELECT SUM(size_bytes) FROM media_objects), 0)
+         + COALESCE((SELECT SUM(size_bytes) FROM media_upload_reservations), 0) + ?3 <= ?6
+       AND COALESCE((SELECT used FROM usage_quotas WHERE key = ?7), 0) < ?8
+     RETURNING id`,
+  ).bind(id, auth.user.id, bytes.byteLength, nowIso, userQuota, globalPauseLimit,
+    monthKey, Math.floor(monthlyBwLimit * GLOBAL_PAUSE_THRESHOLD_RATIO)).first();
+  if (!reservation) {
+    return errorResponse(429, 'MEDIA_QUOTA_EXCEEDED', 'Đã chạm hạn mức tải ảnh/video. Vui lòng thử lại sau.');
   }
+
+  const release = db.prepare('DELETE FROM media_upload_reservations WHERE id = ?').bind(id);
+  let storageKey: string;
+  try {
+    const uploaded = await storage.upload({
+      key: initialKey,
+      bytes,
+      mimeType: detected.mime,
+      mediaKind: detected.kind,
+      ownerId: auth.user.id,
+      mediaId: id,
+    });
+    storageKey = uploaded.storageKey;
+  } catch (error) {
+    if (error instanceof MediaValidationError) {
+      await release.run();
+      return errorResponse(400, 'VIDEO_DURATION_UNVERIFIED', 'Không thể xác minh video đáp ứng giới hạn 60 giây.');
+    }
+    // Retain reservations with uncertain upstream outcomes for reconciliation.
+    return errorResponse(502, 'MEDIA_UPLOAD_FAILED', 'Không thể xác nhận tệp đã được lưu.');
+  }
+
+  await db.batch([
+    db.prepare(
+      `INSERT INTO media_objects
+       (id, owner_id, r2_key, mime_type, media_kind, size_bytes, target_type, target_id, moderation_status, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(id, auth.user.id, storageKey, detected.mime, detected.kind, bytes.byteLength, targetType,
+      isAvatar ? auth.user.id : null, status, nowIso, nowIso),
+    release,
+  ]);
 
   await logAudit(db, auth.user.id, 'media.upload', 'media', id, {
     provider: storage.name,

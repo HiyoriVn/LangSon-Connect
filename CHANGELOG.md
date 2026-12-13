@@ -1,5 +1,17 @@
 ## Preview V3.1 · Rà soát nội dung và nhắn tin theo lời mời
 
+## V1.1.1 · 13/12/2026
+
+- Tua năm video sinh kế qua HTTP Range 206.
+- Ẩn đính kèm ảnh/video cộng đồng khi kho lưu trữ chưa sẵn sàng. Trình tải avatar giữ phương án ảnh thu nhỏ D1.
+- Giữ riêng ảnh chờ xác minh quyền công bố trong nguồn và CMS. Bản build công khai loại các ảnh này.
+- Giới hạn body và MIME khi tải media. Chặn MP4 thiếu thời lượng đáng tin cậy, yêu cầu metadata do Cloudinary trả về.
+- D1 migration 0017 bổ sung reservation quota upload. Dừng GET/HEAD bằng cùng cờ và giữ chỗ băng thông trước khi truy cập kho.
+- Sửa lưu và phân quyền ảnh đại diện trên schema D1 hiện có. Giữ tham chiếu asset để thử lại khi xóa lỗi.
+- Bundle worker OCR và PDF cùng ứng dụng để vận hành với CSP hiện có.
+- Sửa đích CI/CD thành project `x-learn` và xác nhận tên D1 Production trước migration.
+- Ghi lại SHA Production, kiểm tra SQLite cho hai export D1 và cập nhật minh chứng nghiệm thu.
+
 - Bổ sung nguồn Khám phá, ảnh đàn tính có giấy phép, hướng dẫn trò chơi và cẩm nang trợ giúp.
 - Hiện trạng thái audio dân tộc, dùng biểu tượng áo cho trò chơi trang phục và giữ trạng thái rà soát trong CMS.
 - Giới hạn nhắn tin Preview theo danh sách tài khoản được mời; bổ sung hướng dẫn cấp quyền quản trị trên D1.
