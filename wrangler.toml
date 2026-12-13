@@ -33,8 +33,8 @@ migrations_dir = "migrations"
 # Run scripts/deploy-kv-xlearn.ps1 on Windows to create real KV namespaces and populate IDs.
 [[kv_namespaces]]
 binding = "MEDIA_KV"
-id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+id = "88a5f6e33ce44b55957c7c2cfb2815b5"
+preview_id = "88a5f6e33ce44b55957c7c2cfb2815b5"
 
 [env.preview.vars]
 APP_ENV = "preview"
@@ -67,7 +67,7 @@ migrations_dir = "migrations"
 
 [[env.preview.kv_namespaces]]
 binding = "MEDIA_KV"
-id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+id = "88a5f6e33ce44b55957c7c2cfb2815b5"
 
 [env.production.vars]
 APP_ENV = "production"
@@ -100,4 +100,4 @@ migrations_dir = "migrations"
 
 [[env.production.kv_namespaces]]
 binding = "MEDIA_KV"
-id = "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID"
+id = "941d48bf7f0049838fb8c2f99f99334a"
