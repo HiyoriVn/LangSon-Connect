@@ -25,13 +25,13 @@ export function useMediaUploadEnabled(): boolean {
   return enabled;
 }
 
-const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB after compression
-const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB community video cap
+const MAX_IMAGE_BYTES = 500 * 1024; // 500 KB after compression (KV Free)
+const MAX_VIDEO_BYTES = 5 * 1024 * 1024; // 5 MB community video cap (KV Free)
 const MAX_VIDEO_DURATION_SECONDS = 60; // 60s community video cap
 
 /**
  * Re-encodes images through an offscreen canvas to strip EXIF GPS/device metadata
- * and iteratively compress post/review images below 1 MB.
+ * and iteratively compress post/review images below 500 KB.
  */
 async function prepareImageFile(file: File, maxBytes = MAX_IMAGE_BYTES): Promise<File> {
   const objectUrl = URL.createObjectURL(file);
@@ -43,7 +43,7 @@ async function prepareImageFile(file: File, maxBytes = MAX_IMAGE_BYTES): Promise
       el.src = objectUrl;
     });
 
-    const maxDim = 1600;
+    const maxDim = 1440;
     const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
     const width = Math.max(1, Math.round(img.width * scale));
     const height = Math.max(1, Math.round(img.height * scale));
@@ -55,7 +55,7 @@ async function prepareImageFile(file: File, maxBytes = MAX_IMAGE_BYTES): Promise
     if (!ctx) return file;
     ctx.drawImage(img, 0, 0, width, height);
 
-    const qualities = [0.84, 0.72, 0.6, 0.48];
+    const qualities = [0.82, 0.68, 0.56, 0.44, 0.34];
     let bestBlob: Blob | null = null;
     for (const q of qualities) {
       const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', q));
@@ -112,7 +112,7 @@ export function MediaUploader({
     const isImage = ['image/jpeg', 'image/png', 'image/webp'].includes(rawFile.type);
     const isVideo = rawFile.type === 'video/mp4';
     if (!isImage && !isVideo) {
-      setNotice({ kind: 'error', text: 'Chỉ hỗ trợ ảnh JPEG, PNG, WebP (≤ 1 MB sau nén) và video MP4 (≤ 10 MB, ≤ 60 giây).' });
+      setNotice({ kind: 'error', text: 'Chỉ hỗ trợ ảnh JPEG, PNG, WebP (≤ 500 KB sau nén) và video MP4 (≤ 5 MB, ≤ 60 giây).' });
       return;
     }
 
@@ -127,12 +127,12 @@ export function MediaUploader({
         return;
       }
       if (fileToUpload.size > MAX_IMAGE_BYTES) {
-        setNotice({ kind: 'error', text: 'Ảnh sau khi nén vẫn vượt quá 1 MB. Vui lòng chọn ảnh nhỏ hơn.' });
+        setNotice({ kind: 'error', text: 'Ảnh sau khi nén vẫn vượt quá 500 KB. Vui lòng chọn ảnh nhỏ hơn.' });
         return;
       }
     } else {
       if (fileToUpload.size > MAX_VIDEO_BYTES) {
-        setNotice({ kind: 'error', text: 'Video cộng đồng vượt quá giới hạn 10 MB.' });
+        setNotice({ kind: 'error', text: 'Video cộng đồng vượt quá giới hạn 5 MB.' });
         return;
       }
       videoDuration = await readVideoDuration(fileToUpload);

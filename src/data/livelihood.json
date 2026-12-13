@@ -61,7 +61,7 @@
     "title": "Kỹ thuật nuôi dê giống và chăm sóc đàn dê",
     "subtitle": "Chọn giống đực – cái, ghép đôi và quản lý sinh sản hiệu quả",
     "summary": "Nuôi dê phù hợp với địa hình đồi núi và nguồn lá cây phong phú tại Lạng Sơn. Nắm vững kỹ thuật chọn giống, tránh cận huyết và chăm sóc khoa học giúp nâng cao chất lượng đàn dê.",
-    "image": "/assets/videos/livelihood/posters/goat.jpg",
+    "image": "/assets/livelihood/livestock-goat.jpg",
     "videoUrl": "/assets/videos/livelihood/goat.mp4",
     "videoPoster": "/assets/videos/livelihood/posters/goat.jpg",
     "sections": [
@@ -109,7 +109,7 @@
     "title": "Kỹ thuật nuôi lợn (heo) an toàn và hiệu quả",
     "subtitle": "Chọn nái hậu bị, khẩu phần theo giai đoạn và vệ sinh chuồng nuôi",
     "summary": "Quy trình nuôi lợn hiệu quả đòi hỏi sự kết hợp đồng bộ giữa chọn giống khỏe mạnh, cân đối khẩu phần ăn theo từng giai đoạn sinh trưởng và giữ chuồng trại khô ráo, sạch bệnh.",
-    "image": "/assets/videos/livelihood/posters/pig.jpg",
+    "image": "/assets/livelihood/livestock-pig.jpg",
     "videoUrl": "/assets/videos/livelihood/pig.mp4",
     "videoPoster": "/assets/videos/livelihood/posters/pig.jpg",
     "sections": [
@@ -157,7 +157,7 @@
     "title": "Kỹ thuật nuôi thỏ và chăm sóc thỏ con",
     "subtitle": "Chọn giống, dinh dưỡng giàu xơ và quy trình cai sữa an toàn",
     "summary": "Thỏ là vật nuôi dễ tận dụng nguồn rau cỏ địa phương, quay vòng vốn nhanh. Chú trọng vệ sinh lồng nuôi, khẩu phần giàu chất xơ và cai sữa từ từ giúp đàn thỏ phát triển khỏe mạnh.",
-    "image": "/assets/videos/livelihood/posters/rabbit.jpg",
+    "image": "/assets/livelihood/livestock-rabbit.jpg",
     "videoUrl": "/assets/videos/livelihood/rabbit.mp4",
     "videoPoster": "/assets/videos/livelihood/posters/rabbit.jpg",
     "sections": [
@@ -252,7 +252,7 @@
     "title": "Kỹ thuật trồng và chăm sóc Hồng không hạt Bảo Lâm",
     "subtitle": "Đặc sản cây ăn quả tiêu biểu của Xứ Lạng",
     "summary": "Hồng Bảo Lâm nổi tiếng với vị ngọt giòn, không hạt và khả năng thích nghi tốt trên đất đồi Lạng Sơn. Chăm sóc đúng thời vụ và thu hoạch, khử chát đúng cách giúp quả đạt chất lượng cao.",
-    "image": "/assets/explore/food/hong-bao-lam.jpg",
+    "image": "/assets/livelihood/crops-persimmon.jpg",
     "videoUrl": null,
     "videoPoster": null,
     "sections": [
@@ -299,7 +299,7 @@
     "title": "Kỹ thuật thâm canh Quýt vàng Bắc Sơn",
     "subtitle": "Cây đặc sản chỉ dẫn địa lý nổi tiếng của vùng thung lũng Bắc Sơn",
     "summary": "Quýt vàng Bắc Sơn phát triển tốt trên vùng đất giàu mùn, thoát nước tốt tại Lạng Sơn. Áp dụng đúng mật độ trồng, tủ gốc giữ ẩm và cắt tỉa tạo tán giúp tăng năng suất và chất lượng quả.",
-    "image": "/assets/explore/food/quyt-bac-son.jpg",
+    "image": "/assets/livelihood/crops-tangerine.jpg",
     "videoUrl": null,
     "videoPoster": null,
     "sections": [
@@ -346,7 +346,7 @@
     "title": "Kỹ thuật trồng và chăm sóc Na Chi Lăng",
     "subtitle": "Cây trồng chủ lực gắn với vùng núi đá vôi Chi Lăng – Hữu Lũng",
     "summary": "Na Chi Lăng là thương hiệu nông sản nổi tiếng của tỉnh Lạng Sơn. Quy trình chọn giống, đào hố đúng mật độ, bón phân cân đối và thu hoạch đúng độ mở mắt quyết định hương vị đặc trưng của quả.",
-    "image": "/assets/na-chi-lang.jpg",
+    "image": "/assets/livelihood/crops-custard-apple.jpg",
     "videoUrl": null,
     "videoPoster": null,
     "sections": [
@@ -438,7 +438,7 @@
     "title": "Kỹ thuật nhân giống, trồng và chăm sóc Cây Hồi",
     "subtitle": "Cây đặc sản quý giá mang lại sinh kế lâu dài cho người dân Lạng Sơn",
     "summary": "Cây hồi là biểu tượng kinh tế lâm nghiệp của Xứ Lạng, cho thu hoạch hoa hồi và tinh dầu giá trị cao. Nắm vững yêu cầu sinh thái, chọn cây giống chuẩn và chăm sóc đúng kỹ thuật giúp rừng hồi phát triển bền vững.",
-    "image": "/assets/explore/food/hoa-hoi-lang-son.jpg",
+    "image": "/assets/livelihood/forestry-star-anise.jpg",
     "videoUrl": null,
     "videoPoster": null,
     "sections": [
@@ -627,7 +627,7 @@
     "title": "Kỹ thuật nuôi Cá Chép trong ao đất",
     "subtitle": "Loài cá nước ngọt truyền thống dễ nuôi, thích nghi tốt vùng trung du – miền núi",
     "summary": "Cá chép (như giống cá chép V1) là đối tượng nuôi nước ngọt phổ biến, có thể nuôi đơn hoặc nuôi ghép với các loài cá khác trong ao hộ gia đình, cho năng suất ổn định sau khoảng 8 tháng nuôi.",
-    "image": "/assets/videos/livelihood/posters/carp.jpg",
+    "image": "/assets/livelihood/aquaculture-carp.jpg",
     "videoUrl": "/assets/videos/livelihood/carp.mp4",
     "videoPoster": "/assets/videos/livelihood/posters/carp.jpg",
     "sections": [
@@ -673,7 +673,7 @@
     "title": "Kỹ thuật nuôi Cá Trắm cỏ thâm canh trong ao",
     "subtitle": "Tận dụng nguồn cỏ xanh tự nhiên kết hợp quản lý môi trường nước",
     "summary": "Cá trắm cỏ là loài cá nước ngọt có giá trị kinh tế tốt, tận dụng được nguồn thức ăn xanh (cỏ voi, lá ngô, rau xanh) sẵn có ở nông thôn kết hợp thức ăn viên để rút ngắn thời gian nuôi.",
-    "image": "/assets/videos/livelihood/posters/grass-carp.jpg",
+    "image": "/assets/livelihood/aquaculture-grass-carp.jpg",
     "videoUrl": "/assets/videos/livelihood/grass-carp.mp4",
     "videoPoster": "/assets/videos/livelihood/posters/grass-carp.jpg",
     "sections": [

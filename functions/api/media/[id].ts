@@ -14,8 +14,11 @@ interface MediaRow {
   media_kind: string;
   size_bytes: number;
   moderation_status: string;
+  created_at: string;
   unpublished_avatar: number;
 }
+
+const KV_EVENTUAL_CONSISTENCY_WINDOW_MS = 60_000;
 
 async function authorizeMediaRead(
   env: Env,
@@ -29,7 +32,7 @@ async function authorizeMediaRead(
 
   const row = await db
     .prepare(
-      `SELECT id, owner_id, r2_key, mime_type, media_kind, size_bytes, moderation_status,
+      `SELECT id, owner_id, r2_key, mime_type, media_kind, size_bytes, moderation_status, created_at,
         (target_type = 'unattached' AND target_id IS owner_id AND NOT EXISTS (
           SELECT 1 FROM users WHERE id = owner_id AND avatar_url = '/api/media/' || media_objects.id
         )) AS unpublished_avatar
@@ -60,6 +63,15 @@ function deliveryPaused(): Response {
   return errorResponse(503, 'MEDIA_DELIVERY_PAUSED', 'Hệ thống đang tạm ngưng phân phối tệp đa phương tiện.');
 }
 
+async function refundBandwidth(db: D1Database, monthKey: string, bytes: number): Promise<void> {
+  if (bytes <= 0) return;
+  await db
+    .prepare('UPDATE usage_quotas SET used = MAX(0, used - ?) WHERE key = ?')
+    .bind(bytes, monthKey)
+    .run()
+    .catch(() => {});
+}
+
 export const onRequestHead: PagesFunction<Env> = async context => {
   if (context.env.MEDIA_DELIVERY_PAUSED === 'true') return deliveryPaused();
   const id = typeof context.params.id === 'string' ? context.params.id.trim() : '';
@@ -75,6 +87,7 @@ export const onRequestHead: PagesFunction<Env> = async context => {
   const headers = new Headers();
   headers.set('Content-Type', row.mime_type);
   headers.set('Content-Length', String(row.size_bytes));
+  headers.set('Accept-Ranges', 'bytes');
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Cache-Control', 'private, no-store');
   return new Response(null, { status: 200, headers });
@@ -104,13 +117,39 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     return errorResponse(503, 'MEDIA_BANDWIDTH_LIMIT_REACHED', 'Băng thông đa phương tiện đã đạt ngưỡng.');
   }
 
+  const rangeHeader = context.request.headers.has('If-Range') ? null : context.request.headers.get('Range');
   const fetched = await storage.get(row.r2_key, {
     mimeType: row.mime_type,
     mediaKind: row.media_kind === 'video' ? 'video' : 'image',
-    rangeHeader: context.request.headers.get('Range'),
+    rangeHeader,
   });
   if (!fetched) {
+    await refundBandwidth(db, monthKey, row.size_bytes);
+    const createdMs = Date.parse(row.created_at);
+    if (
+      row.r2_key.startsWith('kv:') &&
+      Number.isFinite(createdMs) &&
+      Date.now() - createdMs < KV_EVENTUAL_CONSISTENCY_WINDOW_MS
+    ) {
+      return errorResponse(
+        503,
+        'MEDIA_SYNCING',
+        'Tệp media đang được đồng bộ trên mạng lưới, vui lòng thử lại sau vài giây.',
+        { retryAfter: 2 },
+        { 'Retry-After': '2', 'Cache-Control': 'no-store' },
+      );
+    }
     return errorResponse(404, 'MEDIA_OBJECT_MISSING', 'Không tìm thấy dữ liệu tệp trên kho lưu trữ.');
+  }
+
+  if (fetched.status === 416) {
+    await refundBandwidth(db, monthKey, row.size_bytes);
+    const headers = new Headers();
+    headers.set('Content-Range', fetched.contentRange ?? `bytes */${row.size_bytes}`);
+    headers.set('Accept-Ranges', 'bytes');
+    headers.set('Content-Length', '0');
+    headers.set('Cache-Control', 'private, no-store');
+    return new Response(null, { status: 416, headers });
   }
 
   const range = fetched.status === 206 && /^bytes (\d+)-(\d+)\/(\d+)$/.exec(fetched.contentRange ?? '');
@@ -118,10 +157,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
     const [, start, end, total] = range.map(Number);
     if (total === row.size_bytes && start <= end && end < total) {
       const unused = row.size_bytes - (end - start + 1);
-      if (unused > 0) {
-        await db.prepare('UPDATE usage_quotas SET used = MAX(0, used - ?) WHERE key = ?')
-          .bind(unused, monthKey).run().catch(() => {});
-      }
+      await refundBandwidth(db, monthKey, unused);
     }
   }
 
@@ -132,6 +168,7 @@ export const onRequestGet: PagesFunction<Env> = async context => {
   headers.set('Cache-Control', 'private, no-store');
   if (fetched.contentRange) headers.set('Content-Range', fetched.contentRange);
   if (fetched.acceptRanges) headers.set('Accept-Ranges', fetched.acceptRanges);
+  if (typeof fetched.contentLength === 'number') headers.set('Content-Length', String(fetched.contentLength));
 
   return new Response(fetched.body, { status: fetched.status, headers });
 };

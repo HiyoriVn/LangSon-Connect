@@ -383,11 +383,11 @@ export function AccountPage() {
     setProfileNotice(null);
     try {
       const compressedDataUrl = await compressAvatarFile(file);
-      // Prefer uploading compressed avatar (<= 300 KB) to Media Storage when configured
+      // Prefer uploading compressed avatar (<= 150 KB) to Media Storage (Workers KV) when configured
       try {
         const blobRes = mediaUploadEnabled ? await fetch(compressedDataUrl) : null;
         const blob = await blobRes?.blob();
-        if (blob && blob.size <= 300 * 1024) {
+        if (blob && blob.size <= 150 * 1024) {
           const form = new FormData();
           form.append('file', new File([blob], 'avatar.jpg', { type: 'image/jpeg' }));
           form.append('purpose', 'avatar');

@@ -130,27 +130,38 @@ async function run() {
   assert(cleanup.json.releasedReservations >= 1, `expected stale reservation release, got ${cleanup.text}`);
   console.log('PASS [3/4] Admin media cleanup releases stale upload reservations');
 
-  // 4. Livelihood safe images (9 published) & 26 held images remain blocked (404)
+  // 4. All 26 restored original images (16 livelihood + 5 NotebookLM + 5 Claude AI) return 200 OK & image/jpeg
   const content = await req('/api/content');
   assert(content.status === 200 && content.json?.ok, `content failed: ${content.status}`);
   const livelihood = content.json.livelihood ?? [];
   assert(livelihood.length === 16, `expected 16 livelihood items, got ${livelihood.length}`);
-  const withImage = livelihood.filter(item => Boolean(item.image));
-  assert(withImage.length === 9, `expected 9 livelihood items with verified published images, got ${withImage.length}`);
-  for (const item of withImage) {
-    assert(!item.image.startsWith('/assets/livelihood/'), `held path leaked: ${item.image}`);
+  for (const item of livelihood) {
+    assert(typeof item.image === 'string' && item.image.startsWith('/assets/livelihood/'),
+      `expected original /assets/livelihood/ path for ${item.id}, got ${item.image}`);
     const imgRes = await req(item.image);
-    assert(imgRes.status === 200, `published livelihood image failed (${imgRes.status}): ${item.image}`);
+    assert(imgRes.status === 200, `restored livelihood image failed (${imgRes.status}): ${item.image}`);
+    assert((imgRes.headers.get('content-type') ?? '').startsWith('image/jpeg'),
+      `unexpected MIME for ${item.image}: ${imgRes.headers.get('content-type')}`);
   }
-  for (const held of [
-    '/assets/livelihood/livestock-overview.jpg',
-    '/assets/lessons/claude-overview.jpg',
+  const restoredLessonImages = [
     '/assets/lessons/notebooklm-step-2.jpg',
-  ]) {
-    const heldRes = await req(held);
-    assert(heldRes.status === 404, `held image must remain blocked with 404: ${held} got ${heldRes.status}`);
+    '/assets/lessons/notebooklm-step-3.jpg',
+    '/assets/lessons/notebooklm-step-4.jpg',
+    '/assets/lessons/notebooklm-note-step-2.jpg',
+    '/assets/lessons/notebooklm-note-step-3.jpg',
+    '/assets/lessons/claude-overview.jpg',
+    '/assets/lessons/claude-step-2.jpg',
+    '/assets/lessons/claude-step-4.jpg',
+    '/assets/lessons/claude-step-5.jpg',
+    '/assets/lessons/claude-step-6.jpg',
+  ];
+  for (const imgPath of restoredLessonImages) {
+    const imgRes = await req(imgPath);
+    assert(imgRes.status === 200, `restored lesson image failed (${imgRes.status}): ${imgPath}`);
+    assert((imgRes.headers.get('content-type') ?? '').startsWith('image/jpeg'),
+      `unexpected MIME for ${imgPath}: ${imgRes.headers.get('content-type')}`);
   }
-  console.log('PASS [4/4] 9 safe livelihood images verified (200 OK) and held V1.1.1 artwork remains blocked (404)');
+  console.log('PASS [4/4] All 26 restored original images (16 livelihood + 5 NotebookLM + 5 Claude AI) return 200 OK (image/jpeg)');
 
   console.log('\nALL PHASE 12 (V1.1.2 MEDIA & CONTENT COMPLETION) CHECKS PASSED (4/4).');
 }

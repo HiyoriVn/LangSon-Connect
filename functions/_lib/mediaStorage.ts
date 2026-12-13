@@ -1,4 +1,4 @@
-import { MAX_VIDEO_DURATION_SECONDS } from './media';
+import { MAX_VIDEO_DURATION_SECONDS, parseByteRange } from './media';
 import type { Env } from './types';
 
 export interface MediaUploadInput {
@@ -16,10 +16,11 @@ export interface MediaFetchResult {
   status: number;
   contentRange?: string | null;
   acceptRanges?: string | null;
+  contentLength?: number | null;
 }
 
 export interface MediaStorageProvider {
-  readonly name: 'cloudinary' | 'r2' | 'disabled';
+  readonly name: 'kv' | 'cloudinary' | 'r2' | 'disabled';
   isConfigured(): boolean;
   upload(input: MediaUploadInput): Promise<{ storageKey: string }>;
   get(
@@ -243,6 +244,78 @@ export class R2MediaProvider implements MediaStorageProvider {
   }
 }
 
+export class KVMediaProvider implements MediaStorageProvider {
+  readonly name = 'kv' as const;
+  private readonly kv: KVNamespace;
+
+  constructor(kv: KVNamespace) {
+    this.kv = kv;
+  }
+
+  isConfigured(): boolean {
+    return true;
+  }
+
+  async upload(input: MediaUploadInput): Promise<{ storageKey: string }> {
+    const storageKey = input.key.startsWith('kv:') ? input.key : `kv:${input.key}`;
+    const copy = new Uint8Array(input.bytes.byteLength);
+    copy.set(input.bytes);
+    await this.kv.put(storageKey, copy.buffer, {
+      metadata: {
+        mimeType: input.mimeType,
+        mediaKind: input.mediaKind,
+        sizeBytes: input.bytes.byteLength,
+        ownerId: input.ownerId,
+        mediaId: input.mediaId,
+      },
+    });
+    return { storageKey };
+  }
+
+  async get(
+    storageKey: string,
+    opts: { mimeType: string; mediaKind: 'image' | 'video'; rangeHeader?: string | null },
+  ): Promise<MediaFetchResult | null> {
+    const buffer = await this.kv.get(storageKey, 'arrayBuffer');
+    if (!buffer) return null;
+    const size = buffer.byteLength;
+    if (opts.rangeHeader) {
+      const range = parseByteRange(opts.rangeHeader, size);
+      if (!range) {
+        return {
+          body: new ArrayBuffer(0),
+          contentType: opts.mimeType,
+          status: 416,
+          contentRange: `bytes */${size}`,
+          acceptRanges: 'bytes',
+          contentLength: 0,
+        };
+      }
+      const [start, end] = range;
+      const slice = buffer.slice(start, end + 1);
+      return {
+        body: slice,
+        contentType: opts.mimeType,
+        status: 206,
+        contentRange: `bytes ${start}-${end}/${size}`,
+        acceptRanges: 'bytes',
+        contentLength: slice.byteLength,
+      };
+    }
+    return {
+      body: buffer,
+      contentType: opts.mimeType,
+      status: 200,
+      acceptRanges: 'bytes',
+      contentLength: size,
+    };
+  }
+
+  async delete(storageKey: string): Promise<void> {
+    await this.kv.delete(storageKey);
+  }
+}
+
 export class DisabledMediaProvider implements MediaStorageProvider {
   readonly name = 'disabled' as const;
   isConfigured(): boolean {
@@ -260,6 +333,7 @@ export class DisabledMediaProvider implements MediaStorageProvider {
 }
 
 export function resolveMediaStorage(env: Env, preferredKey?: string): MediaStorageProvider {
+  const kv = env.MEDIA_KV ? new KVMediaProvider(env.MEDIA_KV) : null;
   const hasCloudinary = Boolean(
     env.CLOUDINARY_CLOUD_NAME?.trim() && env.CLOUDINARY_API_KEY?.trim() && env.CLOUDINARY_API_SECRET?.trim(),
   );
@@ -273,17 +347,23 @@ export function resolveMediaStorage(env: Env, preferredKey?: string): MediaStora
   const r2 = env.MEDIA ? new R2MediaProvider(env.MEDIA) : null;
 
   // When reading or deleting an existing object, route by its storage key prefix first
+  if (preferredKey?.startsWith('kv:')) {
+    return kv ?? new DisabledMediaProvider();
+  }
   if (preferredKey?.startsWith('cld:')) {
     return cloudinary ?? new DisabledMediaProvider();
   }
   if (preferredKey) return r2 ?? new DisabledMediaProvider();
 
   const configured = (env.MEDIA_PROVIDER ?? '').trim().toLowerCase();
+  if (configured === 'kv') {
+    return kv ?? new DisabledMediaProvider();
+  }
   if (configured === 'cloudinary') {
     return cloudinary ?? new DisabledMediaProvider();
   }
   if (configured === 'r2') {
     return r2 ?? new DisabledMediaProvider();
   }
-  return cloudinary ?? r2 ?? new DisabledMediaProvider();
+  return kv ?? cloudinary ?? r2 ?? new DisabledMediaProvider();
 }

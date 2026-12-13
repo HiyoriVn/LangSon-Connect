@@ -17,6 +17,10 @@ TRANSLATION_DAILY_QUOTA = "1000"
 TRANSLATION_DAILY_CHAR_LIMIT = "15000"
 TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
 MESSAGING_ENABLED = "false"
+MEDIA_PROVIDER = "kv"
+MEDIA_USER_QUOTA_BYTES = "20971520"
+MEDIA_GLOBAL_QUOTA_BYTES = "104857600"
+MEDIA_MONTHLY_BANDWIDTH_BYTES = "10737418240"
 
 [[d1_databases]]
 binding = "DB"
@@ -25,11 +29,12 @@ database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 preview_database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 migrations_dir = "migrations"
 
-# Enable after activating Cloudflare R2 in Cloudflare Dashboard and creating
-# bucket `langson-connect-media-preview`:
-# [[r2_buckets]]
-# binding = "MEDIA"
-# bucket_name = "langson-connect-media-preview"
+# Cloudflare Workers KV Free binding for community/review/avatar media.
+# Run scripts/deploy-kv-xlearn.ps1 on Windows to create real KV namespaces and populate IDs.
+[[kv_namespaces]]
+binding = "MEDIA_KV"
+id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
 
 [env.preview.vars]
 APP_ENV = "preview"
@@ -46,9 +51,9 @@ TRANSLATION_DAILY_QUOTA = "1000"
 TRANSLATION_DAILY_CHAR_LIMIT = "15000"
 TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
 MESSAGING_ENABLED = "true"
-MEDIA_PROVIDER = "cloudinary"
+MEDIA_PROVIDER = "kv"
 MEDIA_USER_QUOTA_BYTES = "20971520"
-MEDIA_GLOBAL_QUOTA_BYTES = "524288000"
+MEDIA_GLOBAL_QUOTA_BYTES = "104857600"
 MEDIA_MONTHLY_BANDWIDTH_BYTES = "10737418240"
 
 [env.preview.ai]
@@ -59,6 +64,10 @@ binding = "DB"
 database_name = "langson-connect-preview"
 database_id = "08307b18-5113-4f07-b422-b86a0107df46"
 migrations_dir = "migrations"
+
+[[env.preview.kv_namespaces]]
+binding = "MEDIA_KV"
+id = "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
 
 [env.production.vars]
 APP_ENV = "production"
@@ -75,7 +84,7 @@ TRANSLATION_DAILY_QUOTA = "1000"
 TRANSLATION_DAILY_CHAR_LIMIT = "15000"
 TRANSLATION_MONTHLY_CHAR_LIMIT = "450000"
 MESSAGING_ENABLED = "true"
-MEDIA_PROVIDER = "cloudinary"
+MEDIA_PROVIDER = "kv"
 MEDIA_USER_QUOTA_BYTES = "20971520"
 MEDIA_GLOBAL_QUOTA_BYTES = "524288000"
 MEDIA_MONTHLY_BANDWIDTH_BYTES = "10737418240"
@@ -88,3 +97,7 @@ binding = "DB"
 database_name = "langson-connect-prod"
 database_id = "f86cd4c7-bd28-4073-b308-e7cb30941f79"
 migrations_dir = "migrations"
+
+[[env.production.kv_namespaces]]
+binding = "MEDIA_KV"
+id = "REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID"

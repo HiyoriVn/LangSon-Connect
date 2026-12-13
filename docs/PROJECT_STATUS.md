@@ -1,10 +1,10 @@
 # Trạng thái dự án
 
-**13/12/2026 — X-LEARN V1.1.2 Candidate (`fix/xlearn-v1.1.2-media-completion`, từ `6afbf39`):**
-- Đã hoàn thiện vòng đời media cho đánh giá (`DELETE /api/reviews/[id]` dọn storage + D1, chặn đọc media đánh giá mồ côi, mở rộng `/api/admin/media/cleanup` cho `review` và giải phóng `media_upload_reservations` > 1 giờ), xem trước media trong hàng chờ kiểm duyệt `#/admin`, và thẻ giám sát dung lượng/băng thông + nút dọn mồ côi trên Admin Dashboard.
-- Đã đối chiếu Google Drive (`Bản 2` & `Lạng sơn connect`): khôi phục an toàn **9/16 ảnh sinh kế** qua `migrations/0018_v1_1_2_livelihood_safe_images.sql` từ 5 poster video do nhóm tạo và 4 ảnh đặc sản Lạng Sơn đã công bố; sửa ảnh 404 trên thẻ Trang chủ (`src/main.tsx`); giữ nguyên chặn 404 với 26 URL ảnh đang chờ xác minh bản quyền.
-- Đạt **85/85 kiểm thử cục bộ** (`74/74` tích hợp qua 11 suite gồm `phase12-v1-1-2-media-completion.test.mjs`, `6/6` HTTP Range, `5/5` media validation) và kiểm tra trình duyệt trực tiếp 7 tuyến đường ở `1280×800` & `390×844` (`0px` tràn ngang).
-- **Còn chờ chủ dự án (ngoài sandbox VM)**: Cấu hình 3 secret `CLOUDINARY_*` trên Cloudflare Pages project `x-learn` (Preview trước, sau đó Production), áp dụng migration `0017`–`0018` lên D1 Production sau khi sao lưu và triển khai Production.
+**13/12/2026 — X-LEARN V1.1.2 Ready (`fix/xlearn-v1.1.2-media-completion`, từ `6afbf39`):**
+- **Cloudflare Workers KV Free (`MEDIA_PROVIDER = "kv"`, `MEDIA_KV`, `KVMediaProvider`)**: Đã tích hợp hoàn chỉnh vào toàn bộ luồng upload/download/avatar/bài viết/đánh giá/kiểm duyệt/cleanup với đầy đủ `GET`, `HEAD`, `HTTP Range 206/416`, xử lý eventual consistency (`503 MEDIA_SYNCING` + `Retry-After: 2`) và giới hạn 0 đồng (avatar ≤ `150 KB`, ảnh ≤ `500 KB`, video MP4 ≤ `5 MB` / `60s`, mỗi tài khoản `20 MB`, Production `500 MB`, Preview `100 MB`). Không cần Cloudinary Secrets.
+- **Khôi phục toàn bộ 26 ảnh gốc** (`5` NotebookLM, `5` Claude AI, `16` sinh kế) theo xác nhận quyền sử dụng từ chủ dự án (giữ nguyên ảnh đã che PII); đồng bộ D1 qua `migrations/0019_v1_1_2_restore_original_images.sql` mà không sửa lịch sử migration `0018`.
+- **Kiểm thử**: Đạt **88/88 kiểm thử PASS** (`74/74` tích hợp qua 11 suite, `6/6` HTTP Range, `5/5` media validation, `3/3` KV unit & Wrangler local `MEDIA_KV` E2E).
+- **Triển khai Windows (`scripts/deploy-kv-xlearn.ps1`)**: Đã chuẩn bị sẵn script PowerShell để Codex/chủ dự án tạo 2 KV namespace (`xlearn-media-kv-preview`, `xlearn-media-kv-prod`), điền ID vào `wrangler.toml`, sao lưu D1 Production, áp dụng migration và triển khai Preview & Production.
 
 **13/12/2026 — BLOCKED:** Production `2ba5927`, Git bàn giao `8325e08`. Ứng viên có thay đổi kiểm soát media và migration 0017 cục bộ. Xem [nghiệm thu](FINAL_ACCEPTANCE_REPORT.md) và [cổng release](RELEASE_CHECKLIST.md).
 

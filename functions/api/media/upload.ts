@@ -94,7 +94,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     return errorResponse(400, 'EMPTY_FILE', 'Tệp tải lên không có dữ liệu.');
   }
   if (file.size > MAX_VIDEO_BYTES) {
-    return errorResponse(413, 'FILE_TOO_LARGE', 'Tệp vượt quá giới hạn tối đa 10 MB.');
+    return errorResponse(413, 'FILE_TOO_LARGE', 'Tệp vượt quá giới hạn tối đa 5 MB.');
   }
 
   const buffer = await file.arrayBuffer();
@@ -118,10 +118,10 @@ export const onRequestPost: PagesFunction<Env> = async context => {
       return errorResponse(400, 'INVALID_AVATAR_TYPE', 'Ảnh đại diện chỉ chấp nhận định dạng JPEG, PNG hoặc WebP.');
     }
     if (bytes.byteLength > MAX_AVATAR_BYTES) {
-      return errorResponse(413, 'AVATAR_TOO_LARGE', 'Ảnh đại diện vượt quá giới hạn 300 KB sau khi nén.');
+      return errorResponse(413, 'AVATAR_TOO_LARGE', 'Ảnh đại diện vượt quá giới hạn 150 KB sau khi nén.');
     }
   } else if (detected.kind === 'image' && bytes.byteLength > MAX_IMAGE_BYTES) {
-    return errorResponse(413, 'IMAGE_TOO_LARGE', 'Ảnh bài viết vượt quá giới hạn 1 MB sau khi nén.');
+    return errorResponse(413, 'IMAGE_TOO_LARGE', 'Ảnh bài viết vượt quá giới hạn 500 KB sau khi nén.');
   }
   if (detected.kind === 'video') {
     const duration = extractMp4DurationSeconds(bytes);
@@ -131,7 +131,7 @@ export const onRequestPost: PagesFunction<Env> = async context => {
     if (duration > MAX_VIDEO_DURATION_SECONDS) {
       return errorResponse(400, 'VIDEO_TOO_LONG', 'Video cộng đồng vượt quá thời lượng tối đa 60 giây.');
     }
-    if (storage.name !== 'cloudinary') {
+    if (storage.name !== 'kv' && storage.name !== 'cloudinary') {
       return errorResponse(503, 'VIDEO_VALIDATION_UNAVAILABLE', 'Hiện chưa có dịch vụ xác minh video.');
     }
   }

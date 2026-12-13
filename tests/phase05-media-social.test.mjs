@@ -73,7 +73,7 @@ async function run() {
     { stdio: 'pipe' },
   );
 
-  // 1. Images work with local R2. Video requires a provider that reports duration.
+  // 1. KV accepts PNG & server-validated MP4 <= 5 MB; rejects truncated or > 5 MB MP4.
   const pngRes = await uploadBlob(PNG_BYTES, 'photo.png', 'image/png', alice.cookie);
   assert(pngRes.status === 201 && pngRes.json?.media?.mediaKind === 'image', `PNG upload failed: ${pngRes.status} ${pngRes.text}`);
   const pngId = pngRes.json.media.id;
@@ -81,10 +81,17 @@ async function run() {
   const mp4Res = await uploadBlob(MP4_BYTES, 'clip.mp4', 'video/mp4', alice.cookie);
   assert(mp4Res.status === 400 && mp4Res.json?.error?.code === 'VIDEO_DURATION_UNVERIFIED',
     'a truncated video must be rejected before storage');
-  const realVideo = readFileSync(new URL('../public/assets/videos/livelihood/goat.mp4', import.meta.url));
-  const unsupported = await uploadBlob(realVideo, 'goat.mp4', 'video/mp4', alice.cookie);
-  assert(unsupported.status === 503 && unsupported.json?.error?.code === 'VIDEO_VALIDATION_UNAVAILABLE',
-    'valid video must require provider-side validation');
+  const oversizedVideo = readFileSync(new URL('../public/assets/videos/livelihood/goat.mp4', import.meta.url));
+  const tooBigVideo = await uploadBlob(oversizedVideo, 'goat.mp4', 'video/mp4', alice.cookie);
+  assert(
+    tooBigVideo.status === 413 && ['FILE_TOO_LARGE', 'REQUEST_TOO_LARGE'].includes(tooBigVideo.json?.error?.code),
+    `>5MB video must be rejected with 413: ${tooBigVideo.status} ${tooBigVideo.text}`,
+  );
+  const validVideo = readFileSync(new URL('../public/assets/videos/livelihood/carp.mp4', import.meta.url));
+  const kvVideo = await uploadBlob(validVideo, 'carp.mp4', 'video/mp4', alice.cookie);
+  assert(kvVideo.status === 201 && kvVideo.json?.media?.mediaKind === 'video',
+    `valid <=5MB MP4 must succeed on KV: ${kvVideo.status} ${kvVideo.text}`);
+  await req(`/api/media/${kvVideo.json.media.id}`, { method: 'DELETE', cookie: alice.cookie });
   const secondImage = await uploadBlob(PNG_BYTES, 'other.png', 'image/png', alice.cookie);
   assert(secondImage.status === 201, 'second image upload failed');
   const deleteId = secondImage.json.media.id;
@@ -102,11 +109,11 @@ async function run() {
   const badSig = await uploadBlob(FAKE_HTML, 'evil.jpg', 'image/jpeg', alice.cookie);
   assert(badSig.status === 400 && badSig.json?.error?.code === 'INVALID_FILE_SIGNATURE', `fake jpg should be rejected: ${badSig.status}`);
 
-  const hugePng = new Uint8Array(5 * 1024 * 1024 + 64);
+  const hugePng = new Uint8Array(600 * 1024);
   hugePng.set(PNG_BYTES, 0);
   const tooBig = await uploadBlob(hugePng, 'huge.png', 'image/png', alice.cookie);
-  assert(tooBig.status === 413 && tooBig.json?.error?.code === 'IMAGE_TOO_LARGE', `>5MB image should be 413: ${tooBig.status}`);
-  console.log('PASS [1/10] R2 accepts PNG; rejects unverified MP4 and requires Cloudinary for valid MP4');
+  assert(tooBig.status === 413 && tooBig.json?.error?.code === 'IMAGE_TOO_LARGE', `>500KB image should be 413: ${tooBig.status}`);
+  console.log('PASS [1/10] KV accepts PNG & <=5MB MP4; rejects >500KB image, >5MB video, and unverified MP4');
 
   // 2. Pending media isolation + moderation approval + delete
   assert((await req(`/api/media/${pngId}`)).status === 404, 'guest must not access pending media');

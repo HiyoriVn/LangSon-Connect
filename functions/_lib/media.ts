@@ -1,11 +1,23 @@
-export const MAX_AVATAR_BYTES = 300 * 1024; // 300 KB compressed avatar cap
-export const MAX_IMAGE_BYTES = 1 * 1024 * 1024; // 1 MB compressed post/review image cap
-export const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB community video cap
+export const MAX_AVATAR_BYTES = 150 * 1024; // 150 KB compressed avatar cap (KV Free)
+export const MAX_IMAGE_BYTES = 500 * 1024; // 500 KB compressed post/review image cap (KV Free)
+export const MAX_VIDEO_BYTES = 5 * 1024 * 1024; // 5 MB community video cap (KV Free)
 export const MAX_VIDEO_DURATION_SECONDS = 60; // 60s community video cap
 export const DEFAULT_USER_QUOTA_BYTES = 20 * 1024 * 1024; // 20 MB per user
-export const DEFAULT_GLOBAL_QUOTA_BYTES = 500 * 1024 * 1024; // 500 MB global zero-cost cap
+export const DEFAULT_GLOBAL_QUOTA_BYTES = 500 * 1024 * 1024; // 500 MB Production global cap (100 MB Preview in wrangler.toml)
 export const GLOBAL_PAUSE_THRESHOLD_RATIO = 0.9; // Auto-pause new uploads at 90% capacity
 export const DEFAULT_MONTHLY_BANDWIDTH_BYTES = 10 * 1024 * 1024 * 1024; // 10 GB/month cap
+
+export function parseByteRange(header: string, size: number): [number, number] | null {
+  if (size <= 0) return null;
+  const match = /^bytes=(\d{0,16})-(\d{0,16})$/i.exec(header.trim());
+  if (!match || (!match[1] && !match[2])) return null;
+  const first = Number(match[1]);
+  const last = Number(match[2]);
+  if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last)) return null;
+  if (!match[1]) return last > 0 ? [Math.max(0, size - last), size - 1] : null;
+  const end = match[2] ? Math.min(last, size - 1) : size - 1;
+  return first <= end ? [first, end] : null;
+}
 
 export type AllowedMime = 'image/jpeg' | 'image/png' | 'image/webp' | 'video/mp4';
 
