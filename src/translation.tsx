@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
+import { speakText } from './tts';
 import { route } from './content';
 
 interface LanguageOption {
@@ -256,23 +257,12 @@ export function Translation() {
 
   function speak(value: string, langCode: string) {
     if (!value.trim()) return;
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      setNotice('Trình duyệt này chưa hỗ trợ đọc văn bản.');
-      return;
-    }
     const baseLang = (langCode === 'auto' ? detectedLang || 'vi' : langCode).toLowerCase().split('-')[0];
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find(option => option.lang.toLowerCase().split('-')[0] === baseLang);
-    if (!voice) {
-      setNotice('Thiết bị chưa có giọng đọc cho ngôn ngữ này.');
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const message = new SpeechSynthesisUtterance(value);
-    message.voice = voice;
-    message.lang = voice.lang;
-    window.speechSynthesis.speak(message);
+    const locale = SPEECH_LOCALE[baseLang] ?? langCode;
+    void speakText(value, locale, msg => {
+      if (msg) setNotice(msg);
+      else setNotice('');
+    });
   }
 
   async function handleImageOcr(event: ChangeEvent<HTMLInputElement>) {

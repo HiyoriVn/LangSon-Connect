@@ -7,6 +7,7 @@ import type { ExploreRecord, LessonQuizQuestion, LessonRecord } from './contentS
 import { ItemReviews, ReviewSummaryBadge, useReviewSummaries } from './reviews';
 import type { ReviewSummary } from './reviews';
 import { Translation } from './translation';
+import { speakText } from './tts';
 import { WeatherWidget } from './weather';
 
 const APP_LOGOS: Record<string, string> = {
@@ -86,11 +87,7 @@ function Photo({ src, alt, className = 'w-full aspect-[16/10] object-cover' }: {
 }
 
 function speakWord(text: string, lang = 'vi-VN') {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = lang;
-  window.speechSynthesis.speak(utter);
+  void speakText(text, lang);
 }
 
 /* ========================================================================= */
