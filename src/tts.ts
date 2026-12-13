@@ -1,8 +1,21 @@
-// Shared Web Speech API TTS helper with async voice loading, Mandarin/Chinese
-// voice matching (zh-CN / zh-Hans / cmn / zh), and Chrome cancel()-bug protection.
+// Shared TTS helper: plays bundled static Mandarin MP3 audio for Giao lưu
+// Chinese phrases (works on 100% of devices without OS voice packs), with
+// Web Speech API fallback for arbitrary text.
 
+import phraseAudio from './data/phraseAudio.json';
+
+const PHRASE_AUDIO_MAP: Record<string, string> = phraseAudio;
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let activeUtterance: SpeechSynthesisUtterance | null = null;
+let activeAudio: HTMLAudioElement | null = null;
+
+function stopActivePlayback(): void {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+}
 
 function refreshVoices(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
@@ -82,8 +95,32 @@ export async function speakText(
   onStatus?: (message: string | null) => void,
 ): Promise<boolean> {
   const clean = text.trim();
-  if (!clean) return false;
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+  if (!clean || typeof window === 'undefined') return false;
+
+  stopActivePlayback();
+
+  // Prefer bundled static Mandarin MP3 when available (100% cross-device reliability)
+  const staticAudioUrl = PHRASE_AUDIO_MAP[clean];
+  if (staticAudioUrl) {
+    if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+      window.speechSynthesis.cancel();
+    }
+    try {
+      const audio = new Audio(staticAudioUrl);
+      activeAudio = audio;
+      audio.onended = () => {
+        if (activeAudio === audio) activeAudio = null;
+      };
+      onStatus?.(null);
+      await audio.play();
+      return true;
+    } catch {
+      activeAudio = null;
+      // Fall through to Web Speech API if static audio fails
+    }
+  }
+
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
     onStatus?.('Trình duyệt này chưa hỗ trợ đọc văn bản bằng giọng nói.');
     return false;
   }
